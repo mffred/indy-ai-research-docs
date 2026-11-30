@@ -28,7 +28,7 @@ def head(title, desc):
 '''
 
 def bar(current):
-    links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]
+    links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap"), ("/tif", "TIF districts", "tif")]
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
     return f'<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}</nav></header>'
@@ -121,6 +121,30 @@ bg_page = (head("Beech Grove Budget Explorer", "Beech Grove, Indiana's civil cit
            + bar("bg") + notice("/beech-grove-budget", BG_UPDATED) + bg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
 (ROOT / "beech-grove-budget").mkdir(exist_ok=True)
 (ROOT / "beech-grove-budget" / "index.html").write_text(theme(bg_page, '<div class="wrap"', "Beech Grove Budget"))
+
+# ---------- Marion County TIF page (/tif) ----------
+# Data: _src/tif-data/data.json (from make_data.py, which checks the city's 2024 report against the state's Gateway figures),
+# embedded inline. Styles are lifted from the Indianapolis budget page, as on the Beech Grove page.
+TIF_UPDATED = "November 30, 2026"
+tf = (SRC / "tif.html").read_text()
+tf = tf.replace("/*BUDGET_CSS*/", (SRC / "budget.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+tf = tf.replace("__TIF_DATA__", (SRC / "tif-data" / "data.json").read_text())
+tf = re.sub(r"<title>.*?</title>", "", tf, count=1)
+tf = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', "", tf, count=1)
+tf = tf.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
+pre, rest = tf.split("<style>", 1)
+tf = "".join(re.findall(r'<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/[^>]*>\n?', pre)) + "<style>" + rest  # keep Leaflet's stylesheet
+tf = tf.replace("<header>", '<div class="wrap" style="padding-top:28px">\n<header>', 1)
+tf = tf.replace('<div class="tip" id="tip" hidden></div>', foot(TIF_UPDATED) + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
+tif_page = (head("Marion County TIF Explorer", "Every tax increment financing district in Marion County, Indiana: how much property value each one captures, what it takes in and what it spends, 2024 and 2025.")
+            + tf.split("<style>", 1)[0] + "<style>" + tf.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
+            + bar("tif") + notice("/tif", TIF_UPDATED) + tf.split("</style>", 1)[1] + "\n</body>\n</html>\n")
+(ROOT / "tif").mkdir(exist_ok=True)
+(ROOT / "tif" / "index.html").write_text(theme(tif_page, '<div class="wrap"', "TIF Districts"))
+# The CSVs (and boundary GeoJSON) the page is built from, so readers can download and check them (linked from the page's sources)
+(ROOT / "tif" / "data").mkdir(exist_ok=True)
+for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boundaries.geojson"]):
+    (ROOT / "tif" / "data" / f.name).write_bytes(f.read_bytes())
 
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
@@ -289,6 +313,12 @@ home_body = f'''<main class="home">
       <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {BG_UPDATED}</span></div>
       <h2>Beech Grove Budget Explorer</h2>
       <p>Eight years of Beech Grove's civil budget, spending by function and revenue by source, plus a line-by-line look at every department and fund in the $19.7M 2027 budget.</p>
+      <span class="go">Open the explorer →</span>
+    </a>
+    <a class="card" href="/tif">
+      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TIF_UPDATED}</span></div>
+      <h2>Marion County TIF Explorer</h2>
+      <p>Every tax increment financing district in the county: how much property value each one captures, what it took in and spent in 2024 and 2025, and how much of Indianapolis's TIF money goes to paying off debt.</p>
       <span class="go">Open the explorer →</span>
     </a>
     <a class="card" href="/flock">

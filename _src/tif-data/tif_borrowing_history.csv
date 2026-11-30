@@ -1,0 +1,63 @@
+year,project,category,tif_ids,amount,amount_basis,status,source,record
+1992,Circle Centre Mall,retail,T49100,96910000,principal,retired,gateway_retired,Redevelopment District Bonds of 1992
+1997,UAL (United Airlines) facility,corporate,,141545043,project cost,retired,gateway_retired,UAL Financing
+2004,Simon Building,corporate,T49100,17600000,principal,retired,gateway_retired,Economic Developement Revenue Notes 2004C
+2004,Circle Block,unclear,T49100,18000000,principal,retired,gateway_retired,Economic Developement Revenue Bonds 2004C
+2004,Fall Creek project (housing district),housing,T49148,12600000,principal,retired,gateway_retired,Redevelopment District Bonds 2004A
+2007,Martindale industrial site cleanup,infrastructure,T49156,5000000,principal,retired,gateway_retired,Redevelopment District Bond Anticipation Note 2007A
+2007,Ameriplex accelerator park (airport),infrastructure,T49940,5200000,principal,retired,gateway_retired,Taxable Economic Development Revenue Bonds 2007B
+2007,Glendale Mall,retail,T49841,6000000,principal,retired,gateway_retired,Taxable Economic Development Revenue Bonds 2007A
+2008,J.W. Marriott hotel,hotel,T49100,59450000,principal,retired,gateway_retired,Redevelopment District Bonds 2008A
+2010,Fall Creek phase IV (housing district),housing,T49148,3200000,principal,outstanding,gateway,Redevelopment District Notes 2010B
+2010,Near Eastside public improvements,infrastructure,T49155,7199996,principal,outstanding,gateway,Redevelopment District Bonds 2010A
+2010,AIT Laboratories,corporate,T49640,5045000,principal,outstanding,gateway,Economic Development District Revenue Bonds 2010C
+2010,Dow AgroSciences,corporate,T49640,17375000,principal,outstanding,gateway,Economic Development District Revenue Bonds 2010D
+2011,CityWay,mixed,T49100,96950000,principal,retired,gateway_retired,Economic Development District Revenue Bonds 2011A;Economic Development District Revenue Bonds 2011B
+2011,IU Health (Clarian),corporate,T49100,25425000,principal,retired,gateway_retired,Economic Development District Revenue Bonds 2011C
+2012,Main Street project,unclear,T49100,7500000,principal,retired,gateway_retired,Special Program Economic Developement Revenue Bonds 2012A
+2013,AUL / 16 Tech,unclear,T49100,14270000,principal,retired,gateway_retired,Economic Development  District TIF Revenue Bonds 2013A
+2013,16 Tech,infrastructure,T49100,3915000,principal,retired,gateway_retired,Economic Development TIF Revenue Bonds 2013B
+2013,New fire station,public,T49100,1865000,principal,retired,gateway_retired,Redevelopment District Subordinate TIF Revenue Bonds 2013A
+2014,Massachusetts Avenue development,mixed,T49100,29825000,principal,outstanding,gateway,Economic Development Revenue Bonds 2014A;Taxable Economic Development Revenue Bonds 2014B
+2014,Market Square Arena site,mixed,T49100,17145000,principal,outstanding,gateway,Economic Development Revenue Bonds 2014C
+2014,Pulliam Square and Milliken on Mass,mixed,T49100,4400000,principal,outstanding,gateway,Economic Development Revenue Bonds 2014D;Taxable Economic Develeopment Revenue Bonds 2014E
+2015,Broad Ripple garage and Tarkington Park,mixed,T49160,7100000,principal,retired,gateway_retired,City of Indianapolis Economic Development Revenue 2015A Notes
+2015,CityWay phase II,mixed,T49100,18250000,principal,retired,gateway_retired,City of Indianapolis Redevelopment District (CAC - City Way II)
+2016,Mass. Ave. and Pulliam Square (follow-on),mixed,T49100,2380000,principal,retired,gateway_retired,Economic Development Taxable Revenue Bonds 2016A;Economic Development Taxable Revenue Bonds 2016B
+2017,Penn Center hotel garage,parking,T49163,17895000,principal,retired,gateway_retired,City of Indianapolis Economic Development 2017 - Indy Penn Center
+2017,Bethel AME church and hotel,hotel,T49100,8020000,principal,outstanding,gateway,City of Indianapolis Economic Development 2017- Bethel AME
+2018,16 Tech,infrastructure,T49100,5500000,principal,retired,gateway_retired,Economic Development Revenue2018A Notes
+2018,Illinois Street hotel and AT&T building (220 N. Meridian),hotel,T49100,15855000,principal,retired,gateway_retired,City of Indianapolis Economic Development TIF Reveune BAN 2018 - Illinois Street / 220 Projects)
+2018,Goodwill Riverview workforce housing,housing,T49164,4200000,principal,outstanding,gateway,City of Indianapolis Economic Development 2018 - Goodwill Riverview
+2018,River House apartments (Broad Ripple),housing,T49160,2630000,principal,outstanding,gateway,City of Indianapolis Economic Development 2018 - River House
+2018,Duke headquarters,corporate,T49843,2926000,principal,outstanding,gateway,City of Indianapolis Economic Development 2018 - Duke Headquarters
+2018,Phoenix Theatre,public,T49100,4500000,principal,outstanding,gateway,City of Indianapolis Economic Development 2018 - Phoenix Theatre
+2018,Ardmore apartments,housing,T49166,7200000,principal,outstanding,gateway,City of Indianapolis Economic Development 2018 - Ardmore
+2018,Ford assembly plant reuse,reuse,T49167,3528000,report balance (end of 2023),outstanding,acfr,(Ford Assembly Plant Project)
+2019,16 Tech infrastructure,infrastructure,T49100,30965000,principal,outstanding,gateway,Economic Development TIF Revenue Bonds 2019A
+2019,City's End apartments (Fountain Square),housing,T49165,3434000,principal,outstanding,gateway,City of Indianapolis Economic Development 2019 - Carter Jackson Project
+2019,PR Mallory building reuse,reuse,T49168;T49169,12275000,report balance (end of 2023),outstanding,acfr,(PR Mallory Building Project)
+2019,Corteva offices,corporate,T49640,29999999,principal,retired,gateway_retired,City of Indianapolis Economic Development TIF Revenue Note 2019 - Corteva
+2020,Block 20 mixed-use,mixed,T49174,4562000,principal,outstanding,gateway,City of Indianapolis Economic Development 2020 - Block 20
+2020,421 N. Penn apartments,housing,T49172,9852000,principal,outstanding,gateway,"City of Indianapolis Economic Development, Series 2020 - 421 N. Penn Project"
+2020,Infosys campus infrastructure (airport),corporate,T49940,22200000,principal,retired,gateway_retired,City of Indianapolis Redevelopment District 2020B
+2020,Airport parking garage purchase,parking,T49940,22800000,principal,retired,gateway_retired,City of Indianapolis Taxable Redevelopment District Refunding Bonds 2020C
+2021,Midtown headquarters office,corporate,T49160,3286000,principal,outstanding,gateway,City of Indianapolis Economic Development 2021 - Midtown Project
+2021,Rise on Meridian apartments,housing,T49173,8660000,principal,outstanding,gateway,City of Indianapolis Economic Development 2021 - Rise on Meridian Project
+2021,Glendale former Macy's,retail,T49844,7113000,principal,outstanding,gateway,City of Indianapolis Economic Development 2021 - Glendale II Project
+2021,Elevator Hill apartments and garage,housing,T49111,3750000,principal,outstanding,gateway,City of Indianapolis Taxable Economic Development Bonds 2021 - Elevator Hill
+2022,Elanco headquarters,corporate,T49100,112525000,principal,outstanding,gateway,City of Indianapolis Economic Development Bonds 2022B - Elanco
+2022,16 Tech public infrastructure,infrastructure,T49100,19530000,principal,outstanding,gateway,City of Indianapolis Economic Development Bonds 2022D - 16 Tech
+2022,Stutz factory reuse,reuse,T49131,12321000,principal,outstanding,gateway,City of Indianapolis Economic Development 2022 - Stutz 1 Project A;City of Indianapolis Economic Development 2022 - Stutz 1 Project B
+2023,Guilford Midtown apartments,housing,T49803,5847000,principal,outstanding,gateway,Economic Development TIF Revenue Bonds 2023- Guilford Midtown Project
+2023,1827 Lofts,housing,T49184,4393000,principal,outstanding,gateway,Economic Development TIF Revenue Bonds 2023- 1827 Lofts Project
+2023,Indy Innovation Apartments (16 Tech),housing,T49180,12483000,project cost,outstanding,gateway,Economic Development TIF Revenue Bonds 2023 - Indy Innovation Apartments
+2023,Shortee's Real Street homes,housing,T49802,5857000,report balance (end of 2024),outstanding,acfr,Shortee's
+2023,Broad Ripple Park Family Center,public,T49160,21980000,principal,outstanding,gateway,City of Indianapolis Redevelopment District Bonds 2023H Broad Ripple Park Family Center
+2023,Convention center hotel (TIF bonds only),hotel,T49100,155000000,report balance (end of 2024),outstanding,acfr,Series 2023A (Convention)
+2024,Oddfellows boutique hotel,hotel,T49185,375000,report balance (end of 2024),outstanding,acfr,Oddfellows
+2024,Domino apartments,housing,T49182,8474000,report balance (end of 2024),outstanding,acfr,Domino
+2024,Downtown street projects,infrastructure,T49100,47125000,report balance (end of 2024),outstanding,acfr,Series 2024 D (Infrastructure
+2025,Penn Electric office and retail,corporate,T49193,1655000,report balance (end of 2024),outstanding,acfr,Penn Electric
+2025,Cole Motor (Jail II arrestee center),public,T49186,12080000,project cost,outstanding,gateway,Economic Development Tax Increment Revenue Bonds 2025 (Cole Motor Project)
+2025,Kennedy & Chloe apartments,housing,T49135,1894481,project cost,outstanding,gateway,"City of Indianapolis, Indiana Economic Development Tax Increment Revenue Bonds 2025 Kennedy & Chloe"

@@ -1,0 +1,101 @@
+objectid,tif_ids,basis,note
+1401,T49141,number,
+1402,,none,"Beech Grove's own district number 553; no matching state ID (T49553) in the state's list"
+1403,T49944;T49945,number,"Speedway area no. 1, real and personal property (944, 945); Speedway filed no 2025 report"
+1404,T49166,number,
+1405,T49964,number,"The state's list gives no name for T49964"
+1406,T49173,number,
+1407,T49148,name,"The state reports Fall Creek HoTIF and HoTIF East together as T49148"
+1408,T49100,part,
+1409,T49840,number,"The city calls it 96th Street/Castleton; the state's list calls T49840 '86 Street Project'"
+1410,T49149,number,
+1411,T49100,part,"Personal property; the city marks the location as approximate"
+1412,T49150,number,
+1413,,none,"Inactive; the former United Airlines maintenance center. No state ID T49960 in the state's list"
+1654,T49165,number,
+1655,T49100,part,
+1656,T49167,number,
+1657,T49155,number,
+1658,T49177,number,
+1659,T49449,number,
+1660,T49352,number,"The city calls it Amtrak/Conrail Redevelopment Area (352, 752); the state's list calls T49352 'Beech Grove Expanded Allocation Area'"
+1662,,none,"Beech Grove district number 170; no state ID T49170 in the state's list"
+1663,T49100,part,
+1664,T49961,number,
+1665,T49164,number,
+1666,T49100,part,
+1667,T49176,number,
+1668,T49448,number,
+1669,T49147,number,
+1670,T49148,number,
+1671,T49158,number,"Terminated in 2015"
+1672,T49844,number,
+1673,T49148,number,
+1674,,none,"Meridian II, terminated in 2015; not in the state's list"
+1675,T49100,part,
+1676,T49100,part,
+1677,T49963,number,
+1678,,none,"Naval Air Warfare Center personal property area (761); not in the state's list"
+1679,T49100,part,
+1680,T49962,number,
+1681,T49947,number,"Speedway filed no 2025 report"
+1682,,none,"South Emerson Redevelopment Area (552); not in the state's list"
+1683,T49843,number,
+1684,,none,"Naval Air Warfare Center (741); not in the state's list"
+1685,T49853,number,
+1686,T49175,number,
+1687,T49100,part,
+1688,T49168,number,
+1689,T49174,number,
+1690,T49156,number,
+1691,T49169,number,
+1692,T49100,part,
+1693,T49151,number,
+1694,T49946,number,"Terminated in 2018"
+1695,T49881,number,"The city calls it North Midtown Flood District; the state's list calls T49881 'White River-North FCID'"
+1696,T49171,number,
+1697,T49100,part,
+1698,T49100,number,"The whole Consolidated district (all its parts)"
+1699,T49940,number,
+1700,T49163,number,
+1701,T49447,number,
+1702,T49640,number,
+1703,,none,"Named Elevator Hill Expansion (part of Consolidated) but numbered 178, which is West Albany Street (T49178) in the state's list; left unmatched rather than guess"
+1704,T49160,number,
+1705,T49100,part,
+1974,T49172,number,
+1975,T49841,number,
+2294,T49130,number,
+2614,T49802,number,
+2615,T49181,number,
+2616,T49180,number,
+2617,T49131,number,
+2934,T49185,number,
+2936,T49183,number,
+2937,T49182,number,
+3254,T49190,number,
+3574,T49191,name,
+3894,T49189,name,"Economic development area around the Virginia/Buchanan allocation area"
+4215,T49189,name,
+4216,T49188,name,
+4217,T49803,name,
+4218,T49187,name,
+4219,T49192,name,
+4220,,none,"Near North Mass Economic Development Area; no matching district in the state's list"
+4221,T49310,name,
+4534,T49705,name,
+4535,T49730,name,
+4854,,none,"Harmony Allocation Area; no matching district in the state's list"
+4855,T49804,name,
+5174,T49186,number,
+5175,T49184,number,
+5176,T49193,name,
+5177,T49120,name,
+5178,T49136,name,
+5179,T49121,name,
+5190,,duplicate,"Same shape as 5177"
+5191,,duplicate,"Same shape as 5178"
+5192,,duplicate,"Same shape as 5179"
+5193,,duplicate,"Same shape as 5176"
+5194,,duplicate,"Same shape as 5175"
+5195,,duplicate,"Same shape as 5174"
