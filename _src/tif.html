@@ -68,6 +68,38 @@
 .mapkey i.dash{border-style:dashed;background:none}
 .maptools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px;font-size:14px}
 .maptools label{display:inline-flex;gap:6px;align-items:center}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.subnav a{font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.answers{grid-template-columns:1fr}}
+.answers .card{display:flex;flex-direction:column;gap:8px}
+.answers .card h3{font-size:18px;margin:0}
+.answers .card p{font-size:14.5px;line-height:1.5;margin:0;color:var(--ink-2)}
+.answers .card p.more{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.nextpages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.nextpages{grid-template-columns:1fr}}
+.nextpages a.card{text-decoration:none;color:inherit}
+.nextpages a.card h3{font-size:17px;margin:0 0 4px;color:var(--accent)}
+.nextpages a.card p{font-size:14px;margin:0;color:var(--ink-2)}
+.dlink{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.dlink:hover{text-decoration-thickness:2px}
+.dlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#dpanel{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--axis);background:var(--surface);color:var(--ink);overflow:auto}
+#dpanel::backdrop{background:rgba(23,36,79,.45)}
+.dp-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px 10px;background:var(--surface);border-bottom:1px solid var(--grid)}
+.dp-head h2{margin:2px 0 0;font-size:22px}
+.dp-x{font:inherit;font-size:24px;line-height:1;background:none;border:1px solid var(--axis);border-radius:6px;width:36px;height:36px;cursor:pointer;color:var(--ink);flex:none}
+#dpBody{padding:6px 18px 18px}
+#dpBody > .why{margin:6px 0 4px}
+.dp-sec{margin-top:16px}
+.dp-sec h3{font-size:15px;margin:0 0 6px}
+.dp-sec p{margin:4px 0;font-size:14px}
+.dp-list{font-size:14px;display:grid;gap:4px}
+.dp-trend{display:flex;gap:12px;align-items:center;font-size:14px}
+#dpMap{height:260px;border:1px solid var(--axis);z-index:0}
+#dpanel .detail table{font-size:13px}
 #research td{white-space:normal;text-align:left;vertical-align:top}
 #research th{text-align:left;white-space:normal}
 #research th.num,#research td.num{text-align:right}
@@ -78,17 +110,40 @@
 #sources li{scroll-margin-top:16px}
 #sources li:target{background:var(--accent-soft);outline:4px solid var(--accent-soft)}
 </style>
-<header>
+<nav class="subnav" aria-label="TIF explorer pages">
+  <a href="/tif" data-p="overview">Overview</a><a href="/tif/money" data-p="money">Money in and out</a><a href="/tif/debt" data-p="debt">Borrowing and debt</a><a href="/tif/research" data-p="research">Research and limits</a>
+</nav>
+<header data-page="overview">
   <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
   <h1>Where Marion County's TIF money goes</h1>
-  <p class="lede">A tax increment financing (TIF) district freezes the property value an area had when it was drawn. For as long as the district lasts, property taxes on any growth above that frozen "base" go to the district instead of to schools, libraries and the city's general budget. The district spends that money on projects in the area, and mostly on paying back bonds that funded them. This page covers every TIF district in Marion County that reported to the state for 2024 and 2025, plus the city's own 2024 report on how its districts spent the money. It tries to answer three questions: which kinds of TIF districts work, which ones are falling short, and which are doing best.</p>
+  <p class="lede">A tax increment financing (TIF) district freezes the property value an area had when it was drawn. For as long as the district lasts, property taxes on any growth above that frozen "base" go to the district instead of to schools, libraries and the city's general budget. The district spends that money on projects in the area, and mostly on paying back bonds that funded them. This explorer covers every TIF district in Marion County that reported to the state for 2024 and 2025. This page answers three questions: which kinds of TIF districts work, which return less, and which are doing best. The other pages hold the evidence.</p>
+  <div class="tiles" id="tiles"></div>
 </header>
 
-<div class="tiles" id="tiles"></div>
+<section id="answers" data-page="overview">
+  <h2>The short answers</h2>
+  <p>Drawn from the scorecard below and from the evidence on the other pages. Each answer links to where it comes from. These are signs worth looking into, not verdicts: two years of state figures is a short window, and research finds that much TIF growth would have happened anyway.</p>
+  <div class="answers" id="answerCards"></div>
+</section>
 
-<section id="score">
+<section id="map" data-page="overview">
+  <h2>Where the districts are</h2>
+  <p>Every TIF district the city has drawn a boundary for, from the city's own GIS map layer. Colour them by the scorecard rating, by what each one took in during 2025, or by its ten-year trend. Tap or click a district for its figures. Big districts sit underneath the small ones. Consolidated covers most of downtown, and the Airport district covers the land around the airport.</p>
+  <div class="panel">
+    <div class="maptools">
+      <div class="chips" id="mapChips" role="group" aria-label="Colour districts by"></div>
+      <label><input type="checkbox" id="mapParts"> Show the older districts merged into Consolidated</label>
+    </div>
+    <div id="tifMap" role="region" aria-label="Map of TIF district boundaries in Marion County"></div>
+    <div class="mapkey" id="mapKey"></div>
+    <p class="note" id="mapNote"></p>
+  </div>
+  <p class="srcline">Sources: <a href="#src-gis">City TIF boundary map</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-data">This page's own classifications</a></p>
+</section>
+
+<section id="score" data-page="overview">
   <h2>Which districts are working?</h2>
-  <p>There's no single measure of whether a TIF district succeeded. The full answer needs what each one cost to build and what it delivered, and those records aren't in this data yet (see "What this data can't tell you" below). What the state's figures can show is whether a district created taxable value, pays its own way, and is still growing. Each district below is rated on those three signs over 2024 and 2025, using this rule:</p>
+  <p>There's no single measure of whether a TIF district succeeded. The full answer needs what each one cost to build and what it delivered, and those records aren't in this data yet (see <a href="/tif/research#limits">what these records can't tell you</a>). What the state's figures can show is whether a district created taxable value, pays its own way, and is still growing. Each district below is rated on those three signs over 2024 and 2025, using this rule:</p>
   <div class="panel">
     <div class="rule">
       <div><b>Created value</b>How much of the district's taxable value is above its base, so its taxes go to the district. Higher means more growth since it began.</div>
@@ -122,27 +177,42 @@
       <thead><tr><th>District</th><th>Rating</th><th>Value captured</th><th>Took in, 2 yrs</th><th>Spent, 2 yrs</th><th>Captured value, 2024 to 2025</th><th>TIF taxes, long run</th></tr></thead>
       <tbody id="scoreRows"></tbody>
     </table></div>
-    <p class="note">"TIF taxes, long run" comes from the ten-year record in the next section. It isn't part of the rating, which uses only the state's 2024 and 2025 figures, but it shows whether a district's one-year picture matches its longer trend.</p>
+    <p class="note">"TIF taxes, long run" comes from the <a href="/tif/money#trends">ten-year record</a> on the Money page. It isn't part of the rating, which uses only the state's 2024 and 2025 figures, but it shows whether a district's one-year picture matches its longer trend.</p>
   </div>
   <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-data">This page's own classifications</a></p>
 </section>
 
-<section id="map">
-  <h2>Where the districts are</h2>
-  <p>Every TIF district the city has drawn a boundary for, from the city's own GIS map layer. Colour them by the scorecard rating, by what each one took in during 2025, or by its ten-year trend. Tap or click a district for its figures. Big districts sit underneath the small ones. Consolidated covers most of downtown, and the Airport district covers the land around the airport.</p>
-  <div class="panel">
-    <div class="maptools">
-      <div class="chips" id="mapChips" role="group" aria-label="Colour districts by"></div>
-      <label><input type="checkbox" id="mapParts"> Show the older districts merged into Consolidated</label>
-    </div>
-    <div id="tifMap" role="region" aria-label="Map of TIF district boundaries in Marion County"></div>
-    <div class="mapkey" id="mapKey"></div>
-    <p class="note" id="mapNote"></p>
+<section id="more" data-page="overview">
+  <h2>The evidence, page by page</h2>
+  <div class="nextpages">
+    <a class="card" href="/tif/money"><h3>Money in and out</h3><p>Captured value, ten years of TIF taxes, what the money paid for, and every number for every district.</p></a>
+    <a class="card" href="/tif/debt"><h3>Borrowing and debt</h3><p>Every TIF borrowing since 1992, what the city still owes, and whether each district can repay.</p></a>
+    <a class="card" href="/tif/research"><h3>Research and limits</h3><p>What studies of TIF have found, what these records can't show, and a glossary.</p></a>
   </div>
-  <p class="srcline">Sources: <a href="#src-gis">City TIF boundary map</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-data">This page's own classifications</a></p>
 </section>
 
-<section id="trends">
+<header data-page="money">
+  <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
+  <h1>Money in and out</h1>
+  <p class="lede">What Marion County's TIF districts capture, collect and spend: the value they capture, ten years of the property taxes they received, what the money paid for in 2024, and every figure for every district.</p>
+</header>
+
+<section id="captured" data-page="money">
+  <h2>How much property value TIF captures</h2>
+  <p>Add up every district in the county, and this is how its 2025 taxable value splits. The base still pays taxes to every local government as usual. Taxes on the captured part go to the TIF districts.</p>
+  <div class="panel">
+    <div class="split" id="split" role="img"></div>
+    <div class="split-key" id="splitKey"></div>
+    <p class="note">Net assessed value, after deductions, as each district reported it to the state. The "base" is adjusted every year, so the captured share isn't a clean measure of growth since the district began.</p>
+  </div>
+  <aside class="warn" role="note">
+    <span class="warn-tag">Check before citing</span>
+    <div id="dropNote"></div>
+  </aside>
+  <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-cityreport">The city's 2024 TIF report</a> · <a href="#src-dlgf">DLGF neutralization worksheets</a></p>
+</section>
+
+<section id="trends" data-page="money">
   <h2>Ten years of TIF taxes, 2016–2025</h2>
   <p>The state's TIF viewer keeps only the latest two years. For a longer view, this section uses the city's own annual financial reports, which every Indiana government files with the state's Gateway site. They show the property taxes each TIF fund received each year. Since 2016 the city has kept a separate fund for most districts, so the taxes can be followed district by district. Before 2016 it pooled TIF money in a few shared funds, so earlier years can't be split by district. The figures cover only districts the city runs, not those in Speedway, Beech Grove or Lawrence.</p>
   <div class="tiles" id="trendTiles"></div>
@@ -168,22 +238,67 @@
   <p class="srcline">Sources: <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-acfr">The city's annual financial reports</a></p>
 </section>
 
-<section id="cost">
-  <h2>What the borrowing has bought so far</h2>
-  <p>Comparing what a district cost with what it created needs the amount borrowed for it. The Council's records give that for single projects approved since 2021: each needed a Council ordinance setting the most the city could borrow against the district's future taxes. Below, each cap sits beside what the district had captured, and collected, by 2025.</p>
+<section id="spent" data-page="money">
+  <h2>What the money paid for in 2024</h2>
+  <p>The city's 2024 report to the Council breaks spending into categories for all of its districts together. Most of it repays debt: bonds sold years ago to pay for projects such as roads, garages and land deals in the district.</p>
   <div class="panel">
-    <div class="tbl-wrap" id="bondTable"></div>
-    <p class="note" id="bondNote"></p>
+    <div class="split" id="catSplit" role="img" aria-label="Share of 2024 TIF spending by category"></div>
+    <div class="split-key" id="catKey"></div>
   </div>
-  <aside class="warn" role="note">
-    <span class="warn-tag">Too early to judge</span>
-    <div><b>Most of these projects are too new to judge.</b> Assessments run a year behind, so a building finished in 2025 won't show its full value until the 2026 figures come out. A district at $0 may simply not be finished yet. The amounts are caps, and the city may have sold less. Where the ordinance says the developer buys the bonds, the developer, not the city, is repaid only if the district's taxes cover them.</div>
-  </aside>
-  <p>The next section covers all of the city's TIF debt, including the older, larger bonds.</p>
-  <p class="srcline">Sources: <a href="#src-council">Council bond ordinances</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a></p>
+  <div class="two">
+    <div class="panel"><h3>Districts that spent more than they took in</h3><div class="tbl-wrap" id="shortTable"></div><p class="note">From the city's 2024 report. A district can do this by drawing on money it saved in earlier years.</p></div>
+    <div class="panel"><h3>Where the debt payments went</h3><div class="tbl-wrap" id="debtTable"></div><p class="note" id="debtNote"></p></div>
+  </div>
+  <p class="srcline">Sources: <a href="#src-cityreport">The city's 2024 TIF report</a></p>
 </section>
 
-<section id="owed">
+<section id="all" data-page="money">
+  <h2>Every district, every number</h2>
+  <p>All <span id="allCount"></span> districts the state lists for Marion County. Click a column heading to sort.</p>
+  <div class="panel">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search by name or ID: Airport, Fall Creek, T49940…" aria-label="Search districts">
+      <div class="seg" role="group" aria-label="Year for the table">
+        <button type="button" data-ty="2025" aria-pressed="true">2025</button>
+        <button type="button" data-ty="2024" aria-pressed="false">2024</button>
+      </div>
+    </div>
+    <div class="tbl-wrap"><table class="sortable">
+      <thead><tr id="allHead"></tr></thead>
+      <tbody id="allRows"></tbody>
+      <tfoot><tr id="allFoot"></tr></tfoot>
+    </table></div>
+  </div>
+  <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a></p>
+</section>
+
+<header data-page="debt">
+  <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
+  <h1>Borrowing and debt</h1>
+  <p class="lede">What the city has borrowed against its TIF districts since 1992, what it still owes, whether each district can repay at its current pace, and what recent borrowing has bought so far.</p>
+</header>
+
+<section id="history" data-page="debt">
+  <h2>What the city has borrowed for, 1992–2025</h2>
+  <p>The state's Gateway debt filings keep a record of every TIF bond the city has reported, including ones long since paid off. Leaving out refinancings, so nothing counts twice, this is every new borrowing back to the Circle Centre Mall bonds of 1992, sorted by what it paid for. The sorting is our reading of each filing's stated purpose. Where a bond went into a district of its own, the district's current rating from the <a href="/tif#score">scorecard</a> appears beside it. A district that carries several kinds of project, such as Consolidated, can't be credited to any one of them, so those are left unrated here.</p>
+  <div class="panel">
+    <h3>Borrowed, by kind of project</h3>
+    <div class="split" id="histSplit" role="img"></div>
+    <div class="split-key" id="histKey"></div>
+  </div>
+  <div class="panel">
+    <div class="tbl-wrap" id="histCats"></div>
+    <p class="note" id="histTake"></p>
+  </div>
+  <div class="panel">
+    <div class="toolbar"><div class="chips" id="histChips" role="group" aria-label="Kind of project"></div></div>
+    <div class="tbl-wrap" id="histTable"></div>
+    <p class="note" id="histNote"></p>
+  </div>
+  <p class="srcline">Sources: <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-data">This page's own classifications</a></p>
+</section>
+
+<section id="owed" data-page="debt">
   <h2>What the city still owes</h2>
   <p>The city's audited annual financial report lists every TIF bond it still owes, with the balance at the end of each year. These numbers come from the reports for 2023 and 2024. Two kinds of bonds are mixed together here. Some the city repays from the taxes it collects in its districts. Others are "developer backed": the developer makes the payments, and the city's taxes are only a backstop.</p>
   <div class="tiles" id="owedTiles"></div>
@@ -206,7 +321,7 @@
   <p class="srcline">Sources: <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-mdc">Development Commission Resolution 2024-B-002</a> · <a href="#src-council">Council bond ordinances</a> · <a href="#src-data">This page's own classifications</a></p>
 </section>
 
-<section id="repay">
+<section id="repay" data-page="debt">
   <h2>Can each district repay what it owes?</h2>
   <p>A district repays its bonds from the taxes on the value it captures. This table sets each district's debt against its TIF revenue. "Years of revenue needed" is the balance plus the interest still to come, divided by the district's 2025 revenue. If that is more than the years left before the last payment, the district is behind at its 2025 pace. It's a rough test. Revenue can grow as buildings fill in or shrink when assessments fall, and a district may owe other things too.</p>
   <div class="tiles" id="repayTiles"></div>
@@ -221,27 +336,27 @@
   <p class="srcline">Sources: <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-mdc">Development Commission Resolution 2024-B-002</a></p>
 </section>
 
-<section id="history">
-  <h2>What the city has borrowed for, 1992–2025</h2>
-  <p>The state's Gateway debt filings keep a record of every TIF bond the city has reported, including ones long since paid off. Leaving out refinancings, so nothing counts twice, this is every new borrowing back to the Circle Centre Mall bonds of 1992, sorted by what it paid for. The sorting is our reading of each filing's stated purpose. Where a bond went into a district of its own, the district's current rating from the scorecard above appears beside it. A district that carries several kinds of project, such as Consolidated, can't be credited to any one of them, so those are left unrated here.</p>
+<section id="cost" data-page="debt">
+  <h2>What the borrowing has bought so far</h2>
+  <p>Comparing what a district cost with what it created needs the amount borrowed for it. The Council's records give that for single projects approved since 2021: each needed a Council ordinance setting the most the city could borrow against the district's future taxes. Below, each cap sits beside what the district had captured, and collected, by 2025.</p>
   <div class="panel">
-    <h3>Borrowed, by kind of project</h3>
-    <div class="split" id="histSplit" role="img"></div>
-    <div class="split-key" id="histKey"></div>
+    <div class="tbl-wrap" id="bondTable"></div>
+    <p class="note" id="bondNote"></p>
   </div>
-  <div class="panel">
-    <div class="tbl-wrap" id="histCats"></div>
-    <p class="note" id="histTake"></p>
-  </div>
-  <div class="panel">
-    <div class="toolbar"><div class="chips" id="histChips" role="group" aria-label="Kind of project"></div></div>
-    <div class="tbl-wrap" id="histTable"></div>
-    <p class="note" id="histNote"></p>
-  </div>
-  <p class="srcline">Sources: <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-data">This page's own classifications</a></p>
+  <aside class="warn" role="note">
+    <span class="warn-tag">Too early to judge</span>
+    <div><b>Most of these projects are too new to judge.</b> Assessments run a year behind, so a building finished in 2025 won't show its full value until the 2026 figures come out. A district at $0 may simply not be finished yet. The amounts are caps, and the city may have sold less. Where the ordinance says the developer buys the bonds, the developer, not the city, is repaid only if the district's taxes cover them.</div>
+  </aside>
+  <p class="srcline">Sources: <a href="#src-council">Council bond ordinances</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a></p>
 </section>
 
-<section id="research">
+<header data-page="research">
+  <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
+  <h1>Research and limits</h1>
+  <p class="lede">What independent research on TIF has found, what these records can't show, and what the terms on these pages mean.</p>
+</header>
+
+<section id="research" data-page="research">
   <h2>What research on TIF has found</h2>
   <p>TIF has been studied for more than 25 years, much of it in Chicago and Indiana. Two reviews pull that work together. One is national, from the Lincoln Institute of Land Policy, a land and tax policy research group. The other is from the Indiana General Assembly's own nonpartisan fiscal staff, who studied Indiana's districts with state property tax data. Their summaries come first, then the individual studies they rely on, grouped by the question each one answers.</p>
   <div class="two">
@@ -270,7 +385,7 @@
         <tr><td>Other or unclear</td><td class="num">$146M</td><td class="num">$2.30</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Source: Legislative Services Agency, 2019, Table 4.6 (<a href="https://documents.ncsl.org/wwwncsl/Fiscal/2019-Indiana-Tax-Incentive-Evaluation-TIF-Program.pdf#page=37" target="_blank" rel="noopener">PDF page 37</a>). For Indianapolis: four of the borrowings in the history above went to public buildings, $40.4M in all. They are the Broad Ripple Park Family Center, the Cole Motor arrestee center, the Phoenix Theatre and a fire station. That is the kind of spending the state found went with the least growth per dollar.</p>
+    <p class="note">Source: Legislative Services Agency, 2019, Table 4.6 (<a href="https://documents.ncsl.org/wwwncsl/Fiscal/2019-Indiana-Tax-Incentive-Evaluation-TIF-Program.pdf#page=37" target="_blank" rel="noopener">PDF page 37</a>). For Indianapolis: four of the borrowings in the <a href="/tif/debt#history">borrowing history</a> went to public buildings, $40.4M in all. They are the Broad Ripple Park Family Center, the Cole Motor arrestee center, the Phoenix Theatre and a fire station. That is the kind of spending the state found went with the least growth per dollar.</p>
   </div>
 
   <div class="panel">
@@ -300,99 +415,29 @@
   <div class="panel">
     <h3>What the reviewers recommend, and where Indianapolis stands</h3>
     <ul class="plain">
-      <li><b>States should track TIF.</b> (Lincoln Institute) Indiana already does: every district reports to the state's Gateway system each year, which is where most of this page comes from.</li>
+      <li><b>States should track TIF.</b> (Lincoln Institute) Indiana already does: every district reports to the state's Gateway system each year, which is where most of this explorer's figures come from.</li>
       <li><b>Let schools and other overlapping governments opt out.</b> (Lincoln Institute) Indiana doesn't allow this. A city can create a district without their agreement.</li>
       <li><b>Tighten the "but for" test.</b> (both reviews) Indiana law requires a finding that a project wouldn't happen "but for" TIF. The state review notes that this is hard to prove either way, and that a city should also ask whether another way to pay would work better.</li>
       <li><b>Publish TIF use, revenue and spending.</b> (Lincoln Institute) The city publishes a yearly TIF report, as state law requires. It lists spending, but not jobs created or the private investment that followed.</li>
-      <li><b>Study why results differ from place to place.</b> (Lincoln Institute) Research so far shows mixed results without explaining why. A city-level comparison like this page's scorecard is one place to start, though it can't show cause either.</li>
+      <li><b>Study why results differ from place to place.</b> (Lincoln Institute) Research so far shows mixed results without explaining why. A city-level comparison like this explorer's <a href="/tif#score">scorecard</a> is one place to start, though it can't show cause either.</li>
     </ul>
   </div>
   <p class="srcline">Sources: <a href="#src-research">Research on TIF</a> · <a href="#src-lsa">2019 state TIF evaluation</a> · <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-cityreport">The city's 2024 TIF report</a></p>
 </section>
 
-<section>
-  <h2>How much property value TIF captures</h2>
-  <p>Add up every district in the county, and this is how its 2025 taxable value splits. The base still pays taxes to every local government as usual. Taxes on the captured part go to the TIF districts.</p>
-  <div class="panel">
-    <div class="split" id="split" role="img"></div>
-    <div class="split-key" id="splitKey"></div>
-    <p class="note">Net assessed value, after deductions, as each district reported it to the state. The "base" is adjusted every year, so the captured share isn't a clean measure of growth since the district began.</p>
-  </div>
-  <aside class="warn" role="note">
-    <span class="warn-tag">Check before citing</span>
-    <div id="dropNote"></div>
-  </aside>
-  <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-cityreport">The city's 2024 TIF report</a> · <a href="#src-dlgf">DLGF neutralization worksheets</a></p>
-</section>
-
-<section id="districts">
-  <h2>The districts, biggest first</h2>
-  <p>Click any district for its full numbers in both years.</p>
-  <div class="split-key" id="listKey"></div>
-  <div class="toolbar">
-    <div class="chips" id="whoChips" role="group" aria-label="Which districts"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px">
-      <label>Rank by <select id="metricSel">
-        <option value="incr">Captured value</option><option value="rev">Revenue</option><option value="exp">Spending</option>
-      </select></label>
-      <div class="seg" role="group" aria-label="Year">
-        <button type="button" data-y="2025" aria-pressed="true">2025</button>
-        <button type="button" data-y="2024" aria-pressed="false">2024</button>
-      </div>
-    </div>
-  </div>
-  <div class="dept-list" id="distList"></div>
-  <button type="button" class="link-btn" id="moreBtn"></button>
-  <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-cityreport">The city's 2024 TIF report</a></p>
-</section>
-
-<section>
-  <h2>What the money paid for in 2024</h2>
-  <p>The city's 2024 report to the Council breaks spending into categories for all of its districts together. Most of it repays debt: bonds sold years ago to pay for projects such as roads, garages and land deals in the district.</p>
-  <div class="panel">
-    <div class="split" id="catSplit" role="img" aria-label="Share of 2024 TIF spending by category"></div>
-    <div class="split-key" id="catKey"></div>
-  </div>
-  <div class="two">
-    <div class="panel"><h3>Districts that spent more than they took in</h3><div class="tbl-wrap" id="shortTable"></div><p class="note">From the city's 2024 report. A district can do this by drawing on money it saved in earlier years.</p></div>
-    <div class="panel"><h3>Where the debt payments went</h3><div class="tbl-wrap" id="debtTable"></div><p class="note" id="debtNote"></p></div>
-  </div>
-  <p class="srcline">Sources: <a href="#src-cityreport">The city's 2024 TIF report</a></p>
-</section>
-
-<section id="all">
-  <h2>Every district, every number</h2>
-  <p>All <span id="allCount"></span> districts the state lists for Marion County. Click a column heading to sort.</p>
-  <div class="panel">
-    <div class="search">
-      <input id="q" type="search" placeholder="Search by name or ID: Airport, Fall Creek, T49940…" aria-label="Search districts">
-      <div class="seg" role="group" aria-label="Year for the table">
-        <button type="button" data-ty="2025" aria-pressed="true">2025</button>
-        <button type="button" data-ty="2024" aria-pressed="false">2024</button>
-      </div>
-    </div>
-    <div class="tbl-wrap"><table class="sortable">
-      <thead><tr id="allHead"></tr></thead>
-      <tbody id="allRows"></tbody>
-      <tfoot><tr id="allFoot"></tr></tfoot>
-    </table></div>
-  </div>
-  <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a></p>
-</section>
-
-<section>
+<section id="limits" data-page="research">
   <h2>What this data can't tell you</h2>
   <p>These records show money in and money out. They don't show whether a district delivered what was promised when it was created, or whether the growth would have happened anyway. Here is what's known on those questions, and where the rest would come from.</p>
   <div class="needs">
     <div class="card"><h3>Promised jobs and investment</h3><p>The city's 2024 report lists what each district's money is meant for, but it doesn't report jobs, private investment or projects finished. The most detailed public record found is from 2012, when IBJ reported that several districts weren't bringing in enough to cover their debt payments, including the airport district built around the former United Airlines maintenance hub.</p><p class="ask">Would need: each district's development plan and project agreements from the Department of Metropolitan Development, through a public records request.</p></div>
     <div class="card"><h3>Would it have grown anyway?</h3><p>A 2019 review by state legislative staff found that property in TIF districts grew in value a bit faster than property outside them. It also said that growth may sit in a small number of parcels, and that districts are often drawn where growth was already likely, so it couldn't say TIF caused it.</p><p class="ask">Would need: a parcel-by-parcel comparison with similar property outside TIF districts, using the state's Gateway property files.</p></div>
-    <div class="card"><h3>Which district owes which debt</h3><p>Now on this page for 99% of the debt, mostly from the state's Gateway debt filings. Only the 2018 Market District garage bond ($8.0M) has no district on record. Gateway's payment schedules are missing for about a dozen recent bonds, including the Convention bonds, so the interest still to pay on those isn't counted.</p><p class="ask">Would need: the missing schedules (Gateway or each bond's official statement, posted by the Bond Bank at indianapolisbondbank.com behind a free BondLink login), and whether the Market District garage bond is repaid from a district or from garage revenue.</p></div>
+    <div class="card"><h3>Which district owes which debt</h3><p>Now on the <a href="/tif/debt#owed">debt page</a> for 99% of the debt, mostly from the state's Gateway debt filings. Only the 2018 Market District garage bond ($8.0M) has no district on record. Gateway's payment schedules are missing for about a dozen recent bonds, including the Convention bonds, so the interest still to pay on those isn't counted.</p><p class="ask">Would need: the missing schedules (Gateway or each bond's official statement, posted by the Bond Bank at indianapolisbondbank.com behind a free BondLink login), and whether the Market District garage bond is repaid from a district or from garage revenue.</p></div>
     <div class="card"><h3>What schools and other governments give up</h3><p>Indiana lets a city create a TIF district without the agreement of the school districts and other governments that share the same tax base. The city's report has a section on this, but its figures couldn't be read reliably for this page.</p><p class="ask">Would need: that table read straight from the city's report, or each district's captured value multiplied by the local tax rates.</p></div>
   </div>
   <p class="srcline">Sources: <a href="#src-cityreport">The city's 2024 TIF report</a> · <a href="#src-ibj">IBJ, 2012</a> · <a href="#src-lsa">2019 state TIF evaluation</a> · <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-bondbank">Bond Bank investor site</a></p>
 </section>
 
-<section>
+<section id="reading-numbers" data-page="research">
   <h2>Reading the numbers</h2>
   <div class="panel">
     <div class="gloss">
@@ -411,7 +456,7 @@
 
 <footer class="sources" id="sources">
   <div class="eyebrow">Sources and how to check them</div>
-  <p>Every number on this page comes from a public record listed here. Where a site can't link straight to one record, the steps to find it are given. Each section ends with the sources it uses, and the tables name the exact record behind each row. The data files this page was built from can be downloaded below; each one says where its figures came from.</p>
+  <p>Every number in this TIF explorer comes from a public record listed here. Where a site can't link straight to one record, the steps to find it are given. Each section ends with the sources it uses, and the tables name the exact record behind each row. The data files this page was built from can be downloaded below; each one says where its figures came from.</p>
   <ol>
     <li id="src-gwtif"><b>State TIF figures for each district.</b> Indiana Gateway, <a href="https://gateway.ifionline.org/TIFviewer/">TIF District Viewer</a>: assessed value, revenue and spending for calendar 2025 (submitted April 2026). For 2024, use <a href="https://gateway.ifionline.org/TIFviewer/occ2.aspx">"Access data for the prior year"</a>. <i>To find a district:</i> click Marion County on the map, then find the district by name or by its state ID (T49…), shown in this page's tables. The viewer only keeps these two years. Data on this page: <a href="/tif/data/gateway_2024.csv">gateway_2024.csv</a>, <a href="/tif/data/gateway_2025.csv">gateway_2025.csv</a>.</li>
     <li id="src-cityreport"><b>The city's own TIF report.</b> Consolidated City of Indianapolis and Marion County, <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/indymarion-meet-4ff75a039d004fe89da08ba3863868b3/ITEM-Attachment-001-1fb5dd1e546840178c5981ddeb898c86.pdf">2024 TIF Reporting Presentation</a> (Office of Finance and Management, required by IC 36-7-25-8): revenue, debt payments and other spending for 39 districts, and spending by category. Data on this page: <a href="/tif/data/city_report_2024.csv">city_report_2024.csv</a>.</li>
@@ -439,9 +484,12 @@
     <li id="src-data"><b>This page's own work.</b> Three files are this page's own readings of the records above, not official data: <a href="/tif/data/district_types.csv">district_types.csv</a> (which districts are named for one company or building), <a href="/tif/data/tif_borrowing_history.csv">tif_borrowing_history.csv</a> (the kind of project each borrowing paid for, from its stated purpose) and <a href="/tif/data/acfr_bond_districts.csv">acfr_bond_districts.csv</a> (which record names each bond's district, with a quote or reason). The scripts that check and combine everything are on <a href="https://github.com/mffred/indy-ai-research-docs/blob/main/_src/tif-data/make_data.py">GitHub</a>, with the <a href="https://github.com/mffred/indy-ai-research-docs/blob/main/_src/tif-data/README.md">list of files</a>.</li>
   </ol>
 </footer>
+<dialog id="dpanel" aria-labelledby="dpTitle"><div class="dp-head"><div><div class="eyebrow">TIF district</div><h2 id="dpTitle"></h2></div><button type="button" class="dp-x" id="dpClose" aria-label="Close">×</button></div><div id="dpBody"></div></dialog>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
+// The same script runs on all four TIF pages; el() hands back a throwaway element for sections not on this page.
+const el = id => document.getElementById(id) || document.createElement("div");
 const D = __TIF_DATA__;
 const C = D.cols, ix = Object.fromEntries(C.map((c,i) => [c,i]));
 const $ = n => "$" + Math.round(n).toLocaleString("en-US");
@@ -450,7 +498,7 @@ const M = n => "$" + (n/1e6).toFixed(1) + "M";
 const S = n => { const a = Math.abs(n); return a >= 1e9 ? B(n) : a >= 1e6 ? M(n) : a >= 1e3 ? "$" + Math.round(n/1e3).toLocaleString("en-US") + "K" : $(n); };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const chg = (a,b) => { if (!b) return a ? "new" : "–"; if (Math.abs(b) < 1000 && Math.abs(a) >= 1000) return "up from " + $(b); const p = (a/b-1)*100; return `<span class="${p>=0?'up':'down'}">${p>=0?'+':''}${p.toFixed(1)}%</span>`; };
-const tip = document.getElementById("tip");
+const tip = el("tip");
 function showTip(ev,html){ tip.innerHTML = html; tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX+14, y = ev.clientY-h-10; if (x+w > innerWidth-8) x = ev.clientX-w-14; if (y < 8) y = ev.clientY+16; tip.style.left = x+"px"; tip.style.top = y+"px"; }
 function hideTip(){ tip.hidden = true; }
 const ACFR24 = "https://audit.sboa.in.gov/WebReports/14620A.pdf", MDC = "https://mccmeetingspublic.blob.core.usgovcloudapi.net/indymarion-meet-232785a01da747f29e94a9446085f8f7/ITEM-Attachment-001-b0e18386f262495782879e915e832d12.pdf";
@@ -458,6 +506,8 @@ const ext = (href, t) => `<a class="srclink" href="${href}" target="_blank" rel=
 const gwRec = names => names && names.length ? `<br><span class="why">State filing: ${names.map(n => "“" + esc(n) + "”").join(", ")} ${ref("gwdebt", "(how to find)")}</span>` : "";
 
 const nm = d => d.name || d.id + " (no name in the state's list)";
+// A district name that opens the district panel (handled once, by a click listener on the document)
+const dl = (id, t) => `<button type="button" class="dlink" data-d="${id}">${t}</button>`;
 const v = (d,y,c) => d[y] ? d[y][ix[c]] : null;
 const T24 = D.totals["2024"], T25 = D.totals["2025"];
 const cons = D.districts.find(d => d.id === "T49100");
@@ -467,7 +517,7 @@ const city = D.districts.filter(d => d.city);
 const cityRev = city.reduce((s,d) => s + v(d,"2024","revenues"), 0);
 const cityDebt = city.reduce((s,d) => s + d.city.debt, 0), cityOther = city.reduce((s,d) => s + d.city.other, 0);
 
-document.getElementById("tiles").innerHTML = [
+el("tiles").innerHTML = [
   [B(T25.incremental_av), "property value captured by TIF in 2025, across " + active25 + " districts"],
   [M(T25.revenues), "TIF revenue in 2025 (" + M(T24.revenues) + " in 2024)"],
   [M(T25.expenses), "TIF spending in 2025 (" + M(T24.expenses) + " in 2024)"],
@@ -477,29 +527,29 @@ document.getElementById("tiles").innerHTML = [
 // ---- one-bar splits
 function split(boxId, keyId, parts){
   const tot = parts.reduce((s,p) => s + p[1], 0);
-  document.getElementById(boxId).innerHTML = parts.map(([n,x,c]) => `<span style="width:${x/tot*100}%;background:var(${c})" data-n="${esc(n)}" data-x="${x}"></span>`).join("");
-  document.getElementById(boxId).setAttribute("aria-label", parts.map(([n,x]) => n + " " + (x/tot*100).toFixed(1) + "%").join(", "));
+  el(boxId).innerHTML = parts.map(([n,x,c]) => `<span style="width:${x/tot*100}%;background:var(${c})" data-n="${esc(n)}" data-x="${x}"></span>`).join("");
+  el(boxId).setAttribute("aria-label", parts.map(([n,x]) => n + " " + (x/tot*100).toFixed(1) + "%").join(", "));
   document.querySelectorAll("#"+boxId+" span").forEach(s => { s.onmousemove = e => showTip(e, `<b>${s.dataset.n}</b><br>${(s.dataset.x/tot*100).toFixed(1)}%`); s.onmouseleave = hideTip; });
   return tot;
 }
 const base25 = T25.net_av - T25.incremental_av;
 split("split", "splitKey", [["Base (taxed as usual)", base25, "--axis"], ["Captured by TIF", T25.incremental_av, "--s3"]]);
-document.getElementById("splitKey").innerHTML = `<span><i style="background:var(--axis)"></i>Base, taxed as usual: <b>${B(base25)}</b></span><span><i style="background:var(--s3)"></i>Captured by TIF: <b>${B(T25.incremental_av)}</b> (${Math.round(T25.incremental_av/T25.net_av*100)}% of ${B(T25.net_av)})</span>`;
+el("splitKey").innerHTML = `<span><i style="background:var(--axis)"></i>Base, taxed as usual: <b>${B(base25)}</b></span><span><i style="background:var(--s3)"></i>Captured by TIF: <b>${B(T25.incremental_av)}</b> (${Math.round(T25.incremental_av/T25.net_av*100)}% of ${B(T25.net_av)})</span>`;
 const consDrop = v(cons,"2024","revenues") - v(cons,"2025","revenues");
 const missRev = missing25.reduce((s,d) => s + v(d,"2024","revenues"), 0);
-document.getElementById("dropNote").innerHTML = `<b>2025 revenue is about ${M(T24.revenues - T25.revenues)} lower than 2024.</b> Almost all of that is the Consolidated district, which reported ${M(v(cons,"2024","revenues"))} for 2024 and ${M(v(cons,"2025","revenues"))} for 2025, even though its captured value fell only ${Math.round((1 - v(cons,"2025","incremental_av")/v(cons,"2024","incremental_av"))*100)}%. Most of the 2024 figure was one-time money, not TIF taxes: the city's own books show the district's property taxes rose in 2025 (see "Ten years of TIF taxes" below). Also, ${missing25.length} Speedway-area districts that reported ${M(missRev)} for 2024 have no 2025 report in the state's viewer yet.`;
+el("dropNote").innerHTML = `<b>2025 revenue is about ${M(T24.revenues - T25.revenues)} lower than 2024.</b> Almost all of that is the Consolidated district, which reported ${M(v(cons,"2024","revenues"))} for 2024 and ${M(v(cons,"2025","revenues"))} for 2025, even though its captured value fell only ${Math.round((1 - v(cons,"2025","incremental_av")/v(cons,"2024","incremental_av"))*100)}%. Most of the 2024 figure was one-time money, not TIF taxes: the city's own books show the district's property taxes rose in 2025 (see "Ten years of TIF taxes" below). Also, ${missing25.length} Speedway-area districts that reported ${M(missRev)} for 2024 have no 2025 report in the state's viewer yet.`;
 
 const COLORS = ["--s1","--s2","--s3","--s4","--s5","--accent","--muted"];
 split("catSplit", "catKey", D.categories.map(([n,p],i) => [n,p,COLORS[i]]));
-document.getElementById("catKey").innerHTML = D.categories.map(([n,p],i) => `<span><i style="background:var(${COLORS[i]})"></i>${esc(n)} <b>${p.toFixed(p < 1 ? 2 : 1)}%</b></span>`).join("");
+el("catKey").innerHTML = D.categories.map(([n,p],i) => `<span><i style="background:var(${COLORS[i]})"></i>${esc(n)} <b>${p.toFixed(p < 1 ? 2 : 1)}%</b></span>`).join("");
 
 const short = city.map(d => ({d, rev: v(d,"2024","revenues"), exp: d.city.debt + d.city.other})).filter(r => r.exp > r.rev).sort((a,b) => (b.exp-b.rev)-(a.exp-a.rev));
-document.getElementById("shortTable").innerHTML = `<table><thead><tr><th>District</th><th>Revenue</th><th>Spending</th><th>Gap</th></tr></thead><tbody>` +
+el("shortTable").innerHTML = `<table><thead><tr><th>District</th><th>Revenue</th><th>Spending</th><th>Gap</th></tr></thead><tbody>` +
   short.map(r => `<tr><td>${esc(r.d.city.name)}</td><td>${S(r.rev)}</td><td>${S(r.exp)}</td><td class="down">${S(r.exp - r.rev)}</td></tr>`).join("") + `</tbody></table>`;
 const debt = city.filter(d => d.city.debt > 0).sort((a,b) => b.city.debt - a.city.debt);
-document.getElementById("debtTable").innerHTML = `<table><thead><tr><th>District</th><th>Debt paid</th><th>Share</th></tr></thead><tbody>` +
+el("debtTable").innerHTML = `<table><thead><tr><th>District</th><th>Debt paid</th><th>Share</th></tr></thead><tbody>` +
   debt.slice(0,8).map(d => `<tr><td>${esc(d.city.name)}</td><td>${S(d.city.debt)}</td><td>${(d.city.debt/cityDebt*100).toFixed(1)}%</td></tr>`).join("") + `</tbody></table>`;
-document.getElementById("debtNote").textContent = `${debt.length} of the city's 39 districts made debt payments in 2024, ${M(cityDebt)} in all. The Consolidated district alone made ${Math.round(cons.city.debt/cityDebt*100)}% of them.`;
+el("debtNote").textContent = `${debt.length} of the city's 39 districts made debt payments in 2024, ${M(cityDebt)} in all. The Consolidated district alone made ${Math.round(cons.city.debt/cityDebt*100)}% of them.`;
 
 // ---- ten-year trend (city annual financial reports, D.trends)
 const TR = D.trends, TY = TR.years, distOf = Object.fromEntries(D.districts.map(d => [d.id, d]));
@@ -536,23 +586,23 @@ const totY = stack.map(a => a.reduce((s,x) => s + x, 0)), last = TY.length - 1;
     s += `<text x="${x + w / 2}" y="${H - 7}" text-anchor="middle" font-size="11" fill="var(--muted)">${yr}</text>`;
     s += `<rect class="hit" data-i="${i}" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - Bm}" fill="transparent"/>`;
   });
-  document.getElementById("trendChart").innerHTML = s + `</svg>`;
+  el("trendChart").innerHTML = s + `</svg>`;
   document.querySelectorAll("#trendChart .hit").forEach(h => { const i = +h.dataset.i;
     h.onmousemove = e => showTip(e, `<b>${TY[i]}</b><br>` + SER.map(([n],k) => `${n}: ${M(stack[i][k])}`).join("<br>") + `<br>Total: ${M(totY[i])}`); h.onmouseleave = hideTip; });
-  document.getElementById("trendKey").innerHTML = SER.map(([n,,c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("") + `<span>Bar labels are $ millions.</span>`;
+  el("trendKey").innerHTML = SER.map(([n,,c]) => `<span><i style="background:var(${c})"></i>${n}</span>`).join("") + `<span>Bar labels are $ millions.</span>`;
 })();
 const nCollect = i => TROWS.filter(r => r.tax[i] > 0).length;
 const share = i => stack[i][0] / totY[i];
 const other = i => stack[i][2];
-document.getElementById("trendTiles").innerHTML = [
+el("trendTiles").innerHTML = [
   [M(totY[last]), `in TIF property taxes in ${TY[last]}, up from ${M(totY[0])} in ${TY[0]} (${Math.round((totY[last] / totY[0] - 1) * 100)}% more)`],
   [Math.round(share(last) * 100) + "%", `of it went to the Consolidated district in ${TY[last]}, down from ${Math.round(share(0) * 100)}% in ${TY[0]}`],
   [M(other(last)), `went to all districts other than Consolidated and the airport, up from ${M(other(0))} in ${TY[0]}`],
   [String(nCollect(last)), `districts collected TIF taxes in ${TY[last]}, up from ${nCollect(0)} in ${TY[0]}`],
 ].map(([a,b]) => `<div class="tile"><span class="v">${a}</span><span class="l">${b}</span></div>`).join("");
-document.getElementById("trendCheck").textContent = `Each bar adds up the "general property taxes" each district's fund received. To check the method, each fund's receipts (taxes plus interest and other money that isn't a transfer or a loan) were compared with the revenue the state's TIF viewer shows for 2024 and 2025: ${TR.matched} of ${TR.checked} district-years agree within 1%. The rest differ for reasons checked by hand, such as a developer paying into the fund, or the Consolidated one-time money explained below. Interest and developer payments aren't counted here, so these totals run a little below the state's revenue figures.`;
+el("trendCheck").textContent = `Each bar adds up the "general property taxes" each district's fund received. To check the method, each fund's receipts (taxes plus interest and other money that isn't a transfer or a loan) were compared with the revenue the state's TIF viewer shows for 2024 and 2025: ${TR.matched} of ${TR.checked} district-years agree within 1%. The rest differ for reasons checked by hand, such as a developer paying into the fund, or the Consolidated one-time money explained below. Interest and developer payments aren't counted here, so these totals run a little below the state's revenue figures.`;
 const CX = TR.consolidated2024, cTax = trBy.T49100.tax;
-document.getElementById("consExplain").innerHTML = `<b>Consolidated's 2025 revenue didn't really halve.</b> The state's TIF viewer shows it falling from ${M(CX.gateway)} in 2024 to ${M(v(cons,"2025","revenues"))} in 2025. The city's own books show the district's property taxes went up, from ${M(cTax[last - 1])} to ${M(cTax[last])}. The 2024 figure included about ${M(CX.gateway - CX.afr)} that wasn't that year's TIF taxes. Most of it was one payment of ${M(CX.cityway)}, recorded in the CityWay bond fund as a "debt service subsidy", which paid off the ${M(CX.citywayPaid)} still owed on the 2021 CityWay refunding bonds that year. The records don't say who made the payment. The remaining ${M(CX.gateway - CX.afr - CX.cityway)} is likely other one-time receipts, which these records don't pin down.`;
+el("consExplain").innerHTML = `<b>Consolidated's 2025 revenue didn't really halve.</b> The state's TIF viewer shows it falling from ${M(CX.gateway)} in 2024 to ${M(v(cons,"2025","revenues"))} in 2025. The city's own books show the district's property taxes went up, from ${M(cTax[last - 1])} to ${M(cTax[last])}. The 2024 figure included about ${M(CX.gateway - CX.afr)} that wasn't that year's TIF taxes. Most of it was one payment of ${M(CX.cityway)}, recorded in the CityWay bond fund as a "debt service subsidy", which paid off the ${M(CX.citywayPaid)} still owed on the 2021 CityWay refunding bonds that year. The records don't say who made the payment. The remaining ${M(CX.gateway - CX.afr - CX.cityway)} is likely other one-time receipts, which these records don't pin down.`;
 
 const kinds = Object.keys({project: 1, housing: 1, flood: 1, area: 1});
 const KN = {project: "named for one company or building", housing: "housing (HoTIF)", flood: "flood control", area: "neighborhood or corridor"};
@@ -563,7 +613,7 @@ const gwRev = (r,y) => r.ids.reduce((s,i) => s + (v(distOf[i],y,"revenues") || 0
 const drop = TROWS.filter(r => r.tax[last - 1] >= 100000 && r.tax[last] < r.tax[last - 1] * 0.6 && gwRev(r,"2025") < gwRev(r,"2024") * 0.8);
 const devBacked = new Set(D.repay.filter(g => g.developer >= g.city).flatMap(g => g.ids));
 const newer = TROWS.filter(r => r.tax[0] === 0 && r.tax[last] > 0);
-document.getElementById("trendFindings").innerHTML = [
+el("trendFindings").innerHTML = [
   (() => { const up = totY[last] - totY[0], nw = newer.reduce((s,r) => s + r.tax[last], 0), cu = stack[last][0] - stack[0][0], au = stack[last][1] - stack[0][1];
     return `<b>The ${M(up)} rise since ${TY[0]} came from three places.</b> The Consolidated district added ${M(cu)} (${pct1(trBy.T49100.g)} on average), the airport district ${M(au)}, and ${newer.length} districts that collected nothing in ${TY[0]} added ${M(nw)} between them. Older districts outside those two added the rest, ${M(up - cu - au - nw)}. So even with dozens of new districts, the two oldest and largest still drive most of the change.`; })(),
   `<b>By kind of district</b> (typical yearly growth in TIF taxes, among districts with at least six full years): ${byKind.map(([k,n,g]) => `${KN[k]} ${pct1(g).replace(" a year", "")} (${n} district${n > 1 ? "s" : ""})`).join("; ")}. Small groups, so treat this as a pattern to look into rather than a ranking.`,
@@ -573,17 +623,17 @@ document.getElementById("trendFindings").innerHTML = [
 ].filter(Boolean).map(t => `<li>${t}</li>`).join("");
 
 let trf = "";
-document.getElementById("trendChips").innerHTML = [["","All"],...Object.entries(TLAB).map(([k,[t]]) => [k,t])].map(([k,t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k===trf}">${t}</button>`).join("");
+el("trendChips").innerHTML = [["","All"],...Object.entries(TLAB).map(([k,[t]]) => [k,t])].map(([k,t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k===trf}">${t}</button>`).join("");
 document.querySelectorAll("#trendChips .chip").forEach(b => b.onclick = () => { trf = b.dataset.k; document.querySelectorAll("#trendChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderTrend(); });
 const spark = t => { const mx = Math.max(...t) || 1, w = 96, h = 26; const pts = t.map((x,i) => `${(i / (t.length - 1) * w).toFixed(1)},${(h - 2 - x / mx * (h - 4)).toFixed(1)}`).join(" ");
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--s1)" stroke-width="1.6"/></svg>`; };
 function renderTrend(){
   const rs = TROWS.filter(r => !trf || r.lab === trf);
-  document.getElementById("trendTable").innerHTML = `<table><thead><tr><th>District</th><th>Collecting since</th><th>${TY[0]}</th><th>2020</th><th>${TY[last]}</th><th>${TY[0]}–${TY[last]}</th><th>Long-run trend</th></tr></thead><tbody>` +
-    rs.map(r => `<tr><td style="white-space:normal;min-width:160px">${esc(r.label)}<br><span class="why">${TYPES[r.d.type]}</span><br><span class="why">City fund${r.funds.length > 1 ? "s" : ""} ${r.funds.map(([n,t]) => n + " (" + esc(t) + ")").join(", ")} ${ref("gwafr", "(how to find)")}</span></td><td>${r.first === TY[0] ? TY[0] + " or earlier" : r.first}</td><td>${r.tax[0] ? S(r.tax[0]) : "–"}</td><td>${r.tax[4] ? S(r.tax[4]) : "–"}</td><td>${r.tax[last] ? S(r.tax[last]) : "–"}</td>` +
+  el("trendTable").innerHTML = `<table><thead><tr><th>District</th><th>Collecting since</th><th>${TY[0]}</th><th>2020</th><th>${TY[last]}</th><th>${TY[0]}–${TY[last]}</th><th>Long-run trend</th></tr></thead><tbody>` +
+    rs.map(r => `<tr><td style="white-space:normal;min-width:160px">${r.ids.length === 1 ? dl(r.ids[0], esc(r.label)) : esc(r.label)}<br><span class="why">${TYPES[r.d.type]}</span><br><span class="why">City fund${r.funds.length > 1 ? "s" : ""} ${r.funds.map(([n,t]) => n + " (" + esc(t) + ")").join(", ")} ${ref("gwafr", "(how to find)")}</span></td><td>${r.first === TY[0] ? TY[0] + " or earlier" : r.first}</td><td>${r.tax[0] ? S(r.tax[0]) : "–"}</td><td>${r.tax[4] ? S(r.tax[4]) : "–"}</td><td>${r.tax[last] ? S(r.tax[last]) : "–"}</td>` +
       `<td>${spark(r.tax)}</td><td class="${TLAB[r.lab][1]}">${TLAB[r.lab][0]}${r.g == null ? "" : `<br><span class="why">${pct1(r.g)}</span>`}${drop.includes(r) ? `<br><span class="down">fell sharply in ${TY[last]}</span>` : ""}</td></tr>`).join("") + `</tbody></table>`;
 }
-document.getElementById("trendNote").textContent = `"Long-run trend" compares the average of a district's first three full years with the average of ${TY[last - 2]}–${TY[last]}, as a yearly rate: growing is +3% a year or more, shrinking is −3% or worse. Averaging smooths out years when the city moved a district's taxes between funds; the Consolidated district's taxes are split between two funds differently each year, so they're shown combined. Each district's start is its first year with at least a fifth of its best year's taxes, so early trickle years and a new fund's partial first year don't inflate the rate. "Too new to tell" means fewer than six full years. One fund, "Ertel debt service" (about ${S(371446)} a year), doesn't match any district in the state's list and is left out. The 2016 airport figure may be low, since the old United Airlines bond fund also took in property taxes that year.`;
+el("trendNote").textContent = `"Long-run trend" compares the average of a district's first three full years with the average of ${TY[last - 2]}–${TY[last]}, as a yearly rate: growing is +3% a year or more, shrinking is −3% or worse. Averaging smooths out years when the city moved a district's taxes between funds; the Consolidated district's taxes are split between two funds differently each year, so they're shown combined. Each district's start is its first year with at least a fifth of its best year's taxes, so early trickle years and a new fund's partial first year don't inflate the rate. "Too new to tell" means fewer than six full years. One fund, "Ertel debt service" (about ${S(371446)} a year), doesn't match any district in the state's list and is left out. The 2016 airport figure may be low, since the old United Airlines bond fund also took in property taxes that year.`;
 
 // ---- scorecard
 const TYPES ={project: "Named for one company or building", housing: "Housing (HoTIF)", flood: "Flood control (FCID)", area: "Neighborhood or corridor"};
@@ -615,7 +665,7 @@ function score(d){
 const SC = D.districts.filter(d => d["2024"] || d["2025"]).map(score).filter(r => !(r.rating === "n" && !r.rev && !v(r.d,"2025","incremental_av") && !v(r.d,"2024","incremental_av")));
 const badge = k => `<span class="rate ${k}">${RATE[k]}</span>`;
 const med = a => { if (!a.length) return null; const s = [...a].sort((x,y) => x-y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
-document.getElementById("typeTable").innerHTML = `<table><thead><tr><th>Kind of district</th><th>Rated</th><th>Strong</th><th>Mixed</th><th>Weak</th><th>Took in, 2 yrs</th><th>Spent, 2 yrs</th><th>Typical share captured</th></tr></thead><tbody>` +
+el("typeTable").innerHTML = `<table><thead><tr><th>Kind of district</th><th>Rated</th><th>Strong</th><th>Mixed</th><th>Weak</th><th>Took in, 2 yrs</th><th>Spent, 2 yrs</th><th>Typical share captured</th></tr></thead><tbody>` +
   Object.keys(TYPES).map(t => {
     const rs = SC.filter(r => r.d.type === t && r.rating !== "n");
     const n = k => rs.filter(r => r.rating === k).length;
@@ -623,21 +673,21 @@ document.getElementById("typeTable").innerHTML = `<table><thead><tr><th>Kind of 
     return `<tr><td>${TYPES[t]}</td><td>${rs.length}</td><td>${n("s")}</td><td>${n("m")}</td><td>${n("w")}</td><td>${S(rev)}</td><td class="${exp > rev ? "down" : ""}">${S(exp)}</td><td>${rs.length ? pc(med(rs.map(r => r.share))) : "–"}</td></tr>`;
   }).join("") + `</tbody></table>`;
 const proj = SC.filter(r => r.d.type === "project" && r.rating !== "n"), area = SC.filter(r => r.d.type === "area" && r.rating !== "n");
-document.getElementById("typeNote").textContent = `"Typical" is the median district. Districts named for one company or building were often drawn around land with little taxable value before the project, so a high captured share is partly built in. The Consolidated district (in "neighborhood or corridor") accounts for most of that row's money.`;
-const pickRow = r => `<div class="pick"><div class="top"><b>${esc(nm(r.d))}</b><span>${S(r.rev)} in</span></div><span class="why">${TYPES[r.d.type]} · ${r.why.map(esc).join("; ")}</span></div>`;
+el("typeNote").textContent = `"Typical" is the median district. Districts named for one company or building were often drawn around land with little taxable value before the project, so a high captured share is partly built in. The Consolidated district (in "neighborhood or corridor") accounts for most of that row's money.`;
+const pickRow = r => `<div class="pick"><div class="top"><b>${dl(r.d.id, esc(nm(r.d)))}</b><span>${S(r.rev)} in</span></div><span class="why">${TYPES[r.d.type]} · ${r.why.map(esc).join("; ")}</span></div>`;
 const byRev = (a,b) => b.rev - a.rev;
 const best = SC.filter(r => r.rating === "s").sort(byRev), worst = SC.filter(r => r.rating === "w").sort(byRev);
-document.getElementById("bestList").innerHTML = best.slice(0,10).map(pickRow).join("") + `<p class="note">${best.length} districts rated strong, largest revenue first.</p>`;
-document.getElementById("worstList").innerHTML = worst.slice(0,10).map(pickRow).join("") + `<p class="note">${worst.length} districts rated weak, largest revenue first.</p>`;
+el("bestList").innerHTML = best.slice(0,10).map(pickRow).join("") + `<p class="note">${best.length} districts rated strong, largest revenue first.</p>`;
+el("worstList").innerHTML = worst.slice(0,10).map(pickRow).join("") + `<p class="note">${worst.length} districts rated weak, largest revenue first.</p>`;
 let rf = "", tf = "";
-document.getElementById("rateChips").innerHTML = [["","All"],...Object.entries(RATE)].map(([k,t]) => `<button type="button" class="chip" data-r="${k}" aria-pressed="${k===rf}">${t}</button>`).join("");
+el("rateChips").innerHTML = [["","All"],...Object.entries(RATE)].map(([k,t]) => `<button type="button" class="chip" data-r="${k}" aria-pressed="${k===rf}">${t}</button>`).join("");
 document.querySelectorAll("#rateChips .chip").forEach(b => b.onclick = () => { rf = b.dataset.r; document.querySelectorAll("#rateChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderScore(); });
-document.getElementById("typeSel").innerHTML += Object.entries(TYPES).map(([k,t]) => `<option value="${k}">${t}</option>`).join("");
-document.getElementById("typeSel").onchange = e => { tf = e.target.value; renderScore(); };
+el("typeSel").innerHTML += Object.entries(TYPES).map(([k,t]) => `<option value="${k}">${t}</option>`).join("");
+el("typeSel").onchange = e => { tf = e.target.value; renderScore(); };
 const ORDER = {s:0, m:1, w:2, n:3};
 function renderScore(){
   const rs = SC.filter(r => (!rf || r.rating === rf) && (!tf || r.d.type === tf)).sort((a,b) => ORDER[a.rating] - ORDER[b.rating] || b.rev - a.rev);
-  document.getElementById("scoreRows").innerHTML = rs.map(r => `<tr><td>${esc(nm(r.d))}<br><span class="why">${TYPES[r.d.type]}</span></td><td>${badge(r.rating)}<br><span class="why">${r.why.map(esc).join("; ")}</span></td><td>${r.share == null ? "–" : pc(r.share)}</td><td>${S(r.rev)}</td><td class="${r.exp > r.rev ? "down" : ""}">${S(r.exp)}</td><td>${r.trend == null ? (r.rating === "n" ? "–" : "too new to compare") : chg(1 + r.trend, 1)}</td><td>${longRun(r.d.id)}</td></tr>`).join("") || `<tr><td colspan="7">No districts match.</td></tr>`;
+  el("scoreRows").innerHTML = rs.map(r => `<tr><td>${dl(r.d.id, esc(nm(r.d)))}<br><span class="why">${TYPES[r.d.type]}</span></td><td>${badge(r.rating)}<br><span class="why">${r.why.map(esc).join("; ")}</span></td><td>${r.share == null ? "–" : pc(r.share)}</td><td>${S(r.rev)}</td><td class="${r.exp > r.rev ? "down" : ""}">${S(r.exp)}</td><td>${r.trend == null ? (r.rating === "n" ? "–" : "too new to compare") : chg(1 + r.trend, 1)}</td><td>${longRun(r.d.id)}</td></tr>`).join("") || `<tr><td colspan="7">No districts match.</td></tr>`;
 }
 renderScore();
 renderTrend();
@@ -651,10 +701,10 @@ const bonds = D.bonds.map(b => {
   const rev = ds.length ? ds.reduce((a,d) => a + (v(d,"2025","revenues") || 0), 0) : null;
   return {...b, cap, rev, ratio: cap == null ? null : cap / b.max};
 }).sort((a,b) => (b.ratio ?? -1) - (a.ratio ?? -1) || b.max - a.max);
-document.getElementById("bondTable").innerHTML = `<table><thead><tr><th>Project</th><th>Approved</th><th>Borrowing cap</th><th>Captured value, 2025</th><th>TIF revenue, 2025</th><th>Value per $1 borrowed</th></tr></thead><tbody>` +
+el("bondTable").innerHTML = `<table><thead><tr><th>Project</th><th>Approved</th><th>Borrowing cap</th><th>Captured value, 2025</th><th>TIF revenue, 2025</th><th>Value per $1 borrowed</th></tr></thead><tbody>` +
   bonds.map(b => `<tr><td style="white-space:normal;min-width:180px">${esc(b.project)}${b.note ? `<br><span class="why">${esc(b.note)}</span>` : ""}</td><td><a href="/council-votes/text/${b.proposal}.txt">${fmtD(b.date)}</a></td><td>${S(b.max)}</td><td>${b.cap == null ? "not listed" : S(b.cap)}</td><td>${b.rev == null ? "–" : S(b.rev)}</td><td>${b.ratio == null ? "–" : "$" + b.ratio.toFixed(2)}</td></tr>`).join("") + `</tbody></table>`;
 const listed = bonds.filter(b => b.cap != null), above = listed.filter(b => b.ratio >= 1), zero = listed.filter(b => !b.cap);
-document.getElementById("bondNote").textContent = `${bonds.length} bond ordinances, up to ${M(bonds.reduce((a,b) => a + b.max, 0))} in all. Of the ${listed.length} the state lists as districts, ${above.length} had captured more value than their borrowing cap by 2025 (${above.map(b => b.project).join(", ")}), and ${zero.length} had captured nothing yet. "Value per $1 borrowed" is captured value divided by the cap. It's a rough first measure, not a return: the district collects only the property tax on that value each year. Click a date to read the ordinance.`;
+el("bondNote").textContent = `${bonds.length} bond ordinances, up to ${M(bonds.reduce((a,b) => a + b.max, 0))} in all. Of the ${listed.length} the state lists as districts, ${above.length} had captured more value than their borrowing cap by 2025 (${above.map(b => b.project).join(", ")}), and ${zero.length} had captured nothing yet. "Value per $1 borrowed" is captured value divided by the cap. It's a rough first measure, not a return: the district collects only the property tax on that value each year. Click a date to read the ordinance.`;
 
 // ---- what the city still owes (ACFR)
 const F = D.debtFacts, K = n => n * 1000;
@@ -665,7 +715,7 @@ const project = n => { const m = n.match(/\(([^()]+)\)\s*$/); return m && !/capi
 const owed = D.debt.map(b => { const p = project(b.name), sr = series(b.name); return {...b, short: p ? p + " (" + sr + ")" : "Series " + sr}; });
 const sumK = (rs, y) => rs.reduce((a,b) => a + (b[y] || 0), 0);
 const cityOwed = owed.filter(b => b.kind !== "developer");
-document.getElementById("owedTiles").innerHTML = [
+el("owedTiles").innerHTML = [
   [M(K(F.owed2024)), "in TIF bonds owed at the end of 2024, down from " + M(K(F.owed2023)) + " a year earlier"],
   [M(K(sumK(cityOwed, "y2024") - F.discount2024)), "of that the city repays from its TIF taxes; developers repay the rest"],
   [M(K(F.pi2024)), "paid on the city's TIF bonds in 2024, from " + M(K(F.pledged2024)) + " in TIF taxes pledged to them"],
@@ -673,9 +723,9 @@ document.getElementById("owedTiles").innerHTML = [
 ].map(([a,b]) => `<div class="tile"><span class="v">${a}</span><span class="l">${b}</span></div>`).join("");
 const kParts = Object.keys(KIND).map(k => [KIND[k], K(sumK(owed.filter(b => b.kind === k), "y2024") - (k === "public" ? F.discount2024 : 0)), KCOL[k]]);
 const kTot = split("owedSplit", "owedKey", kParts);
-document.getElementById("owedKey").innerHTML = kParts.map(([n,x,c]) => `<span><i style="background:var(${c})"></i>${n}: <b>${M(x)}</b> (${Math.round(x/kTot*100)}%)</span>`).join("");
+el("owedKey").innerHTML = kParts.map(([n,x,c]) => `<span><i style="background:var(${c})"></i>${n}: <b>${M(x)}</b> (${Math.round(x/kTot*100)}%)</span>`).join("");
 let of = "";
-document.getElementById("owedChips").innerHTML = [["","All bonds"],["city","City repays"],["developer","Developer backed"],["nodist","District not stated"]].map(([k,t]) => `<button type="button" class="chip" data-o="${k}" aria-pressed="${k===of}">${t}</button>`).join("");
+el("owedChips").innerHTML = [["","All bonds"],["city","City repays"],["developer","Developer backed"],["nodist","District not stated"]].map(([k,t]) => `<button type="button" class="chip" data-o="${k}" aria-pressed="${k===of}">${t}</button>`).join("");
 document.querySelectorAll("#owedChips .chip").forEach(b => b.onclick = () => { of = b.dataset.o; document.querySelectorAll("#owedChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderOwed(); });
 const BASIS = {name: "named for the district", ordinance: "per the Council ordinance", report: "per the city's report", resolution: "per the Development Commission", gateway: "per the state debt filing"};
 function basisLink(b){
@@ -690,21 +740,21 @@ function basisLink(b){
 function renderOwed(){
   const rs = owed.filter(b => !of || (of === "city" ? b.kind !== "developer" : of === "developer" ? b.kind === "developer" : !b.ids.length))
     .sort((a,b) => (b.y2024 || 0) - (a.y2024 || 0) || (b.y2023 || 0) - (a.y2023 || 0));
-  document.getElementById("owedTable").innerHTML = `<table><thead><tr><th>Bond</th><th>District</th><th>Repaid by</th><th>Owed, end of 2023</th><th>Owed, end of 2024</th><th>Last payment</th></tr></thead><tbody>` +
+  el("owedTable").innerHTML = `<table><thead><tr><th>Bond</th><th>District</th><th>Repaid by</th><th>Owed, end of 2023</th><th>Owed, end of 2024</th><th>Last payment</th></tr></thead><tbody>` +
     rs.map(b => `<tr><td style="white-space:normal;min-width:200px">${esc(b.short)}<br><span class="why">${b.purpose ? esc(b.purpose) + "<br>" : ""}${esc(b.name)} · issued ${b.issued.slice(-4)} · ${esc(b.rate.replace(/%/g,""))}% interest · ${ext(ACFR24 + "#page=102", "in the 2024 report")}</span>${gwRec(b.gw)}</td>` +
-      `<td style="white-space:normal;min-width:140px">${b.ids.length ? b.ids.map(i => esc(nm(byId[i]))).join(" + ") + `<br>${basisLink(b)}` : `<span class="why">not stated</span>`}</td>` +
+      `<td style="white-space:normal;min-width:140px">${b.ids.length ? b.ids.map(i => dl(i, esc(nm(byId[i])))).join(" + ") + `<br>${basisLink(b)}` : `<span class="why">not stated</span>`}</td>` +
       `<td style="white-space:normal">${b.kind === "developer" ? "Developer" : "City"}</td>` +
       `<td>${b.y2023 == null ? "–" : S(K(b.y2023))}</td><td>${b.y2024 == null ? `<span class="why">paid off or refinanced</span>` : S(K(b.y2024))}</td><td>${b.matures.slice(-4)}</td></tr>`).join("") + `</tbody></table>`;
 }
 renderOwed();
 const top5 = [...owed].sort((a,b) => (b.y2024||0) - (a.y2024||0)).slice(0,5);
 const known = owed.filter(b => b.ids.length && b.y2024), knownK = sumK(known, "y2024"), allK = sumK(owed, "y2024");
-document.getElementById("owedNote").textContent = `${owed.filter(b => b.y2024).length} bonds were still owed at the end of 2024. The five largest are ${top5.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ")}. Amounts are what the report lists as owed. For the 1999B bonds that is the full amount due at maturity; the report subtracts ${M(K(F.discount2024))} of interest not yet earned to reach its total. Some bonds paid off in 2024 were replaced: the 2014 Mass. Ave., MSA and Pulliam bonds were refinanced as Series 2024 E, and the CityWay bonds were paid off early with a one-time payment from the developer.`;
+el("owedNote").textContent = `${owed.filter(b => b.y2024).length} bonds were still owed at the end of 2024. The five largest are ${top5.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ")}. Amounts are what the report lists as owed. For the 1999B bonds that is the full amount due at maturity; the report subtracts ${M(K(F.discount2024))} of interest not yet earned to reach its total. Some bonds paid off in 2024 were replaced: the 2014 Mass. Ave., MSA and Pulliam bonds were refinanced as Series 2024 E, and the CityWay bonds were paid off early with a one-time payment from the developer.`;
 const notInReport = D.bonds.filter(b => !b.inAcfr);
 const consB = owed.filter(b => b.basis === "resolution" && b.y2024), consK = sumK(consB, "y2024");
 const unk = owed.filter(b => !b.ids.length && b.y2024 && b.kind !== "developer").sort((a,b) => b.y2024 - a.y2024);
 const gwK = sumK(owed.filter(b => b.basis === "gateway" && b.y2024), "y2024");
-document.getElementById("owedWarn").innerHTML = `<b>Which district repays each bond comes from four kinds of record, each cited in the table.</b> The main one is the state's Gateway debt filings. For every TIF bond, the city reports there the allocation area "from which the TIF revenues will be generated." Those filings name the district for ${M(K(gwK))} of the debt. A Development Commission resolution (2024-B-002, August 2024), Council ordinances, the city's report and the bonds' own names cover most of the rest. Where two sources cover the same bond, the build checks that they agree, and that Gateway's payment schedule leaves the balance the report shows. In all, ${known.length} bonds, ${M(K(knownK))} of the ${M(K(allK))} owed, have a district. Still not stated: ${unk.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ") || "none"}. The Convention bonds are listed in the report as "ad valorem property tax" bonds, but Gateway gives TIF revenue from the Consolidated district as their main source. They are separate from the ${M(450524000)} in Convention Center Hotel revenue bonds the report lists elsewhere, ${M(180000000)} of which carry the city's "moral obligation" pledge. Also, ${notInReport.length} of the ${D.bonds.length} bonds the Council approved since 2021 don't appear in the 2024 report (${notInReport.map(b => b.project).join(", ")}). They may not have been sold by the end of 2024, or they may be held privately by the developer. Gateway lists some that were sold later: Stutz 1 and Indy Innovation Apartments in 2022–2023 (filed but not in the report's table), Cole Motor in 2025.`;
+el("owedWarn").innerHTML = `<b>Which district repays each bond comes from four kinds of record, each cited in the table.</b> The main one is the state's Gateway debt filings. For every TIF bond, the city reports there the allocation area "from which the TIF revenues will be generated." Those filings name the district for ${M(K(gwK))} of the debt. A Development Commission resolution (2024-B-002, August 2024), Council ordinances, the city's report and the bonds' own names cover most of the rest. Where two sources cover the same bond, the build checks that they agree, and that Gateway's payment schedule leaves the balance the report shows. In all, ${known.length} bonds, ${M(K(knownK))} of the ${M(K(allK))} owed, have a district. Still not stated: ${unk.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ") || "none"}. The Convention bonds are listed in the report as "ad valorem property tax" bonds, but Gateway gives TIF revenue from the Consolidated district as their main source. They are separate from the ${M(450524000)} in Convention Center Hotel revenue bonds the report lists elsewhere, ${M(180000000)} of which carry the city's "moral obligation" pledge. Also, ${notInReport.length} of the ${D.bonds.length} bonds the Council approved since 2021 don't appear in the 2024 report (${notInReport.map(b => b.project).join(", ")}). They may not have been sold by the end of 2024, or they may be held privately by the developer. Gateway lists some that were sold later: Stutz 1 and Indy Innovation Apartments in 2022–2023 (filed but not in the report's table), Cole Motor in 2025.`;
 
 // ---- can each district repay (Gateway schedules + ACFR balances)
 const RP = D.repay.map(g => {
@@ -716,18 +766,18 @@ const RP = D.repay.map(g => {
 const okK = RP.filter(g => g.st[0] === "ok").reduce((a,g) => a + g.owed, 0), behind = RP.filter(g => g.st[0] === "behind");
 const behindK = behind.reduce((a,g) => a + g.owed, 0), behindDev = behind.filter(g => g.developer >= g.city);
 const consR = RP.find(g => g.ids.length === 1 && g.ids[0] === "T49100");
-document.getElementById("repayTiles").innerHTML = [
+el("repayTiles").innerHTML = [
   [M(K(okK)), `owed by districts on track at their 2025 revenue, ${Math.round(okK / RP.reduce((a,g) => a + g.owed, 0) * 100)}% of the debt with a district`],
   [M(K(behindK)), `owed by ${behind.length} districts that are behind at their 2025 pace; ${behindDev.length} of them are mostly developer-backed`],
   [consR ? Math.round(consR.need) + " years" : "–", `of 2025 revenue would clear the Consolidated district's debt and known interest; its last payment is due in ${consR ? consR.last : "–"}`],
 ].map(([a,b]) => `<div class="tile"><span class="v">${a}</span><span class="l">${b}</span></div>`).join("");
 const STC = {ok: "up", behind: "down", none: "why", due: "why"};
-document.getElementById("repayTable").innerHTML = `<table><thead><tr><th>District</th><th>Owed, end of 2024</th><th>Interest still to pay</th><th>TIF revenue 2024 → 2025</th><th>Years of revenue needed</th><th>Years left</th><th>Status</th></tr></thead><tbody>` +
-  RP.map(g => `<tr><td style="white-space:normal;min-width:160px">${esc(g.label)}<br><span class="why">${g.bonds} bond${g.bonds > 1 ? "s" : ""}${g.developer ? ` · ${Math.round(g.developer / g.owed * 100)}% developer-backed` : ""}</span></td>` +
+el("repayTable").innerHTML = `<table><thead><tr><th>District</th><th>Owed, end of 2024</th><th>Interest still to pay</th><th>TIF revenue 2024 → 2025</th><th>Years of revenue needed</th><th>Years left</th><th>Status</th></tr></thead><tbody>` +
+  RP.map(g => `<tr><td style="white-space:normal;min-width:160px">${g.ids.map(i => dl(i, esc(nm(byId[i])))).join(" + ")}<br><span class="why">${g.bonds} bond${g.bonds > 1 ? "s" : ""}${g.developer ? ` · ${Math.round(g.developer / g.owed * 100)}% developer-backed` : ""}</span></td>` +
     `<td>${S(K(g.owed))}</td><td>${g.interest ? S(K(g.interest)) : "–"}${g.interestKnown ? "" : `<br><span class="why">more not on file</span>`}</td>` +
     `<td>${S(K(g.rev2024))} → ${S(K(g.rev2025))}${g.trend ? `<br><span class="why">${g.trend}</span>` : ""}</td>` +
     `<td>${g.need == null ? "–" : g.need >= 100 ? "100+" : g.need.toFixed(1)}</td><td>${g.left} (to ${g.last})</td><td class="${STC[g.st[0]]}" style="white-space:normal">${g.st[1]}</td></tr>`).join("") + `</tbody></table>`;
-document.getElementById("repayNote").textContent = `Balances are from the city's 2024 report; interest still to pay is from each bond's schedule in the state's Gateway debt filings ("more not on file" means at least one bond's schedule is missing, so the true figure is higher). For the 1999 capital appreciation bonds the report's balance already includes their built-up interest. PR Mallory's bond is shared by the North and South districts, so their revenue is combined. The Market District garage bond (${M(K(owed.find(b => /Market District/.test(b.name)).y2024))}) has no district on record and is left out.`;
+el("repayNote").textContent = `Balances are from the city's 2024 report; interest still to pay is from each bond's schedule in the state's Gateway debt filings ("more not on file" means at least one bond's schedule is missing, so the true figure is higher). For the 1999 capital appreciation bonds the report's balance already includes their built-up interest. PR Mallory's bond is shared by the North and South districts, so their revenue is combined. The Market District garage bond (${M(K(owed.find(b => /Market District/.test(b.name)).y2024))}) has no district on record and is left out.`;
 const topRate = b => Math.max(...(b.rate.match(/\d+\.\d+/g) || [0]).map(Number));
 const devNew = owed.filter(b => b.kind === "developer" && b.y2024 && +b.issued.slice(-4) >= 2021).map(topRate);
 const cityR = owed.filter(b => b.kind !== "developer" && b.y2024).map(topRate);
@@ -735,8 +785,8 @@ const rng = a => { const s = [...a].sort((x,y) => x-y), q = p => s[Math.floor(p 
 const dev = owed.filter(b => b.kind === "developer" && b.y2024 && b.interestLeft != null && b.interestLeft >= b.y2024 * 0.75).sort((a,b) => b.interestLeft / b.y2024 - a.interestLeft / a.y2024);
 const cab = owed.find(b => /capital appreciation/.test(b.name));
 const penn = RP.find(g => g.ids[0] === "T49163");
-document.getElementById("repayFindings").innerHTML = [
-  `<b>Most of the risk sits in one place.</b> The Consolidated district owes ${M(K(consR.owed))} of the ${M(K(RP.reduce((a,g) => a + g.owed, 0)))} with a district (${Math.round(consR.owed / RP.reduce((a,g) => a + g.owed, 0) * 100)}%). It is on track even at its 2025 revenue of ${M(K(consR.rev2025))}. The state's higher 2024 figure (${M(K(consR.rev2024))}) was mostly one-time money, and the district's property taxes have grown over ten years (see "Ten years of TIF taxes"). New borrowing against the same district, or falling assessments downtown, would narrow that margin.`,
+el("repayFindings").innerHTML = [
+  `<b>Most of the risk sits in one place.</b> The Consolidated district owes ${M(K(consR.owed))} of the ${M(K(RP.reduce((a,g) => a + g.owed, 0)))} with a district (${Math.round(consR.owed / RP.reduce((a,g) => a + g.owed, 0) * 100)}%). It is on track even at its 2025 revenue of ${M(K(consR.rev2025))}. The state's higher 2024 figure (${M(K(consR.rev2024))}) was mostly one-time money, and the district's property taxes have grown over ten years (see the <a href="/tif/money#trends">ten-year record</a>). New borrowing against the same district, or falling assessments downtown, would narrow that margin.`,
   `<b>Developer-backed bonds move the risk off the city.</b> Of the ${behind.length} districts behind at their 2025 pace, ${behindDev.length} owe mostly developer-backed bonds: ${behindDev.map(g => esc(g.label)).join(", ")}. If their taxes fall short, the developer who holds the bonds takes the loss. ${behind.filter(g => !g.rev2024 || g.rev2025 > g.rev2024 * 1.1).length} of the ${behind.length} only began collecting in 2024 or 2025, or are rising fast, so they may still be filling in. One exception to check: the Penn Center hotel garage bond (${M(K(penn ? penn.owed : 0))}) is also on the Development Commission's list of bonds with a claim on Consolidated district taxes.`,
   `<b>Recent developer bonds cost more.</b> The middle half of developer-backed bonds sold since 2021 pay between ${rng(devNew)} interest. The middle half of the bonds the city repays itself pay between ${rng(cityR)}. (Each bond's top rate.) On ${dev.length} of them, the interest still to come is at least three-quarters of what is owed: ${dev.slice(0,6).map(b => esc(b.short) + " (" + S(K(b.interestLeft)) + " interest on " + S(K(b.y2024)) + ")").join(", ")}. Part of that gap is the price of leaving the risk with the developer: a city-issued bond would cost less, but the city would carry the risk.`,
   `<b>Long, back-loaded borrowing is the most expensive kind.</b> The 1999 capital appreciation bonds paid nothing for years while interest built up. The state filing shows ${M(58660744)} of principal and ${M(182979258)} of interest, and ${M(K(cab.y2024))} still due by ${cab.matures.slice(-4)}.`,
@@ -759,39 +809,29 @@ const hAll = H.reduce((a,h) => a + h.amount, 0);
 const HCOL = ["--s1","--s2","--s3","--s4","--s5","--accent"], hTop = hKeys.slice(0,6), hRest = hKeys.slice(6);
 const hParts = [...hTop.map((k,i) => [HCAT[k][0], hTot(k), HCOL[i]]), ...(hRest.length ? [["Other kinds (" + hRest.map(k => HCAT[k][0].toLowerCase()).join("; ") + ")", hRest.reduce((a,k) => a + hTot(k), 0), "--muted"]] : [])];
 split("histSplit", "histKey", hParts);
-document.getElementById("histKey").innerHTML = hParts.map(([n,x,c]) => `<span><i style="background:var(${c})"></i>${n}: <b>${M(x)}</b> (${Math.round(x/hAll*100)}%)</span>`).join("");
-document.getElementById("histCats").innerHTML = `<table><thead><tr><th>Kind of project</th><th>Borrowings</th><th>Borrowed</th><th>Districts of their own</th><th>How those districts rate now</th><th>Largest</th></tr></thead><tbody>` +
+el("histKey").innerHTML = hParts.map(([n,x,c]) => `<span><i style="background:var(${c})"></i>${n}: <b>${M(x)}</b> (${Math.round(x/hAll*100)}%)</span>`).join("");
+el("histCats").innerHTML = `<table><thead><tr><th>Kind of project</th><th>Borrowings</th><th>Borrowed</th><th>Districts of their own</th><th>How those districts rate now</th><th>Largest</th></tr></thead><tbody>` +
   hKeys.map(k => { const hs = H.filter(h => h.cat === k), own = hs.filter(h => hRate(h)), rs = [...new Map(own.map(h => [hRate(h).d.id, hRate(h)])).values()];
     const n = c => rs.filter(r => r.rating === c).length; const big = [...hs].sort((a,b) => b.amount - a.amount)[0];
     return `<tr><td style="white-space:normal">${HCAT[k][0]}</td><td>${hs.length}</td><td>${M(hTot(k))}</td><td>${rs.length}</td>` +
       `<td style="white-space:normal">${rs.length ? ["s","m","w","n"].filter(c => n(c)).map(c => n(c) + " " + RATE[c].toLowerCase()).join(", ") : "–"}</td><td style="white-space:normal">${esc(big.project)} (${big.year}, ${M(big.amount)})</td></tr>`; }).join("") + `</tbody></table>`;
 let hf = "";
-document.getElementById("histChips").innerHTML = [["","All"], ...hKeys.map(k => [k, HCAT[k][0]])].map(([k,t]) => `<button type="button" class="chip" data-h="${k}" aria-pressed="${k===hf}">${t}</button>`).join("");
+el("histChips").innerHTML = [["","All"], ...hKeys.map(k => [k, HCAT[k][0]])].map(([k,t]) => `<button type="button" class="chip" data-h="${k}" aria-pressed="${k===hf}">${t}</button>`).join("");
 document.querySelectorAll("#histChips .chip").forEach(b => b.onclick = () => { hf = b.dataset.h; document.querySelectorAll("#histChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderHist(); });
 function renderHist(){
   const rs = H.filter(h => !hf || h.cat === hf).sort((a,b) => a.year - b.year || b.amount - a.amount);
-  document.getElementById("histTable").innerHTML = `<table><thead><tr><th>Year</th><th>Project</th><th>Borrowed</th><th>District</th><th>District now</th><th>Bond</th></tr></thead><tbody>` +
+  el("histTable").innerHTML = `<table><thead><tr><th>Year</th><th>Project</th><th>Borrowed</th><th>District</th><th>District now</th><th>Bond</th></tr></thead><tbody>` +
     rs.map(h => { const r = hRate(h); return `<tr><td>${h.year}</td><td style="white-space:normal;min-width:180px">${esc(h.project)}<br><span class="why">${HCAT[h.cat][0]}</span></td>` +
       `<td>${S(h.amount)}${h.basis === "principal" ? "" : `<br><span class="why">${esc(h.basis)}</span>`}</td>` +
-      `<td style="white-space:normal">${h.ids.length ? h.ids.map(i => esc(nm(byId[i]))).join(" + ") : `<span class="why">not stated</span>`}</td>` +
+      `<td style="white-space:normal">${h.ids.length ? h.ids.map(i => dl(i, esc(nm(byId[i])))).join(" + ") : `<span class="why">not stated</span>`}</td>` +
       `<td>${r ? badge(r.rating) : `<span class="why">${h.ids.some(i => POOLED.has(i)) ? "pooled" : "–"}</span>`}</td><td style="white-space:normal;min-width:170px">${h.status === "retired" ? "Paid off or refinanced" : "Still owed"}<br><span class="why">${h.src === "acfr" ? `City report: “${esc(h.record.join(", ").replace(/[()]/g, ""))}” ${ext(ACFR24 + "#page=102", "(2024 report)")}` : `State filing${h.record.length > 1 ? "s" : ""} (${h.status === "retired" ? "Retired" : "Outstanding"}): ${h.record.map(n => "“" + esc(n) + "”").join(", ")} ${ref("gwdebt", "(how to find)")}`}</span></td></tr>`; }).join("") + `</tbody></table>`;
 }
 const takeOf = k => { const own = H.filter(h => h.cat === k && hRate(h)); const rs = [...new Map(own.map(h => [hRate(h).d.id, hRate(h)])).values()].filter(r => r.rating !== "n"); return {n: rs.length, s: rs.filter(r => r.rating === "s").length, w: rs.filter(r => r.rating === "w").length}; };
 const tk = Object.fromEntries(hKeys.map(k => [k, takeOf(k)]));
 const tkTxt = (k, lab) => `${lab}: ${tk[k].s} of ${tk[k].n} strong${tk[k].w ? ", " + tk[k].w + " weak" : ""}`;
-document.getElementById("histTake").innerHTML = `<b>The pattern so far:</b> housing districts rate best. ${tk.housing.s} of the ${tk.housing.n} rated housing districts of their own are strong. The other kinds have too few districts of their own to compare with any confidence (${[["reuse","old buildings reused"],["corporate","company offices"],["retail","malls and retail"],["infrastructure","streets and sites"]].filter(([k]) => tk[k] && tk[k].n).map(([k,l]) => tkTxt(k,l)).join("; ")}). Hotels and most large downtown projects went into the pooled Consolidated district, so their results can't be separated. A rating reflects a whole district, not one project.`;
+el("histTake").innerHTML = `<b>The pattern so far:</b> housing districts rate best. ${tk.housing.s} of the ${tk.housing.n} rated housing districts of their own are strong. The other kinds have too few districts of their own to compare with any confidence (${[["reuse","old buildings reused"],["corporate","company offices"],["retail","malls and retail"],["infrastructure","streets and sites"]].filter(([k]) => tk[k] && tk[k].n).map(([k,l]) => tkTxt(k,l)).join("; ")}). Hotels and most large downtown projects went into the pooled Consolidated district, so their results can't be separated. A rating reflects a whole district, not one project.`;
 renderHist();
-document.getElementById("histNote").textContent = `${H.length} borrowings, ${B(hAll)} in all, ${M(H.filter(h => h.ids.some(i => POOLED.has(i))).reduce((a,h) => a + h.amount, 0))} of it in districts that pool several kinds of project (${[...POOLED].map(i => nm(byId[i])).join(", ")}), which aren't rated here. "Borrowed" is the principal in the bond's Gateway schedule. Where that schedule is missing or still drawing down, it is the report's balance or Gateway's total project cost, as marked. For the 1997 UAL facility only the project cost is on file, and the filing names no district. The ratings describe each district as a whole today, not the project alone, and rest on two years of state figures.`;
-
-// ---- ranked list
-let year = "2025", metric = "incr", who = "all", showAll = false, open = null;
-const MET = {incr: ["incremental_av", "captured"], rev: ["revenues", "revenue"], exp: ["expenses", "spending"]};
-const WHO = [["all","All districts"],["city","In the city's report"],["other","Other districts"]];
-document.getElementById("whoChips").innerHTML = WHO.map(([k,t]) => `<button type="button" class="chip" data-w="${k}" aria-pressed="${k===who}">${t}</button>`).join("");
-document.querySelectorAll("#whoChips .chip").forEach(b => b.onclick = () => { who = b.dataset.w; document.querySelectorAll("#whoChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderList(); });
-document.getElementById("metricSel").onchange = e => { metric = e.target.value; renderList(); };
-document.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { year = b.dataset.y; document.querySelectorAll("[data-y]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderList(); });
-document.getElementById("moreBtn").onclick = () => { showAll = !showAll; renderList(); };
+el("histNote").textContent = `${H.length} borrowings, ${B(hAll)} in all, ${M(H.filter(h => h.ids.some(i => POOLED.has(i))).reduce((a,h) => a + h.amount, 0))} of it in districts that pool several kinds of project (${[...POOLED].map(i => nm(byId[i])).join(", ")}), which aren't rated here. "Borrowed" is the principal in the bond's Gateway schedule. Where that schedule is missing or still drawing down, it is the report's balance or Gateway's total project cost, as marked. For the 1997 UAL facility only the project cost is on file, and the filing names no district. The ratings describe each district as a whole today, not the project alone, and rest on two years of state figures.`;
 
 function detail(d){
   const rows = [["Gross assessed value","gross_av"],["Net assessed value","net_av"],["Base value","base_av"],["Captured value","incremental_av"],["Revenue","revenues"],["Spending","expenses"]];
@@ -811,52 +851,25 @@ function detail(d){
   return `<div class="detail"><div class="sum">District ID ${d.id} in the state's records.</div>${h}</div>`;
 }
 
-function renderList(){
-  const [col, word] = MET[metric];
-  let ds = D.districts.filter(d => d[year] && v(d,year,col) > 0);
-  if (who === "city") ds = ds.filter(d => d.city); else if (who === "other") ds = ds.filter(d => !d.city);
-  ds.sort((a,b) => v(b,year,col) - v(a,year,col));
-  const max = Math.max(...ds.map(d => metric === "incr" ? v(d,year,"net_av") : v(d,year,col)), 1);
-  const list = showAll ? ds : ds.slice(0,15);
-  const other = year === "2025" ? "2024" : "2025";
-  document.getElementById("distList").innerHTML = list.map(d => {
-    const x = v(d,year,col), prev = v(d,other,col);
-    const bar = metric === "incr"
-      ? `<span class="base" style="width:${v(d,year,"net_av")/max*100}%"></span><span style="width:${x/max*100}%;background:var(--s3)"></span>`
-      : `<span style="width:${x/max*100}%;background:var(${metric==="rev"?"--s1":"--s2"})"></span>`;
-    return `<div class="dept${open===d.id?" open":""}" data-id="${d.id}"><button type="button" class="dept-btn" aria-expanded="${open===d.id}">
-      <span class="dept-name"><b>${esc(nm(d))}</b><small>${d.city ? "In the city's report" : "State list only"} · ${d.id}</small></span>
-      <span class="track">${bar}</span>
-      <span class="amt">${S(x)}<br><small class="chg">${prev == null ? "no " + other + " report" : chg(v(d,"2025",col), v(d,"2024",col)) + " since 2024"}</small></span>
-      <span class="caret" aria-hidden="true">›</span></button>${open===d.id ? detail(d) : ""}</div>`;
-  }).join("") || `<p class="note" style="padding:14px">No districts with ${word} in ${year}.</p>`;
-  document.querySelectorAll("#distList .dept-btn").forEach(b => b.onclick = () => { const id = b.parentNode.dataset.id; open = open === id ? null : id; renderList(); });
-  if (metric === "incr") document.querySelectorAll("#distList .track").forEach(t => t.style.background = "var(--grid)");
-  document.getElementById("listKey").innerHTML = metric === "incr"
-    ? `<span><i style="background:var(--axis)"></i>Base, taxed as usual</span><span><i style="background:var(--s3)"></i>Captured by the district</span>` : "";
-  const mb = document.getElementById("moreBtn");
-  mb.hidden = ds.length <= 15; mb.textContent = showAll ? "Show the top 15 only" : `Show all ${ds.length} districts with ${word} in ${year}`;
-}
-renderList();
 
 // ---- full table
 let ty = "2025", sortKey = "incremental_av", sortDir = -1;
 const HEAD = [["name","District"],["gross_av","Gross value"],["net_av","Net value"],["base_av","Base"],["incremental_av","Captured"],["revenues","Revenue"],["expenses","Spending"]];
 document.querySelectorAll("[data-ty]").forEach(b => b.onclick = () => { ty = b.dataset.ty; document.querySelectorAll("[data-ty]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderAll(); });
-document.getElementById("q").oninput = renderAll;
+el("q").oninput = renderAll;
 function renderAll(){
-  document.getElementById("allHead").innerHTML = HEAD.map(([k,t]) => `<th data-k="${k}" ${k===sortKey ? `aria-sort="${sortDir<0?"descending":"ascending"}"` : ""} scope="col">${t}</th>`).join("");
+  el("allHead").innerHTML = HEAD.map(([k,t]) => `<th data-k="${k}" ${k===sortKey ? `aria-sort="${sortDir<0?"descending":"ascending"}"` : ""} scope="col">${t}</th>`).join("");
   document.querySelectorAll("#allHead th").forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; } renderAll(); });
-  const q = document.getElementById("q").value.trim().toLowerCase();
+  const q = (el("q").value || "").trim().toLowerCase();
   let ds = D.districts.filter(d => d[ty] && (!q || nm(d).toLowerCase().includes(q) || d.id.toLowerCase().includes(q) || (d.city && d.city.name.toLowerCase().includes(q))));
   ds.sort((a,b) => sortKey === "name" ? sortDir * nm(a).localeCompare(nm(b)) : sortDir * (v(a,ty,sortKey) - v(b,ty,sortKey)));
-  document.getElementById("allRows").innerHTML = ds.map(d => `<tr><td>${esc(nm(d))} <span class="note">${d.id}</span></td>${C.map(c => `<td>${S(v(d,ty,c))}</td>`).join("")}</tr>`).join("");
-  document.getElementById("allFoot").innerHTML = `<td>${ds.length} districts</td>` + C.map(c => `<td>${S(ds.reduce((s,d) => s + v(d,ty,c), 0))}</td>`).join("");
+  el("allRows").innerHTML = ds.map(d => `<tr><td>${dl(d.id, esc(nm(d)))} <span class="note">${d.id}</span></td>${C.map(c => `<td>${S(v(d,ty,c))}</td>`).join("")}</tr>`).join("");
+  el("allFoot").innerHTML = `<td>${ds.length} districts</td>` + C.map(c => `<td>${S(ds.reduce((s,d) => s + v(d,ty,c), 0))}</td>`).join("");
 }
-document.getElementById("allCount").textContent = D.districts.length;
+el("allCount").textContent = D.districts.length;
 renderAll();
 
-document.getElementById("reading").innerHTML = [
+el("reading").innerHTML = [
   `<b>Two sources, checked against each other.</b> For all 39 districts in the city's 2024 report, revenue matches the state's figures to the dollar. Spending differs for ${D.expenseDiffers.length} of them (${D.expenseDiffers.map(x => esc(nm(D.districts.find(d => d.id === x.tif_id)))).join(", ")}). Each district's details show both numbers.`,
   `<b>As reported, not audited.</b> The state's figures are what each local government entered into the state system. They haven't been checked against audits for this page.`,
   `<b>Captured value can shrink.</b> The base is adjusted each year for reassessments, so a drop in captured value doesn't always mean property lost value.`,
@@ -866,8 +879,9 @@ document.getElementById("reading").innerHTML = [
 
 // ---- map
 (function(){
-  const box = document.getElementById("tifMap"), BD = D.boundaries;
-  const css = k => getComputedStyle(document.getElementById("map")).getPropertyValue(k).trim();
+  if (!document.getElementById("tifMap")) return;
+  const box = el("tifMap"), BD = D.boundaries;
+  const css = k => getComputedStyle(el("map")).getPropertyValue(k).trim();
   const scBy = Object.fromEntries(SC.map(r => [r.d.id, r]));
   const rev25 = id => v(distOf[id], "2025", "revenues") || 0;
   const RAMP = ["--m0","--m1","--m2","--m3","--m4"], CUTS = [1e5, 5e5, 1e6, 5e6];
@@ -885,11 +899,11 @@ document.getElementById("reading").innerHTML = [
   const mapped = new Set(BD.shapes.flatMap(s => s.ids));
   const covered = D.districts.filter(d => mapped.has(d.id)).reduce((s,d) => s + rev25(d.id), 0), allRev = D.districts.reduce((s,d) => s + rev25(d.id), 0);
   const unm = BD.unmapped.map(id => distOf[id]).sort((a,b) => rev25(b.id) - rev25(a.id));
-  document.getElementById("mapNote").innerHTML = `${mapped.size} of ${D.districts.length} districts in the state's list have a boundary on the city's map. They took in ${pc(covered / allRev)} of all 2025 TIF revenue in the county. ` +
+  el("mapNote").innerHTML = `${mapped.size} of ${D.districts.length} districts in the state's list have a boundary on the city's map. They took in ${pc(covered / allRev)} of all 2025 TIF revenue in the county. ` +
     `Each shape was matched to the state's list by hand, by district number where the city gives one and by name otherwise. Three have different names on the two lists: the city's 96th Street/Castleton area is the state's "86 Street Project" (T49840), Amtrak/Conrail is "Beech Grove Expanded" (T49352), and the North Midtown flood district is "White River-North FCID" (T49881). ` +
     `Grey shapes have no district in the state's list, such as terminated or inactive areas. No boundary was found for ${unm.length} districts: ${unm.map(d => esc(nm(d)) + (rev25(d.id) ? " (" + S(rev25(d.id)) + " in 2025)" : "")).join(", ")}. ` +
     `One shape is left unmatched on purpose: the city labels it Elevator Hill Expansion but numbers it 178, which is West Albany Street in the state's list. The city's layer gives no date of last update.`;
-  if (!window.L) { box.innerHTML = `<p class="note" style="padding:12px">The map couldn't load. The scorecard above has the same figures.</p>`; return; }
+  if (!window.L) { box.innerHTML = `<p class="note" style="padding:12px">The map couldn't load. The scorecard below has the same figures.</p>`; return; }
   const map = L.map(box, {zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Boundaries: City of Indianapolis GIS'}).addTo(map);
   map.attributionControl.setPrefix(false);
@@ -898,7 +912,7 @@ document.getElementById("reading").innerHTML = [
   const pop = s => {
     const rows = s.ids.map(id => { const d = distOf[id], r = scBy[id];
       return `<h4>${esc(nm(d))} <span class="why" style="display:inline">${id}</span></h4>${r ? badge(r.rating) + `<span class="why">${r.why.map(esc).join("; ")}</span>` : ""}` +
-        `<dl><dt>2025 revenue</dt><dd>${d["2025"] ? S(rev25(id)) : "no 2025 report"}</dd><dt>Captured value</dt><dd>${d["2025"] ? S(v(d,"2025","incremental_av")) : d["2024"] ? S(v(d,"2024","incremental_av")) + " (2024)" : "–"}</dd><dt>Ten-year trend</dt><dd>${longRun(id)}</dd></dl>`; }).join("<hr>");
+        `<dl><dt>2025 revenue</dt><dd>${d["2025"] ? S(rev25(id)) : "no 2025 report"}</dd><dt>Captured value</dt><dd>${d["2025"] ? S(v(d,"2025","incremental_av")) : d["2024"] ? S(v(d,"2024","incremental_av")) + " (2024)" : "–"}</dd><dt>Ten-year trend</dt><dd>${longRun(id)}</dd></dl><p style="margin:6px 0 0">${dl(id, "Open the full profile ›")}</p>`; }).join("<hr>");
     const city = `<span class="why">City map: ${esc(s.name)}${s.no ? " (no. " + esc(s.no) + ")" : ""}${s.base ? ", base year " + s.base : ""}${s.expire ? ", ends " + s.expire : ""}${s.status && s.status !== "ACTIVE" ? ", " + esc(s.status.toLowerCase()) : ""}${s.note ? ". " + esc(s.note) : ""}</span>`;
     return (rows || `<h4>${esc(s.name)}</h4><span class="why">Not in the state's list of districts.</span>`) + city;
   };
@@ -912,16 +926,89 @@ document.getElementById("reading").innerHTML = [
   const parts = L.layerGroup(BD.shapes.filter(s => s.basis === "part").map(s => L.geoJSON(s.geom, {style: {weight: 1.6, dashArray: "4 3", color: ink, fill: false}})
     .bindTooltip(esc(s.name.replace(/\s*\(Part of Consolidated.*?\)/, "")) + " (now part of Consolidated)", {sticky: true})));
   const front = () => lay.filter(x => x.s.ids[0] !== "T49100" && x.s.ids[0] !== "T49940").forEach(x => x.l.bringToFront());
-  document.getElementById("mapParts").onchange = e => { if (e.target.checked) { parts.addTo(map); front(); } else parts.remove(); };
+  el("mapParts").onchange = e => { if (e.target.checked) { parts.addTo(map); front(); } else parts.remove(); };
   const paint = () => {
     const M = MODES[mode];
     lay.forEach(({s,l}) => l.setStyle({fillColor: s.ids.length ? css(M.col(s.ids)) : css("--muted")}));
-    document.getElementById("mapKey").innerHTML = M.key().map(([c,t]) => `<span><i style="background:${css(c)};opacity:.62"></i>${t}</span>`).join("") +
+    el("mapKey").innerHTML = M.key().map(([c,t]) => `<span><i style="background:${css(c)};opacity:.62"></i>${t}</span>`).join("") +
       `<span><i style="background:${css("--muted")};opacity:.3"></i>Not in the state's list</span><span><i class="dash"></i>Older district now part of Consolidated</span>`;
   };
-  document.getElementById("mapChips").innerHTML = Object.entries(MODES).map(([k,m]) => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k===mode}">${m.t}</button>`).join("");
+  el("mapChips").innerHTML = Object.entries(MODES).map(([k,m]) => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k===mode}">${m.t}</button>`).join("");
   document.querySelectorAll("#mapChips .chip").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("#mapChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); });
   paint();
   map.fitBounds(L.featureGroup(lay.map(x => x.l)).getBounds(), {padding: [8, 8]});
+})();
+
+// ---- the short answers (overview)
+(function(){
+  const box = document.getElementById("answerCards"); if (!box) return;
+  const kind = k => { const x = byKind.find(b => b[0] === k); return x ? `${pct1(x[2]).replace(" a year", "").replace("-", "−")} (${x[1]} district${x[1] > 1 ? "s" : ""})` : "too few to tell"; };
+  const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const names = (rs, n) => rs.slice(0, n).map(r => dl(r.d.id, esc(nm(r.d)))).join(", ");
+  const consShare = v(cons,"2025","revenues") / T25.revenues, consSc = scById.T49100;
+  const cards = [
+    ["What kinds of TIF work?", [
+      `<b>Housing districts rate best here.</b> ${tk.housing.s} of the ${tk.housing.n} rated housing districts that have their own borrowing are strong. Over ten years, typical yearly growth in TIF taxes was ${kind("housing")} for housing districts, ${kind("area")} for neighborhood and corridor districts, and ${kind("project")} for districts drawn around one company or building.`,
+      `<b>Across Indiana, spending that backs private building goes with the most growth.</b> In the state's 2019 review, bonds for a specific business or development project went with $10.70 of value growth per $1 borrowed, and roads, utilities and parking with $9.90. Government buildings went with $3.60.`,
+    ], [["/tif/debt#history", "Borrowing history"], ["/tif/money#trends", "Ten-year trend"], ["/tif/research#research", "Research"]]],
+    ["Which return less?", [
+      `<b>${worst.length} districts rate weak</b> on the two-year scorecard. The largest by revenue are ${worst.slice(0,3).map(r => dl(r.d.id, esc(nm(r.d))) + " (" + esc(lc(r.why[0])) + ")").join(", ")}.`,
+      shrink.length ? `<b>Shrinking over ten years:</b> ${shrink.map(r => dl(r.ids[0], esc(r.label)) + " (" + pct1(r.g) + ")").join(", ")}.` : "",
+      `<b>${behind.length} districts are behind on their debt</b> at their 2025 pace. ${behindDev.length === behind.length ? "All of them owe" : behindDev.length + " of them owe"} mostly developer-backed bonds, so the developer, not the city, takes any shortfall.`,
+      `<b>Public buildings return the least, statewide.</b> Indianapolis has borrowed ${M(hTot("public"))} against TIF districts for public buildings, parks and arts. That's the kind of spending the state's review found went with the least growth per dollar.`,
+    ], [["/tif#score", "Scorecard"], ["/tif/debt#repay", "Can each district repay?"]]],
+    ["Which are doing best?", [
+      `<b>${best.length} districts rate strong.</b> The largest by revenue are ${names(best, 4)}.`,
+      `<b>Fastest long-run growth:</b> ${grow.slice(0,3).map(r => (r.ids.length === 1 ? dl(r.ids[0], esc(r.label)) : esc(r.label)) + " (" + pct1(r.g) + ")").join(", ")}. Several started from very little, so their rates run high.`,
+      `<b>The downtown district is a special case.</b> Consolidated took in ${pc(consShare)} of all TIF revenue in 2025. It rates ${consSc ? RATE[consSc.rating].toLowerCase() : "unrated"} on the scorecard: it ${consSc ? esc(lc(consSc.why[0])) : ""} over 2024 and 2025. Over ten years its taxes grew ${pct1(trBy.T49100.g)}, and it is ${consR && consR.st[0] === "ok" ? "on track to repay its debt" : "not on track to repay its debt"} at its 2025 revenue.`,
+    ], [["/tif#score", "Scorecard"], ["/tif/money#trends", "Ten-year trend"]]],
+  ];
+  box.innerHTML = cards.map(([h, ps, links]) => `<div class="card"><h3>${h}</h3>${ps.filter(Boolean).map(x => `<p>${x}</p>`).join("")}<p class="more">${links.map(([u,t]) => `<a href="${u}">${t} ›</a>`).join("")}</p></div>`).join("");
+})();
+
+// ---- district panel: one place with everything about a district, opened from any district name
+(function(){
+  const dlg = document.getElementById("dpanel"), body = document.getElementById("dpBody"); let mini = null;
+  const shapesOf = id => D.boundaries.shapes.filter(s => s.ids.includes(id) && s.basis !== "part");
+  const sec = (h, x) => x ? `<section class="dp-sec"><h3>${h}</h3>${x}</section>` : "";
+  function render(id){
+    const d = distOf[id]; if (!d) return false;
+    const r = scById[id], t = trBy[id], g = RP.find(x => x.ids.includes(id));
+    const myBonds = owed.filter(b => b.ids.includes(id) && b.y2024), myHist = H.filter(h => h.ids.includes(id)), myCaps = bonds.filter(b => b.ids.includes(id));
+    document.getElementById("dpTitle").textContent = nm(d);
+    const meta = `<p class="why">${id} · ${TYPES[d.type] || "Other"}${d.city ? " · in the city's 2024 report" : " · state list only"}</p>`;
+    const rating = r ? `<p>${badge(r.rating)} <span class="why" style="display:inline">${r.why.map(esc).join("; ")}</span></p><p class="note">Rating from the <a href="/tif#score">scorecard</a>: two years of state figures, a sign worth looking into rather than a verdict.</p>` : `<p class="why">Not rated: no TIF revenue reported in 2024 or 2025.</p>`;
+    const trend = t ? `<div class="dp-trend">${spark(t.tax)}<div>${longRun(id)}<br><span class="why">${TY[0]}: ${t.tax[0] ? S(t.tax[0]) : "–"} · ${TY[last]}: ${t.tax[last] ? S(t.tax[last]) : "–"} in property taxes · city fund${t.funds.length > 1 ? "s" : ""} ${t.funds.map(f => f[0]).join(", ")}</span></div></div>` : (D.trends.rows.some(x => x.ids.includes(id)) ? `<p class="why">Shares a city fund with another district, so it can't be followed on its own.</p>` : `<p class="why">No city fund to follow (districts run by Beech Grove, Lawrence or Speedway, or with no TIF taxes yet).</p>`);
+    const debt = g ? `<p>Owed at the end of 2024: <b>${S(K(g.owed))}</b>${g.interest ? `, plus ${S(K(g.interest))} in interest still to pay${g.interestKnown ? "" : " (some schedules not on file)"}` : ""}. ${g.developer ? Math.round(g.developer / g.owed * 100) + "% developer-backed. " : ""}<span class="${{ok: "up", behind: "down"}[g.st[0]] || ""}">${g.st[1]}</span>${g.need != null ? ` (${g.need >= 100 ? "100+" : g.need.toFixed(1)} years of 2025 revenue needed, ${g.left} left${g.ids.length > 1 ? "; shared with " + g.ids.filter(i => i !== id).map(i => esc(nm(byId[i]))).join(", ") : ""})` : ""}.</p>` +
+      (myBonds.length ? `<ul class="plain dp-list">${myBonds.sort((a,b) => b.y2024 - a.y2024).map(b => `<li>${esc(b.short)}: ${S(K(b.y2024))} owed, ${b.kind === "developer" ? "developer repays" : "city repays"}, last payment ${b.matures.slice(-4)}</li>`).join("")}</ul>` : "") : `<p class="why">No TIF debt on record for this district at the end of 2024.</p>`;
+    const hist = myHist.length ? `<ul class="plain dp-list">${myHist.sort((a,b) => a.year - b.year).map(h => `<li>${h.year}: ${esc(h.project)}, ${S(h.amount)} <span class="why" style="display:inline">(${h.status === "retired" ? "paid off or refinanced" : "still owed"})</span></li>`).join("")}</ul>` : "";
+    const caps = myCaps.length ? `<ul class="plain dp-list">${myCaps.map(b => `<li><a href="/council-votes/text/${b.proposal}.txt">${fmtD(b.date)}</a>: ${esc(b.project)}, up to ${S(b.max)}</li>`).join("")}</ul>` : "";
+    const sh = shapesOf(id);
+    const where = sh.length ? `<div id="dpMap"></div><p class="note">City map: ${sh.map(s => esc(s.name) + (s.base ? ", base year " + s.base : "") + (s.expire ? ", ends " + s.expire : "")).join("; ")}.${sh.some(s => s.note) ? " " + sh.filter(s => s.note).map(s => esc(s.note)).join(" ") + "." : ""}</p>` : `<p class="why">No boundary for this district on the city's map.</p>`;
+    body.innerHTML = meta + sec("How it rates", rating) + sec("Where it is", where) + sec("2024 and 2025, as reported to the state", `<div class="tbl-wrap">${detail(d)}</div>`) + sec("Ten years of TIF taxes", trend) + sec("Debt", debt) + sec("What it borrowed for", hist) + sec("Council borrowing approvals since 2021", caps) +
+      `<p class="srcline">Sources: <a href="#src-gwtif">State TIF figures</a> · <a href="#src-gwafr">City fund receipts</a> · <a href="#src-acfr">City annual financial reports</a> · <a href="#src-gwdebt">State debt filings</a> · <a href="#src-gis">City boundary map</a></p>`;
+    return sh;
+  }
+  function open(id){
+    const sh = render(id); if (sh === false) return;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    history.replaceState(null, "", location.pathname + location.search + "#d=" + id);
+    if (mini) { mini.remove(); mini = null; }
+    if (sh.length && window.L) {
+      mini = L.map("dpMap", {zoomSnap: 0.25, scrollWheelZoom: false, attributionControl: true});
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mini);
+      mini.attributionControl.setPrefix(false);
+      const gj = L.geoJSON(sh.map(s => ({type: "Feature", geometry: s.geom})), {style: {weight: 2, color: getComputedStyle(document.body).getPropertyValue("--axis").trim() || "#17244f", fillColor: getComputedStyle(document.body).getPropertyValue("--s3").trim() || "#1baf7a", fillOpacity: .4}}).addTo(mini);
+      mini.fitBounds(gj.getBounds(), {padding: [16, 16], maxZoom: 16});
+    }
+  }
+  function close(){ if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", () => { if (mini) { mini.remove(); mini = null; } if (location.hash.startsWith("#d=")) history.replaceState(null, "", location.pathname + location.search); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  document.getElementById("dpClose").onclick = close;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { e.preventDefault(); open(b.dataset.d); } });
+  const fromHash = () => { const m = location.hash.match(/^#d=(T\d+)$/); if (m) open(m[1]); };
+  addEventListener("hashchange", fromHash); fromHash();
 })();
 </script>

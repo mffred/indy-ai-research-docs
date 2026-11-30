@@ -134,13 +134,24 @@ tf = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https:
 tf = tf.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
 pre, rest = tf.split("<style>", 1)
 tf = "".join(re.findall(r'<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/[^>]*>\n?', pre)) + "<style>" + rest  # keep Leaflet's stylesheet
-tf = tf.replace("<header>", '<div class="wrap" style="padding-top:28px">\n<header>', 1)
+tf = tf.replace('<nav class="subnav"', '<div class="wrap" style="padding-top:20px">\n<nav class="subnav"', 1)
 tf = tf.replace('<div class="tip" id="tip" hidden></div>', foot(TIF_UPDATED) + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
-tif_page = (head("Marion County TIF Explorer", "Every tax increment financing district in Marion County, Indiana: how much property value each one captures, what it takes in and what it spends, 2024 and 2025.")
-            + tf.split("<style>", 1)[0] + "<style>" + tf.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
-            + bar("tif") + notice("/tif", TIF_UPDATED) + tf.split("</style>", 1)[1] + "\n</body>\n</html>\n")
-(ROOT / "tif").mkdir(exist_ok=True)
-(ROOT / "tif" / "index.html").write_text(theme(tif_page, '<div class="wrap"', "TIF Districts"))
+# One source, four pages: each <header>/<section> carries data-page, and a page keeps only its own. The script
+# runs in full on every page and skips elements that aren't there (see el() in tif.html).
+TIF_PAGES = [("overview", "", "Marion County TIF Explorer", "Every tax increment financing district in Marion County, Indiana: which kinds work, which return less, and which are doing best, with a map and a scorecard."),
+             ("money", "money", "TIF Money In and Out", "What Marion County's TIF districts capture, collect and spend, 2016 to 2025, district by district."),
+             ("debt", "debt", "TIF Borrowing and Debt", "What Indianapolis has borrowed against its TIF districts since 1992, what it still owes, and whether each district can repay."),
+             ("research", "research", "TIF Research and Limits", "What independent research on tax increment financing has found, what these records can't show, and a glossary.")]
+for key, sub, title, desc in TIF_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", tf, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/tif" + ("/" + sub if sub else "")
+    tif_page = (head(title, desc)
+                + pg.split("<style>", 1)[0] + "<style>" + pg.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
+                + bar("tif") + notice(path, TIF_UPDATED) + pg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
+    out_dir = ROOT / "tif" / sub if sub else ROOT / "tif"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(tif_page, '<div class="wrap"', "TIF Districts"))
 # The CSVs (and boundary GeoJSON) the page is built from, so readers can download and check them (linked from the page's sources)
 (ROOT / "tif" / "data").mkdir(exist_ok=True)
 for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boundaries.geojson"]):
