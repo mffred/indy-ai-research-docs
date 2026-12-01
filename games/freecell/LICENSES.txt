@@ -1,0 +1,41 @@
+FreeCell on Indy AI Research Docs: licences and credits
+=======================================================
+
+This is a copy of FreecellJS, restyled for the site (css/pinstripe.css). Changes: the site's fonts and
+colours in place of the original web fonts and photo table backgrounds; sounds removed; the Options
+dialog (which only held the sound and background settings) removed; "How To Play" points to Wikipedia;
+asset paths made absolute.
+
+FreecellJS (index.html, css/FreecellJS.css)
+https://github.com/gitbrent/FreecellJS
+MIT License. Copyright (c) 2015-2016 Brent Ely
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Scalable CSS playing cards (css/playingcards.css, fonts/suit-regular.*)
+https://github.com/donpark/scalable-css-playing-cards
+MIT License. Copyright (c) 2012 Don Park
+Based on Helveticards, https://github.com/zachwaugh/Helveticards, MIT License. Copyright (c) 2012 Zach Waugh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Face-card art (img/faces/*.png)
+Chris Aguilar's Vectorized Playing Cards (http://code.google.com/p/vectorized-playing-cards/),
+hand-vectorized versions of the public-domain Anglo-American court cards, as bundled with the scalable
+CSS playing cards above. Copyright Chris Aguilar <conjurenation@gmail.com>.
+Released under the GNU Lesser General Public License 3.0: see LGPL-3.0.txt and GPL-3.0.txt in this folder.
+The images are included unmodified.
+
+jQuery, jQuery Migrate, jQuery UI (js/)
+MIT License, copyright the jQuery Foundation and other contributors (see the header in each file).
+
+jQuery UI Touch Punch (js/jquery.ui.touch-punch.min.js)
+Copyright 2011-2014 Dave Furfero, dual licensed under the MIT or GPL Version 2 licenses (used here under MIT).

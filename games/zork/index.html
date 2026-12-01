@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+    <title>Zork I</title>
+    <link rel="stylesheet" href="/games/zork/interpreter/parchment.css" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <!-- Indy AI Research Docs: Pinstripe colours and fonts around the Parchment player -->
+    <style>
+      html,body{background:#fdf7e2 !important;color:#17244f}
+      body{font-family:Bitter,Georgia,serif}
+      #windowport,.WindowFrame,.BufferWindow,.GridWindow{background:#fdf7e2 !important;color:#17244f !important}
+      .BufferWindow,.BufferWindow *{font-family:Bitter,Georgia,serif !important}
+      .GridWindow,.GridWindow *{font-family:"IBM Plex Mono",Menlo,monospace !important}
+      .GridWindow{background:#17244f !important;color:#fdf7e2 !important}
+      .GridWindow *{color:#fdf7e2 !important}
+      .Input{color:#096a44 !important;font-weight:600}
+      #credit{position:fixed;right:0;bottom:0;left:0;z-index:5;margin:0;padding:3px 10px;font:12px/18px Bitter,Georgia,serif;color:#3d4a75;background:#c3ddef;border-top:1px solid #17244f;text-align:center}
+      #credit a{color:#096a44}
+      #gameport{position:absolute;top:0;left:0;right:0;bottom:25px;margin:0}
+      #windowport{position:absolute;inset:0;margin:0 auto;max-width:760px}
+      body{margin:0}
+    </style>
+    <script src="/games/zork/interpreter/jquery.min.js"></script>
+    <script src="/games/zork/interpreter/ie.js" nomodule></script>
+    <script src="/games/zork/interpreter/parchment.js"></script>
+    <script>
+    window.parchment_options = {
+        dialog_localStorage_id: 'zork1',
+        jsonp: 'ParchmentResource',
+        // Run inside the retro desktop's window instead of opening a new one
+        autoplay: 1,
+        play_in_iframe: 1,
+        lib_path: '/games/zork/interpreter/',
+        // zork1.z3.js: the original zork1.z3 from historicalsource/zork1 (COMPILED/), base64-wrapped the way this Parchment build loads stories
+        story: {filename: 'zork1.z3', title: 'Zork I', url: 'zork1.z3.js'},
+    }
+    </script>
+</head>
+<body>
+  <div id="gameport">
+    <div id="windowport">
+        <noscript><p>You'll need to turn on Javascript in your web browser to play this game.</p></noscript>
+    </div>
+    <div id="loadingpane">
+        <img src="/games/zork/interpreter/waiting.gif" alt="LOADING"><br>
+        <em>&nbsp;&nbsp;&nbsp;Loading...</em>
+    </div>
+    <div id="errorpane" style="display:none;"><div id="errorcontent">...</div></div>
+  </div>
+    <p id="credit">Zork I (1980) by Marc Blank, Dave Lebling, Bruce Daniels and Tim Anderson, from the <a href="https://github.com/historicalsource/zork1" target="_blank" rel="noopener">historical source</a>, <a href="/games/zork/LICENSE-zork.txt">MIT licence</a> (copyright 2025 Microsoft; trademarks stay with their owners). Played with <a href="https://github.com/curiousdannii/parchment" target="_blank" rel="noopener">Parchment</a> (<a href="/games/zork/LICENSE-parchment.txt">MIT</a>). Type <b>help</b> or <b>look</b> to begin.</p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+    <style>
+      /* Indy AI Research Docs: Pinstripe styling for Michael Cook's Snake */
+      html,body{margin:0;background:#fdf7e2;color:#17244f;font-family:Bitter,Georgia,serif;text-align:center}
+      body{padding:20px 16px 28px}
+      #title{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:34px;margin:0}
+      .how{margin:6px 0 2px;color:#3d4a75}
+      .score{font-size:15px;margin:0 0 12px}
+      #score{font-weight:700;color:#096a44;font-size:18px}
+      #canvas{border:1px solid #17244f;box-shadow:2px 2px 0 0 rgba(23,36,79,.45);max-width:100%}
+      .credit{font-size:13px;color:#3d4a75;max-width:60ch;margin:18px auto 0}
+      a{color:#096a44}
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Snake</h1>
+    <p class="how">Press the spacebar to start. Steer with the arrow keys.</p>
+    <p class="score">Score: <span id="score"></span></p>
+    <canvas id="canvas"></canvas>
+    <p class="credit">Snake by <a href="https://github.com/michaelacook/snake" target="_blank" rel="noopener">Michael Cook</a>, copyright 2021, used under the <a href="/games/snake/LICENSE.md">MIT licence</a>. Hosted on Indy AI Research Docs for its retro desktop, restyled in the site's colours.</p>
+    <script type="module" src="/games/snake/js/index.js"></script>
+  </body>
+</html>

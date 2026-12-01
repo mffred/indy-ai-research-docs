@@ -1,0 +1,28 @@
+/* Indy AI Research Docs: Pinstripe colours and fonts for FreecellJS, loaded after css/FreecellJS.css.
+   Swaps the original web fonts (not included) for the site's Young Serif and Bitter, the green felt for
+   the site's periwinkle and sky, and the glossy buttons for flat navy-bordered ones. */
+body{background:#768dc6;color:#17244f;font-family:Bitter,Georgia,serif}
+button,#dialogOptions,.bigText,#dialogStart .title,.dialogCool .menuTitle{font-family:Bitter,Georgia,serif !important}
+#dialogStart .title,.bigText{font-family:"Young Serif",Georgia,serif !important;font-weight:400;color:#17244f !important;text-shadow:none !important}
+#topArea > div#gameTitle{color:#fdf7e2;text-shadow:none}
+#topArea > div#gameTitle > div#title{font-family:"Young Serif",Georgia,serif;letter-spacing:.06em}
+#topArea > div#gameTitle div.blk{color:#17244f}
+#topArea > div#gameTitle div.red{color:#c21a1a}
+.card .corner.top span.number,.card .corner.bottom span.number{font-family:Bitter,Georgia,serif;font-weight:700;font-variant-numeric:lining-nums}
+#cardFoun .slot h1{font-family:"Young Serif",Georgia,serif;font-weight:400;color:rgba(23,36,79,.22)}
+.slot{background:rgba(195,221,239,.55) !important;border:1px dashed #17244f !important}
+.cascHover{background:rgba(253,247,226,.35)}
+
+/* Dialogs: a cream window with a navy border and the site's hard drop shadow */
+.ui-widget-overlay{background:rgba(23,36,79,.55) !important;opacity:1 !important}
+.dialogCool{background:#fdf7e2 !important;border:1px solid #17244f !important;border-radius:0 !important;box-shadow:2px 2px 0 0 rgba(23,36,79,.6)}
+.dialogCool .ui-dialog-content{color:#17244f}
+#dialogOptions{color:#17244f}
+.hBtnTab button,.bigBtnBar button,button.coolBtn,#btnMenu{background:#c3ddef !important;color:#17244f !important;border:1px solid #17244f !important;border-radius:4px !important;
+  box-shadow:2px 2px 0 0 rgba(23,36,79,.45) !important;text-shadow:none !important;letter-spacing:.04em}
+.hBtnTab > div:nth-child(2) button,.bigBtnBar button:nth-child(1){background:#096a44 !important;color:#fdf7e2 !important}
+.hBtnTab button:hover,.bigBtnBar button:hover,button.coolBtn:hover,#btnMenu:hover{background:#17244f !important;color:#fdf7e2 !important}
+
+#credit{position:fixed;right:0;bottom:0;left:0;margin:0;padding:3px 10px;font:12px/18px Bitter,Georgia,serif;color:#3d4a75;background:#c3ddef;border-top:1px solid #17244f;text-align:center;z-index:5}
+#credit a{color:#096a44}
+#dialogStart .title{font-size:clamp(28px,6vw,64px) !important;line-height:1.1;margin-top:16px;white-space:normal}
