@@ -149,6 +149,9 @@ select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px 
 .gloss .note{display:block;margin-bottom:4px}
 .gloss b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
 
+/* Property tax table: let the labels wrap on phones instead of widening the page */
+.two > .panel{min-width:0}
+#taxBox td:first-child{white-space:normal}
 .dept-btn{grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 118px 118px 18px}
 @media (max-width:700px){.dept-btn{grid-template-columns:minmax(0,1fr) auto 18px}}
 .search{display:flex;flex-wrap:wrap;gap:10px;align-items:center}

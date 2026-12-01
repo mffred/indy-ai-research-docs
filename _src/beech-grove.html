@@ -3,6 +3,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
 /*BUDGET_CSS*/
+/* Property tax table: let the labels wrap on phones instead of widening the page */
+.two > .panel{min-width:0}
+#taxBox td:first-child{white-space:normal}
 .dept-btn{grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 118px 118px 18px}
 @media (max-width:700px){.dept-btn{grid-template-columns:minmax(0,1fr) auto 18px}}
 .search{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
