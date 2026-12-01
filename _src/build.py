@@ -27,13 +27,54 @@ def head(title, desc):
 <link rel="stylesheet" href="/assets/site.css">
 '''
 
+# Site menu: grouped dropdowns, in the order Fred chose. Each entry is (href, label, key); key matches bar(current).
+NAV_GROUPS = [
+    ("Flock", [("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
+    ("City Council", [("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]),
+    ("Budgets", [("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
+    ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
+]
+# Styles and script live inline so a cached site.css can't leave the menu half-styled.
+NAV_CSS = (
+    "<style>"
+    ".site-bar nav{align-items:center}"
+    ".site-bar .nav-group{position:relative}"
+    ".site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}"
+    ".site-bar .nav-group summary::-webkit-details-marker{display:none}"
+    # Pages with their own summary/header styles (How Cities Dropped Flock) mustn't restyle the menu
+    ".site-bar .nav-group summary::before{content:none !important}"
+    "header.site-bar{flex-direction:row}"
+    ".site-bar .nav-group summary::after{content:\"\";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}"
+    ".site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}"
+    ".site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}"
+    ".site-bar .nav-group[open].has-current summary{box-shadow:none}"
+    ".site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;"
+    "background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}"
+    ".site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}"
+    ".site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}"
+    "@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}"
+    ".site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}"
+    "</style>"
+)
+NAV_JS = (
+    "<script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');"
+    "g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});"
+    "document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script>"
+)
+
 def bar(current):
-    links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap"), ("/tif", "TIF districts", "tif")]
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
+    groups = []
+    for name, links in NAV_GROUPS:
+        # Every TIF page (research, findings, contribute too) lights up the Finance menu
+        here = any(k == current for _, _, k in links) or (name == "Finance" and current.startswith("tif"))
+        items = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
+        groups.append(f'<details class="nav-group{" has-current" if here else ""}"><summary>{name}</summary><div class="menu">{items}</div></details>')
+    nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
     # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
     inframe = '<style>html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
-    return f'{inframe}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>'
+    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>{NAV_JS}'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
@@ -163,7 +204,7 @@ for key, sub, title, desc in TIF_PAGES:
     path = "/tif" + ("/" + sub if sub else "")
     tif_page = (head(title, desc)
                 + pg.split("<style>", 1)[0] + "<style>" + pg.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
-                + bar("tif") + notice(path, TIF_UPDATED) + pg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
+                + bar("tif" if key == "overview" else "tif-" + key) + notice(path, TIF_UPDATED) + pg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
     out_dir = ROOT / "tif" / sub if sub else ROOT / "tif"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(tif_page, '<div class="wrap"', "TIF Districts"))
