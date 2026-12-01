@@ -32,3 +32,8 @@ hr{border-bottom-color:#17244f;opacity:.35}
 .tile.tile-1024 .tile-inner{background:#2f417a;color:#fdf7e2}
 .tile.tile-2048 .tile-inner{background:#17244f;color:#f2c200}
 .tile.tile-super .tile-inner{background:#c21a1a;color:#fdf7e2}
+
+/* Less empty space above the board, so it fits a desktop window */
+body{margin:18px 0 24px}
+h1.title{font-size:56px;line-height:1.1}
+.above-game{margin-bottom:12px}
