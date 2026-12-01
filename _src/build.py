@@ -31,7 +31,9 @@ def bar(current):
     links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap"), ("/tif", "TIF districts", "tif")]
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
-    return f'<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}</nav></header>'
+    # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
+    inframe = '<style>html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
+    return f'{inframe}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
@@ -54,6 +56,17 @@ def foot(updated=UPDATED):
     return f'''<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.</footer>'''
 
 FOOT = foot()
+
+# ---------- Retro desktop (/desktop) ----------
+# A late-90s style desktop: each public page opens inside a window (an iframe of the real page). Icons are original
+# pixel art from desktop-icons.py and tif-icons.py. Self-contained: no site bar, its own styles and script.
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
+_icons = _di.all_icons(32)
+d = (SRC / "desktop.html").read_text()
+d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"])
+(ROOT / "desktop").mkdir(exist_ok=True)
+(ROOT / "desktop" / "index.html").write_text(d)
 
 # ---------- Flock page ----------
 md = (SRC / "flock.md").read_text()

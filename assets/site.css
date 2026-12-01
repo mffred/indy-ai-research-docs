@@ -36,3 +36,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif
 .ai-notice a{color:inherit;font-weight:600}
 .ai-notice .tag{display:block;background:none;color:inherit;margin-left:0;vertical-align:baseline;flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--warn-line);border-radius:4px;padding:2px 6px;margin-top:2px}
 .site-foot{max-width:980px;margin:48px auto 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* Retro desktop: the link in the site bar, and pages shown inside a desktop window (no site bar there) */
+.site-bar nav a.retro-link{border:1px dashed currentColor;border-radius:4px;margin-left:6px}
+html.in-desktop .site-bar{display:none !important}
