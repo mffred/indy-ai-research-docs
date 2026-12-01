@@ -223,16 +223,23 @@ const PAGES = {
   tifRes:  {t: "TIF Research and Limits", i: "research", u: "/tif/research"},
   tifHelp: {t: "Help Improve the TIF Explorer", i: "contribute", u: "/tif/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
+  // Games: open-source games hosted under /games, each credited and licensed (MIT) on its own page
+  mines:   {t: "Mines", i: "mine", u: "/games/puzzles/mines.html"},
+  same:    {t: "Same Game", i: "blocks", u: "/games/puzzles/samegame.html"},
+  netG:    {t: "Net", i: "net", u: "/games/puzzles/net.html"},
+  floodG:  {t: "Flood", i: "flood", u: "/games/puzzles/flood.html"},
+  g2048:   {t: "2048", i: "tile", u: "/games/2048/index.html"},
 };
 const FOLDERS = {
-  hd:      {t: "Indy AI HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "home", "readme"]},
+  hd:      {t: "Indy AI HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "gamesF", "home", "readme"]},
   budgets: {t: "Budgets", i: "folder", items: ["budget", "bg"]},
   council: {t: "Council", i: "folder", items: ["votes", "quiz"]},
   flockF:  {t: "Flock Cameras", i: "folder", items: ["flock", "cancel"]},
   tifF:    {t: "TIF Districts", i: "folder", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
+  gamesF:  {t: "Games", i: "folder", items: ["mines", "same", "netG", "floodG", "g2048"], note: "open-source games, MIT licensed"},
 };
 const SPECIAL = {readme: {t: "Read Me", i: "readme"}, trash: {t: "Trash", i: "trash"}};
-const DESK = ["hd", "readme", "budgets", "council", "flockF", "tifF", "turnout", "trash"];
+const DESK = ["hd", "readme", "budgets", "council", "flockF", "tifF", "turnout", "gamesF", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -370,7 +377,7 @@ function openItem(k, from){
       });
       body.prepend(f);
     } else if (FOLDERS[k]) {
-      win.insertBefore(Object.assign(document.createElement("div"), {className: "bar2", textContent: `${it.items.length} items · public records only`}), body);
+      win.insertBefore(Object.assign(document.createElement("div"), {className: "bar2", textContent: `${it.items.length} items · ${it.note || "public records only"}`}), body);
       body.classList.add("folder");
       it.items.forEach(c => body.appendChild(iconEl(c, true)));
     } else if (k === "readme") {
@@ -383,6 +390,7 @@ const README = `<h2>Read Me</h2>
 <p>This is a playful way to browse <b>Indy AI Research Docs</b>: plain-language research on Indianapolis and Marion County public records, drafted with an AI assistant (Claude) and checked against the sources each page links to.</p>
 <p><b>How to use it.</b> Double-click an icon to open it. Folders hold related pages. Drag windows by their striped title bar, resize them from the bottom-right corner, and use the three buttons at the top left: red closes, yellow collapses the window to its title bar, green zooms it to fill the screen.</p>
 <p>Every page here is the same page as on the regular site, just inside a window. The AI-draft notice at the top of each one still applies: check the linked sources before you rely on anything.</p>
+<p><b>Games.</b> The Games folder holds open-source games by other people: Mines, Same Game, Net and Flood from Simon Tatham's Portable Puzzle Collection, and Gabriele Cirulli's 2048. Both are MIT licensed, and each game's page credits its author.</p>
 <p><a href="/" target="_top">Go back to the regular site</a></p>`;
 
 // ---------- Dialogs ----------

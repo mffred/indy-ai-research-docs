@@ -1,0 +1,43 @@
+/* Indy AI Research Docs: Pinstripe styling for the hosted puzzle pages (games/puzzles/*.html).
+   Loaded after each page's own <style>, so it only restyles the page around the game.
+   The game board itself takes its colours from the canvas background: the puzzle code reads
+   #puzzlecanvas's computed background-color and builds its palette from it. */
+:root{--cream:#fdf7e2;--sky:#c3ddef;--peri:#768dc6;--navy:#17244f;--muted:#3d4a75;--green-ink:#096a44;--drop:2px 2px 0 0 rgba(23,36,79,.45)}
+html{background:var(--cream)}
+body{margin:0;padding:18px 16px 28px;background:var(--cream);color:var(--navy);font-family:"Bitter",Georgia,serif;font-size:15px;line-height:1.5}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--navy);margin:0}
+h1{font-size:34px;line-height:1.1}
+h2{font-size:15px;font-family:"Bitter",Georgia,serif;color:var(--muted);margin-top:4px}
+hr{border:0;border-top:1px solid var(--navy);margin:14px 0}
+a{color:var(--green-ink)}
+p{max-width:68ch;margin-left:auto;margin-right:auto}
+main#puzzle > p{text-align:center;font-size:13px;color:var(--muted)}
+
+/* Menu: sky buttons with navy borders, like the site's controls */
+#gamemenu{font-size:13px;margin-bottom:10px}
+#gamemenu ul{gap:4px;padding:0}
+#gamemenu li{border:1px solid var(--navy);border-radius:4px;margin:0;background:var(--sky);box-shadow:var(--drop)}
+#gamemenu li[role=separator]{background:none;box-shadow:none;border:0;width:.75em}
+#gamemenu li > *{padding:3px 10px}
+#gamemenu li > :hover:not(:disabled),#gamemenu li > .focus-within{background:var(--navy);color:var(--cream)}
+#gamemenu :disabled{color:rgba(23,36,79,.45)}
+#gamemenu ul ul{background:var(--cream);border:1px solid var(--navy);box-shadow:2px 2px 0 0 rgba(23,36,79,.6);gap:0}
+#gamemenu li li{border:0;border-radius:0;box-shadow:none;background:none}
+#gamemenu li > div:after{filter:invert(11%) sepia(30%) saturate(2000%) hue-rotate(200deg)}
+
+/* Board: navy frame and the site's hard drop shadow. Sky canvas = the puzzle's base colour. */
+#puzzlecanvas{background-color:var(--sky);font-family:"Bitter",Georgia,serif}
+#resizable{border:1px solid var(--navy);box-shadow:var(--drop);background:var(--sky)}
+#statusbar{background:var(--cream);border:0;border-top:1px solid var(--navy);padding:2px 8px;font-family:"IBM Plex Mono",Menlo,monospace;font-size:12px;height:auto;line-height:18px}
+#resizehandle{color:var(--navy)}
+
+/* Dialogs (game ID, preferences) */
+#dlgdimmer{background:var(--navy)}
+#dlgform{background:var(--cream);color:var(--navy);border:1px solid var(--navy);box-shadow:2px 2px 0 0 rgba(23,36,79,.6);border-radius:0}
+#dlgform h2{font-family:"Young Serif",Georgia,serif;font-size:22px;color:var(--navy)}
+#dlgform input,#dlgform button,#dlgform select{font-family:"Bitter",Georgia,serif}
+#dlgform button{background:var(--sky);border:1px solid var(--navy);border-radius:4px;padding:3px 12px;color:var(--navy)}
+
+#apology{border:1px solid #c21a1a;background:var(--cream)}
+.credit{font-size:13px;color:var(--muted);text-align:center}
+#puzzlecanvas:focus,#puzzlecanvas:focus-visible{outline:2px solid #0b7a4e;outline-offset:0}
