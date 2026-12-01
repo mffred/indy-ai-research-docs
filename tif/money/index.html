@@ -290,6 +290,8 @@ code{font-family:var(--mono);font-size:.92em}
 #dpMap{height:260px;border:1px solid var(--axis);z-index:0}
 #dpanel .detail table{font-size:13px}
 .tl-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px;margin-bottom:8px}
+/* display:flex above would otherwise override [hidden]: keep the map's time-lapse controls out of the other map views */
+.tl-tools[hidden]{display:none}
 .tl-tools input[type=range]{flex:1 1 220px;accent-color:var(--accent)}
 .tl-tools output{font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
 .tl-play{font:inherit;font-weight:600;font-size:14px;padding:5px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
