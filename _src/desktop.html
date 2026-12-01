@@ -422,7 +422,7 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   if (act === "exit") return;
   e.preventDefault(); closeMenus();
   const front = $(".win.active"), sel = $(".ico.sel");
-  if (act === "about") dialog("About This Site", "star", `<b>Indy AI Research Docs</b><br>Plain-language research on Indianapolis and Marion County public records, drafted with AI and linked to every source.<br><br>Retro desktop mode. No real computers were harmed.`);
+  if (act === "about") dialog("About This Site", "star", `<b>Indy AI Research Docs</b><br>Plain-language research on Indianapolis and Marion County public records, drafted with AI and linked to every source.<br><br>Researched and built by Fred Miller (MFFRED). More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.<br><br>Retro desktop mode. No real computers were harmed.`);
   if (act === "open" && sel) openItem(sel.dataset.k, sel);
   if (act === "newtab") { const k = sel && PAGES[sel.dataset.k] ? sel.dataset.k : front && front.dataset.k; if (PAGES[k]) open(PAGES[k].u, "_blank", "noopener"); }
   if (act === "close" && front) closeWin(front);

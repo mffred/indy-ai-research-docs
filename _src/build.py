@@ -53,7 +53,7 @@ def notice(path, updated=UPDATED):
     return f'''<aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. {fix} Last updated {updated}.</div></aside>'''
 
 def foot(updated=UPDATED):
-    return f'''<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.</footer>'''
+    return f'''<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>'''
 
 FOOT = foot()
 
@@ -320,6 +320,7 @@ home_css = '''<style>
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .how h3{font-size:18px;margin-bottom:4px}
 .how p{margin:0;font-size:14px;color:var(--ink-2)}
+.who{max-width:72ch}.who p{margin:0 0 12px;color:var(--ink-2)}.who a{color:var(--accent);font-weight:600}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 </style>'''
 home_body = f'''<main class="home">
@@ -385,6 +386,12 @@ home_body = f'''<main class="home">
       <div><h3>Drafted with AI</h3><p>An AI assistant (Claude) pulled the numbers from source PDFs, wrote the summaries and built the pages. Totals were cross-checked against the documents' own summary tables.</p></div>
       <div><h3>Not verified line by line</h3><p>Descriptions and interpretations can be wrong. Where something is uncertain, the page says so. Check the source before citing anything.</p></div>
     </div>
+  </section>
+  <section class="who">
+    <h2 style="font-size:26px;margin-bottom:14px">Who's behind this</h2>
+    <p>I'm Fred Miller. I've owned a home in Garfield Park since 2017. I spent over a decade in marketing technology, building the kind of automated systems companies use to track and nudge people. Since 2024 I've used those skills to explain city government instead: my videos as MFFRED cover utility bills, housing rules and how the city spends our money, and one has passed 2.5 million views.</p>
+    <p>I'm running for City-County Council in District 19 (Beech Grove and Garfield Park), so you should know who made this. Every page links its sources so you can check the work yourself, whatever you think of me.</p>
+    <p><a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">Read more at myfriendfred.org →</a></p>
   </section>
 </main>'''
 home = (head("Indy AI Research Docs", "Preliminary, AI-assisted research on Indianapolis and Marion County government: budget breakdowns, surveillance contracts and public records.")
