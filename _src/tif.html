@@ -41,6 +41,31 @@
 .pick{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid var(--grid);font-size:14px}
 .pick:first-of-type{border-top:0}
 .pick .top{display:flex;justify-content:space-between;gap:10px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 8px}
+.ways .card h3{font-size:17px;margin:0 0 6px}
+.ways .card p{font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.tier{font-size:19px;margin:26px 0 4px}
+.tier + p{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+.needs .card .done{font-size:13.5px;color:var(--ink-2)}
+.cmd{font-family:var(--mono);font-size:13px;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:10px 12px;overflow-x:auto;white-space:pre;margin:8px 0 14px}
+code{font-family:var(--mono);font-size:.92em}
+.steps{padding-left:22px}.steps li{margin:0 0 10px;font-size:15px}
+.draft-flag{display:block;width:fit-content;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--s4);color:#101614;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.st.sold{background:var(--up);color:#fff}.st.none{background:var(--grid);color:var(--ink)}.st.replaced{background:var(--s4);color:#101614}.st.ref{background:var(--accent-soft);color:var(--ink)}
+#fxTable td,#fxTable th,#fxUnits td,#fxUnits th{text-align:left;vertical-align:top}
+#fxTable td:nth-child(3),#fxTable td:nth-child(5),#fxTable th:nth-child(3),#fxTable th:nth-child(5),#fxUnits td:nth-child(n+3),#fxUnits th:nth-child(n+3){text-align:right}
+.gbars{display:flex;flex-direction:column;gap:10px;margin:8px 0 6px}
+.gbar{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;font-size:14px}
+.gbar .tr{display:flex;flex-direction:column;gap:3px}
+.gbar .b{height:14px;border-radius:2px;min-width:2px}
+.gbar .b19{background:var(--grid)}.gbar .b24{background:var(--accent)}
+.gbar .lab{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.range .card h3{font-size:15px;margin:0 0 4px}.range .card .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.range .card p{font-size:13.5px;color:var(--ink-2);margin:4px 0 0}
+.flist{padding-left:20px}.flist li{margin:0 0 10px;font-size:15px}
+@media (max-width:600px){.gbar{grid-template-columns:1fr}.range{grid-template-columns:1fr}}
 .needs{display:flex;flex-direction:column;gap:12px}
 .needs .card h3{font-size:17px}
 .needs .card p{font-size:14px;color:var(--ink-2)}
@@ -48,7 +73,7 @@
 .srcline{font-size:13px;color:var(--muted);margin:0}
 .srcline a,.srclink{color:var(--accent)}
 .srclink{font-size:12.5px}
-#map{--m0:#e6f2ea;--m1:#b7dbc4;--m2:#7cbf98;--m3:#3d9868;--m4:#096a44;--m-none:#f3eee0}
+#map{--m-zero:#fdf7e2;--m0:#e6f2ea;--m1:#b7dbc4;--m2:#7cbf98;--m3:#3d9868;--m4:#096a44;--m-none:#cfc8b4}
 #tifMap{height:560px;border:1px solid var(--axis);border-radius:0;background:var(--surface);z-index:0}
 @media (max-width:700px){#tifMap{height:440px}}
 #tifMap .leaflet-tile-pane{opacity:.45;filter:grayscale(1)}
@@ -69,7 +94,7 @@
 .maptools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px;font-size:14px}
 .maptools label{display:inline-flex;gap:6px;align-items:center}
 .subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
-.subnav a{font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
 .subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -81,25 +106,63 @@
 .nextpages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.nextpages{grid-template-columns:1fr}}
 .nextpages a.card{text-decoration:none;color:inherit}
+.nextpages a.card .px{display:block;margin-bottom:8px}
+.px{flex:none;image-rendering:pixelated}
 .nextpages a.card h3{font-size:17px;margin:0 0 4px;color:var(--accent)}
 .nextpages a.card p{font-size:14px;margin:0;color:var(--ink-2)}
 .dlink{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .dlink:hover{text-decoration-thickness:2px}
 .dlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#dpanel{width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--axis);background:var(--surface);color:var(--ink);overflow:auto}
+#dpanel{width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--axis);background:var(--surface);color:var(--ink);overflow:auto;box-shadow:3px 3px 0 var(--axis)}
 #dpanel::backdrop{background:rgba(23,36,79,.45)}
-.dp-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px 10px;background:var(--surface);border-bottom:1px solid var(--grid)}
-.dp-head h2{margin:2px 0 0;font-size:22px}
-.dp-x{font:inherit;font-size:24px;line-height:1;background:none;border:1px solid var(--axis);border-radius:6px;width:36px;height:36px;cursor:pointer;color:var(--ink);flex:none}
-#dpBody{padding:6px 18px 18px}
-#dpBody > .why{margin:6px 0 4px}
-.dp-sec{margin-top:16px}
-.dp-sec h3{font-size:15px;margin:0 0 6px}
+.gi-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;height:24px;padding:0 6px;border-bottom:1px solid var(--axis);background:repeating-linear-gradient(to bottom,var(--surface) 0 1px,var(--grid) 1px 2px)}
+.gi-title{flex:1;text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi-title,.gi-close,.gi-boxes i{background:var(--surface)}
+.gi-title{padding:0 8px;flex:0 1 auto;margin:0 auto}
+.gi-close{width:14px;height:14px;flex:none;border:1px solid var(--axis);padding:0;cursor:pointer;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 var(--grid)}
+.gi-close:hover,.gi-close:focus-visible{background:var(--grid);outline:none}
+.gi-close:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gi-boxes{display:flex;gap:4px;flex:none}
+.gi-boxes i{display:block;width:14px;height:14px;border:1px solid var(--axis);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 var(--grid)}
+.gi-top{display:flex;gap:14px;align-items:center;padding:14px 18px 6px}
+.gi-icon{flex:none;line-height:0}
+.gi-top h2{margin:0;font-size:21px}
+.gi-info{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:6px 0 4px;padding:10px 12px;font-size:13.5px;border:1px solid var(--grid);background:var(--paper,transparent)}
+.gi-info dt{text-align:right;font-weight:700;color:var(--ink)}
+.gi-info dd{margin:0;color:var(--ink-2)}
+#dpanel details.dp-sec{margin-top:10px;border-top:1px solid var(--grid);padding-top:8px}
+#dpanel details.dp-sec > summary{list-style:none;cursor:pointer;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px}
+#dpanel details.dp-sec > summary::-webkit-details-marker{display:none}
+#dpanel details.dp-sec > summary::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--ink);transition:transform .15s}
+#dpanel details.dp-sec[open] > summary::before{transform:rotate(90deg)}
+#dpanel details.dp-sec > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dp-in{padding:6px 0 2px 16px}
+#dpBody{padding:0 18px 18px}
 .dp-sec p{margin:4px 0;font-size:14px}
 .dp-list{font-size:14px;display:grid;gap:4px}
 .dp-trend{display:flex;gap:12px;align-items:center;font-size:14px}
 #dpMap{height:260px;border:1px solid var(--axis);z-index:0}
 #dpanel .detail table{font-size:13px}
+.tl-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:14px;margin-bottom:8px}
+.tl-tools input[type=range]{flex:1 1 220px;accent-color:var(--accent)}
+.tl-tools output{font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em}
+.tl-play{font:inherit;font-weight:600;font-size:14px;padding:5px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.tl-play[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tl-read{font-size:14.5px;min-height:2.6em;margin:2px 0 8px;color:var(--ink-2)}
+.tl-read b{color:var(--ink)}
+#tlArea svg,#tlChart svg{display:block;width:100%;overflow:visible}
+#tlChart .bar{cursor:pointer}
+#tlChart text,#tlArea text{font-size:11px;fill:var(--muted);font-family:inherit}
+#tlChart text.big{fill:var(--ink);font-size:11.5px}
+.fold-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 10px}
+.fold-h .fold-n{font-weight:400;font-size:14px;color:var(--muted);font-family:inherit}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fold.short .fold-more{display:none}
 #research td{white-space:normal;text-align:left;vertical-align:top}
 #research th{text-align:left;white-space:normal}
 #research th.num,#research td.num{text-align:right}
@@ -111,12 +174,15 @@
 #sources li:target{background:var(--accent-soft);outline:4px solid var(--accent-soft)}
 </style>
 <nav class="subnav" aria-label="TIF explorer pages">
-  <a href="/tif" data-p="overview">Overview</a><a href="/tif/money" data-p="money">Money in and out</a><a href="/tif/debt" data-p="debt">Borrowing and debt</a><a href="/tif/research" data-p="research">Research and limits</a>
+  <a href="/tif" data-p="overview"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="1" fill="#17244f"/><rect x="5" y="1" width="1" height="1" fill="#17244f"/><rect x="6" y="1" width="4" height="1" fill="#c8432b"/><rect x="10" y="1" width="1" height="1" fill="#17244f"/><rect x="4" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="2" width="2" height="1" fill="#c8432b"/><rect x="7" y="2" width="2" height="1" fill="#fffdf5"/><rect x="9" y="2" width="2" height="1" fill="#c8432b"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="2" height="1" fill="#c8432b"/><rect x="7" y="3" width="2" height="1" fill="#fffdf5"/><rect x="9" y="3" width="2" height="1" fill="#c8432b"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="6" height="1" fill="#c8432b"/><rect x="11" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="4" height="1" fill="#c8432b"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="2" height="1" fill="#c8432b"/><rect x="9" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="14" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="3" height="1" fill="#3d9868"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="11" y="8" width="3" height="1" fill="#3d9868"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="3" height="1" fill="#3d9868"/><rect x="5" y="9" width="1" height="1" fill="#17244f"/><rect x="6" y="9" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="9" width="1" height="1" fill="#17244f"/><rect x="11" y="9" width="3" height="1" fill="#3d9868"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#3d9868"/><rect x="3" y="10" width="1" height="1" fill="#fffdf5"/><rect x="4" y="10" width="1" height="1" fill="#3d9868"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="3" height="1" fill="#3d9868"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="3" height="1" fill="#3d9868"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="2" height="1" fill="#a9c6f0"/><rect x="8" y="11" width="1" height="1" fill="#fffdf5"/><rect x="9" y="11" width="1" height="1" fill="#a9c6f0"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#3d9868"/><rect x="12" y="11" width="1" height="1" fill="#fffdf5"/><rect x="13" y="11" width="1" height="1" fill="#3d9868"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="3" height="1" fill="#3d9868"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="12" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="3" height="1" fill="#3d9868"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="3" height="1" fill="#3d9868"/><rect x="5" y="13" width="1" height="1" fill="#17244f"/><rect x="6" y="13" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="3" height="1" fill="#3d9868"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>Overview</a><a href="/tif/money" data-p="money"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#17244f"/><rect x="4" y="2" width="8" height="1" fill="#e2b43b"/><rect x="12" y="2" width="2" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="2" height="1" fill="#e2b43b"/><rect x="4" y="3" width="2" height="1" fill="#fffdf5"/><rect x="6" y="3" width="8" height="1" fill="#e2b43b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#b8891f"/><rect x="3" y="4" width="10" height="1" fill="#e2b43b"/><rect x="13" y="4" width="1" height="1" fill="#b8891f"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="2" height="1" fill="#17244f"/><rect x="3" y="5" width="2" height="1" fill="#b8891f"/><rect x="5" y="5" width="6" height="1" fill="#e2b43b"/><rect x="11" y="5" width="2" height="1" fill="#b8891f"/><rect x="13" y="5" width="2" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#e2b43b"/><rect x="3" y="6" width="10" height="1" fill="#17244f"/><rect x="13" y="6" width="1" height="1" fill="#e2b43b"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#b8891f"/><rect x="3" y="7" width="10" height="1" fill="#e2b43b"/><rect x="13" y="7" width="1" height="1" fill="#b8891f"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="2" height="1" fill="#17244f"/><rect x="3" y="8" width="2" height="1" fill="#b8891f"/><rect x="5" y="8" width="6" height="1" fill="#e2b43b"/><rect x="11" y="8" width="2" height="1" fill="#b8891f"/><rect x="13" y="8" width="2" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#e2b43b"/><rect x="3" y="9" width="10" height="1" fill="#17244f"/><rect x="13" y="9" width="1" height="1" fill="#e2b43b"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#b8891f"/><rect x="3" y="10" width="10" height="1" fill="#e2b43b"/><rect x="13" y="10" width="1" height="1" fill="#b8891f"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="2" height="1" fill="#17244f"/><rect x="3" y="11" width="2" height="1" fill="#b8891f"/><rect x="5" y="11" width="6" height="1" fill="#e2b43b"/><rect x="11" y="11" width="2" height="1" fill="#b8891f"/><rect x="13" y="11" width="2" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#e2b43b"/><rect x="3" y="12" width="10" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#e2b43b"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="13" width="8" height="1" fill="#b8891f"/><rect x="12" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="14" width="8" height="1" fill="#17244f"/></svg>Money in and out</a><a href="/tif/debt" data-p="debt"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="14" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="12" height="1" fill="#fffdf5"/><rect x="14" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#fffdf5"/><rect x="3" y="3" width="10" height="1" fill="#17244f"/><rect x="13" y="3" width="1" height="1" fill="#fffdf5"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="12" height="1" fill="#fffdf5"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#fffdf5"/><rect x="3" y="5" width="10" height="1" fill="#9aa3b8"/><rect x="13" y="5" width="1" height="1" fill="#fffdf5"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="12" height="1" fill="#fffdf5"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#fffdf5"/><rect x="3" y="7" width="10" height="1" fill="#9aa3b8"/><rect x="13" y="7" width="1" height="1" fill="#fffdf5"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="7" height="1" fill="#fffdf5"/><rect x="9" y="8" width="3" height="1" fill="#17244f"/><rect x="12" y="8" width="2" height="1" fill="#fffdf5"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#fffdf5"/><rect x="3" y="9" width="5" height="1" fill="#9aa3b8"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="9" y="9" width="3" height="1" fill="#c8432b"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="13" y="9" width="1" height="1" fill="#fffdf5"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="5" height="1" fill="#fffdf5"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="8" y="10" width="2" height="1" fill="#c8432b"/><rect x="10" y="10" width="1" height="1" fill="#fffdf5"/><rect x="11" y="10" width="2" height="1" fill="#c8432b"/><rect x="13" y="10" width="2" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#fffdf5"/><rect x="3" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="7" y="11" width="1" height="1" fill="#17244f"/><rect x="8" y="11" width="5" height="1" fill="#c8432b"/><rect x="13" y="11" width="2" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="6" height="1" fill="#fffdf5"/><rect x="8" y="12" width="1" height="1" fill="#17244f"/><rect x="9" y="12" width="3" height="1" fill="#c8432b"/><rect x="12" y="12" width="1" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#fffdf5"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="8" height="1" fill="#17244f"/><rect x="9" y="13" width="1" height="1" fill="#c8432b"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="1" height="1" fill="#c8432b"/><rect x="12" y="13" width="3" height="1" fill="#17244f"/><rect x="9" y="14" width="1" height="1" fill="#c8432b"/><rect x="10" y="14" width="1" height="1" fill="#17244f"/><rect x="12" y="14" width="1" height="1" fill="#c8432b"/></svg>Borrowing and debt</a><a href="/tif/research" data-p="research"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg>Research and limits</a>
+  <a href="/tif/contribute" data-p="contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a>
 </nav>
 <header data-page="overview">
   <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
   <h1>Where Marion County's TIF money goes</h1>
-  <p class="lede">A tax increment financing (TIF) district freezes the property value an area had when it was drawn. For as long as the district lasts, property taxes on any growth above that frozen "base" go to the district instead of to schools, libraries and the city's general budget. The district spends that money on projects in the area, and mostly on paying back bonds that funded them. This explorer covers every TIF district in Marion County that reported to the state for 2024 and 2025. This page answers three questions: which kinds of TIF districts work, which return less, and which are doing best. The other pages hold the evidence.</p>
+  <p class="lede">A tax increment financing (TIF) district freezes the taxable value an area had when it was drawn, called its "base." For as long as the district lasts, property taxes on any value above that base go to the district instead of to schools, libraries and the city's general budget.</p>
+  <p class="lede">Most districts spend that money before they have it. The city borrows up front by selling bonds, and uses the money to pay for roads, garages, land or part of a developer's project. It then pledges the district's future TIF taxes to repay the bonds, often over 20 years or more. In some deals the developer buys the bonds instead, and is repaid only if the district's taxes come in, so the developer carries the risk. Either way, most of what the districts spend goes to bond payments. The bet is that the new development raises property values enough to cover them. When it doesn't, the district falls short. A developer who holds the bonds takes that loss. For bonds the city sold, the gap has to be covered some other way, such as from the district's savings or other money the city pledged.</p>
+  <p class="lede">This explorer covers every TIF district in Marion County that reported to the state for 2024 and 2025. This page answers three questions: which kinds of TIF districts work, which return less, and which are doing best. The other pages hold the evidence.</p>
   <div class="tiles" id="tiles"></div>
 </header>
 
@@ -135,6 +201,12 @@
       <label><input type="checkbox" id="mapParts"> Show the older districts merged into Consolidated</label>
     </div>
     <div id="tifMap" role="region" aria-label="Map of TIF district boundaries in Marion County"></div>
+    <div class="tl-tools lapse" id="mapLapse" hidden>
+      <button type="button" class="tl-play" id="lapsePlay" aria-label="Play the time-lapse">▶ Play</button>
+      <input type="range" id="lapseYear" min="2016" max="2025" step="1" value="2016" aria-label="Year">
+      <output id="lapseOut" for="lapseYear">2016</output>
+      <span class="why" id="lapseRead" aria-live="polite"></span>
+    </div>
     <div class="mapkey" id="mapKey"></div>
     <p class="note" id="mapNote"></p>
   </div>
@@ -168,7 +240,8 @@
     <div class="panel"><h3>Weakest</h3><div id="worstList"></div></div>
   </div>
 
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="districts"><h3 class="fold-h"><span class="fold-t">Every district's rating</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="toolbar">
       <div class="chips" id="rateChips" role="group" aria-label="Filter by rating"></div>
       <label>Type <select id="typeSel"><option value="">All types</option></select></label>
@@ -178,6 +251,9 @@
       <tbody id="scoreRows"></tbody>
     </table></div>
     <p class="note">"TIF taxes, long run" comes from the <a href="/tif/money#trends">ten-year record</a> on the Money page. It isn't part of the rating, which uses only the state's 2024 and 2025 figures, but it shows whether a district's one-year picture matches its longer trend.</p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-data">This page's own classifications</a></p>
 </section>
@@ -185,9 +261,9 @@
 <section id="more" data-page="overview">
   <h2>The evidence, page by page</h2>
   <div class="nextpages">
-    <a class="card" href="/tif/money"><h3>Money in and out</h3><p>Captured value, ten years of TIF taxes, what the money paid for, and every number for every district.</p></a>
-    <a class="card" href="/tif/debt"><h3>Borrowing and debt</h3><p>Every TIF borrowing since 1992, what the city still owes, and whether each district can repay.</p></a>
-    <a class="card" href="/tif/research"><h3>Research and limits</h3><p>What studies of TIF have found, what these records can't show, and a glossary.</p></a>
+    <a class="card" href="/tif/money"><svg class="px" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#17244f"/><rect x="4" y="2" width="8" height="1" fill="#e2b43b"/><rect x="12" y="2" width="2" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="2" height="1" fill="#e2b43b"/><rect x="4" y="3" width="2" height="1" fill="#fffdf5"/><rect x="6" y="3" width="8" height="1" fill="#e2b43b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#b8891f"/><rect x="3" y="4" width="10" height="1" fill="#e2b43b"/><rect x="13" y="4" width="1" height="1" fill="#b8891f"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="2" height="1" fill="#17244f"/><rect x="3" y="5" width="2" height="1" fill="#b8891f"/><rect x="5" y="5" width="6" height="1" fill="#e2b43b"/><rect x="11" y="5" width="2" height="1" fill="#b8891f"/><rect x="13" y="5" width="2" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#e2b43b"/><rect x="3" y="6" width="10" height="1" fill="#17244f"/><rect x="13" y="6" width="1" height="1" fill="#e2b43b"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#b8891f"/><rect x="3" y="7" width="10" height="1" fill="#e2b43b"/><rect x="13" y="7" width="1" height="1" fill="#b8891f"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="2" height="1" fill="#17244f"/><rect x="3" y="8" width="2" height="1" fill="#b8891f"/><rect x="5" y="8" width="6" height="1" fill="#e2b43b"/><rect x="11" y="8" width="2" height="1" fill="#b8891f"/><rect x="13" y="8" width="2" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#e2b43b"/><rect x="3" y="9" width="10" height="1" fill="#17244f"/><rect x="13" y="9" width="1" height="1" fill="#e2b43b"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#b8891f"/><rect x="3" y="10" width="10" height="1" fill="#e2b43b"/><rect x="13" y="10" width="1" height="1" fill="#b8891f"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="2" height="1" fill="#17244f"/><rect x="3" y="11" width="2" height="1" fill="#b8891f"/><rect x="5" y="11" width="6" height="1" fill="#e2b43b"/><rect x="11" y="11" width="2" height="1" fill="#b8891f"/><rect x="13" y="11" width="2" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#e2b43b"/><rect x="3" y="12" width="10" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#e2b43b"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="13" width="8" height="1" fill="#b8891f"/><rect x="12" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="14" width="8" height="1" fill="#17244f"/></svg><h3>Money in and out</h3><p>Captured value, ten years of TIF taxes, what the money paid for, and every number for every district.</p></a>
+    <a class="card" href="/tif/debt"><svg class="px" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="14" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="12" height="1" fill="#fffdf5"/><rect x="14" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#fffdf5"/><rect x="3" y="3" width="10" height="1" fill="#17244f"/><rect x="13" y="3" width="1" height="1" fill="#fffdf5"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="12" height="1" fill="#fffdf5"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#fffdf5"/><rect x="3" y="5" width="10" height="1" fill="#9aa3b8"/><rect x="13" y="5" width="1" height="1" fill="#fffdf5"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="12" height="1" fill="#fffdf5"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#fffdf5"/><rect x="3" y="7" width="10" height="1" fill="#9aa3b8"/><rect x="13" y="7" width="1" height="1" fill="#fffdf5"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="7" height="1" fill="#fffdf5"/><rect x="9" y="8" width="3" height="1" fill="#17244f"/><rect x="12" y="8" width="2" height="1" fill="#fffdf5"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#fffdf5"/><rect x="3" y="9" width="5" height="1" fill="#9aa3b8"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="9" y="9" width="3" height="1" fill="#c8432b"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="13" y="9" width="1" height="1" fill="#fffdf5"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="5" height="1" fill="#fffdf5"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="8" y="10" width="2" height="1" fill="#c8432b"/><rect x="10" y="10" width="1" height="1" fill="#fffdf5"/><rect x="11" y="10" width="2" height="1" fill="#c8432b"/><rect x="13" y="10" width="2" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#fffdf5"/><rect x="3" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="7" y="11" width="1" height="1" fill="#17244f"/><rect x="8" y="11" width="5" height="1" fill="#c8432b"/><rect x="13" y="11" width="2" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="6" height="1" fill="#fffdf5"/><rect x="8" y="12" width="1" height="1" fill="#17244f"/><rect x="9" y="12" width="3" height="1" fill="#c8432b"/><rect x="12" y="12" width="1" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#fffdf5"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="8" height="1" fill="#17244f"/><rect x="9" y="13" width="1" height="1" fill="#c8432b"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="1" height="1" fill="#c8432b"/><rect x="12" y="13" width="3" height="1" fill="#17244f"/><rect x="9" y="14" width="1" height="1" fill="#c8432b"/><rect x="10" y="14" width="1" height="1" fill="#17244f"/><rect x="12" y="14" width="1" height="1" fill="#c8432b"/></svg><h3>Borrowing and debt</h3><p>Every TIF borrowing since 1992, what the city still owes, and whether each district can repay.</p></a>
+    <a class="card" href="/tif/research"><svg class="px" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg><h3>Research and limits</h3><p>What studies of TIF have found, what these records can't show, and a glossary.</p></a>
   </div>
 </section>
 
@@ -230,10 +306,14 @@
     <h3>What ten years of taxes suggest for policy</h3>
     <ul class="plain" id="trendFindings" style="font-size:14.5px;line-height:1.55;display:grid;gap:10px"></ul>
   </div>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="districts"><h3 class="fold-h"><span class="fold-t">Ten years of TIF taxes, district by district</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="toolbar"><div class="chips" id="trendChips" role="group" aria-label="Filter by trend"></div></div>
     <div class="tbl-wrap" id="trendTable"></div>
     <p class="note" id="trendNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <p class="srcline">Sources: <a href="#src-gwafr">TIF fund receipts, 2016–2025 (Gateway)</a> · <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a> · <a href="#src-acfr">The city's annual financial reports</a></p>
 </section>
@@ -255,7 +335,8 @@
 <section id="all" data-page="money">
   <h2>Every district, every number</h2>
   <p>All <span id="allCount"></span> districts the state lists for Marion County. Click a column heading to sort.</p>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="districts"><h3 class="fold-h"><span class="fold-t">Every number for every district</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="search">
       <input id="q" type="search" placeholder="Search by name or ID: Airport, Fall Creek, T49940…" aria-label="Search districts">
       <div class="seg" role="group" aria-label="Year for the table">
@@ -268,6 +349,9 @@
       <tbody id="allRows"></tbody>
       <tfoot><tr id="allFoot"></tr></tfoot>
     </table></div>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <p class="srcline">Sources: <a href="#src-gwtif">State TIF figures (Gateway TIF viewer)</a></p>
 </section>
@@ -277,6 +361,25 @@
   <h1>Borrowing and debt</h1>
   <p class="lede">What the city has borrowed against its TIF districts since 1992, what it still owes, whether each district can repay at its current pace, and what recent borrowing has bought so far.</p>
 </header>
+
+<section id="timeline" data-page="debt">
+  <h2>Every TIF bond, 1992 to 2050</h2>
+  <p>Each bar is one bond the city filed with the state, from the year it was sold to its last scheduled payment, coloured by what it paid for. The chart on top adds up the bonds still being repaid in each year. Press play, or drag the year, to watch borrowing pile up and old bonds fall away. Refinancings are hidden at first, since they replace older bonds and would count the same money twice.</p>
+  <div class="panel">
+    <div class="tl-tools">
+      <button type="button" class="tl-play" id="tlPlay" aria-label="Play the timeline">▶ Play</button>
+      <input type="range" id="tlYear" min="1992" max="2050" step="1" value="2025" aria-label="Year">
+      <output id="tlYearOut" for="tlYear">2025</output>
+      <label><input type="checkbox" id="tlRefi"> Show refinancings</label>
+    </div>
+    <div class="tl-read" id="tlRead" aria-live="polite"></div>
+    <div id="tlArea"></div>
+    <div id="tlChart"></div>
+    <div class="split-key" id="tlKey"></div>
+    <p class="note" id="tlNote"></p>
+  </div>
+  <p class="srcline">Sources: <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-data">This page's own classifications</a></p>
+</section>
 
 <section id="history" data-page="debt">
   <h2>What the city has borrowed for, 1992–2025</h2>
@@ -290,10 +393,14 @@
     <div class="tbl-wrap" id="histCats"></div>
     <p class="note" id="histTake"></p>
   </div>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="borrowings"><h3 class="fold-h"><span class="fold-t">Every borrowing, 1992–2025</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="toolbar"><div class="chips" id="histChips" role="group" aria-label="Kind of project"></div></div>
     <div class="tbl-wrap" id="histTable"></div>
     <p class="note" id="histNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <p class="srcline">Sources: <a href="#src-gwdebt">State debt filings (Gateway)</a> · <a href="#src-acfr">The city's annual financial reports</a> · <a href="#src-data">This page's own classifications</a></p>
 </section>
@@ -307,12 +414,16 @@
     <div class="split" id="owedSplit" role="img"></div>
     <div class="split-key" id="owedKey"></div>
   </div>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="bonds" data-rows="4"><h3 class="fold-h"><span class="fold-t">Every bond still owed</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="toolbar">
       <div class="chips" id="owedChips" role="group" aria-label="Which bonds"></div>
     </div>
     <div class="tbl-wrap" id="owedTable"></div>
     <p class="note" id="owedNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <aside class="warn" role="note">
     <span class="warn-tag">What the report doesn't say</span>
@@ -325,9 +436,13 @@
   <h2>Can each district repay what it owes?</h2>
   <p>A district repays its bonds from the taxes on the value it captures. This table sets each district's debt against its TIF revenue. "Years of revenue needed" is the balance plus the interest still to come, divided by the district's 2025 revenue. If that is more than the years left before the last payment, the district is behind at its 2025 pace. It's a rough test. Revenue can grow as buildings fill in or shrink when assessments fall, and a district may owe other things too.</p>
   <div class="tiles" id="repayTiles"></div>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="districts"><h3 class="fold-h"><span class="fold-t">Each district's debt and repayment</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="tbl-wrap" id="repayTable"></div>
     <p class="note" id="repayNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <div class="panel">
     <h3>What the debt records suggest for policy</h3>
@@ -339,9 +454,13 @@
 <section id="cost" data-page="debt">
   <h2>What the borrowing has bought so far</h2>
   <p>Comparing what a district cost with what it created needs the amount borrowed for it. The Council's records give that for single projects approved since 2021: each needed a Council ordinance setting the most the city could borrow against the district's future taxes. Below, each cap sits beside what the district had captured, and collected, by 2025.</p>
-  <div class="panel">
+  <div class="panel"><div class="fold" data-unit="bonds"><h3 class="fold-h"><span class="fold-t">Every Council-approved TIF bond since 2021</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="tbl-wrap" id="bondTable"></div>
     <p class="note" id="bondNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
   <aside class="warn" role="note">
     <span class="warn-tag">Too early to judge</span>
@@ -388,8 +507,8 @@
     <p class="note">Source: Legislative Services Agency, 2019, Table 4.6 (<a href="https://documents.ncsl.org/wwwncsl/Fiscal/2019-Indiana-Tax-Incentive-Evaluation-TIF-Program.pdf#page=37" target="_blank" rel="noopener">PDF page 37</a>). For Indianapolis: four of the borrowings in the <a href="/tif/debt#history">borrowing history</a> went to public buildings, $40.4M in all. They are the Broad Ripple Park Family Center, the Cole Motor arrestee center, the Phoenix Theatre and a fire station. That is the kind of spending the state found went with the least growth per dollar.</p>
   </div>
 
-  <div class="panel">
-    <h3>The studies, by question</h3>
+  <div class="panel"><div class="fold" data-unit="studies"><h3 class="fold-h"><span class="fold-t">The studies, by question</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
     <div class="tbl-wrap"><table>
       <thead><tr><th>Study</th><th>What it found</th></tr></thead>
       <tbody>
@@ -410,6 +529,9 @@
       </tbody>
     </table></div>
     <p class="note">The links go to each study's abstract, the publisher or news coverage. Most journal articles are behind a paywall, but the two reviews above are free.</p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div>
   </div>
 
   <div class="panel">
@@ -454,6 +576,118 @@
   <ul class="plain" id="reading"></ul>
 </section>
 
+<header data-page="findings">
+  <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
+  <span class="draft-flag">Draft · not linked from the menu yet</span>
+  <h1>New findings</h1>
+  <p class="lede">Answers to two of the open questions on the <a href="/tif/contribute#open">Help improve this</a> page: what became of every TIF bond the City-County Council approved from 2021 to 2025, and what the schools and other local governments that share the tax base give up.</p>
+  <div class="tiles" id="fxTiles"></div>
+</header>
+
+<section id="fx-bonds" data-page="findings">
+  <h2>What became of the bonds the Council approved</h2>
+  <p>A Council bond ordinance is permission to borrow up to a set amount, not the borrowing itself. Most of the ordinances below are for developer-backed bonds, which are sold only once the developer goes ahead and finds a buyer. To see which ones turned into real debt, each ordinance passed from 2021 to 2025 was matched to the city's 2025 annual financial report, published in July 2026, and to the state's Gateway debt filings.</p>
+  <div class="panel">
+    <h3>Borrowing approved, by what happened (by approved amount)</h3>
+    <div class="split" id="fxSplit" role="img"></div>
+    <div class="split-key" id="fxKey"></div>
+  </div>
+  <div class="panel"><div class="fold" data-unit="ordinances" data-rows="6"><h3 class="fold-h"><span class="fold-t">Every TIF bond ordinance, 2021–2025</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
+    <div class="toolbar"><div class="chips" id="fxChips" role="group" aria-label="Which ordinances"></div></div>
+    <div class="tbl-wrap" id="fxTable"></div>
+    <p class="note" id="fxNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div></div>
+  <h3>What stands out</h3>
+  <ul class="flist" id="fxList"></ul>
+  <p class="srcline">Sources: <a href="#src-council">Council bond ordinances</a> · <a href="#src-acfr25">The city's 2025 annual financial report</a> · <a href="#src-gwdebt">State debt filings (Gateway)</a></p>
+</section>
+
+<section id="fx-units" data-page="findings">
+  <h2>What schools and other governments give up</h2>
+  <p>When a district captures new property value, the taxes on it go to the district instead of to the county, schools, libraries, IndyGo and the other governments that share the same tax base. Each year the city has to estimate that cost for each of them (state law IC 36-7-25-8). Its estimate is a range, because the cost depends on whether the new value would have been there without TIF.</p>
+  <div class="range" id="fxRange"></div>
+  <div class="panel">
+    <h3>The city's upper estimate by kind of government, 2019 and 2024</h3>
+    <div class="gbars" id="fxBars"></div>
+    <div class="split-key"><span><i style="background:var(--grid)"></i>2019</span><span><i style="background:var(--accent)"></i>2024</span></div>
+  </div>
+  <div class="panel"><div class="fold" data-unit="governments" data-rows="8"><h3 class="fold-h"><span class="fold-t">Every government in the city's estimate</span> <span class="fold-n"></span></h3>
+    <div class="fold-body">
+    <div class="tbl-wrap" id="fxUnits"></div>
+    <p class="note" id="fxUnitsNote"></p>
+    </div>
+    <button type="button" class="fold-more" aria-expanded="false"></button>
+  </div></div>
+  <p class="srcline">Sources: <a href="#src-impact">The city's TIF reports to taxing units (2019, 2024) and its November 2025 update</a></p>
+</section>
+
+<header data-page="contribute">
+  <div class="eyebrow">Indianapolis and Marion County · Tax increment financing</div>
+  <h1>Help improve this</h1>
+  <p class="lede">This explorer is built only from public records, and every number on it can be checked. It still has gaps: districts that aren't on the map, bonds with no payment schedule, and questions the records don't answer yet. If you know where a record lives, can file a records request, or can work with a spreadsheet, you can help close them.</p>
+</header>
+
+<section id="ways" data-page="contribute">
+  <h2>Three ways to help</h2>
+  <div class="ways">
+    <div class="card"><h3>Spot an error</h3><p>If a number, name or date is wrong, tell us what it should be and where that's written down. Every section also has its own correction flag.</p><p><a href="https://github.com/mffred/indy-ai-research-docs/issues/new?template=correction.yml&amp;page=https://airesearch.myfriendfred.org/tif">Suggest a correction</a></p></div>
+    <div class="card"><h3>Share a record</h3><p>Have a document that fills one of the gaps below, such as a district's development plan, a bond's official statement or a boundary map? Send a link, or attach the PDF.</p><p><a href="https://github.com/mffred/indy-ai-research-docs/issues/new?title=TIF%20explorer%3A%20">Share a record</a></p></div>
+    <div class="card"><h3>Work with the data</h3><p>Every file these pages are built from can be downloaded, and the code that checks and combines them is public. You can fix a match, add a source or take on a task below.</p><p><a href="#how">How the data and code work</a></p></div>
+  </div>
+  <p class="note">Corrections and shared records are posted publicly on GitHub (a free account is needed), so don't include anything private. The most useful ones point to a primary source: a filing, report, ordinance, resolution or meeting record.</p>
+</section>
+
+<section id="open" data-page="contribute">
+  <h2>Open tasks</h2>
+  <p>These are the known gaps, roughly from easiest to hardest. Each one says what's missing, where the answer probably is, and what would close it.</p>
+
+  <h3 class="tier">Find a record</h3>
+  <p>No special skills needed: a phone call, an email or a records request.</p>
+  <div class="needs">
+    <div class="card"><h3>Which bond pays for the Market District garage?</h3><p>The 2018 Market District garage bond ($8.0M) is the only TIF bond on the debt page with no district on record. It may be repaid from a district, or from the garage's own parking revenue.</p><p class="ask">Where to start: the bond's official statement (see the <a href="#src-bondbank">Bond Bank</a>), or the Department of Metropolitan Development.</p><p class="done">Done looks like: a document that names the source of repayment.</p></div>
+    <div class="card"><h3>Payment schedules for 12 bonds</h3><p>Twelve bonds on the <a href="/tif/debt#timeline">bond timeline</a> have no final payment year in the state's filings, so they're drawn as dashed stubs and the interest still owed on them can't be added up. They include the 2019 Corteva note ($30.0M), the 2020B Redevelopment District bonds ($22.2M), the 2015 CityWay II bonds ($18.3M) and the Illinois Street/220 project note ($15.9M).</p><p class="ask">Where to start: each bond's official statement, posted by the <a href="#src-bondbank">Indianapolis Bond Bank</a> behind a free BondLink login, or a newer filing on <a href="#src-gwdebt">Gateway</a>.</p><p class="done">Done looks like: the final maturity and yearly principal and interest for each bond.</p></div>
+    <div class="card"><h3>Speedway's 2025 figures</h3><p>Speedway's districts have no 2025 report on the state's Gateway site, so they show only 2024.</p><p class="ask">Where to start: check Gateway's TIF viewer again, or ask the Town of Speedway's clerk-treasurer whether the 2025 report was filed.</p><p class="done">Done looks like: Speedway's 2025 assessed value, revenue and spending for each district.</p></div>
+    <div class="card"><h3>Development plans and promised results</h3><p>The records here show money in and out, but not what each district was supposed to deliver: jobs, private investment, housing units or finished projects.</p><p class="ask">Where to start: a public records request to the Department of Metropolitan Development for each district's development plan and project agreements (the <a href="https://www.in.gov/pac/">Indiana Public Access Counselor</a> explains how requests work). Start with the largest districts.</p><p class="done">Done looks like: the promises for a district, set next to what has been reported since.</p></div>
+    <div class="card"><h3>Confirm three mismatched names</h3><p>The city's map and the state's list name three districts differently: 96th Street/Castleton is the state's "86 Street Project" (T49840), Amtrak/Conrail is "Beech Grove Expanded" (T49352), and North Midtown is "White River-North FCID" (T49881). The city also labels one shape Elevator Hill Expansion but numbers it 178, which is West Albany Street in the state's list, so it's left off the map.</p><p class="ask">Where to start: the city's GIS office or the Department of Metropolitan Development.</p><p class="done">Done looks like: written confirmation of which state district each shape is.</p></div>
+  </div>
+
+  <h3 class="tier">Map a district</h3>
+  <p>Some map or GIS skills help, but a scanned map with street names is enough to start.</p>
+  <div class="needs">
+    <div class="card"><h3>19 districts with no boundary</h3><p>These are in the state's list but not on the city's map layer: West Street, Elevator Hill, Gold Building, Alabama Street, Kennedy/Chloe, Reagan Park HoTIF, West Albany Street, Bethel Avenue, Meyer Plastics, Fort Living, Harris &amp; Ford Properties, Rebar TRG Fort Ben, Northeast Emerson, White River-Rocky Ripple FCID, 16th &amp; Lynhurst, Crawfordsville Gateway, Main Street Gateway, State Ditch-Mars Hill FCID and Founders Square. Some may be run by other cities and towns in the county, whose maps aren't in the city's layer.</p><p class="ask">Where to start: the resolution that created each area (from the Metropolitan Development Commission or the town's council), which usually includes a map or a list of parcels, or the town's own GIS.</p><p class="done">Done looks like: a boundary shape (GeoJSON, KML or a list of parcel numbers) and a row in <a href="/tif/data/tif_boundary_links.csv">tif_boundary_links.csv</a>.</p></div>
+  </div>
+
+  <h3 class="tier">Analyze the data</h3>
+  <p>For people comfortable with spreadsheets or code. These answer the bigger questions on the <a href="/tif/research#limits">research page</a>.</p>
+  <div class="needs">
+    <div class="card"><h3>What schools and other governments give up</h3><p>Taxes on captured value go to the district instead of schools, libraries and the county. The city's report has a table on this, but it couldn't be read reliably.</p><p class="ask">Where to start: read that table from the <a href="#src-cityreport">city's 2024 report</a>, or multiply each district's captured value by the local tax rates on Gateway.</p><p class="done">Done looks like: a yearly figure for each taxing unit, by district.</p></div>
+    <div class="card"><h3>Would it have grown anyway?</h3><p>Property in TIF districts grew a bit faster than property outside them, but districts are often drawn where growth was already likely. This is the biggest open question, and the biggest project.</p><p class="ask">Where to start: the state's parcel-level assessment files on Gateway: compare parcels inside each district with similar parcels nearby, from before the district was created to now.</p><p class="done">Done looks like: a method others can rerun, with the code and its results.</p></div>
+    <div class="card"><h3>Before 2016, district by district</h3><p>The ten-year trend starts in 2016 because the city's 2012–2015 reports pool several districts into shared funds. One fund, "Ertel debt service" (about $371K a year), matches no district at all.</p><p class="ask">Where to start: the city's annual financial reports on Gateway (see <a href="/tif/data/afr_tif_funds.csv">afr_tif_funds.csv</a> for the fund-to-district matches so far).</p><p class="done">Done looks like: a district for each pooled fund, or a source that splits them.</p></div>
+    <div class="card"><h3>Council-approved bonds not yet in the city's books</h3><p>9 of the 17 TIF bond ordinances the Council approved from 2021 to 2025 aren't in the city's 2024 bond table, either because they hadn't been sold by the end of 2024 or because they never were.</p><p class="ask">Where to start: the city's 2025 annual financial report, once the State Board of Accounts posts it, and <a href="/tif/data/council_bonds.csv">council_bonds.csv</a>.</p><p class="done">Done looks like: each ordinance marked as sold (with its bond) or not sold.</p></div>
+    <div class="card"><h3>Check our judgment calls</h3><p>A few things on these pages are readings, not records: which districts were built for one company or building, the kind of project behind each borrowing, and the Strong/Mixed/Weak rule on the scorecard.</p><p class="ask">Where to start: <a href="/tif/data/district_types.csv">district_types.csv</a>, <a href="/tif/data/tif_borrowing_history.csv">tif_borrowing_history.csv</a> and the rule printed under the <a href="/tif#score">scorecard</a>.</p><p class="done">Done looks like: a correction with the record that shows a different reading.</p></div>
+  </div>
+</section>
+
+<section id="how" data-page="contribute">
+  <h2>How the data and code work</h2>
+  <ol class="steps">
+    <li><b>Download the data.</b> Every file is linked in the <a href="#sources">Sources</a> list at the bottom of this page and published under <code>/tif/data/</code>. The <a href="https://github.com/mffred/indy-ai-research-docs/blob/main/_src/tif-data/README.md">data README</a> says where each one comes from.</li>
+    <li><b>Get the code.</b> The site is plain HTML built by short Python scripts, with no other software to install.
+      <div class="cmd">git clone https://github.com/mffred/indy-ai-research-docs
+cd indy-ai-research-docs
+python3 _src/tif-data/make_data.py   # checks the sources against each other, writes data.json
+python3 _src/build.py                # builds the pages
+python3 -m http.server 4173          # then open localhost:4173/tif</div></li>
+    <li><b>Let the checks do their job.</b> <code>make_data.py</code> stops if two sources that should agree don't: for example, if the city's report and the state's figures differ, or a bond's balance doesn't match the city's books. If your change trips one, find out why instead of loosening the check. Real differences, checked by hand, go in a list with a note saying why.</li>
+    <li><b>Show your source.</b> Every hand match in the data files has a column saying how it was made (by district number, by name, from a resolution) and a note where the records disagree. Add a row to the data README for any new file.</li>
+    <li><b>Send it in.</b> Open a pull request on <a href="https://github.com/mffred/indy-ai-research-docs">GitHub</a>. If you'd rather not touch code, <a href="https://github.com/mffred/indy-ai-research-docs/issues/new?title=TIF%20explorer%3A%20">open an issue</a> with the file or record attached.</li>
+  </ol>
+  <p class="note">Ground rules: public records only, nothing guessed. If a figure can't be found, the page says so rather than estimating it. Changes are reviewed before they go live.</p>
+</section>
+
 <footer class="sources" id="sources">
   <div class="eyebrow">Sources and how to check them</div>
   <p>Every number in this TIF explorer comes from a public record listed here. Where a site can't link straight to one record, the steps to find it are given. Each section ends with the sources it uses, and the tables name the exact record behind each row. The data files this page was built from can be downloaded below; each one says where its figures came from.</p>
@@ -464,6 +698,8 @@
     <li id="src-gwdebt"><b>State debt filings for each bond.</b> Indiana Gateway, <a href="https://gateway.ifionline.org/report_builder/Default3a.aspx?rpttype=debt&rpt=DebtReports&rptName=Bond/Lease">Debt Management, Bond/Lease report</a>: each bond's allocation area, purpose, cost and payment schedule, as the city filed them (read November 29, 2026). <i>To find a bond:</i> choose County: Marion; Unit Type: Special; Unit: Indianapolis Consolidated City; Debt Status: Outstanding (or Retired, for paid-off bonds); Debt Type: All; Source of Repayment: TIF Revenue. Then pick the bond under Debt Name, using the record name this page shows, and click View Report. Data on this page: <a href="/tif/data/gateway_tif_debt.csv">gateway_tif_debt.csv</a>, <a href="/tif/data/gateway_tif_debt_retired.csv">gateway_tif_debt_retired.csv</a>, <a href="/tif/data/gateway_areas.csv">gateway_areas.csv</a>, <a href="/tif/data/gateway_acfr_links.csv">gateway_acfr_links.csv</a>.</li>
     <li id="src-gwafr"><b>Ten years of TIF fund receipts.</b> Indiana Gateway, <a href="https://gateway.ifionline.org/public/download.aspx">Download Data</a>: the city's annual financial reports, 2016–2025. <i>To find a fund:</i> under Finance and Budget Files choose Data Set: Annual Financial Reports; File: Detailed Receipts; Unit Type: Special; and a year, then click Download. The file is pipe-delimited (<a href="https://gateway.ifionline.org/guides/downloads/FileLayoutDocumentation_AFR.xls">column guide</a>). Filter unit_name to INDIANAPOLIS CONSOLIDATED CITY and unit_fund_number to the fund number shown in the trend table. The CityWay payoff is in fund 35906 (2024 receipts) and fund 35938 (choose File: Disbursements by Fund for the principal paid). Data on this page: <a href="/tif/data/afr_tif_receipts.csv">afr_tif_receipts.csv</a>, <a href="/tif/data/afr_tif_funds.csv">afr_tif_funds.csv</a>.</li>
     <li id="src-mdc"><b>Which bonds share the Consolidated district's taxes.</b> Metropolitan Development Commission, <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/indymarion-meet-232785a01da747f29e94a9446085f8f7/ITEM-Attachment-001-b0e18386f262495782879e915e832d12.pdf">Resolution 2024-B-002</a> (Eighteenth Supplemental Bond Resolution, adopted August 21, 2024). <i>To find the list:</i> search the PDF for "Consolidated Parity Bonds".</li>
+    <li id="src-acfr25"><b>The city's 2025 annual financial report.</b> City of Indianapolis, <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmqz9gufm2d0s07lil6trn2it#page=99">Annual Comprehensive Financial Report, year ended December 31, 2025</a>, note 11C, "Tax Increment Revenue Bonds", PDF pages 99–101 (printed pages 61–63), with the balance of every TIF bond at the end of 2025 and the 2025 bonds' issue amounts and draws. Posted on indy.gov's <a href="https://www.indy.gov/activity/annual-financial-reports">Annual Financial Reports</a> page.</li>
+    <li id="src-impact"><b>The city's TIF reports to taxing units.</b> Each year the city presents what its districts cost the overlapping taxing units (IC 36-7-25-8). The table "Estimated Range of Opportunity Costs of Indianapolis TIF AV Capture" is on the last page of the <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/indymarion-meet-4ff75a039d004fe89da08ba3863868b3/ITEM-Attachment-001-232ceab7f1b34858a55af3edb900beee.pdf#page=3">2024 report</a> and the second page of the <a href="https://citybase-cms-prod.s3.amazonaws.com/1f8026fee85f4db38a41cc965777e4a8.pdf#page=2">2019 report</a>, in thousands of dollars. Another posting of the 2024 report prints one figure as ",045"; the copy linked here shows it in full ($3,045K for Indianapolis Consolidated City), which also matches the printed total. The range ($0 to $77.9M for 2024) is on slide 8 of the city's <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/indymarion-meet-4ff75a039d004fe89da08ba3863868b3/ITEM-Attachment-001-34cebf2caedf4582b10b8afc5d2ad6fe.pdf#page=8">November 19, 2025 "TIF Update for Taxing Units"</a>. Data: <a href="/tif/data/taxing_unit_impact.csv">taxing_unit_impact.csv</a> and <a href="/tif/data/council_bond_tracker.csv">council_bond_tracker.csv</a>.</li>
     <li id="src-council"><b>Council bond ordinances.</b> City-County Council special ordinances, 2021–2025, approving each TIF bond and its borrowing cap. The full text of each is on this site's <a href="/council-votes">Council votes</a> page, at /council-votes/text/ followed by the proposal number (for example <a href="/council-votes/text/177-2021.txt">Proposal 177, 2021</a>). The originals are in the city's proposal database. Data on this page: <a href="/tif/data/council_bonds.csv">council_bonds.csv</a>.</li>
     <li id="src-bondbank"><b>Official statements.</b> <a href="https://www.indianapolisbondbank.com/indianapolis-bond-bank-in/documents/i3865">Indianapolis Bond Bank investor site</a> (BondLink): official statements, requests for proposals and board resolutions for the city's bonds. Downloading needs a free BondLink account. This page uses only the document listings.</li>
     <li id="src-gis"><b>District boundaries.</b> City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_PlanningZoning/MapServer/15">TIF Districts map layer</a> (OpenData_PlanningZoning, layer 15; read November 30, 2026). Each shape has the city's district name and number, status, base year and end year. The city's number is the state ID without its "T49" (Harding Street is 141 on the city map and T49141 in the state's list). The shapes are simplified slightly for this page. Which shape belongs to which state district is set by hand in <a href="/tif/data/tif_boundary_links.csv">tif_boundary_links.csv</a>, with a note wherever the two lists disagree. Data on this page: <a href="/tif/data/tif_boundaries.geojson">tif_boundaries.geojson</a>.</li>
@@ -484,7 +720,7 @@
     <li id="src-data"><b>This page's own work.</b> Three files are this page's own readings of the records above, not official data: <a href="/tif/data/district_types.csv">district_types.csv</a> (which districts are named for one company or building), <a href="/tif/data/tif_borrowing_history.csv">tif_borrowing_history.csv</a> (the kind of project each borrowing paid for, from its stated purpose) and <a href="/tif/data/acfr_bond_districts.csv">acfr_bond_districts.csv</a> (which record names each bond's district, with a quote or reason). The scripts that check and combine everything are on <a href="https://github.com/mffred/indy-ai-research-docs/blob/main/_src/tif-data/make_data.py">GitHub</a>, with the <a href="https://github.com/mffred/indy-ai-research-docs/blob/main/_src/tif-data/README.md">list of files</a>.</li>
   </ol>
 </footer>
-<dialog id="dpanel" aria-labelledby="dpTitle"><div class="dp-head"><div><div class="eyebrow">TIF district</div><h2 id="dpTitle"></h2></div><button type="button" class="dp-x" id="dpClose" aria-label="Close">×</button></div><div id="dpBody"></div></dialog>
+<dialog id="dpanel" class="getinfo" aria-labelledby="dpTitle"><div class="gi-bar"><button type="button" class="gi-close" id="dpClose" aria-label="Close"></button><span class="gi-title" id="dpBarTitle"></span><span class="gi-boxes" aria-hidden="true"><i></i><i></i></span></div><div class="gi-top"><span class="gi-icon" id="dpIcon"></span><div><h2 id="dpTitle"></h2><div class="why" id="dpKind"></div></div></div><div id="dpBody"></div></dialog>
 <div class="tip" id="tip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
@@ -702,7 +938,7 @@ const bonds = D.bonds.map(b => {
   return {...b, cap, rev, ratio: cap == null ? null : cap / b.max};
 }).sort((a,b) => (b.ratio ?? -1) - (a.ratio ?? -1) || b.max - a.max);
 el("bondTable").innerHTML = `<table><thead><tr><th>Project</th><th>Approved</th><th>Borrowing cap</th><th>Captured value, 2025</th><th>TIF revenue, 2025</th><th>Value per $1 borrowed</th></tr></thead><tbody>` +
-  bonds.map(b => `<tr><td style="white-space:normal;min-width:180px">${esc(b.project)}${b.note ? `<br><span class="why">${esc(b.note)}</span>` : ""}</td><td><a href="/council-votes/text/${b.proposal}.txt">${fmtD(b.date)}</a></td><td>${S(b.max)}</td><td>${b.cap == null ? "not listed" : S(b.cap)}</td><td>${b.rev == null ? "–" : S(b.rev)}</td><td>${b.ratio == null ? "–" : "$" + b.ratio.toFixed(2)}</td></tr>`).join("") + `</tbody></table>`;
+  bonds.map(b => `<tr><td style="white-space:normal;min-width:180px">${esc(b.project)}${b.note ? `<br><span class="why">${esc(b.note)}</span>` : ""}</td><td><a href="/council-votes/text/${b.text}.txt">${fmtD(b.date)}</a></td><td>${S(b.max)}</td><td>${b.cap == null ? "not listed" : S(b.cap)}</td><td>${b.rev == null ? "–" : S(b.rev)}</td><td>${b.ratio == null ? "–" : "$" + b.ratio.toFixed(2)}</td></tr>`).join("") + `</tbody></table>`;
 const listed = bonds.filter(b => b.cap != null), above = listed.filter(b => b.ratio >= 1), zero = listed.filter(b => !b.cap);
 el("bondNote").textContent = `${bonds.length} bond ordinances, up to ${M(bonds.reduce((a,b) => a + b.max, 0))} in all. Of the ${listed.length} the state lists as districts, ${above.length} had captured more value than their borrowing cap by 2025 (${above.map(b => b.project).join(", ")}), and ${zero.length} had captured nothing yet. "Value per $1 borrowed" is captured value divided by the cap. It's a rough first measure, not a return: the district collects only the property tax on that value each year. Click a date to read the ordinance.`;
 
@@ -730,7 +966,8 @@ document.querySelectorAll("#owedChips .chip").forEach(b => b.onclick = () => { o
 const BASIS = {name: "named for the district", ordinance: "per the Council ordinance", report: "per the city's report", resolution: "per the Development Commission", gateway: "per the state debt filing"};
 function basisLink(b){
   const m = (b.source || "").match(/Proposal (\d+)(?:-|, )(\d{4})/), t = BASIS[b.basis];
-  const html = b.basis === "ordinance" && m ? ext(`/council-votes/text/${m[1]}-${m[2]}.txt`, `${t} (Proposal ${m[1]}-${m[2]})`)
+  const TEXT_AS = {"368-2022": "368-2023"};  // the city's proposal database files Proposal 368, 2022 under 2023
+  const html = b.basis === "ordinance" && m ? ext(`/council-votes/text/${TEXT_AS[m[1] + "-" + m[2]] || m[1] + "-" + m[2]}.txt`, `${t} (Proposal ${m[1]}-${m[2]})`)
     : b.basis === "resolution" ? ext(MDC, t + " (Resolution 2024-B-002)")
     : b.basis === "report" ? ext(ACFR24 + "#page=94", t + " (note 9)")
     : b.basis === "gateway" ? ref("gwdebt", t)
@@ -754,7 +991,7 @@ const notInReport = D.bonds.filter(b => !b.inAcfr);
 const consB = owed.filter(b => b.basis === "resolution" && b.y2024), consK = sumK(consB, "y2024");
 const unk = owed.filter(b => !b.ids.length && b.y2024 && b.kind !== "developer").sort((a,b) => b.y2024 - a.y2024);
 const gwK = sumK(owed.filter(b => b.basis === "gateway" && b.y2024), "y2024");
-el("owedWarn").innerHTML = `<b>Which district repays each bond comes from four kinds of record, each cited in the table.</b> The main one is the state's Gateway debt filings. For every TIF bond, the city reports there the allocation area "from which the TIF revenues will be generated." Those filings name the district for ${M(K(gwK))} of the debt. A Development Commission resolution (2024-B-002, August 2024), Council ordinances, the city's report and the bonds' own names cover most of the rest. Where two sources cover the same bond, the build checks that they agree, and that Gateway's payment schedule leaves the balance the report shows. In all, ${known.length} bonds, ${M(K(knownK))} of the ${M(K(allK))} owed, have a district. Still not stated: ${unk.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ") || "none"}. The Convention bonds are listed in the report as "ad valorem property tax" bonds, but Gateway gives TIF revenue from the Consolidated district as their main source. They are separate from the ${M(450524000)} in Convention Center Hotel revenue bonds the report lists elsewhere, ${M(180000000)} of which carry the city's "moral obligation" pledge. Also, ${notInReport.length} of the ${D.bonds.length} bonds the Council approved since 2021 don't appear in the 2024 report (${notInReport.map(b => b.project).join(", ")}). They may not have been sold by the end of 2024, or they may be held privately by the developer. Gateway lists some that were sold later: Stutz 1 and Indy Innovation Apartments in 2022–2023 (filed but not in the report's table), Cole Motor in 2025.`;
+el("owedWarn").innerHTML = `<b>Which district repays each bond comes from four kinds of record, each cited in the table.</b> The main one is the state's Gateway debt filings. For every TIF bond, the city reports there the allocation area "from which the TIF revenues will be generated." Those filings name the district for ${M(K(gwK))} of the debt. A Development Commission resolution (2024-B-002, August 2024), Council ordinances, the city's report and the bonds' own names cover most of the rest. Where two sources cover the same bond, the build checks that they agree, and that Gateway's payment schedule leaves the balance the report shows. In all, ${known.length} bonds, ${M(K(knownK))} of the ${M(K(allK))} owed, have a district. Still not stated: ${unk.map(b => b.short + " (" + M(K(b.y2024)) + ")").join(", ") || "none"}. The Convention bonds are listed in the report as "ad valorem property tax" bonds, but Gateway gives TIF revenue from the Consolidated district as their main source. They are separate from the ${M(450524000)} in Convention Center Hotel revenue bonds the report lists elsewhere, ${M(180000000)} of which carry the city's "moral obligation" pledge. Also, ${notInReport.length} of the ${D.bonds.length} bonds the Council approved since 2021 don't appear in the 2024 report (${notInReport.map(b => b.project).join(", ")}). They may not have been sold by the end of 2024, or they may be held privately by the developer. The city's 2025 report, published in July 2026, shows that Stutz 1 (issued August 2022) and Indy Innovation Apartments (August 2023) were sold, even though the 2024 table left them out, and adds Cole Motor (2025). What became of every ordinance is on the <a href=\"/tif/findings#fx-bonds\">findings page</a>.`;
 
 // ---- can each district repay (Gateway schedules + ACFR balances)
 const RP = D.repay.map(g => {
@@ -894,7 +1131,12 @@ el("reading").innerHTML = [
       key: () => RAMP.map((c,i) => [c, RLAB[i]])},
     trend: {t: "Ten-year trend", col: ids => { const r = trBy[ids[0]]; return !r ? "--m-none" : r.g == null ? "--grid" : {grow: "--up", flat: "--s4", shrink: "--down"}[r.lab]; },
       key: () => [["--up", "Growing"], ["--s4", "Flat"], ["--down", "Shrinking"], ["--grid", "Too new to tell"], ["--m-none", "No city fund to follow"]]},
+    lapse: {t: "Time-lapse, 2016–2025", col: ids => { const r = rowOf[ids[0]]; if (!r) return "--m-none"; const x = r.tax[lapseI]; if (!x) return "--m-zero"; let k = 0; while (k < CUTS.length && x >= CUTS[k]) k++; return RAMP[k]; },
+      key: () => [...RAMP.map((c,i) => [c, RLAB[i] + " in TIF taxes"]), ["--m-zero", "Not collecting yet"], ["--m-none", "No city fund to follow"]]},
   };
+  // time-lapse: each district's TIF property taxes by year, from the city's fund records (the ten-year trend)
+  const rowOf = {}; TROWS.forEach(r => r.ids.forEach(i => { rowOf[i] = r; }));
+  let lapseI = 0, lapseTimer = null;
   let mode = "rating";
   const mapped = new Set(BD.shapes.flatMap(s => s.ids));
   const covered = D.districts.filter(d => mapped.has(d.id)).reduce((s,d) => s + rev25(d.id), 0), allRev = D.districts.reduce((s,d) => s + rev25(d.id), 0);
@@ -929,12 +1171,22 @@ el("reading").innerHTML = [
   el("mapParts").onchange = e => { if (e.target.checked) { parts.addTo(map); front(); } else parts.remove(); };
   const paint = () => {
     const M = MODES[mode];
-    lay.forEach(({s,l}) => l.setStyle({fillColor: s.ids.length ? css(M.col(s.ids)) : css("--muted")}));
+    lay.forEach(({s,l}) => { const c = s.ids.length ? M.col(s.ids) : null; l.setStyle({fillColor: c ? css(c) : css("--muted"), fillOpacity: !c ? .3 : mode === "lapse" && (c === "--m-zero" || c === "--m-none") ? .12 : .62}); });
+    el("mapLapse").hidden = mode !== "lapse";
+    if (mode === "lapse") { const y = TY[lapseI], tot = TROWS.reduce((a,r) => a + r.tax[lapseI], 0), n = TROWS.filter(r => r.tax[lapseI] > 0).length;
+      el("lapseOut").textContent = y; el("lapseYear").value = y; el("lapseRead").textContent = `${n} districts collecting, ${S(tot)} in TIF property taxes that year`; }
+    else stopLapse();
     el("mapKey").innerHTML = M.key().map(([c,t]) => `<span><i style="background:${css(c)};opacity:.62"></i>${t}</span>`).join("") +
       `<span><i style="background:${css("--muted")};opacity:.3"></i>Not in the state's list</span><span><i class="dash"></i>Older district now part of Consolidated</span>`;
   };
   el("mapChips").innerHTML = Object.entries(MODES).map(([k,m]) => `<button type="button" class="chip" data-m="${k}" aria-pressed="${k===mode}">${m.t}</button>`).join("");
   document.querySelectorAll("#mapChips .chip").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("#mapChips .chip").forEach(x => x.setAttribute("aria-pressed", x === b)); paint(); });
+  function stopLapse(){ if (lapseTimer) { clearInterval(lapseTimer); lapseTimer = null; } const pb = el("lapsePlay"); pb.setAttribute("aria-pressed", "false"); pb.textContent = "▶ Play"; }
+  el("lapseYear").oninput = e => { stopLapse(); lapseI = +e.target.value - TY[0]; paint(); };
+  el("lapsePlay").onclick = () => { const pb = el("lapsePlay"); if (lapseTimer) return stopLapse(); if (lapseI >= TY.length - 1) lapseI = -1;
+    pb.setAttribute("aria-pressed", "true"); pb.textContent = "❚❚ Pause";
+    const step = () => { if (lapseI >= TY.length - 1) return stopLapse(); lapseI++; paint(); if (lapseI >= TY.length - 1) stopLapse(); };
+    step(); lapseTimer = setInterval(step, 900); };
   paint();
   map.fitBounds(L.featureGroup(lay.map(x => x.l)).getBounds(), {padding: [8, 8]});
 })();
@@ -966,17 +1218,84 @@ el("reading").innerHTML = [
   box.innerHTML = cards.map(([h, ps, links]) => `<div class="card"><h3>${h}</h3>${ps.filter(Boolean).map(x => `<p>${x}</p>`).join("")}<p class="more">${links.map(([u,t]) => `<a href="${u}">${t} ›</a>`).join("")}</p></div>`).join("");
 })();
 
+// ---- bond timeline (debt page): every Gateway filing from sale to last payment
+(function(){
+  const box = document.getElementById("tlChart"); if (!box) return;
+  const TB = {corporate: ["Company offices", "--s1"], hotel: ["Hotels and convention center", "--s2"], mixed: ["Downtown mixed-use", "--s3"],
+    infra: ["Streets, sites and parking", "--s4"], housing: ["Housing", "--accent"], retail: ["Retail and reused buildings", "--s5"],
+    other: ["Public buildings, other or unclear", "--muted"], refinancing: ["Refinancing", "--grid"]};
+  const bucket = c => ({corporate: "corporate", hotel: "hotel", mixed: "mixed", infrastructure: "infra", parking: "infra", housing: "housing", retail: "retail", reuse: "retail", refinancing: "refinancing"})[c] || "other";
+  const Y0 = 1992, Y1 = 2050, NOW = 2025;
+  const all = D.timeline.map(t => ({...t, b: bucket(t.cat), e: t.end || null})).sort((a,b) => a.start - b.start || b.amount - a.amount);
+  let showRefi = false, year = NOW, timer = null;
+  const rows = () => all.filter(t => showRefi || t.b !== "refinancing");
+  const cv = k => getComputedStyle(document.body).getPropertyValue(k).trim();
+  const live = (t, y) => t.start <= y && (t.e ? y <= t.e : y === t.start);
+  const tipHtml = t => `<b>${esc(t.project)}</b><br>${esc(t.name)}<br>${t.start}${t.e ? "–" + t.e : ", end not on file"} · ${S(t.amount)}${t.amountBasis === "principal" ? "" : " (" + esc(t.amountBasis) + ")"}<br>${TB[t.b][0]} · ${t.status === "retired" ? "paid off or refinanced" : "still owed"}${t.ids.length ? "<br>" + t.ids.map(i => esc(nm(distOf[i]))).join(" + ") : ""}${t.ids.length === 1 ? "<br><i>Click to open the district</i>" : ""}`;
+  function draw(){
+    const rs = rows(), W = Math.max(box.clientWidth, 280), padL = 4, padR = 8, rowH = W < 500 ? 6 : 8, gap = 2, top = 18;
+    const x = y => padL + (y - Y0) / (Y1 + 1 - Y0) * (W - padL - padR);
+    const H = top + rs.length * (rowH + gap) + 4;
+    const ticks = []; for (let y = 1995; y <= Y1; y += W < 500 ? 10 : 5) ticks.push(y);
+    let g = ticks.map(y => `<line x1="${x(y)}" x2="${x(y)}" y1="${top - 4}" y2="${H}" stroke="var(--grid)" stroke-width="1"/><text x="${x(y)}" y="11" text-anchor="middle">${y}</text>`).join("");
+    g += `<line x1="${x(NOW + .5)}" x2="${x(NOW + .5)}" y1="${top - 4}" y2="${H}" stroke="var(--axis)" stroke-dasharray="3 3"/>`;
+    rs.forEach((t, i) => {
+      const y = top + i * (rowH + gap), x0 = x(t.start), x1 = x((t.e || t.start) + 1), on = live(t, year);
+      g += `<rect class="bar" data-i="${all.indexOf(t)}" ${t.ids.length === 1 ? `data-d="${t.ids[0]}"` : ""} x="${x0}" y="${y}" width="${Math.max(x1 - x0, 2)}" height="${rowH}" fill="var(${TB[t.b][1]})" fill-opacity="${on ? 1 : .28}" stroke="${t.e ? "none" : "var(--axis)"}" stroke-dasharray="2 2"/>`;
+      if (t.amount >= 50e6 && t.b !== "refinancing") g += `<text class="big" x="${Math.min(x1 + 4, W - 4)}" y="${y + rowH}" text-anchor="${x1 + 140 > W ? "end" : "start"}" dx="${x1 + 140 > W ? -(x1 - x0) - 8 : 0}">${esc(t.project.replace(/ \(.*\)$/, ""))} ${M(t.amount)}</text>`;
+    });
+    g += `<line class="tl-now" x1="${x(year + .5)}" x2="${x(year + .5)}" y1="${top - 4}" y2="${H}" stroke="var(--down)" stroke-width="2"/>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Timeline of ${rs.length} TIF bonds from 1992 to 2050">${g}</svg>`;
+    box.querySelectorAll(".bar").forEach(r => { const t = all[r.dataset.i]; r.onmousemove = e => showTip(e, tipHtml(t)); r.onmouseleave = hideTip; });
+    // stacked area: original amounts of bonds still being repaid each year
+    const AH = 110, keys = Object.keys(TB).filter(k => showRefi || k !== "refinancing"), yrs = []; for (let y = Y0; y <= Y1; y++) yrs.push(y);
+    const tot = yrs.map(y => keys.map(k => rs.filter(t => t.b === k && live(t, y)).reduce((a,t) => a + t.amount, 0)));
+    const mx = Math.max(...tot.map(a => a.reduce((s,v) => s + v, 0))) || 1, yy = v => AH - 14 - v / mx * (AH - 24);
+    let acc = yrs.map(() => 0), area = "";
+    keys.forEach((k, j) => { const lo = acc.slice(), hi = acc.map((a, i) => a + tot[i][j]); acc = hi;
+      const pts = yrs.map((y, i) => `${x(y + .5)},${yy(hi[i])}`).join(" ") + " " + yrs.map((y, i) => `${x(y + .5)},${yy(lo[i])}`).reverse().join(" ");
+      area += `<polygon points="${pts}" fill="var(${TB[k][1]})" opacity=".85"/>`; });
+    const yi = year - Y0, here = tot[yi].reduce((s,v) => s + v, 0);
+    area += `<line x1="${x(year + .5)}" x2="${x(year + .5)}" y1="4" y2="${AH - 14}" stroke="var(--down)" stroke-width="2"/><text x="4" y="12">${M(mx)} at the peak</text><line x1="0" x2="${W}" y1="${AH - 14}" y2="${AH - 14}" stroke="var(--axis)"/>`;
+    el("tlArea").innerHTML = `<svg viewBox="0 0 ${W} ${AH}" height="${AH}" role="img" aria-label="Original amount of bonds still being repaid each year">${area}</svg>`;
+    const act = rs.filter(t => live(t, year)), started = rs.filter(t => t.start === year), ended = rs.filter(t => t.e === year);
+    el("tlRead").innerHTML = `<b>${year}:</b> ${act.length} bond${act.length === 1 ? "" : "s"} being repaid, ${M(here)} borrowed in all.` +
+      (started.length ? ` Sold this year: ${started.slice(0,3).map(t => esc(t.project.replace(/ \(.*\)$/, "")) + " (" + M(t.amount) + ")").join(", ")}${started.length > 3 ? " and " + (started.length - 3) + " more" : ""}.` : "") +
+      (ended.length ? ` Last payment: ${ended.slice(0,3).map(t => esc(t.project.replace(/ \(.*\)$/, ""))).join(", ")}${ended.length > 3 ? " and " + (ended.length - 3) + " more" : ""}.` : "");
+    el("tlKey").innerHTML = keys.map(k => `<span><i style="background:var(${TB[k][1]})"></i>${TB[k][0]}</span>`).join("") + `<span><i style="background:none;border:1px dashed var(--axis)"></i>End date not on file</span><span><i style="background:var(--down)"></i>Selected year</span>`;
+  }
+  const setYear = y => { year = y; el("tlYear").value = y; el("tlYearOut").textContent = y; draw(); };
+  el("tlYear").oninput = e => { stop(); setYear(+e.target.value); };
+  el("tlRefi").onchange = e => { showRefi = e.target.checked; draw(); };
+  const btn = el("tlPlay");
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play"; }
+  btn.onclick = () => { if (timer) return stop(); if (year >= Y1) year = Y0 - 1; btn.setAttribute("aria-pressed", "true"); btn.textContent = "❚❚ Pause";
+    timer = setInterval(() => { if (year >= Y1) return stop(); setYear(year + 1); }, 220); };
+  const noEnd = all.filter(t => !t.e), part = all.filter(t => t.partial);
+  el("tlNote").innerHTML = `${all.length} bonds the city filed with the state's Gateway debt system, ${all.filter(t => t.b === "refinancing").length} of them refinancings. The top chart adds up each bond's original amount for every year it is being repaid. It isn't the balance owed, which shrinks as payments are made (see <a href="#owed">what the city still owes</a>). ${noEnd.length} bonds have no last payment on file and are drawn as one-year dashed stubs. For ${part.length} recent bonds (${part.map(t => esc(t.project.replace(/ \(.*\)$/, ""))).join(", ")}) Gateway has only a placeholder schedule, so their amount and dates come from the city's 2024 report. Kind of project is this page's reading of each filing's stated purpose. Bonds in the city's report that have no Gateway filing aren't shown.`;
+  addEventListener("resize", () => { clearTimeout(box._r); box._r = setTimeout(draw, 150); });
+  draw();
+})();
+
 // ---- district panel: one place with everything about a district, opened from any district name
 (function(){
   const dlg = document.getElementById("dpanel"), body = document.getElementById("dpBody"); let mini = null;
   const shapesOf = id => D.boundaries.shapes.filter(s => s.ids.includes(id) && s.basis !== "part");
-  const sec = (h, x) => x ? `<section class="dp-sec"><h3>${h}</h3>${x}</section>` : "";
+  const TICON = {"housing": "<svg class=\"px\" viewBox=\"0 0 16 16\" width=\"40\" height=\"40\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"7\" y=\"1\" width=\"2\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"2\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"3\" width=\"4\" height=\"1\" fill=\"#c8432b\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"1\" fill=\"#c8432b\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"5\" width=\"8\" height=\"1\" fill=\"#c8432b\"/><rect x=\"12\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"6\" width=\"12\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"7\" width=\"8\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"12\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"8\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"12\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"9\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"5\" y=\"9\" width=\"2\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"9\" width=\"2\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"9\" width=\"2\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"12\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"10\" width=\"5\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"10\" width=\"2\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"12\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"11\" width=\"5\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"11\" width=\"2\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"11\" y=\"11\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"12\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"12\" width=\"10\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"13\" width=\"12\" height=\"1\" fill=\"#3d9868\"/></svg>", "project": "<svg class=\"px\" viewBox=\"0 0 16 16\" width=\"40\" height=\"40\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"2\" width=\"4\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"3\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"9\" y=\"3\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"8\" y=\"5\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"6\" width=\"4\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"6\" width=\"4\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"7\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"7\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"7\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"4\" y=\"8\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"8\" width=\"4\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"12\" y=\"8\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"9\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"9\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"9\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"8\" y=\"9\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"9\" y=\"9\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"9\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"10\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"10\" width=\"4\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"12\" y=\"10\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"11\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"11\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"7\" y=\"11\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"8\" y=\"11\" width=\"1\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"9\" y=\"11\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"11\" width=\"2\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"3\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"4\" y=\"12\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"5\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"12\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"7\" y=\"12\" width=\"2\" height=\"1\" fill=\"#e2b43b\"/><rect x=\"9\" y=\"12\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"10\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"12\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"12\" y=\"12\" width=\"1\" height=\"1\" fill=\"#9aa3b8\"/><rect x=\"13\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"13\" width=\"12\" height=\"1\" fill=\"#17244f\"/></svg>", "flood": "<svg class=\"px\" viewBox=\"0 0 16 16\" width=\"40\" height=\"40\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"1\" y=\"4\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"4\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"13\" y=\"4\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"5\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"5\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"12\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"13\" y=\"5\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"0\" y=\"6\" width=\"5\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"6\" width=\"5\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"12\" y=\"6\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"0\" y=\"7\" width=\"16\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"1\" y=\"8\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"8\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"13\" y=\"8\" width=\"3\" height=\"1\" fill=\"#17244f\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"9\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"4\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"9\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"12\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"13\" y=\"9\" width=\"3\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"0\" y=\"10\" width=\"5\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"10\" width=\"5\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"12\" y=\"10\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"0\" y=\"11\" width=\"16\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"0\" y=\"12\" width=\"16\" height=\"1\" fill=\"#17244f\"/></svg>", "area": "<svg class=\"px\" viewBox=\"0 0 16 16\" width=\"40\" height=\"40\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"6\" y=\"0\" width=\"4\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"1\" width=\"4\" height=\"1\" fill=\"#c8432b\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"7\" y=\"2\" width=\"2\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"2\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"11\" y=\"2\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"3\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"7\" y=\"3\" width=\"2\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"3\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"4\" width=\"6\" height=\"1\" fill=\"#c8432b\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"5\" width=\"4\" height=\"1\" fill=\"#c8432b\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"1\" fill=\"#c8432b\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"7\" width=\"14\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"8\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"8\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"8\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"8\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"9\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"9\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"9\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"9\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3d9868\"/><rect x=\"3\" y=\"10\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"10\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"10\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"10\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"11\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"11\" width=\"2\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"8\" y=\"11\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"9\" y=\"11\" width=\"1\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3d9868\"/><rect x=\"12\" y=\"11\" width=\"1\" height=\"1\" fill=\"#fffdf5\"/><rect x=\"13\" y=\"11\" width=\"1\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"11\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"12\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"12\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"12\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"12\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"13\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"2\" y=\"13\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"5\" y=\"13\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"6\" y=\"13\" width=\"4\" height=\"1\" fill=\"#a9c6f0\"/><rect x=\"10\" y=\"13\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"11\" y=\"13\" width=\"3\" height=\"1\" fill=\"#3d9868\"/><rect x=\"14\" y=\"13\" width=\"1\" height=\"1\" fill=\"#17244f\"/><rect x=\"1\" y=\"14\" width=\"14\" height=\"1\" fill=\"#17244f\"/></svg>"};
+  const sec = (h, x, open = true) => x ? `<details class="dp-sec"${open ? " open" : ""}><summary>${h}</summary><div class="dp-in">${x}</div></details>` : "";
   function render(id){
     const d = distOf[id]; if (!d) return false;
     const r = scById[id], t = trBy[id], g = RP.find(x => x.ids.includes(id));
     const myBonds = owed.filter(b => b.ids.includes(id) && b.y2024), myHist = H.filter(h => h.ids.includes(id)), myCaps = bonds.filter(b => b.ids.includes(id));
     document.getElementById("dpTitle").textContent = nm(d);
-    const meta = `<p class="why">${id} · ${TYPES[d.type] || "Other"}${d.city ? " · in the city's 2024 report" : " · state list only"}</p>`;
+    document.getElementById("dpBarTitle").textContent = nm(d) + " Info";
+    document.getElementById("dpIcon").innerHTML = TICON[d.type] || TICON.area;
+    document.getElementById("dpKind").textContent = (TYPES[d.type] || "TIF district") + " · " + id;
+    const sh0 = shapesOf(id)[0], r25 = v(d,"2025","revenues"), inc25 = v(d,"2025","incremental_av");
+    const meta = `<dl class="gi-info"><dt>Kind:</dt><dd>${TYPES[d.type] || "TIF district"}</dd><dt>Where:</dt><dd>${sh0 ? esc(sh0.name) : "no boundary on the city's map"}</dd>` +
+      (sh0 && sh0.base ? `<dt>Created:</dt><dd>base year ${sh0.base}${sh0.expire ? `, ends ${sh0.expire}` : ""}</dd>` : "") +
+      `<dt>Captured:</dt><dd>${d["2025"] ? S(inc25) + " of value in 2025" : d["2024"] ? S(v(d,"2024","incremental_av")) + " in 2024" : "–"}</dd><dt>Collected:</dt><dd>${d["2025"] ? S(r25) + " in 2025" : "no 2025 report"}</dd>` +
+      `<dt>Reports:</dt><dd>${d.city ? "state list and the city's 2024 report" : "state list only"}</dd></dl>`;
     const rating = r ? `<p>${badge(r.rating)} <span class="why" style="display:inline">${r.why.map(esc).join("; ")}</span></p><p class="note">Rating from the <a href="/tif#score">scorecard</a>: two years of state figures, a sign worth looking into rather than a verdict.</p>` : `<p class="why">Not rated: no TIF revenue reported in 2024 or 2025.</p>`;
     const trend = t ? `<div class="dp-trend">${spark(t.tax)}<div>${longRun(id)}<br><span class="why">${TY[0]}: ${t.tax[0] ? S(t.tax[0]) : "–"} · ${TY[last]}: ${t.tax[last] ? S(t.tax[last]) : "–"} in property taxes · city fund${t.funds.length > 1 ? "s" : ""} ${t.funds.map(f => f[0]).join(", ")}</span></div></div>` : (D.trends.rows.some(x => x.ids.includes(id)) ? `<p class="why">Shares a city fund with another district, so it can't be followed on its own.</p>` : `<p class="why">No city fund to follow (districts run by Beech Grove, Lawrence or Speedway, or with no TIF taxes yet).</p>`);
     const debt = g ? `<p>Owed at the end of 2024: <b>${S(K(g.owed))}</b>${g.interest ? `, plus ${S(K(g.interest))} in interest still to pay${g.interestKnown ? "" : " (some schedules not on file)"}` : ""}. ${g.developer ? Math.round(g.developer / g.owed * 100) + "% developer-backed. " : ""}<span class="${{ok: "up", behind: "down"}[g.st[0]] || ""}">${g.st[1]}</span>${g.need != null ? ` (${g.need >= 100 ? "100+" : g.need.toFixed(1)} years of 2025 revenue needed, ${g.left} left${g.ids.length > 1 ? "; shared with " + g.ids.filter(i => i !== id).map(i => esc(nm(byId[i]))).join(", ") : ""})` : ""}.</p>` +
@@ -985,7 +1304,7 @@ el("reading").innerHTML = [
     const caps = myCaps.length ? `<ul class="plain dp-list">${myCaps.map(b => `<li><a href="/council-votes/text/${b.proposal}.txt">${fmtD(b.date)}</a>: ${esc(b.project)}, up to ${S(b.max)}</li>`).join("")}</ul>` : "";
     const sh = shapesOf(id);
     const where = sh.length ? `<div id="dpMap"></div><p class="note">City map: ${sh.map(s => esc(s.name) + (s.base ? ", base year " + s.base : "") + (s.expire ? ", ends " + s.expire : "")).join("; ")}.${sh.some(s => s.note) ? " " + sh.filter(s => s.note).map(s => esc(s.note)).join(" ") + "." : ""}</p>` : `<p class="why">No boundary for this district on the city's map.</p>`;
-    body.innerHTML = meta + sec("How it rates", rating) + sec("Where it is", where) + sec("2024 and 2025, as reported to the state", `<div class="tbl-wrap">${detail(d)}</div>`) + sec("Ten years of TIF taxes", trend) + sec("Debt", debt) + sec("What it borrowed for", hist) + sec("Council borrowing approvals since 2021", caps) +
+    body.innerHTML = meta + sec("How it rates", rating) + sec("Where it is", where) + sec("2024 and 2025, as reported to the state", `<div class="tbl-wrap">${detail(d)}</div>`, false) + sec("Ten years of TIF taxes", trend) + sec("Debt", debt) + sec("What it borrowed for", hist, myHist.length <= 4) + sec("Council borrowing approvals since 2021", caps) +
       `<p class="srcline">Sources: <a href="#src-gwtif">State TIF figures</a> · <a href="#src-gwafr">City fund receipts</a> · <a href="#src-acfr">City annual financial reports</a> · <a href="#src-gwdebt">State debt filings</a> · <a href="#src-gis">City boundary map</a></p>`;
     return sh;
   }
@@ -1006,9 +1325,105 @@ el("reading").innerHTML = [
   function close(){ if (dlg.open) dlg.close(); }
   dlg.addEventListener("close", () => { if (mini) { mini.remove(); mini = null; } if (location.hash.startsWith("#d=")) history.replaceState(null, "", location.pathname + location.search); });
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("toggle", e => { if (mini && e.target.contains && e.target.contains(document.getElementById("dpMap"))) setTimeout(() => mini.invalidateSize(), 0); }, true);
   document.getElementById("dpClose").onclick = close;
   document.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { e.preventDefault(); open(b.dataset.d); } });
   const fromHash = () => { const m = location.hash.match(/^#d=(T\d+)$/); if (m) open(m[1]); };
   addEventListener("hashchange", fromHash); fromHash();
 })();
+// ---- long tables start half open: the first rows show, with a button for the rest
+// ---------- Findings (draft) ----------
+(function(){
+  if (!document.getElementById("fxTable")) return;
+  const ACFR25 = "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmqz9gufm2d0s07lil6trn2it";
+  const F = D.findings, T = F.tracker, nw = T.filter(r => r.kind === "new");
+  const sum = (a, f) => a.reduce((s, r) => s + (f(r) || 0), 0);
+  const sold = nw.filter(r => r.status === "sold"), none = nw.filter(r => r.status === "none"), repl = nw.filter(r => r.status === "replaced");
+  const capSold = sum(sold, r => r.max), capNone = sum(none, r => r.max), capRepl = sum(repl, r => r.max);
+  const owed25 = sum(sold, r => r.out25);
+  const props = new Set(nw.map(r => r.p)).size;
+  const tot24 = Object.values(F.printed).reduce((s, v) => s + v[1], 0) * 1000, tot19 = Object.values(F.printed).reduce((s, v) => s + v[0], 0) * 1000;
+  el("fxTiles").innerHTML = [
+    [String(nw.length), `projects approved for new TIF borrowing in ${props} ordinances, 2021–2025`],
+    [String(sold.length), `became bonds by the end of 2025, owing ${M(owed25)} then`],
+    [String(none.length), `have no bond on record yet, for up to ${M(capNone)}`],
+    [M(tot24), "the city's upper estimate of what other governments gave up in 2024"],
+  ].map(([a,b]) => `<div class="tile"><span class="v">${a}</span><span class="l">${b}</span></div>`).join("");
+
+  const parts = [["Became a bond", capSold, "--up"], ["No bond on record yet", capNone, "--grid"], ["Replaced by a later ordinance", capRepl, "--s4"]];
+  const tot = split("fxSplit", "fxKey", parts);
+  el("fxKey").innerHTML = parts.map(([n,x,c]) => `<span><i style="background:var(${c})"></i>${n}: <b>${M(x)}</b> (${Math.round(x/tot*100)}%)</span>`).join("");
+
+  const LABEL = {sold: "Became a bond", none: "No bond on record", replaced: "Replaced", ref: "Refinancing"};
+  const stOf = r => r.kind === "new" ? r.status : "ref";
+  const CH = [["all", "All"], ["sold", "Became a bond"], ["none", "No bond on record"], ["other", "Refinancing and amendments"]];
+  let pick = "all";
+  const yr = d => d.slice(0, 4);
+  function render(){
+    const rs = T.filter(r => pick === "all" || (pick === "sold" ? r.kind === "new" && r.status === "sold" : pick === "none" ? r.kind === "new" && r.status !== "sold" : r.kind !== "new"))
+      .sort((a, b) => a.passed < b.passed ? -1 : a.passed > b.passed ? 1 : 0);
+    el("fxTable").innerHTML = `<table><thead><tr><th>Project</th><th>Council vote</th><th>Approved up to</th><th>What happened</th><th>Owed, end of 2025</th></tr></thead><tbody>` +
+      rs.map(r => {
+        const st = stOf(r);
+        const what = r.bond ? `<br><span class="why">${esc(r.bond)} · issued ${esc(r.issued)} · ${r.src === "gateway" ? ref("gwdebt", "Gateway filing") : ext(ACFR25 + "#page=99", "2025 report")}</span>` : "";
+        const notes = [r.note, r.amend].filter(Boolean).map(esc).join(". ");
+        return `<tr><td style="white-space:normal;min-width:190px">${esc(r.project)}${r.ids.length ? "<br>" + r.ids.map(i => byId[i] ? dl(i, esc(nm(byId[i]))) : i).join(" + ") : ""}${notes ? `<br><span class="why">${notes}</span>` : ""}</td>` +
+          `<td style="white-space:normal;min-width:120px"><a href="${r.link}" target="_blank" rel="noopener">Proposal ${r.p}</a><br><span class="why">${r.passed} · ${r.yes}–${r.no}</span></td>` +
+          `<td>${M(r.max)}</td><td style="white-space:normal;min-width:200px"><span class="st ${st}">${LABEL[st]}</span>${what}</td>` +
+          `<td>${r.out25 == null ? "–" : S(r.out25)}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+  }
+  el("fxChips").innerHTML = CH.map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === pick}">${t}</button>`).join("");
+  el("fxChips").querySelectorAll("button").forEach(b => b.onclick = () => { pick = b.dataset.k; el("fxChips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+  render();
+  el("fxNote").textContent = `"No bond on record" means the bond isn't in the city's 2025 annual report or the state's debt filings. It may still be sold later. Amounts approved are the caps in each ordinance; draw bonds are paid out to the developer bit by bit, so what is owed can be far below the amount issued. One ordinance (239-2022) covered two projects, Domino and Monon 32, so it has two rows. The Council's vote records run through September 2026 and show no new TIF bond ordinances in 2026.`;
+
+  const byP = Object.fromEntries(T.map(r => [r.p + r.project, r]));
+  const cole = T.find(r => r.p === "381-2022"), arn = T.find(r => r.p === "16-2025"), odd = T.find(r => r.p === "374-2022");
+  el("fxList").innerHTML = [
+    `<b>About half the approved projects became bonds.</b> ${sold.length} of ${nw.length} have a bond on record by the end of 2025, covering ${pc(capSold / (capSold + capNone + capRepl))} of the amount approved. The ${none.length} without one include City Market East and North (${M(18800000)}), the County Line Road industrial park (${M(19952000)}), Boxcar/CSX (${M(15600000)}), Allison Pointe (${M(12000000)}) and the Motto Hotel (${M(9200000)}).`,
+    `<b>Some bonds that were sold have barely been used.</b> Cole Motor's ${M(12080000)} bond was issued in February 2025 with nothing drawn by year's end; Arnold Place had drawn ${S(8000)} of ${M(1261000)}; Oddfellows owed ${S(odd.out25)}. Developer draw bonds pay out only as the project is built.`,
+    `<b>Old City Hall changed course.</b> The Council approved ${M(18000000)} of TIF bonds for TWG's Old City Hall project in December 2023, then ${M(66000000)} of lease rental bonds for it in April 2025. Neither appears in the city's 2025 report.`,
+    `<b>The city's 2024 report left out two bonds.</b> Its 2025 report lists the Stutz 1 bonds (issued August 2022, ${M(12191000)} owed) and the Indy Innovation Apartments bond (issued August 2023, ${M(11235000)} owed), but neither is in the 2024 report's bond table, though that report's notes mention Stutz. The figures on the <a href="/tif/debt#owed">debt page</a>, which use the 2024 table, are missing them too.`,
+    `<b>A numbering mix-up.</b> The Guilford Midtown ordinance is Proposal 368, 2022, passed January 9, 2023 on a 19–5 vote. The city's proposal database files it under 2023. This site's list of Council bonds on the <a href="/tif/debt#cost">debt page</a> made the same mistake, with the wrong date, and has been corrected.`,
+  ].map(s => `<li>${s}</li>`).join("");
+
+  // Taxing units
+  const G = Object.keys(F.printed);
+  el("fxRange").innerHTML =
+    `<div class="card"><h3>If the growth happened only because of TIF</h3><div class="v">$0</div><p>Nothing is lost: without TIF the new value wouldn't exist.</p></div>` +
+    `<div class="card"><h3>If the growth would have happened anyway</h3><div class="v">${M(tot24)}</div><p>What the other governments gave up in 2024, up from ${M(tot19)} in 2019. For comparison, the city's districts took in ${M(F.cityRev2024)} in 2024.</p></div>`;
+  const mx = Math.max(...G.map(g => F.printed[g][1]));
+  el("fxBars").innerHTML = G.map(g => { const [a, b] = F.printed[g]; return `<div class="gbar"><div><b>${g}</b></div><div class="tr">` +
+    `<div style="display:flex;gap:8px;align-items:center"><div class="b b19" style="width:${a/mx*80}%"></div><span class="lab">${S(a*1000)}</span></div>` +
+    `<div style="display:flex;gap:8px;align-items:center"><div class="b b24" style="width:${b/mx*80}%"></div><span class="lab">${S(b*1000)}</span></div></div></div>`; }).join("");
+  const us = [...F.units].sort((a, b) => b.y24 - a.y24);
+  const chg = u => u.y19 ? (u.y24 - u.y19) / u.y19 : null;
+  el("fxUnits").innerHTML = `<table><thead><tr><th>Government</th><th>Kind</th><th>2019</th><th>2024</th><th>Change</th></tr></thead><tbody>` +
+    us.map(u => { const c = chg(u); return `<tr><td style="white-space:normal">${esc(u.u)}</td><td>${esc(u.g)}</td><td>${u.y19 ? S(u.y19*1000) : "–"}</td><td>${u.y24 ? S(u.y24*1000) : "–"}</td><td class="${c == null ? "" : c >= 0 ? "up" : "down"}">${c == null ? "–" : (c >= 0 ? "+" : "") + Math.round(c*100) + "%"}</td></tr>`; }).join("") + `</tbody></table>`;
+  const sch = F.printed.Schools, ips = F.units.find(u => u.u === "Indianapolis Public Schools");
+  el("fxUnitsNote").innerHTML = `These are the city's figures, rounded to the nearest thousand; it doesn't publish how it calculates them. It says the cost shows up as "Circuit Breaker impact" on each government's levy: Indiana caps each property owner's tax bill, so taxes shifted onto other property partly come back to the governments as lost revenue under those caps, and partly as limits on funds whose tax rates are controlled. That is why the estimate is far smaller than the districts' revenue. Schools carry ${M(sch[1]*1000)} of the 2024 estimate, nearly half of it Indianapolis Public Schools (${M(ips.y24*1000)}). The Decatur and Washington Township school estimates fell between 2019 and 2024 while almost every other one rose; the reports don't say why. The 2025 figures haven't been posted yet.`;
+})();
+
+const foldSet = (f, open) => {
+  f.classList.toggle("open", open);
+  const b = f.querySelector(".fold-more"), n = f.querySelectorAll("tbody tr:not(.grp)").length;
+  b.setAttribute("aria-expanded", open);
+  b.textContent = open ? "Show fewer ▴" : `Show all ${n} ${f.dataset.unit} ▾`;
+};
+document.querySelectorAll(".fold").forEach(f => {
+  const n = f.querySelectorAll("tbody tr:not(.grp)").length, body = f.querySelector(".fold-body");
+  f.querySelector(".fold-n").textContent = n ? `${n} ${f.dataset.unit}` : "";
+  const keep = +(f.dataset.rows || 6);
+  // mark rows past the preview; filters and sorting redraw the rows, so re-mark whenever the table changes
+  const mark = () => f.querySelectorAll("tbody").forEach(tb => [...tb.rows].forEach((r, i) => r.classList.toggle("fold-hide", i >= keep)));
+  mark(); new MutationObserver(mark).observe(body, {childList: true, subtree: true});
+  if (n <= keep + 1) f.classList.add("short");
+  foldSet(f, false);
+  f.querySelector(".fold-more").onclick = () => { const open = !f.classList.contains("open"); foldSet(f, open);
+    if (!open) { const top = f.getBoundingClientRect().top; if (top < 0) f.scrollIntoView({block: "start"}); } };
+});
+// a link to something inside a folded table opens it
+const openFoldFor = () => { const t = location.hash.length > 1 && !location.hash.startsWith("#d=") && document.getElementById(location.hash.slice(1)); const f = t && t.closest && t.closest(".fold"); if (f) foldSet(f, true); };
+addEventListener("hashchange", openFoldFor); openFoldFor();
 </script>

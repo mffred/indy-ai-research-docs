@@ -7,7 +7,7 @@ Gateway 2025 and 2024 Spending), which in turn came from:
 The checks below stop the build if a transcription slips: the city report's column totals must match
 the Sheet's own totals, and its revenue for each area must match the state's to the dollar.
 """
-import csv, json, pathlib, collections
+import csv, json, pathlib, collections, re
 
 HERE = pathlib.Path(__file__).resolve().parent
 COLS = ["gross_av", "net_av", "base_av", "incremental_av", "revenues", "expenses"]
@@ -64,12 +64,16 @@ for i in ids:
 
 # TIF bonds the City-County Council approved since 2021, from the proposal texts in _src/council-data/proposals/
 # (the "not to exceed" principal in each special ordinance). These are caps; the amount actually sold may be lower.
+# The city's proposal database files Proposal 368, 2022 (Guilford Midtown, passed January 9, 2023) under 2023, so its
+# saved text is 368-2023.txt.
+PROPOSAL_TEXT = {"368-2022": "368-2023"}
 bonds = []
 for r in csv.DictReader(open(HERE / "council_bonds.csv")):
     ids_ = [x for x in r["tif_ids"].split(";") if x]
     assert all(x in set(ids) for x in ids_), r
-    assert (HERE.parent / "council-data" / "proposals" / f"{r['proposal']}.txt").exists(), r["proposal"]
-    bonds.append({"proposal": r["proposal"], "date": r["date"], "project": r["project"], "ids": ids_, "max": int(r["max_principal"]), "note": r["note"]})
+    txt = PROPOSAL_TEXT.get(r["proposal"], r["proposal"])
+    assert (HERE.parent / "council-data" / "proposals" / f"{txt}.txt").exists(), r["proposal"]
+    bonds.append({"proposal": r["proposal"], "text": txt, "date": r["date"], "project": r["project"], "ids": ids_, "max": int(r["max_principal"]), "note": r["note"]})
 
 # Every TIF bond the city still owed at the end of 2023 and 2024, from its audited annual financial reports
 # (acfr_tif_bonds.csv, built by parse_acfr.py, which checks the report's own subtotals). Dollars in thousands.
@@ -185,6 +189,51 @@ for r in csv.DictReader(open(HERE / "tif_borrowing_history.csv")):
     history.append({"year": int(r["year"]), "project": r["project"], "cat": r["category"], "ids": ids_, "amount": int(r["amount"]),
                     "basis": r["amount_basis"], "status": r["status"], "record": recs, "src": r["source"]})
 
+# Bond timeline: every TIF bond in the state's Gateway debt filings, outstanding and retired, from the year it closed
+# to its last scheduled payment. Kind of project comes from the borrowing history above: by record name, or, for
+# history rows taken from the city's report, by the same district and a year within one of closing. Refinancings
+# are flagged by their stated purpose so the page can hide them (they would count money twice). Bonds in the
+# city's report with no Gateway filing are left out: their names don't match Gateway's, so adding them risks
+# counting a bond twice.
+REFI = re.compile(r"refund|refinanc|payoff|pay off|redemption|redeem", re.I)
+cat_of = {n: h for h in history for n in h["record"]}
+yr = lambda s: int(s.strip()[-4:]) if s and s.strip() else None
+timeline, used_h = [], set()
+for src, path in (("outstanding", "gateway_tif_debt.csv"), ("retired", "gateway_tif_debt_retired.csv")):
+    for r in csv.DictReader(open(HERE / path)):
+        start = yr(r["closed"]) or (int(r["first_year"]) if r.get("first_year") else yr(r.get("first_payment", "")))
+        end = int(r["last_year"]) if r.get("last_year") else yr(r.get("last_payment", ""))
+        area = r["area"].strip()
+        assert area == "" or area in area_ids, area
+        timeline.append({"name": r["name"], "purpose": r["purpose"], "ids": area_ids.get(area, []), "start": start, "end": end,
+                         "amount": int(float(r["principal"] or 0)) or int(float(r["project_cost"] or 0)),
+                         "amountBasis": "principal" if r["principal"] else "project cost",
+                         "left2024": int(float(r["principal_after_2024"])) if r.get("principal_after_2024") else None,
+                         "status": src, "h": cat_of.get(r["name"]), "years": int(r["years"] or 0)})
+for t in timeline:
+    if not t["h"]:  # history rows taken from the city's report name the bond by a fragment Gateway's name contains
+        m = [h for h in history if h["src"] == "acfr" and any(x and x.strip("()") in t["name"] for x in h["record"])]
+        if len(m) == 1:
+            t["h"] = m[0]
+    if t["h"]:
+        used_h.add(id(t["h"]))
+for t in timeline:
+    if not t["h"] and not REFI.search(t["purpose"] + " " + t["name"]):
+        m = [h for h in history if h["src"] == "acfr" and id(h) not in used_h and h["ids"] and set(h["ids"]) == set(t["ids"]) and abs(h["year"] - t["start"]) <= 1]
+        if len(m) == 1:
+            t["h"] = m[0]; used_h.add(id(m[0]))
+for t in timeline:
+    h, years = t.pop("h"), t.pop("years")
+    if h and years <= 1 and h["src"] == "acfr":  # Gateway has only a placeholder schedule; use the report's figures
+        t["start"], t["amount"], t["amountBasis"], t["partial"] = h["year"], h["amount"], h["basis"], True
+        rep = [d for d in debt if any(x in d["name"] for x in h["record"])]
+        if len(rep) == 1:
+            t["end"] = yr(rep[0]["matures"])
+    t["cat"] = h["cat"] if h else ("refinancing" if REFI.search(t["purpose"] + " " + t["name"]) else "other")
+    t["project"] = h["project"] if h else (t["purpose"] or t["name"])
+assert len(timeline) == 96, len(timeline)
+assert all(t["start"] for t in timeline), [t["name"] for t in timeline if not t["start"]]
+
 # Ten years of TIF property taxes (afr_tif_receipts.csv, from fetch_afr.py): the "General Property Taxes" (R101)
 # each district's fund(s) reported receiving in the city's annual financial report, 2016-2025. Gateway's district
 # revenue is these taxes plus interest and a few other receipts, so the check is that the fund's non-transfer,
@@ -259,8 +308,46 @@ for l in links:
 mapped = {i for s in shapes for i in s["ids"]}
 boundaries = {"shapes": shapes, "unmapped": sorted(known - mapped)}
 
+# ---------- Findings (draft page /tif/findings) ----------
+# 1. Every TIF bond ordinance the Council passed 2021-2025 (from _src/council-data/votes.json) and what became of it,
+#    matched by hand to the city's 2025 annual financial report (note 11C, PDF pp. 99-101) or Gateway's debt filings.
+CD = HERE.parent / "council-data"
+VOTES = json.load(open(CD / "votes.json"))
+MEET = {m["date"]: m for m in json.load(open(CD / "sources.json"))["meetings"]}
+# Published texts that are missing or filed under the wrong number on /council-votes: link to the vote's page in the
+# city's minutes or roll-call PDF instead. 368-2022 (Guilford) is filed as 368-2023 by the city's proposal database.
+TEXT_FILE = PROPOSAL_TEXT
+BAD_TEXT = {"128-2024"}  # the saved text is Proposal 129, 2024
+tracker = []
+for r in csv.DictReader(open(HERE / "council_bond_tracker.csv")):
+    fin = [v for v in VOTES["votes"] if r["proposal"] in v["proposals"] and v["action"] == "Final passage"]
+    assert fin, r["proposal"]
+    v = fin[-1]
+    assert v["date"] == r["passed"] and v["counts"].get("Yes") == int(r["yes"]) and v["counts"].get("No", 0) == int(r["no"]), (r["proposal"], v["date"], v["counts"])
+    tf = TEXT_FILE.get(r["proposal"], r["proposal"])
+    if r["proposal"] not in BAD_TEXT and (HERE.parent.parent / "council-votes" / "text" / f"{tf}.txt").exists():
+        link = f"/council-votes/text/{tf}.txt"
+    else:
+        m = MEET[v["date"]]; doc = m["rollCall"] if v["source"].startswith("roll-call") else m["minutes"]
+        link = f'{doc["url"]}#page={v["page"]}'
+    tracker.append({"p": r["proposal"], "passed": r["passed"], "yes": int(r["yes"]), "no": int(r["no"]), "project": r["project"],
+                    "ids": [i for i in r["tif_ids"].split(";") if i], "max": int(r["max_principal"]), "kind": r["kind"],
+                    "status": r["status"], "bond": r["bond"], "issued": r["issued"],
+                    "out25": int(r["out_2025_k"]) * 1000 if r["out_2025_k"] else None, "src": r["source"],
+                    "amend": r["amendments"], "note": r["note"], "link": link})
+assert len(tracker) == 29 and sum(t["kind"] == "new" for t in tracker) == 27
+# 2. The city's own estimate of what overlapping taxing units give up, from its IC 36-7-25-8 reports (2019 and 2024),
+#    in $ thousands. Group sums must match the printed group totals to within rounding.
+units = [{"g": r["group"], "u": r["unit"], "y19": int(r["y2019_k"]), "y24": int(r["y2024_k"])} for r in csv.DictReader(open(HERE / "taxing_unit_impact.csv"))]
+PRINTED_IMPACT = {"City-County": (22500, 30743), "Schools": (21778, 29145), "Other": (9414, 12291), "Townships": (3943, 5066), "Cities and towns": (428, 703)}
+for g, (a, b) in PRINTED_IMPACT.items():
+    assert abs(sum(u["y19"] for u in units if u["g"] == g) - a) <= 3 and abs(sum(u["y24"] for u in units if u["g"] == g) - b) <= 3, g
+city_rev24 = round(sum(float(r["revenue"]) for r in csv.DictReader(open(HERE / "city_report_2024.csv"))))
+findings = {"tracker": tracker, "units": units, "printed": PRINTED_IMPACT, "cityRev2024": city_rev24}
+
 def tot(g, c): return sum(v[c] for v in g.values())
 out = {
+    "findings": findings,
     "cols": COLS,
     "districts": districts,
     "totals": {y: {c: tot(g, c) for c in COLS} for y, g in (("2024", g24), ("2025", g25))},
@@ -274,6 +361,7 @@ out = {
     "history": history,
     "trends": trends,
     "boundaries": boundaries,
+    "timeline": timeline,
     # ACFR 2024, note E "Pledged Revenues" and the TIF debt service schedule ($ thousands). The remaining-payments
     # figure leaves out developer-backed bonds, which the developer repays.
     "debtFacts": {"owed2024": 785486, "owed2023": 845696, "discount2024": 11143, "piRemaining": 1225045,

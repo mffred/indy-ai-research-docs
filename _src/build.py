@@ -154,7 +154,9 @@ tf = tf.replace('<div class="tip" id="tip" hidden></div>', foot(TIF_UPDATED) + '
 TIF_PAGES = [("overview", "", "Marion County TIF Explorer", "Every tax increment financing district in Marion County, Indiana: which kinds work, which return less, and which are doing best, with a map and a scorecard."),
              ("money", "money", "TIF Money In and Out", "What Marion County's TIF districts capture, collect and spend, 2016 to 2025, district by district."),
              ("debt", "debt", "TIF Borrowing and Debt", "What Indianapolis has borrowed against its TIF districts since 1992, what it still owes, and whether each district can repay."),
-             ("research", "research", "TIF Research and Limits", "What independent research on tax increment financing has found, what these records can't show, and a glossary.")]
+             ("research", "research", "TIF Research and Limits", "What independent research on tax increment financing has found, what these records can't show, and a glossary."),
+             ("findings", "findings", "TIF Findings (Draft)", "Draft: what became of every TIF bond the Indianapolis City-County Council approved from 2021 to 2025, and the city's own estimate of what schools and other governments give up."),
+             ("contribute", "contribute", "Help Improve the TIF Explorer", "Open tasks for anyone who wants to improve the Marion County TIF Explorer: records to find, districts to map, questions to analyze, and how the data and code work.")]
 for key, sub, title, desc in TIF_PAGES:
     pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", tf, flags=re.S)
     pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
