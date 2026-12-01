@@ -144,6 +144,7 @@ body.dragging .shield{display:block}
   <div class="mb"><button type="button" id="mStar" aria-haspopup="true" aria-expanded="false" aria-label="Site menu">__ICON_star__</button>
     <div class="menu" role="menu">
       <button type="button" data-act="about">About This Site…</button>
+      <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">About Fred Miller ↗</a>
       <hr>
       <a href="/" data-act="exit">Return to Regular Site</a>
     </div></div>
@@ -224,24 +225,27 @@ const PAGES = {
   tifHelp: {t: "Help Improve the TIF Explorer", i: "contribute", u: "/tif/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
   // Games: open-source games hosted under /games, each credited and licensed (MIT) on its own page
-  mines:   {t: "Mines", i: "mine", u: "/games/puzzles/mines.html"},
-  same:    {t: "Same Game", i: "blocks", u: "/games/puzzles/samegame.html"},
-  netG:    {t: "Net", i: "net", u: "/games/puzzles/net.html"},
-  floodG:  {t: "Flood", i: "flood", u: "/games/puzzles/flood.html"},
-  g2048:   {t: "2048", i: "tile", u: "/games/2048/index.html"},
-  snakeG:  {t: "Snake", i: "snake", u: "/games/snake/index.html"},
-  freecell:{t: "FreeCell", i: "cards", u: "/games/freecell/index.html"},
-  zork:    {t: "Zork I", i: "lantern", u: "/games/zork/index.html"},
+  // s: [width, height] of the window, sized to the game so it opens without empty space around it
+  mines:   {t: "Mines", i: "mine", u: "/games/puzzles/mines.html", s: [560, 520]},
+  same:    {t: "Same Game", i: "blocks", u: "/games/puzzles/samegame.html", s: [560, 470]},
+  netG:    {t: "Net", i: "net", u: "/games/puzzles/net.html", s: [560, 470]},
+  floodG:  {t: "Flood", i: "flood", u: "/games/puzzles/flood.html", s: [560, 690]},
+  g2048:   {t: "2048", i: "tile", u: "/games/2048/index.html", s: [500, 580]},
+  snakeG:  {t: "Snake", i: "snake", u: "/games/snake/index.html", s: [450, 530]},
+  freecell:{t: "FreeCell", i: "cards", u: "/games/freecell/index.html", s: [960, 720]},
+  zork:    {t: "Zork I", i: "lantern", u: "/games/zork/index.html", s: [720, 600]},
 };
 const FOLDERS = {
-  hd:      {t: "Indy AI HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "gamesF", "home", "readme"]},
+  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "gamesF", "home", "readme"]},
   budgets: {t: "Budgets", i: "folder", items: ["budget", "bg"]},
   council: {t: "Council", i: "folder", items: ["votes", "quiz"]},
   flockF:  {t: "Flock Cameras", i: "folder", items: ["flock", "cancel"]},
   tifF:    {t: "TIF Districts", i: "folder", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
-  gamesF:  {t: "Games", i: "folder", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork"], note: "open-source games, credited on each one"},
+  gamesF:  {t: "Games", i: "folder", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
-const SPECIAL = {readme: {t: "Read Me", i: "readme"}, trash: {t: "Trash", i: "trash"}};
+const SPECIAL = {readme: {t: "Read Me", i: "readme"}, help: {t: "Desktop Help", i: "readme"}, trash: {t: "Trash", i: "trash"},
+  // Links out: someone else's site, opened in a new tab rather than inside a window
+  starwars: {t: "Star Wars in ASCII", i: "tv", x: "https://www.asciimation.co.nz/", by: "Simon Jansen's Star Wars Asciimation"}};
 const DESK = ["hd", "readme", "budgets", "council", "flockF", "tifF", "turnout", "gamesF", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
@@ -363,8 +367,9 @@ function openItem(k, from){
   if (k === "trash") return dialog("Trash", "trash", "The Trash is empty. Public records don't get thrown away here.");
   if (wins.has(k)) { const w = wins.get(k); w.classList.remove("shaded"); return activate(w); }
   const it = info(k);
+  if (it.x) return dialog(it.t, it.i, it.msg || `${esc(it.by)} lives on its own website, <b>${esc(new URL(it.x).hostname)}</b>. Open it in a new tab?`, [["Cancel", null], ["Open", () => open(it.x, "_blank", "noopener")]]);
   const bigW = Math.min(1100, desk.clientWidth - 60), bigH = desk.clientHeight - 40;
-  const size = PAGES[k] ? [bigW, bigH] : FOLDERS[k] ? [Math.min(460, 110 + it.items.length * 90), 240] : [430, 330];
+  const size = PAGES[k] ? (it.s || [bigW, bigH]) : FOLDERS[k] ? [Math.min(460, 110 + it.items.length * 90), 80 + Math.ceil(it.items.length / 4) * 80] : [520, 480];
   const W = desk.clientWidth, x = Math.max(8, Math.min(W - size[0] - 8, 30 + cascade * 24)), y = 12 + cascade * 22;
   if (from) from.classList.add("open");
   zoomRects(from, small() ? {x: 0, y: 22, w: W, h: desk.clientHeight} : {x, y: y + 22, w: Math.min(size[0], W - 40), h: Math.min(size[1], desk.clientHeight - 30)}, () => {
@@ -383,17 +388,25 @@ function openItem(k, from){
       win.insertBefore(Object.assign(document.createElement("div"), {className: "bar2", textContent: `${it.items.length} items · ${it.note || "public records only"}`}), body);
       body.classList.add("folder");
       it.items.forEach(c => body.appendChild(iconEl(c, true)));
-    } else if (k === "readme") {
+    } else if (k === "readme" || k === "help") {
       body.classList.add("text");
-      body.innerHTML = README;
+      body.innerHTML = k === "readme" ? README : HELP;
     }
   });
 }
 const README = `<h2>Read Me</h2>
-<p>This is a playful way to browse <b>Indy AI Research Docs</b>: plain-language research on Indianapolis and Marion County public records, drafted with an AI assistant (Claude) and checked against the sources each page links to.</p>
+<p>Hi, I'm <b>Fred Miller</b>. I built this site, and this desktop is a fun way to look around it.</p>
+<p>I've owned a home in Garfield Park since 2017. I was born on Ramstein Air Base, where my dad served in the Air Force, and grew up in New Albany, Indiana. I studied Philanthropic Studies at IUPUI.</p>
+<p>I spent over a decade in marketing technology, at SmarterHQ, Emarsys and Wunderkind, building the kind of automated systems companies use to track people and nudge them to act. Since 2024 I've pointed those skills somewhere better: my videos as <b>MFFRED</b> explain city government in plain terms, from utility bills and housing rules to how the city spends our money. One has passed 2.5 million views.</p>
+<p>I'm also a working musician. I book shows around Indianapolis, hire the players, and in 2024 paid about $50,000 to other local artists. I co-founded ArtSpeak and have volunteered with Creative Mornings Indianapolis since 2017.</p>
+<p>I'm running for City-County Council in District 19 (Beech Grove and Garfield Park). This site is research I wanted to exist: public records turned into something people can actually read. Every page links its sources, so you can check the work yourself.</p>
+<p>More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>. For how this desktop works, choose <b>Help → Desktop Help</b>.</p>
+<p><a href="/" target="_top">Go back to the regular site</a></p>`;
+// Help → Desktop Help: how the desktop works, and credits for the games
+const HELP = `<h2>Desktop Help</h2>
 <p><b>How to use it.</b> Double-click an icon to open it. Folders hold related pages. Drag windows by their striped title bar, resize them from the bottom-right corner, and use the three buttons at the top left: red closes, yellow collapses the window to its title bar, green zooms it to fill the screen.</p>
 <p>Every page here is the same page as on the regular site, just inside a window. The AI-draft notice at the top of each one still applies: check the linked sources before you rely on anything.</p>
-<p><b>Games.</b> The Games folder holds open-source games by other people: Mines, Same Game, Net and Flood from Simon Tatham's Portable Puzzle Collection, Gabriele Cirulli's 2048, Michael Cook's Snake, Brent Ely's FreeCell, and Infocom's 1980 text adventure Zork I (released as open source by Microsoft in 2025), played with Parchment. Each game's page credits its authors and links its licence.</p>
+<p><b>Games.</b> The Games folder holds open-source games by other people: Mines, Same Game, Net and Flood from Simon Tatham's Portable Puzzle Collection, Gabriele Cirulli's 2048, Michael Cook's Snake, Brent Ely's FreeCell, and Infocom's 1980 text adventure Zork I (released as open source by Microsoft in 2025), played with Parchment. Each game's page credits its authors and links its licence. <b>Star Wars in ASCII</b> links out to Simon Jansen's Asciimation on his own site.</p>
 <p><a href="/" target="_top">Go back to the regular site</a></p>`;
 
 // ---------- Dialogs ----------
@@ -442,7 +455,7 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   if (act === "trash") dialog("Empty Trash", "trash", "Are you sure you want to empty the Trash? It contains 0 items.", [["Cancel", null], ["OK", () => dialog("Trash", "trash", "The Trash is already empty. Public records don't get thrown away here.")]]);
   if (act === "restart") boot(true);
   if (act === "shutdown") { document.querySelectorAll(".win").forEach(closeWin); $("#off").hidden = false; $("#offOn").focus(); }
-  if (act === "help") openItem("readme", document.querySelector('#desk > .ico[data-k="readme"]'));
+  if (act === "help") openItem("help", null);
 }));
 function setPattern(p){ if (p === "peri") delete document.documentElement.dataset.pattern; else document.documentElement.dataset.pattern = p; store.set("desk.pattern", p); }
 setPattern(store.get("desk.pattern") || "peri");
