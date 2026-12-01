@@ -1,0 +1,30 @@
+match,tif_ids,basis,source
+(Glendale),T49841,name,Bond named for the district
+(Dow AgroSciences),T49640,name,Bond named for the district (Dow AgroSciences is the former Dow Elanco)
+(Fall Creek Project),T49148,name,Bond named for the district
+(Elanco),T49100,ordinance,"Proposal 177, 2021: the GM Expansion Area II Allocation Area, ""a portion of the Consolidated Redevelopment Allocation Area"""
+(Infosys Project),T49940,gateway,"Gateway files these 2020B bonds under the Consolidated Airport TIF, and the Bond Bank's 2020 request for proposals for the Infosys bonds attached the Airport TIF's map, top taxpayers and revenue data"
+(Phoenix Theatre Project),T49100,report,"ACFR note 9: reserve refilled from ""consolidated TIF revenues"" if needed"
+(Goodwill Riverview Project),T49164,name,Bond named for the district
+(Duke Headquarters,T49843,name,Bond named for the district
+(Ardmore Project,T49166,name,Bond named for the district
+(Ford Assembly Plant Project),T49167,name,Bond named for the district
+(PR Mallory Building Project),T49168;T49169,report,ACFR note 9: secured by the PR Mallory North and South allocation areas
+(Block 20 Development Project),T49174,name,Bond named for the district
+(421 N Penn,T49172,name,Bond named for the district
+(Rise on Meridian,T49173,ordinance,Proposal 222-2021 (see council_bonds.csv)
+(Elevator Hill,T49111,ordinance,Proposal 221-2021 (see council_bonds.csv)
+1827 Lofts,T49184,ordinance,Proposal 370-2022 (see council_bonds.csv)
+Guilford Midtown,T49803,ordinance,Proposal 368-2022 (see council_bonds.csv)
+Shortee's,T49802,ordinance,Proposal 168-2022 (see council_bonds.csv)
+Oddfellows,T49185,ordinance,Proposal 374-2022 (see council_bonds.csv)
+Domino,T49182,name,Bond named for the district
+Penn Electric,T49193,ordinance,Proposal 200-2023 (see council_bonds.csv)
+Series 1999B (capital appreciation),T49100,resolution,"MDC Resolution 2024-B-002 (Aug. 21, 2024) lists it among the ""Consolidated Parity Bonds"" repaid from Consolidated Allocation Area tax increment; the resolution calls it the 1999 Series A capital appreciation bonds, the report 1999B"
+"Bonds, Series 2011C",T49100,resolution,"MDC Resolution 2024-B-002 (Aug. 21, 2024) lists it among the ""Consolidated Parity Bonds"" repaid from Consolidated Allocation Area tax increment (as the Reissued 2011C Bonds)"
+Series 2019A (16 Tech),T49100,resolution,"MDC Resolution 2024-B-002 (Aug. 21, 2024) lists it among the ""Consolidated Parity Bonds"" repaid from Consolidated Allocation Area tax increment"
+Series 2022 D (16 Tech,T49100,resolution,"MDC Resolution 2024-B-002 (Aug. 21, 2024) lists it among the ""Consolidated Parity Bonds"" repaid from Consolidated Allocation Area tax increment"
+"Refunding Bonds, Series 2022 A",T49100,resolution,"MDC Resolution 2024-B-002 (Aug. 21, 2024) lists it among the ""Consolidated Parity Bonds"" repaid from Consolidated Allocation Area tax increment (as the 2022A Subordinate District Bonds)"
+Series 2024 D (Infrastructure,T49100,resolution,MDC Resolution 2024-B-002 authorizes these bonds and pledges Consolidated Allocation Area tax increment to them
+Series 2024 E (Refunding,T49100,resolution,MDC Resolution 2024-B-002 names these among the 2024 Qualified Obligations on parity with the Consolidated bonds
+(Brokenburr Project),T49147,gateway,The state Gateway debt filing for these bonds (2015A) gives their purpose as refunding the Barrington HoTIF 2010 notes; the balances match

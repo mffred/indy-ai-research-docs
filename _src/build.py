@@ -28,10 +28,12 @@ def head(title, desc):
 '''
 
 def bar(current):
-    links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]
+    links = [("/", "All docs", "home"), ("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg"), ("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel"), ("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap"), ("/tif", "TIF districts", "tif")]
     cur = ' aria-current="page"'
     nav = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
-    return f'<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}</nav></header>'
+    # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
+    inframe = '<style>html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
+    return f'{inframe}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
@@ -54,6 +56,17 @@ def foot(updated=UPDATED):
     return f'''<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.</footer>'''
 
 FOOT = foot()
+
+# ---------- Retro desktop (/desktop) ----------
+# A late-90s style desktop: each public page opens inside a window (an iframe of the real page). Icons are original
+# pixel art from desktop-icons.py and tif-icons.py. Self-contained: no site bar, its own styles and script.
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
+_icons = _di.all_icons(32)
+d = (SRC / "desktop.html").read_text()
+d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"])
+(ROOT / "desktop").mkdir(exist_ok=True)
+(ROOT / "desktop" / "index.html").write_text(d)
 
 # ---------- Flock page ----------
 md = (SRC / "flock.md").read_text()
@@ -121,6 +134,43 @@ bg_page = (head("Beech Grove Budget Explorer", "Beech Grove, Indiana's civil cit
            + bar("bg") + notice("/beech-grove-budget", BG_UPDATED) + bg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
 (ROOT / "beech-grove-budget").mkdir(exist_ok=True)
 (ROOT / "beech-grove-budget" / "index.html").write_text(theme(bg_page, '<div class="wrap"', "Beech Grove Budget"))
+
+# ---------- Marion County TIF page (/tif) ----------
+# Data: _src/tif-data/data.json (from make_data.py, which checks the city's 2024 report against the state's Gateway figures),
+# embedded inline. Styles are lifted from the Indianapolis budget page, as on the Beech Grove page.
+TIF_UPDATED = "November 30, 2026"
+tf = (SRC / "tif.html").read_text()
+tf = tf.replace("/*BUDGET_CSS*/", (SRC / "budget.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+tf = tf.replace("__TIF_DATA__", (SRC / "tif-data" / "data.json").read_text())
+tf = re.sub(r"<title>.*?</title>", "", tf, count=1)
+tf = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', "", tf, count=1)
+tf = tf.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
+pre, rest = tf.split("<style>", 1)
+tf = "".join(re.findall(r'<link rel="stylesheet" href="https://cdnjs\.cloudflare\.com/[^>]*>\n?', pre)) + "<style>" + rest  # keep Leaflet's stylesheet
+tf = tf.replace('<nav class="subnav"', '<div class="wrap" style="padding-top:20px">\n<nav class="subnav"', 1)
+tf = tf.replace('<div class="tip" id="tip" hidden></div>', foot(TIF_UPDATED) + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
+# One source, four pages: each <header>/<section> carries data-page, and a page keeps only its own. The script
+# runs in full on every page and skips elements that aren't there (see el() in tif.html).
+TIF_PAGES = [("overview", "", "Marion County TIF Explorer", "Every tax increment financing district in Marion County, Indiana: which kinds work, which return less, and which are doing best, with a map and a scorecard."),
+             ("money", "money", "TIF Money In and Out", "What Marion County's TIF districts capture, collect and spend, 2016 to 2025, district by district."),
+             ("debt", "debt", "TIF Borrowing and Debt", "What Indianapolis has borrowed against its TIF districts since 1992, what it still owes, and whether each district can repay."),
+             ("research", "research", "TIF Research and Limits", "What independent research on tax increment financing has found, what these records can't show, and a glossary."),
+             ("findings", "findings", "TIF Findings (Draft)", "Draft: what became of every TIF bond the Indianapolis City-County Council approved from 2021 to 2025, and the city's own estimate of what schools and other governments give up."),
+             ("contribute", "contribute", "Help Improve the TIF Explorer", "Open tasks for anyone who wants to improve the Marion County TIF Explorer: records to find, districts to map, questions to analyze, and how the data and code work.")]
+for key, sub, title, desc in TIF_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", tf, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/tif" + ("/" + sub if sub else "")
+    tif_page = (head(title, desc)
+                + pg.split("<style>", 1)[0] + "<style>" + pg.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
+                + bar("tif") + notice(path, TIF_UPDATED) + pg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
+    out_dir = ROOT / "tif" / sub if sub else ROOT / "tif"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(tif_page, '<div class="wrap"', "TIF Districts"))
+# The CSVs (and boundary GeoJSON) the page is built from, so readers can download and check them (linked from the page's sources)
+(ROOT / "tif" / "data").mkdir(exist_ok=True)
+for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boundaries.geojson"]):
+    (ROOT / "tif" / "data" / f.name).write_bytes(f.read_bytes())
 
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
@@ -289,6 +339,12 @@ home_body = f'''<main class="home">
       <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {BG_UPDATED}</span></div>
       <h2>Beech Grove Budget Explorer</h2>
       <p>Eight years of Beech Grove's civil budget, spending by function and revenue by source, plus a line-by-line look at every department and fund in the $19.7M 2027 budget.</p>
+      <span class="go">Open the explorer →</span>
+    </a>
+    <a class="card" href="/tif">
+      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TIF_UPDATED}</span></div>
+      <h2>Marion County TIF Explorer</h2>
+      <p>Every tax increment financing district in the county: how much property value each one captures, what it took in and spent in 2024 and 2025, and how much of Indianapolis's TIF money goes to paying off debt.</p>
       <span class="go">Open the explorer →</span>
     </a>
     <a class="card" href="/flock">

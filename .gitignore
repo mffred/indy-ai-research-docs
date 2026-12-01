@@ -12,3 +12,7 @@ node_modules/
 
 # Raw election result downloads for _src/turnout-data/build_city.py (re-downloadable)
 _src/turnout-data/raw/
+
+# City annual financial report PDFs for _src/tif-data/parse_acfr.py (re-downloadable)
+_src/tif-data/acfr-raw/
+_src/tif-data/afr-raw/
