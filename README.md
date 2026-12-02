@@ -1,4 +1,4 @@
-# Indy AI Research Docs
+# My Friend Fred Research Docs
 
 Static site. No build step needed to deploy; the HTML files are ready to serve.
 

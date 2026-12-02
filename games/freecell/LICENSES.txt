@@ -1,4 +1,4 @@
-FreeCell on Indy AI Research Docs: licences and credits
+FreeCell on My Friend Fred Research Docs: licences and credits
 =======================================================
 
 This is a copy of FreecellJS, restyled for the site (css/pinstripe.css). Changes: the site's fonts and

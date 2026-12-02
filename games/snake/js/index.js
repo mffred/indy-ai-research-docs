@@ -15,7 +15,7 @@ game.initialize()
 
 document.addEventListener("keydown", (event) => {
   const { key } = event
-  // Indy AI Research Docs: keep the arrow keys and spacebar from scrolling the page while playing
+  // My Friend Fred Research Docs: keep the arrow keys and spacebar from scrolling the page while playing
   if (acceptedKeys.arrowKeys.includes(key) || key === acceptedKeys.start) event.preventDefault()
   if (acceptedKeys.arrowKeys.includes(key)) {
     game.addKeyToBuffer(key)
