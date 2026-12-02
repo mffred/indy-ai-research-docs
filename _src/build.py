@@ -63,6 +63,10 @@ NAV_JS = (
     "document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script>"
 )
 
+# Retro mouse cursors (original pixel art, _src/make-cursors.py): the desktop and the pages inside its windows
+_cspec = __import__("importlib.util").util.spec_from_file_location("make_cursors", SRC / "make-cursors.py")
+_cur = __import__("importlib.util").util.module_from_spec(_cspec); _cspec.loader.exec_module(_cur)
+
 def bar(current):
     cur = ' aria-current="page"'
     groups = []
@@ -74,7 +78,7 @@ def bar(current):
         groups.append(f'<details class="nav-group{" has-current" if here else ""}"><summary>{name}</summary><div class="menu">{items}</div></details>')
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
     # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
-    inframe = '<style>html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
+    inframe = '<style>' + _cur.stylesheet("html.in-desktop") + 'html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
     return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>{NAV_JS}'
 
 def theme(page, container, title):
@@ -106,6 +110,7 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
 _icons = _di.all_icons(32)
 d = (SRC / "desktop.html").read_text()
+d = d.replace("/*__CURSORS__*/", _cur.stylesheet("html"))
 d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"])
 (ROOT / "desktop").mkdir(exist_ok=True)
 (ROOT / "desktop" / "index.html").write_text(d)
