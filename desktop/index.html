@@ -151,6 +151,9 @@ body.dragging .shield{display:block}
 .music .mix .sym{font:600 15px/1 var(--ui);text-align:center;color:var(--muted)}
 .music .mix input{width:100%;accent-color:var(--green-ink)}
 
+/* Retro mouse cursors, filled in by the build from _src/make-cursors.py */
+html,html *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html a,html a *,html summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html textarea,html input:not([type]),html input[type=text],html input[type=search],html input[type=email],html input[type=url],html input[type=number],html .body.text p,html .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html .grip{cursor:nwse-resize !important}@media (forced-colors:active){html,html *{cursor:auto !important}}
+
 /* Zoom rectangles */
 .zr{position:fixed;border:1px dotted var(--navy);pointer-events:none;z-index:99999}
 
