@@ -376,11 +376,17 @@ function layoutDesk(reset){
   const saved = reset ? {} : JSON.parse(store.get("desk.pos") || "{}");
   const W = desk.clientWidth, H = desk.clientHeight, cw = small() ? 82 : 96, ch = small() ? 88 : 90;
   const perCol = Math.max(1, Math.floor((H - 16) / ch));
-  desk.querySelectorAll(":scope > .ico").forEach((b, i) => {
+  // Icons fill columns from the top right; the bottom slot of the first column is kept for the trash
+  let slot = 0;
+  desk.querySelectorAll(":scope > .ico").forEach((b) => {
     const k = b.dataset.k, p = saved[k];
     let x, y;
     if (k === "trash") { x = W - cw - 4; y = H - ch - 4; }
-    else { const c = Math.floor(i / perCol), r = i % perCol; x = W - cw * (c + 1) - 4; y = 10 + r * ch; }
+    else {
+      if (perCol > 1 && slot === perCol - 1) slot++; // skip the trash's spot
+      const c = Math.floor(slot / perCol), r = slot % perCol; slot++;
+      x = W - cw * (c + 1) - 4; y = 10 + r * ch;
+    }
     if (p && p[0] < W - 40 && p[1] < H - 40) [x, y] = p;
     b.style.left = x + "px"; b.style.top = y + "px";
   });
