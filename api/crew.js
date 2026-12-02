@@ -179,3 +179,7 @@ async function writeRowToSheet(row) {
 module.exports = createCrewHandler({ writeRow: writeRowToSheet });
 module.exports.createCrewHandler = createCrewHandler;
 module.exports.createRateLimiter = createRateLimiter;
+// Shared with api/feedback.js
+module.exports.parseBody = parseBody;
+module.exports.clientIp = clientIp;
+module.exports.sendJson = sendJson;

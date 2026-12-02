@@ -1,0 +1,235 @@
+<title>Budget vs. Actual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*BUDGET_CSS*/
+.findings{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;max-width:76ch}
+.srcline{font-size:12.5px;color:var(--muted)}
+.srcline a{color:var(--accent)}
+.gap-over{color:var(--s2);font-weight:600}
+.gap-under{color:var(--s1);font-weight:600}
+#deptTable td:first-child{white-space:normal;min-width:190px}
+#deptTable tr.sec td{background:var(--bg);font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+#deptTable small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.toolbar select{min-width:90px}
+</style>
+<header>
+  <div class="eyebrow">City of Indianapolis and Marion County · All Council-appropriated funds</div>
+  <h1>Budgeted vs. spent, 2017 to 2027</h1>
+  <p class="lede">Each year the mayor proposes a budget, the City-County Council adopts it, and the Council changes it during the year. Two years later, the city's budget book reports what was actually spent. This page lines those numbers up: <b>proposed</b>, <b>adopted</b>, <b>revised</b> and <b>actual</b>, for the whole city-county budget, its five groups, and every department. Everything comes from the city's own budget books.</p>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<section id="findings-sec">
+  <h2>What stands out</h2>
+  <ul class="findings" id="findings"></ul>
+</section>
+
+<section id="by-year">
+  <h2>Proposed, adopted and actual, year by year</h2>
+  <p>Pick a group to narrow the chart. Revised budgets (the adopted budget plus changes the Council made during the year) are in the tooltip and the table. 2026 and 2027 have no actual spending yet.</p>
+  <div class="panel">
+    <div class="chips" id="groupChips" role="group" aria-label="Budget group"></div>
+    <div class="legend" id="yearLegend"></div>
+    <div class="chart-scroll"><svg id="yearChart" role="img" aria-label="Grouped bar chart of proposed, adopted and actual spending by year"></svg></div>
+    <button type="button" class="link-btn" id="yearTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="yearTable" hidden></div>
+  </div>
+</section>
+
+<section id="gap">
+  <h2>Actual spending minus the adopted budget</h2>
+  <p>Above the line, the city spent more than the Council first adopted; below it, less. Spending above the adopted budget isn't necessarily overspending: the Council can add money during the year (the revised budget), and grants or federal aid can arrive after the budget passes.</p>
+  <div class="panel">
+    <div class="chart-scroll"><svg id="gapChart" role="img" aria-label="Bar chart of actual spending minus the adopted budget, by year"></svg></div>
+    <p class="note" id="gapNote"></p>
+  </div>
+</section>
+
+<section id="departments">
+  <h2>Every department</h2>
+  <p>Pick a year to see each department's proposed, adopted, revised and actual spending, and how far actual spending landed from the adopted budget.</p>
+  <div class="panel">
+    <div class="toolbar">
+      <label>Year <select id="yearSel"></select></label>
+      <label>Sort by <select id="sortSel">
+        <option value="book">Budget book order</option><option value="gap">Dollars above budget</option><option value="under">Dollars below budget</option><option value="pct">Percent difference</option>
+      </select></label>
+    </div>
+    <div class="tbl-wrap" id="deptTable"></div>
+    <p class="note" id="deptNote"></p>
+  </div>
+</section>
+
+<section id="reading">
+  <h2>Reading the numbers</h2>
+  <ul class="plain">
+    <li><b>City and county together.</b> These are the budget books' figures for every fund the City-County Council appropriates: city departments, county offices (sheriff, courts, prosecutor and so on) and debt payments. It's a different scope from the <a href="/budget/annual-report">audited annual report</a>, which covers the City only.</li>
+    <li><b>"Actual" means spent or committed.</b> The books count spending plus money committed under contracts during the year (encumbrances). That's one reason actual spending can top the adopted budget.</li>
+    <li><b>Actuals are the latest restated figures.</b> Later budget books sometimes restate past years. The 2024 adopted book added federal pandemic (ARPA) spending to 2021 and 2022, raising 2021 from $1.33B to $1.51B, mostly under "Non-departmental." This page uses the newest copy of each year, so all of it is counted.</li>
+    <li><b>Police and fire pensions are counted as public safety.</b> Until 2024 the books listed them as a separate "Pension Obligations" line (about $56M a year) with the debt payments. The 2024 adopted book folded them into IMPD and IFD and restated earlier years the same way. To keep years comparable, this page puts them under public safety every year. When one year's figures split pensions out and others don't, the department table combines IMPD, IFD and pensions into one row.</li>
+    <li><b>Missing proposals.</b> The 2025 proposed and adopted books aren't posted on indy.gov, so 2025 has no proposed figure; its adopted figure comes from the 2026 books. The 2019 proposed book has no department table, only a chart of the five groups, which lumps debt with pensions. The 2023 proposed book has no department table either; its summary table shows the Council adopted the 2023 budget exactly as proposed, group by group. 2027's adopted ordinance matches the introduced budget line for line (see the <a href="/budget">budget explorer</a>).</li>
+    <li><b>2016 and earlier are left out.</b> The only books that report them (2018 and 2019) print group totals about $11.3M higher than their own department rows add up to, so the department figures for those years can't be trusted.</li>
+    <li><b>How this compares with the budget explorer.</b> The <a href="/budget">budget explorer</a> charts actual spending from the books' "Revenues and Expenses by Function" summary, which keeps pensions with debt before 2022 and, for 2020 and 2021, shows $189.1M and $183.5M more debt spending than the department tables. This page uses the department tables for every column, so proposed, adopted and actual are classified the same way. From 2022 on, the totals match.</li>
+    <li><b>Checked against the books.</b> The script that reads these tables stops unless every department adds up to its printed group total and to the book's grand total, within a few dollars of rounding.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <div class="sources">
+    <p>City of Indianapolis and Marion County budget books, Office of Finance and Management. Each link opens the "Budget by Department by Service" table.</p>
+    <ol id="srcList"></ol>
+    <p>The data behind every chart: <a href="/budget/vs-actual/data.json">data.json</a>, made by <code>_src/budget-vs-actual-data/parse_books.py</code> in the <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">site's public repository</a>.</p>
+  </div>
+</section>
+
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = __BVA_DATA__;
+const YRS = D.years.map(String);
+const C = D.cats, DEP = D.depts;
+const GROUPS = [{k:"all",n:"All spending"},{k:"ps",n:"Public safety"},{k:"cj",n:"Criminal justice"},{k:"ci",n:"Community development & infrastructure"},{k:"ex",n:"Executive, legislative & admin"},{k:"db",n:"Debt"}];
+const KINDS = [{k:"proposed",n:"Proposed",c:"--s4"},{k:"adopted",n:"Adopted",c:"--s1"},{k:"actual",n:"Actual",c:"--s2"}];
+const $id = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const money = v => { if (v == null) return "—"; const s = v < 0 ? "−" : "", a = Math.abs(v); return s + (a >= 1e9 ? `$${(a/1e9).toFixed(2)}B` : a >= 1e6 ? `$${(a/1e6).toFixed(1)}M` : a >= 1e3 ? `$${Math.round(a/1e3)}K` : `$${Math.round(a)}`); };
+const signed = v => v == null ? "—" : (v >= 0 ? "+" : "−") + money(Math.abs(v));
+const NS = "http://www.w3.org/2000/svg";
+const el = (t,a,p) => { const e = document.createElementNS(NS,t); for (const k in a) e.setAttribute(k,a[k]); p && p.appendChild(e); return e; };
+const tip = $id("tip");
+function showTip(ev,html){ tip.innerHTML = html; tip.hidden = false; moveTip(ev); }
+function moveTip(ev){ const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX+14, y = ev.clientY-h-10; if (x+w > innerWidth-8) x = ev.clientX-w-14; if (y < 8) y = ev.clientY+16; tip.style.left = x+"px"; tip.style.top = y+"px"; }
+function hideTip(){ tip.hidden = true; }
+
+// A group's figure for one kind and year (null when that book doesn't give it)
+function val(kind, y, g){
+  const r = C[kind] && C[kind][y]; if (!r) return null;
+  if (g === "all") return Object.values(r).reduce((a,b) => a+b, 0);
+  return g in r ? r[g] : null;   // 2019's proposal only splits out cj, ci and ex
+}
+const gap = (y, g) => { const a = val("actual", y, g), b = val("adopted", y, g); return a == null || b == null ? null : a - b; };
+
+// ---------- Tiles and findings ----------
+const done = YRS.filter(y => val("actual", y, "all") != null && val("adopted", y, "all") != null);
+const over = done.filter(y => gap(y, "all") > 0);
+const firstOver = over.find((y,i) => over.slice(i).length === done.slice(done.indexOf(y)).length);
+const councilMax = YRS.filter(y => val("proposed", y, "all") != null && val("adopted", y, "all") != null)
+  .map(y => ({y, d: val("adopted", y, "all") - val("proposed", y, "all")})).sort((a,b) => Math.abs(b.d) - Math.abs(a.d))[0];
+const sumGap = (ys) => ys.reduce((a,y) => a + gap(y, "all"), 0);
+const dmd = ["2021","2022","2023","2024","2025"].map(y => (DEP.dmd.actual[y]||0) - (DEP.dmd.adopted[y]||0));
+const nd = y => (DEP.nondept && DEP.nondept.actual[y]) || 0;
+$id("tiles").innerHTML = [
+  [`${over.length} of ${done.length}`, `years (${done[0]}–${done[done.length-1]}) where actual spending topped the adopted budget`],
+  [signed(gap("2024","all")), "2024: actual spending vs. adopted budget"],
+  [money(Math.abs(councilMax.d)), `largest change the Council made to a proposed total (${councilMax.y})`],
+  [money(-dmd.reduce((a,b) => a+b, 0)), "Metropolitan Development spent below its adopted budget, 2021–2025"],
+].map(([v,l]) => `<div class="tile"><span class="v">${v}</span><span class="l">${l}</span></div>`).join("");
+$id("findings").innerHTML = [
+  `<b>The Council adopts the mayor's total almost unchanged.</b> In every year with both books, the adopted total is within ${money(Math.abs(councilMax.d))} of the proposed one. Changes come later, through the revised budget.`,
+  `<b>Actual spending has topped the adopted budget every year since ${firstOver}.</b> From ${firstOver} through ${done[done.length-1]} it came to ${money(sumGap(done.slice(done.indexOf(firstOver))))} more than adopted in all.`,
+  `<b>Federal pandemic aid explains much of 2021–2024.</b> "Non-departmental" spending, which the books use for coronavirus-related appropriations, had no budget at adoption but spent ${money(nd("2021"))} in 2021, ${money(nd("2022"))} in 2022, ${money(nd("2023"))} in 2023 and ${money(nd("2024"))} in 2024. By 2025 the gap had narrowed to ${signed(gap("2025","all"))}.`,
+  `<b>Some departments run under budget year after year.</b> Metropolitan Development spent between ${money(-Math.max(...dmd))} and ${money(-Math.min(...dmd))} less than adopted each year from 2021 to 2025. Public Works spent more than adopted in each of those years.`,
+].map(t => `<li>${t}</li>`).join("");
+
+// ---------- Year chart ----------
+let group = "all";
+$id("groupChips").innerHTML = GROUPS.map(g => `<button type="button" class="chip" data-g="${g.k}" aria-pressed="${g.k==="all"}">${esc(g.n)}</button>`).join("");
+$id("groupChips").querySelectorAll("button").forEach(b => b.onclick = () => { group = b.dataset.g; $id("groupChips").querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b)); drawAll(); });
+$id("yearLegend").innerHTML = KINDS.map(k => `<span><i style="background:var(${k.c})"></i>${k.n}</span>`).join("");
+const axisM = v => v === 0 ? "$0" : v >= 1000 ? `$${+(v/1000).toFixed(2)}B` : `$${v}M`;
+function yearChart(){
+  const svg = $id("yearChart"); svg.innerHTML = "";
+  const W = 760, H = 340, L = 60, R = 10, T = 16, B = 32;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const vals = YRS.flatMap(y => [...KINDS.map(k => val(k.k, y, group)), val("revised", y, group)]).filter(v => v != null).map(v => v/1e6);
+  const raw = Math.max(...vals), step = raw > 1200 ? 250 : raw > 500 ? 100 : raw > 200 ? 50 : 25, max = Math.ceil(raw/step)*step;
+  const yv = v => T + (H-T-B)*(1 - v/max);
+  for (let v = 0; v <= max; v += step) { el("line", {x1:L, x2:W-R, y1:yv(v), y2:yv(v), stroke:css(v?"--grid":"--axis")}, svg); el("text", {x:L-8, y:yv(v)+4, "text-anchor":"end"}, svg).textContent = axisM(v); }
+  const bw = (W-L-R)/YRS.length, barW = Math.min(14, bw/4.2);
+  YRS.forEach((y,i) => {
+    const cx = L + bw*i + bw/2, g = el("g", {}, svg);
+    KINDS.forEach((k,j) => { const v = val(k.k, y, group); if (v == null) return;
+      el("rect", {x:cx + (j-1.5)*barW + 1, y:yv(v/1e6), width:barW-2, height:Math.max(0, yv(0)-yv(v/1e6)), fill:css(k.c)}, g); });
+    el("text", {x:cx, y:H-B+18, "text-anchor":"middle", class:"yr"}, svg).textContent = y;
+    const hit = el("rect", {x:L+bw*i, y:T, width:bw, height:H-T-B, fill:"transparent"}, svg);
+    const rows = [...KINDS.slice(0,2), {k:"revised",n:"Revised",c:"--axis"}, KINDS[2]].map(k => `<div class="r"><span><i style="background:${css(k.c)}"></i>${k.n}</span><span>${money(val(k.k, y, group))}</span></div>`).join("");
+    const gp = gap(y, group);
+    hit.addEventListener("pointerenter", e => showTip(e, `<b>${y}</b> · ${esc(GROUPS.find(g => g.k === group).n)}${rows}` + (gp == null ? "" : `<div class="r" style="margin-top:3px"><b>Actual − adopted</b><b>${signed(gp)}</b></div>`)));
+    hit.addEventListener("pointermove", moveTip); hit.addEventListener("pointerleave", hideTip);
+  });
+  $id("yearTable").innerHTML = `<table><thead><tr><th>${esc(GROUPS.find(g => g.k === group).n)}</th>${YRS.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
+    [...KINDS.slice(0,2), {k:"revised",n:"Revised"}, KINDS[2]].map(k => `<tr><td>${k.n}</td>${YRS.map(y => `<td>${money(val(k.k, y, group))}</td>`).join("")}</tr>`).join("") +
+    `<tr><td><b>Actual − adopted</b></td>${YRS.map(y => `<td>${signed(gap(y, group))}</td>`).join("")}</tr></tbody></table>`;
+}
+function gapChart(){
+  const svg = $id("gapChart"); svg.innerHTML = "";
+  const ys = YRS.filter(y => gap(y, group) != null), gs = ys.map(y => gap(y, group)/1e6);
+  const W = 760, H = 256, L = 60, R = 10, T = 22, B = 30, NEG = 18;   // NEG: room under the axis for labels of negative bars
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const hi = Math.max(10, ...gs), lo = Math.min(-10, ...gs), step = (hi-lo) > 300 ? 100 : (hi-lo) > 120 ? 50 : (hi-lo) > 40 ? 20 : 10;
+  const top = Math.ceil(hi/step)*step, bot = Math.floor(lo/step)*step, yv = v => T + (H-T-B-NEG)*(top-v)/(top-bot);
+  for (let v = bot; v <= top; v += step) { el("line", {x1:L, x2:W-R, y1:yv(v), y2:yv(v), stroke:css(v?"--grid":"--axis")}, svg); el("text", {x:L-8, y:yv(v)+4, "text-anchor":"end"}, svg).textContent = (v<0?"−":v>0?"+":"") + axisM(Math.abs(v)); }
+  const bw = (W-L-R)/ys.length;
+  ys.forEach((y,i) => { const v = gs[i], cx = L + bw*i + bw/2, w = Math.min(40, bw*.6);
+    el("rect", {x:cx-w/2, y:Math.min(yv(v), yv(0)), width:w, height:Math.abs(yv(v)-yv(0)), fill:css(v >= 0 ? "--s2" : "--s1"), rx:2}, svg);
+    el("text", {x:cx, y:v >= 0 ? yv(v)-6 : yv(v)+14, "text-anchor":"middle", class:"val"}, svg).textContent = signed(v*1e6);
+    el("text", {x:cx, y:H-B+18, "text-anchor":"middle", class:"yr"}, svg).textContent = y; });
+  $id("gapNote").textContent = group === "all" ? "Orange: spent more than adopted. Blue: spent less." :
+    `Orange: spent more than adopted. Blue: spent less. ${group === "db" || group === "ps" ? "2019 has no proposal for this group; that doesn't affect this chart." : ""}`;
+}
+function drawAll(){ yearChart(); gapChart(); }
+drawAll();
+const tb = $id("yearTableBtn"); tb.onclick = () => { const x = $id("yearTable"); x.hidden = !x.hidden; tb.setAttribute("aria-expanded", !x.hidden); tb.textContent = x.hidden ? "Show as table" : "Hide table"; };
+
+// ---------- Departments ----------
+const SECN = {ps:"Public safety", cj:"Criminal justice", ci:"Community development & infrastructure", ex:"Executive, legislative & admin", db:"Debt"};
+const NAME = {impd:"Indianapolis Metropolitan Police Department", ifd:"Indianapolis Fire Department", pension:"Police and fire pensions", ophs:"Office of Public Health and Safety", mesa:"Metropolitan Emergency Services Agency",
+  dpw:"Public Works", dmd:"Metropolitan Development", bns:"Business and Neighborhood Services", nondept:"Non-departmental (mostly federal pandemic aid)", citydebt:"City debt service", countydebt:"County debt service", isa:"Information Services Agency", ofm:"Finance and Management"};
+const ORDER = Object.keys(DEP);
+const ALLK = ["proposed","adopted","revised","actual"];
+const dv = (k, kind, y) => DEP[k] && DEP[k][kind] && y in DEP[k][kind] ? DEP[k][kind][y] : null;
+const yearSel = $id("yearSel");
+yearSel.innerHTML = YRS.filter(y => val("actual", y, "all") != null).map(y => `<option${y === "2024" ? " selected" : ""}>${y}</option>`).join("");
+function deptRows(y){
+  // When some of this year's figures list pensions separately and others fold them into IMPD and IFD, combine the three
+  const has = ALLK.filter(k => C[k] && C[k][y] && DEP.pension && DEP.impd[k] && y in DEP.impd[k]).map(k => dv("pension", k, y) != null && dv("pension", k, y) !== 0);
+  const merge = has.includes(true) && has.includes(false);
+  const keys = ORDER.filter(k => ALLK.some(kind => dv(k, kind, y)) && !(merge && ["impd","ifd","pension"].includes(k)));
+  const rows = keys.map(k => ({k, n: NAME[k] || D.names[k], sec: D.sec[k], v: Object.fromEntries(ALLK.map(kind => [kind, dv(k, kind, y)]))}));
+  if (merge) rows.unshift({k:"pubsafety", n:"IMPD, IFD and police and fire pensions", note:"combined: some of this year's figures list pensions separately", sec:"ps",
+    v: Object.fromEntries(ALLK.map(kind => { const p = ["impd","ifd","pension"].map(k => dv(k, kind, y)); return [kind, p.every(x => x == null) ? null : p.reduce((a,b) => a+(b||0), 0)]; }))});
+  return rows;
+}
+function deptTable(){
+  const y = yearSel.value, sort = $id("sortSel").value;
+  let rows = deptRows(y);
+  rows.forEach(r => { r.gap = r.v.actual != null && r.v.adopted != null ? r.v.actual - r.v.adopted : null; r.pct = r.gap != null && r.v.adopted ? r.gap / r.v.adopted * 100 : null; });
+  const head = `<thead><tr><th>Department</th><th>Proposed</th><th>Adopted</th><th>Revised</th><th>Actual</th><th>Actual − adopted</th><th>%</th></tr></thead>`;
+  const line = r => `<tr><td>${esc(r.n)}${r.note ? `<small>${esc(r.note)}</small>` : ""}</td>${ALLK.map(k => `<td>${money(r.v[k])}</td>`).join("")}` +
+    `<td class="${r.gap > 0 ? "gap-over" : r.gap < 0 ? "gap-under" : ""}">${signed(r.gap)}</td><td>${r.pct == null ? "—" : (r.pct >= 0 ? "+" : "−") + Math.abs(r.pct).toFixed(0) + "%"}</td></tr>`;
+  let body;
+  if (sort === "book") body = Object.keys(SECN).map(s => { const rs = rows.filter(r => r.sec === s); return rs.length ? `<tr class="sec"><td colspan="7">${SECN[s]}</td></tr>` + rs.map(line).join("") : ""; }).join("");
+  else {
+    const f = {gap: (a,b) => (b.gap ?? -1e15) - (a.gap ?? -1e15), under: (a,b) => (a.gap ?? 1e15) - (b.gap ?? 1e15), pct: (a,b) => Math.abs(b.pct ?? 0) - Math.abs(a.pct ?? 0)}[sort];
+    body = rows.slice().sort(f).map(line).join("");
+  }
+  const tot = Object.fromEntries(ALLK.map(k => [k, val(k, y, "all")])), tg = gap(y, "all");
+  $id("deptTable").innerHTML = `<table>${head}<tbody>${body}</tbody><tfoot><tr><td>Total</td>${ALLK.map(k => `<td>${money(tot[k])}</td>`).join("")}<td>${signed(tg)}</td><td>${tg == null ? "—" : (tg >= 0 ? "+" : "−") + Math.abs(tg/tot.adopted*100).toFixed(0) + "%"}</td></tr></tfoot></table>`;
+  const s = D.sources, src = k => s[k] && s[k][y] ? `${k} from the ${s[k][y].book.replace("-", " ")} book` : null;
+  $id("deptNote").textContent = `${y}: ` + ALLK.map(src).filter(Boolean).join("; ") + "." +
+    (y === "2025" ? " The 2025 books aren't posted, so 2025 has no proposed figures and its adopted figures come from the 2026 books." : "") +
+    (y === "2019" ? " The 2019 proposed book has no department table." : "") + (y === "2023" ? " The 2023 proposed book has no department table; the Council adopted it unchanged by group." : "");
+}
+yearSel.onchange = deptTable; $id("sortSel").onchange = deptTable; deptTable();
+
+// ---------- Sources ----------
+const books = {};
+Object.values(D.sources).forEach(byY => Object.values(byY).forEach(s => books[s.book] = s));
+$id("srcList").innerHTML = Object.values(books).sort((a,b) => a.book.localeCompare(b.book)).map(s => {
+  const [yr, kind] = s.book.split("-");
+  return `<li><a href="${esc(s.url)}#page=${s.page}" target="_blank" rel="noopener">${yr} ${kind === "proposed" ? "Proposed (introduced)" : "Adopted"} Budget</a>, p. ${s.page}${s.summary ? " (summary table)" : s.rounded ? " (chart, $ millions)" : ""}</li>`; }).join("");
+</script>

@@ -31,7 +31,7 @@ def head(title, desc):
 NAV_GROUPS = [
     ("Flock", [("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
     ("City Council", [("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]),
-    ("Budgets", [("/budget", "City budget", "budget"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
+    ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
@@ -68,7 +68,8 @@ def bar(current):
     groups = []
     for name, links in NAV_GROUPS:
         # Every TIF page (research, findings, contribute too) lights up the Finance menu
-        here = any(k == current for _, _, k in links) or (name == "Finance" and current.startswith("tif"))
+        here = (any(k == current for _, _, k in links) or (name == "Finance" and current.startswith("tif"))
+                or (name == "Budgets" and current.startswith("budget")))
         items = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
         groups.append(f'<details class="nav-group{" has-current" if here else ""}"><summary>{name}</summary><div class="menu">{items}</div></details>')
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
@@ -144,14 +145,51 @@ flock = (head("Indianapolis Flock and License Plate Reader Timeline", "Dated rec
          + flock_css + "</head>\n<body>\n" + bar("flock") + notice("/flock", FLOCK_UPDATED) + '<main class="doc">' + body + "</main>" + foot(FLOCK_UPDATED) + copy_js + "\n</body>\n</html>\n")
 (ROOT / "flock" / "index.html").write_text(theme(flock, '<main class="doc"', "Flock Timeline"))
 
+# ---------- Budget pages: one sub-menu across /budget, /budget/vs-actual, /budget/annual-report, /budget/contribute ----------
+BUDGET_PAGES = [("budget", "/budget", "Budget explorer", "money"), ("budget-vs", "/budget/vs-actual", "Budget vs. actual", "ledger"),
+                ("budget-audit", "/budget/annual-report", "Audited finances", "badge"), ("budget-contribute", "/budget/contribute", "Help improve this", "contribute")]
+_bicons = _di.all_icons(18)
+SUBNAV_CSS = ("<style>.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}"
+              ".subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}"
+              ".subnav a[aria-current=\"page\"]{background:var(--accent);border-color:var(--accent);color:#fff}"
+              ".subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.px{flex:none;image-rendering:pixelated}</style>")
+def budget_subnav(current):
+    cur = ' aria-current="page"'
+    links = "".join(f'<a href="{h}"{cur if k == current else ""}>{_bicons[i]}{t}</a>' for k, h, t, i in BUDGET_PAGES)
+    return f'{SUBNAV_CSS}<nav class="subnav" aria-label="Budget explorer pages">{links}</nav>'
+
+def budget_subpage(src, path, key, title, desc, updated, subs, data=None):
+    """Build one of the budget sub-pages from _src, in the Beech Grove page's shape, with the shared sub-menu."""
+    pg = (SRC / src).read_text()
+    pg = pg.replace("/*BUDGET_CSS*/", (SRC / "budget.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+    for k, v in subs.items():
+        pg = pg.replace(k, v)
+    pg = re.sub(r"<title>.*?</title>", "", pg, count=1)
+    pg = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', "", pg, count=1)
+    pg = pg.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
+    pg = "<style>" + pg.split("<style>", 1)[1]
+    pg = pg.replace("<header>", '<div class="wrap" style="padding-top:20px">\n' + budget_subnav(key) + "\n<header>", 1)
+    if '<div class="tip" id="tip" hidden></div>' in pg:
+        pg = pg.replace('<div class="tip" id="tip" hidden></div>', foot(updated) + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
+    else:
+        pg = pg.rstrip() + "\n" + foot(updated) + "\n</div>\n"
+    html_out = (head(title, desc) + "<style>" + pg.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
+                + bar(key) + notice(path, updated) + pg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
+    out = ROOT / path.strip("/")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(theme(html_out, '<div class="wrap"', "City Budget"))
+    if data is not None:
+        (out / "data.json").write_text(data)
+
 # ---------- Budget page ----------
 b = (SRC / "budget.html").read_text()
 title_m = re.search(r"<title>.*?</title>", b)
 b = b.replace(title_m.group(0), "")
 b = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', "", b, count=1)
 b = b.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
-b = b.replace('<div class="wrap">', bar("budget") + notice("/budget", BUDGET_UPDATED) + '<div class="wrap" style="padding-top:28px">', 1)
+# Footer first: it goes before the page's own script, and the site bar added next has scripts of its own
 b = re.sub(r"(<script>)", FOOT + r"\n\1", b, count=1)
+b = b.replace('<div class="wrap">', bar("budget") + notice("/budget", BUDGET_UPDATED) + '<div class="wrap" style="padding-top:20px">' + budget_subnav("budget"), 1)
 budget = (head("Indianapolis Budget Explorer", "Nine years of Indianapolis and Marion County spending and a clickable breakdown of all 35 departments in the 2027 adopted budget.")
           + b.split("<style>", 1)[0] + "<style>" + b.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
           + b.split("</style>", 1)[1] + "\n</body>\n</html>\n")
@@ -175,6 +213,25 @@ bg_page = (head("Beech Grove Budget Explorer", "Beech Grove, Indiana's civil cit
            + bar("bg") + notice("/beech-grove-budget", BG_UPDATED) + bg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
 (ROOT / "beech-grove-budget").mkdir(exist_ok=True)
 (ROOT / "beech-grove-budget" / "index.html").write_text(theme(bg_page, '<div class="wrap"', "Beech Grove Budget"))
+
+# ---------- Budget sub-pages ----------
+# /budget/annual-report: the city's 2025 audited annual financial report. Data: _src/city-finance-data/data.json, from
+# parse_acfr.py, which checks every table against its printed totals. /budget/vs-actual: proposed vs. adopted vs. actual
+# spending. Data: _src/budget-vs-actual-data/data.json, from parse_books.py (the city's budget books, checked the same way).
+CF_UPDATED = "December 1, 2026"
+CF_ACFR = "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmqz9gufm2d0s07lil6trn2it"
+CF_PAFR = "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmrcb1n710hz507ljjqcvakxe"
+cf_json = (SRC / "city-finance-data" / "data.json").read_text()
+budget_subpage("city-finances.html", "/budget/annual-report", "budget-audit", "Indianapolis City Finances, 2016 to 2025",
+               "Ten years of the City of Indianapolis's audited finances: revenue, spending, savings, debt, pensions, the property tax base and city staff, from the city's 2025 annual financial report.",
+               CF_UPDATED, {"__CF_DATA__": cf_json, "__ACFR__": CF_ACFR, "__PAFR__": CF_PAFR}, cf_json)
+bva_json = (SRC / "budget-vs-actual-data" / "data.json").read_text()
+budget_subpage("budget-vs-actual.html", "/budget/vs-actual", "budget-vs", "Indianapolis Budget vs. Actual Spending, 2017 to 2027",
+               "What the mayor proposed, what the City-County Council adopted and what Indianapolis and Marion County actually spent, year by year and department by department.",
+               CF_UPDATED, {"__BVA_DATA__": bva_json}, bva_json)
+budget_subpage("budget-contribute.html", "/budget/contribute", "budget-contribute", "Help Improve the Budget Explorer",
+               "Open tasks for anyone who wants to improve the Indianapolis budget pages: missing budget books, tables that disagree, and questions to research.",
+               CF_UPDATED, {"__CORRECTION__": correction_url("/budget")})
 
 # ---------- Marion County TIF page (/tif) ----------
 # Data: _src/tif-data/data.json (from make_data.py, which checks the city's 2024 report against the state's Gateway figures),
@@ -382,6 +439,18 @@ home_body = f'''<main class="home">
       <h2>Beech Grove Budget Explorer</h2>
       <p>Eight years of Beech Grove's civil budget, spending by function and revenue by source, plus a line-by-line look at every department and fund in the $19.7M 2027 budget.</p>
       <span class="go">Open the explorer →</span>
+    </a>
+    <a class="card" href="/budget/vs-actual">
+      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {CF_UPDATED}</span></div>
+      <h2>Budgeted vs. Spent</h2>
+      <p>What the mayor proposed, what the Council adopted and what the city and county actually spent, 2017 to 2027, for every department.</p>
+      <span class="go">Open the comparison →</span>
+    </a>
+    <a class="card" href="/budget/annual-report">
+      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {CF_UPDATED}</span></div>
+      <h2>Indianapolis City Finances</h2>
+      <p>Ten years of the city's audited finances, from its 2025 annual financial report: what it actually collected and spent, its savings, $2.2B of debt, pensions, the property tax base and city staff.</p>
+      <span class="go">Open the dashboard →</span>
     </a>
     <a class="card" href="/tif">
       <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TIF_UPDATED}</span></div>
