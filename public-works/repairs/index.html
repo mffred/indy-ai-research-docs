@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Potholes and Street Repairs by Council District</title>
+<meta name="description" content="Every street and alley repair request to the Mayor&#x27;s Action Center since August 2022, by council district: how many, how fast they were closed, and how many are still open.">
+<meta property="og:title" content="Potholes and Street Repairs by Council District">
+<meta property="og:description" content="Every street and alley repair request to the Mayor&#x27;s Action Center since August 2022, by council district: how many, how fast they were closed, and how many are still open.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+@media (max-width:600px){.subnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.subnav a{flex:none}}
+.ts-chart{background:var(--surface);border:1px solid var(--line);padding:12px 12px 6px;position:relative;max-width:100%}
+.ts-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ts-chart text{font-family:var(--ps-sans,Georgia,serif);font-size:13px;fill:var(--ink-2)}
+.ts-chart .tick line{stroke:var(--grid)}
+.ts-chart .base{stroke:var(--axis)}
+.ts-chart .hit{fill:transparent;cursor:default}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-legend i.dash{height:0;border-top:2px dashed var(--ink-2);border-radius:0;width:20px}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-flag{border-left:4px solid #d4622a;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px}
+.ts-flag p{margin:0 0 8px;max-width:76ch}
+.ts-flag p:last-child{margin:0}
+.ts-dmap svg{display:block;width:100%;height:auto;max-height:620px}
+.ts-dmap path{stroke:#fdf7e2;stroke-width:1.2;cursor:pointer}
+.ts-dmap path:hover,.ts-dmap path:focus,.ts-dmap path.on{stroke:#17244f;stroke-width:2.6;outline:none}
+.ts-dmap .dlab{font-family:var(--ps-title,Georgia,serif);font-size:15px;fill:#17244f;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+#pwMap,#pwStreetMap,#pwRoadMap{height:clamp(420px,66vh,640px);width:100%;background:var(--surface)}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-line{display:inline-block;width:22px;height:4px;border-radius:2px}
+.ts-dot{display:inline-block;border-radius:50%;border:1.5px solid #fffdf5;box-shadow:0 0 0 1px rgba(23,36,79,.35)}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ts-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ts-st{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid var(--line)}
+.pw-table tbody tr[data-n]{cursor:pointer}
+.pw-table tbody tr[data-n]:hover{background:var(--accent-soft)}
+.pw-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.pw-live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.pw-live b{display:inline-block;width:9px;height:9px;border-radius:50%;background:#0b6a44}
+.pw-live.old b{background:#a8401a}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+@media (max-width:700px){.ts-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){#pwMap,#pwStreetMap,#pwRoadMap{height:420px}}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site"><a href="/">All docs</a><details class="nav-group"><summary>Flock</summary><div class="menu"><a href="/flock">Flock timeline</a><a href="/flock-cancellations">How cities dropped Flock</a></div></details><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a></div></details><details class="nav-group"><summary>Budgets</summary><div class="menu"><a href="/budget">City budget</a><a href="/budget/vs-actual">Budget vs. actual</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a></div></details><details class="nav-group"><summary>Finance</summary><div class="menu"><a href="/tif">TIF districts</a><a href="/tif/money">TIF money in and out</a><a href="/tif/debt">TIF borrowing and debt</a></div></details><details class="nav-group"><summary>Streets</summary><div class="menu"><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/walking-biking">Walking and biking</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a></div></details><details class="nav-group has-current"><summary>Public Works</summary><div class="menu"><a href="/public-works">Is the city keeping up?</a><a href="/public-works/my-street">My street</a><a href="/public-works/repairs" aria-current="page">Potholes and repairs</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/road-projects">Road projects</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 2, 2026.</div></aside><main data-ps-title="Public Works" class="dt">
+<nav class="subnav" aria-label="Public works pages">
+  <a href="/public-works" data-p="overview"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="2" height="1" fill="#c8432b"/><rect x="9" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#17244f"/><rect x="7" y="3" width="2" height="1" fill="#c8432b"/><rect x="9" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#fffdf5"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="4" height="1" fill="#fffdf5"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="5" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="4" height="1" fill="#c8432b"/><rect x="10" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="7" width="6" height="1" fill="#c8432b"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="4" y="8" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="6" height="1" fill="#fffdf5"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="8" height="1" fill="#fffdf5"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="8" height="1" fill="#c8432b"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="10" height="1" fill="#c8432b"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="14" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="12" height="1" fill="#9aa3b8"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>Is the city keeping up?</a>
+  <a href="/public-works/my-street" data-p="street"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="1" fill="#17244f"/><rect x="5" y="1" width="1" height="1" fill="#17244f"/><rect x="6" y="1" width="4" height="1" fill="#c8432b"/><rect x="10" y="1" width="1" height="1" fill="#17244f"/><rect x="4" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="2" width="2" height="1" fill="#c8432b"/><rect x="7" y="2" width="2" height="1" fill="#fffdf5"/><rect x="9" y="2" width="2" height="1" fill="#c8432b"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="2" height="1" fill="#c8432b"/><rect x="7" y="3" width="2" height="1" fill="#fffdf5"/><rect x="9" y="3" width="2" height="1" fill="#c8432b"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="6" height="1" fill="#c8432b"/><rect x="11" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="4" height="1" fill="#c8432b"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="2" height="1" fill="#c8432b"/><rect x="9" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="14" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="3" height="1" fill="#3d9868"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="11" y="8" width="3" height="1" fill="#3d9868"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="3" height="1" fill="#3d9868"/><rect x="5" y="9" width="1" height="1" fill="#17244f"/><rect x="6" y="9" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="9" width="1" height="1" fill="#17244f"/><rect x="11" y="9" width="3" height="1" fill="#3d9868"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#3d9868"/><rect x="3" y="10" width="1" height="1" fill="#fffdf5"/><rect x="4" y="10" width="1" height="1" fill="#3d9868"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="3" height="1" fill="#3d9868"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="3" height="1" fill="#3d9868"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="2" height="1" fill="#a9c6f0"/><rect x="8" y="11" width="1" height="1" fill="#fffdf5"/><rect x="9" y="11" width="1" height="1" fill="#a9c6f0"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#3d9868"/><rect x="12" y="11" width="1" height="1" fill="#fffdf5"/><rect x="13" y="11" width="1" height="1" fill="#3d9868"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="3" height="1" fill="#3d9868"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="12" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="3" height="1" fill="#3d9868"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="3" height="1" fill="#3d9868"/><rect x="5" y="13" width="1" height="1" fill="#17244f"/><rect x="6" y="13" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="3" height="1" fill="#3d9868"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>My street</a>
+  <a href="/public-works/repairs" data-p="repairs" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="12" y="0" width="2" height="1" fill="#17244f"/><rect x="11" y="1" width="1" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#9aa3b8"/><rect x="13" y="1" width="1" height="1" fill="#17244f"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#9aa3b8"/><rect x="12" y="2" width="1" height="1" fill="#17244f"/><rect x="9" y="3" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#9aa3b8"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="8" y="4" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#b8891f"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="7" y="5" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#b8891f"/><rect x="9" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#b8891f"/><rect x="8" y="6" width="1" height="1" fill="#17244f"/><rect x="5" y="7" width="3" height="1" fill="#17244f"/><rect x="4" y="8" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="2" height="1" fill="#9aa3b8"/><rect x="7" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="3" height="1" fill="#9aa3b8"/><rect x="7" y="9" width="1" height="1" fill="#17244f"/><rect x="0" y="10" width="4" height="1" fill="#9aa3b8"/><rect x="4" y="10" width="3" height="1" fill="#17244f"/><rect x="7" y="10" width="9" height="1" fill="#9aa3b8"/><rect x="0" y="11" width="3" height="1" fill="#9aa3b8"/><rect x="3" y="11" width="6" height="1" fill="#17244f"/><rect x="9" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="11" y="11" width="1" height="1" fill="#fffdf5"/><rect x="12" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="0" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="2" y="12" width="2" height="1" fill="#17244f"/><rect x="4" y="12" width="4" height="1" fill="#b8891f"/><rect x="8" y="12" width="2" height="1" fill="#17244f"/><rect x="10" y="12" width="6" height="1" fill="#9aa3b8"/><rect x="0" y="13" width="3" height="1" fill="#9aa3b8"/><rect x="3" y="13" width="2" height="1" fill="#17244f"/><rect x="5" y="13" width="2" height="1" fill="#b8891f"/><rect x="7" y="13" width="2" height="1" fill="#17244f"/><rect x="9" y="13" width="4" height="1" fill="#9aa3b8"/><rect x="13" y="13" width="1" height="1" fill="#fffdf5"/><rect x="14" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="0" y="14" width="5" height="1" fill="#9aa3b8"/><rect x="5" y="14" width="2" height="1" fill="#17244f"/><rect x="7" y="14" width="9" height="1" fill="#9aa3b8"/><rect x="0" y="15" width="16" height="1" fill="#9aa3b8"/></svg>Potholes and repairs</a>
+  <a href="/public-works/paving" data-p="paving"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="7" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="5" height="1" fill="#e2b43b"/><rect x="12" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#17244f"/><rect x="7" y="3" width="1" height="1" fill="#e2b43b"/><rect x="8" y="3" width="3" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#e2b43b"/><rect x="12" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="1" height="1" fill="#17244f"/><rect x="7" y="4" width="1" height="1" fill="#e2b43b"/><rect x="8" y="4" width="3" height="1" fill="#a9c6f0"/><rect x="11" y="4" width="1" height="1" fill="#e2b43b"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="5" height="1" fill="#17244f"/><rect x="7" y="5" width="5" height="1" fill="#e2b43b"/><rect x="12" y="5" width="3" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="11" height="1" fill="#e2b43b"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="5" height="1" fill="#17244f"/><rect x="6" y="7" width="8" height="1" fill="#e2b43b"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="0" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="4" height="1" fill="#9aa3b8"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#e2b43b"/><rect x="10" y="8" width="5" height="1" fill="#17244f"/><rect x="0" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="4" height="1" fill="#9aa3b8"/><rect x="5" y="9" width="6" height="1" fill="#17244f"/><rect x="11" y="9" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="0" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="4" height="1" fill="#9aa3b8"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="3" height="1" fill="#9aa3b8"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="0" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="3" height="1" fill="#9aa3b8"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="0" y="12" width="6" height="1" fill="#17244f"/><rect x="11" y="12" width="3" height="1" fill="#17244f"/><rect x="0" y="14" width="16" height="1" fill="#9aa3b8"/><rect x="0" y="15" width="16" height="1" fill="#9aa3b8"/></svg>Paving by district</a>
+  <a href="/public-works/road-projects" data-p="roads"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="2" height="1" fill="#e2b43b"/><rect x="11" y="1" width="2" height="1" fill="#e2b43b"/><rect x="3" y="2" width="2" height="1" fill="#e2b43b"/><rect x="11" y="2" width="2" height="1" fill="#e2b43b"/><rect x="1" y="3" width="14" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="2" height="1" fill="#c8432b"/><rect x="4" y="4" width="2" height="1" fill="#fffdf5"/><rect x="6" y="4" width="2" height="1" fill="#c8432b"/><rect x="8" y="4" width="2" height="1" fill="#fffdf5"/><rect x="10" y="4" width="2" height="1" fill="#c8432b"/><rect x="12" y="4" width="2" height="1" fill="#fffdf5"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="2" height="1" fill="#c8432b"/><rect x="4" y="5" width="2" height="1" fill="#fffdf5"/><rect x="6" y="5" width="2" height="1" fill="#c8432b"/><rect x="8" y="5" width="2" height="1" fill="#fffdf5"/><rect x="10" y="5" width="2" height="1" fill="#c8432b"/><rect x="12" y="5" width="2" height="1" fill="#fffdf5"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="14" height="1" fill="#17244f"/><rect x="3" y="7" width="2" height="1" fill="#17244f"/><rect x="11" y="7" width="2" height="1" fill="#17244f"/><rect x="3" y="8" width="2" height="1" fill="#17244f"/><rect x="11" y="8" width="2" height="1" fill="#17244f"/><rect x="1" y="9" width="14" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="2" height="1" fill="#fffdf5"/><rect x="4" y="10" width="2" height="1" fill="#c8432b"/><rect x="6" y="10" width="2" height="1" fill="#fffdf5"/><rect x="8" y="10" width="2" height="1" fill="#c8432b"/><rect x="10" y="10" width="2" height="1" fill="#fffdf5"/><rect x="12" y="10" width="2" height="1" fill="#c8432b"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="2" height="1" fill="#fffdf5"/><rect x="4" y="11" width="2" height="1" fill="#c8432b"/><rect x="6" y="11" width="2" height="1" fill="#fffdf5"/><rect x="8" y="11" width="2" height="1" fill="#c8432b"/><rect x="10" y="11" width="2" height="1" fill="#fffdf5"/><rect x="12" y="11" width="2" height="1" fill="#c8432b"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="14" height="1" fill="#17244f"/><rect x="3" y="13" width="2" height="1" fill="#17244f"/><rect x="11" y="13" width="2" height="1" fill="#17244f"/><rect x="2" y="14" width="4" height="1" fill="#17244f"/><rect x="10" y="14" width="4" height="1" fill="#17244f"/></svg>Road projects</a>
+  <a href="/public-works/about" data-p="about"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg>About the data</a>
+  <a href="/public-works/contribute" data-p="contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a>
+</nav>
+
+<header data-page="repairs">
+  <div class="eyebrow">Indianapolis and Marion County · Streets and public works</div>
+  <h1>Potholes and street repairs</h1>
+  <p class="lede">Every street and alley repair request made to the Mayor's Action Center since August 2022, mostly potholes, by council district: how many came in, how fast they were closed, and how many are still open.</p>
+</header>
+
+<section data-page="repairs">
+  <div class="dt-tiles" id="prTiles"></div>
+</section>
+
+<section data-page="repairs">
+  <h2>By council district, past 12 months</h2>
+  <div class="ts-filters"><label class="ts-check" for="prShade">Shade the map by <select id="prShade" class="ts-sel"><option value="median">Median days to close</option><option value="perMi">Requests per street mile</option><option value="openOld">Requests open more than 90 days</option></select></label></div>
+  <div class="ts-chart ts-dmap" id="prDistMap" role="img" aria-label="Map of the 25 council districts shaded by street repair requests"></div>
+  <div class="ts-legend" id="prDistLegend"></div>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="prTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note" id="prNote"></p>
+</section>
+
+<section data-page="repairs">
+  <h2 id="prMapTitle">Where the requests are</h2>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="pwMap" role="region" aria-label="Map of street repair requests in a council district"></div><div class="dt-loading" id="prLoading" hidden>Loading…</div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3>Show</h3>
+        <div class="ts-filters" style="margin:0"><label class="ts-check" for="prDist">District <select id="prDist" class="ts-sel"></select></label>
+        <label class="ts-check" for="prWhen">Requested <select id="prWhen" class="ts-sel"><option value="365">In the past year</option><option value="all">Since August 2022</option></select></label></div>
+        <div class="dt-legend" id="prLegend"></div></div>
+      <div class="dt-panel dt-det" id="prDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section data-page="repairs">
+  <h2>What people report</h2>
+  <div class="tbl-wrap"><table id="prKinds"><thead><tr><th class="l">Kind of request</th><th>Requests</th><th>Still open</th><th>Median days to close</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">"Chuckhole" is the city's word for a pothole. Counts are requests since August 2022 that carry both a council district and a map location, which is about two-thirds of them; median days to close is for requests made this year, the only ones with dates.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>Pavement: City of Indianapolis Department of Public Works, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Transportation/MapServer/18" target="_blank" rel="noopener">pavement layer</a> (year each street segment was last paved; downloaded <span class="pw-upd"></span>).</li>
+    <li>Repair requests: City of Indianapolis, <a href="https://gis.indy.gov/server/rest/services/OpenData/ODP_RIMACServiceRequests/MapServer/0" target="_blank" rel="noopener">Mayor's Action Center service requests</a>, Streets and Alley Repair, August 2022 on.</li>
+    <li>Road projects: City of Indianapolis road closure system (<a href="https://roadclosures.indy.gov/" target="_blank" rel="noopener">roadclosures.indy.gov</a>, run by dotMaps). Project status: DPW's capital project tracker on the <a href="https://xmaps.indy.gov/arcgis/rest/services/InforPS/InforPS/MapServer" target="_blank" rel="noopener">city's map server</a>.</li>
+    <li>Benchmarks: IBJ on the city's 2022 HNTB study; Indianapolis MPO Central Indiana Asset Management Report (2021); Purdue Indiana LTAP Local Road and Bridge Report (2024); INDOT Transportation Asset Management Plan.</li>
+    <li>Council districts and councilors: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 2, 2026.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (n, a, b) => n0(n) + " " + (n === 1 ? a : (b || a + "s"));
+  const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+  const BASE = "/public-works/";
+  const cur = document.querySelector(".subnav [aria-current]"), PAGE = cur ? cur.dataset.p : "overview";
+  const NAVY = "#17244f";
+  const GREEN = ["#e9e4cf", "#d9ecd9", "#a9d6b8", "#6fb78f", "#2f9465", "#0b6a44"];
+  // year last paved: darker is older
+  const AGE = [["2020–2024", (y) => y >= 2020, "#a9c6f0"], ["2015–2019", (y) => y >= 2015, "#6b8bc7"], ["2005–2014", (y) => y >= 2005, "#2f5aa8"], ["1987–2004", (y) => y > 1986, "#1c3a78"], ["1986 or earlier, or not recorded", () => true, "#8a6a3c"]];
+  const ageOf = (y) => AGE.findIndex((a) => a[1](y));
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyAddresses/GeocodeServer";
+  const ll = (c) => [c[1], c[0]];
+  const polysLL = (polys) => polys.map((poly) => poly.map((r) => r.map(ll)));
+  let D;
+  { const nav = $(".subnav"), c = nav && nav.querySelector("[aria-current]"); if (c && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 16; }
+
+  const tip = $("#tsTip");
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+  function hover(el, html) { el.addEventListener("mouseenter", (e) => showTip(e, html())); el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, html()); }); el.addEventListener("blur", () => { tip.hidden = true; }); }
+  const svg = (w, h, inner, label) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '">' + inner + "</svg>";
+  const fmtDate = (s) => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+  // request point: [lat, lon, year, days to close (-1 open, -2 closed without dates), activity, day of year (-1 unknown)]
+  const reqWhen = (r) => r[5] >= 0 ? new Date(r[2], 0, 1 + r[5]).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "in " + r[2];
+  const reqState = (r) => r[3] === -1 ? "<b>Still open</b>" : r[3] >= 0 ? "Closed in " + plural(r[3], "day") : "Closed";
+  const TY = () => String(D.req.timedYear);
+  const openOf = (x) => Object.values(x.req).reduce((a, t) => a + t.open, 0);
+  const openBefore = (x) => Object.entries(x.req).reduce((a, [y, t]) => a + (y < TY() ? t.open : 0), 0);
+  const dist = (n) => D.districts.find((x) => x.n === n);
+  const sumObj = (o, f) => Object.entries(o).reduce((a, [k, v]) => a + (f(k) ? v : 0), 0);
+  const milesSince = (x, y0) => sumObj(x.paved, (k) => k !== "unknown" && +k >= y0);
+  const miles1986 = (x) => sumObj(x.paved, (k) => k === "unknown" || +k <= 1986);
+  const YEAR = (D0) => +D0.built.slice(0, 4);
+
+  function bars(el, rows, opts) {
+    // rows: [{k, v, label?, light?}], one series
+    const W = Math.max(300, Math.min(960, el.clientWidth - 24)), narrow = W < 600, H = opts.h || 260, L0 = 40, R0 = 8, T0 = 18, B0 = 28;
+    const mx = opts.max || Math.max(...rows.map((r) => r.v), opts.ref || 0) * 1.12, bw = (W - L0 - R0) / rows.length, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / mx);
+    const step = opts.step || Math.pow(10, Math.floor(Math.log10(mx))) * (mx / Math.pow(10, Math.floor(Math.log10(mx))) > 4 ? 1 : 0.5);
+    let s = "";
+    for (let v = 0; v <= mx; v += step) s += '<g class="tick"><line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 6) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + n0(v) + "</text></g>";
+    rows.forEach((r, i) => { const x = L0 + i * bw + Math.min(3, bw * 0.12), w = bw - 2 * Math.min(3, bw * 0.12), top = Yp(r.v);
+      if (r.v > 0) s += '<path d="M' + x + "," + Yp(0) + "V" + (top + 3) + "q0,-3 3,-3h" + Math.max(0, w - 6) + "q3,0 3,3V" + Yp(0) + 'Z" fill="' + (r.light ? "#9fb3dc" : "#2f5aa8") + '"/>';
+      if (!narrow || i % (opts.every || 2) === 0 || i === rows.length - 1) s += '<text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + (narrow && /^\d{4}$/.test(r.k) ? "’" + r.k.slice(2) : r.k) + "</text>";
+      if (r.label != null && (!narrow || opts.labelsNarrow)) s += '<text x="' + (x + w / 2) + '" y="' + (top - 5) + '" text-anchor="middle" style="fill:var(--ink)">' + r.label + "</text>";
+      s += '<rect class="hit" tabindex="0" data-i="' + i + '" x="' + (L0 + i * bw) + '" y="' + T0 + '" width="' + bw + '" height="' + (Yp(0) - T0) + '"/>'; });
+    if (opts.ref) s += '<line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(opts.ref) + '" y2="' + Yp(opts.ref) + '" stroke="' + NAVY + '" stroke-width="2" stroke-dasharray="6 5"/><text x="' + (W - R0) + '" y="' + (Yp(opts.ref) - 6) + '" text-anchor="end" style="fill:var(--ink)">' + esc(opts.refLabel) + "</text>";
+    s += '<line class="base" x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+    el.innerHTML = svg(W, H, s, opts.label);
+    el.querySelectorAll(".hit").forEach((h) => hover(h, () => opts.tip(rows[+h.dataset.i])));
+  }
+
+  // SVG council district map (same drawing as the traffic safety overview)
+  function distMap(el, valueOf, fmt, legendEl, legendTitle, onPick, higherIsBetter) {
+    const vals = D.districts.map((x) => valueOf(x)).filter((v) => v != null), lo = Math.min(...vals), hi = Math.max(...vals), br = [0, 1, 2, 3, 4, 5].map((i) => lo + (hi - lo) * i / 5);
+    const shade = (v) => { if (v == null) return "#eee"; let k = 1; while (k < 5 && v > br[k]) k++; return GREEN[higherIsBetter ? k : 6 - k] || GREEN[k]; };
+    let x0 = 180, x1 = -180, y0 = 90, y1 = -90; D.districts.forEach((d) => d.polys.forEach((p) => p[0].forEach(([a, c]) => { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, c); y1 = Math.max(y1, c); })));
+    const kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), MW = 600, MH = MW * (y1 - y0) / ((x1 - x0) * kx), px = (a) => (a - x0) / (x1 - x0) * MW, py = (c) => (y1 - c) / (y1 - y0) * MH;
+    let m = "";
+    D.districts.forEach((x) => { const dd = x.polys.map((p) => p.map((ring) => "M" + ring.map(([a, c]) => px(a).toFixed(1) + "," + py(c).toFixed(1)).join("L") + "Z").join("")).join(""); m += '<path tabindex="0" data-n="' + x.n + '" d="' + dd + '" fill="' + shade(valueOf(x)) + '"/>'; });
+    D.districts.forEach((x) => { let best = null, ba = 0; x.polys.forEach((p) => { const r = p[0]; let a = 0, cx = 0, cy = 0; for (let i = 0; i < r.length - 1; i++) { const f = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; a += f; cx += (r[i][0] + r[i + 1][0]) * f; cy += (r[i][1] + r[i + 1][1]) * f; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [cx / (3 * a), cy / (3 * a)]; } });
+      if (best) m += '<text class="dlab" x="' + px(best[0]) + '" y="' + (py(best[1]) + 5) + '" text-anchor="middle">' + x.n + "</text>"; });
+    el.innerHTML = '<svg viewBox="0 0 ' + MW + " " + MH.toFixed(0) + '">' + m + "</svg>";
+    el.querySelectorAll("path").forEach((p) => { const x = dist(+p.dataset.n); hover(p, () => "<b>District " + x.n + "</b> · " + esc(x.member || "") + "<br>" + fmt(valueOf(x)));
+      const go = () => onPick(x.n); p.addEventListener("click", go); p.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+    // legend runs from best to worst
+    const steps = [1, 2, 3, 4, 5].map((k) => [higherIsBetter ? GREEN[k] : GREEN[6 - k], br[k - 1], br[k]]);
+    legendEl.innerHTML = '<span style="color:var(--ink-2)">' + esc(legendTitle) + ":</span>" + (higherIsBetter ? steps.slice().reverse() : steps).map(([c, a, b]) => '<span><i style="background:' + c + '"></i>' + fmt(a, true) + "–" + fmt(b, true) + "</span>").join("") + '<span style="color:var(--ink-2)">(darker is better)</span>';
+  }
+  function sortTable(sel, cols, rows, sk0, onRow, selN) {
+    let sk = sk0[0], sd = sk0[1];
+    function draw() {
+      const rs = rows.slice().sort((a, b) => { const x = a[sk], y = b[sk]; return ((x == null) - (y == null)) || (x > y ? 1 : x < y ? -1 : 0) * sd; });
+      $(sel + " thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $(sel + " thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } draw(); });
+      $(sel + " tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (selN && selN() === r.n ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $(sel + " tbody").querySelectorAll("tr").forEach((tr) => { const a = () => onRow(+tr.dataset.n); tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    draw(); return draw;
+  }
+  function baseMap(id) {
+    const map = L.map(id, { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 19, preferCanvas: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.attributionControl.setPrefix(false); map.setView([39.78, -86.15], 10);
+    map.getContainer().addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 0.5 : -0.5)); } }, { passive: false });
+    return map;
+  }
+  const cache = {};
+  async function loadD(n, spin) { if (cache[n]) return cache[n]; if (spin) $(spin).hidden = false; try { cache[n] = await (await fetch(BASE + "p/" + n + ".json")).json(); } finally { if (spin) $(spin).hidden = true; } return cache[n]; }
+  const distOpts = (all) => (all ? '<option value="">Pick a district</option>' : "") + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join("");
+  const ageLegend = () => AGE.map(([l, , c]) => '<div><span class="ts-line" style="background:' + c + '"></span>Paved ' + l + "</div>").join("");
+
+  // ================= OVERVIEW =================
+  function overview() {
+    const P = D.pave, yrs = P.years.filter((y) => y >= 2003), Y = YEAR(D);
+    const tot = P.miles, old = sumObj(P.city, (k) => k === "unknown" || +k <= 1986), twenty = sumObj(P.city, (k) => k === "unknown" || +k <= Y - 20);
+    const lastY = Math.max(...P.years), lastMi = P.city[String(lastY)], avg5 = [0, 1, 2, 3, 4].reduce((a, i) => a + (P.city[String(lastY - i)] || 0), 0) / 5;
+    const R = D.req, t = R.years[TY()], openAll = Object.values(R.years).reduce((a, x) => a + x.open, 0), openPrev = Object.entries(R.years).reduce((a, [y, x]) => a + (y < TY() ? x.open : 0), 0);
+    $("#poTiles").innerHTML = [
+      [(100 * avg5 / tot).toFixed(1) + "%", "of the city's pavement repaved a year on average, " + (lastY - 4) + "–" + lastY],
+      [pct(twenty, tot), "of the city's pavement was last repaved " + (Y - 20) + " or earlier, as far as the records show"],
+      [t.median == null ? "–" : n0(t.median), "median days to close a street repair request made in " + TY() + " (" + pct(t.within7, t.timed) + " closed within a week)"],
+      [n0(openAll), "street repair requests still marked open, " + n0(openPrev) + " of them made before " + TY()]
+    ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const cycle = tot / 20;
+    bars($("#poPave"), yrs.map((y) => ({ k: String(y), v: P.city[String(y)] || 0 })), { label: "Bar chart of pavement miles repaved each year since 2003", ref: cycle, refLabel: "All pavement once in 20 years: " + n0(cycle) + " mi a year",
+      tip: (r) => "<b>" + r.k + "</b><br>" + n0(r.v) + " pavement miles last repaved that year<br>" + (100 * r.v / tot).toFixed(1) + "% of the city's pavement" });
+    $("#poPaveLegend").innerHTML = '<span><i style="background:#2f5aa8"></i>Pavement miles whose most recent paving was that year</span><span><i class="dash"></i>Pace to repave all of it once in 20 years</span>';
+    $("#poPaveNote").textContent = "From DPW's pavement layer, which records only each stretch's most recent paving, so older years shrink as streets are repaved again. Pavement miles are the layer's own length, " + n0(tot) + " miles inside the county's council districts: it draws many streets in two halves or by lane, so it runs well above the city's centerline mileage, and shares are the safer measure. Years before 2003 are grouped in pairs, and " + n0(old) + " miles (" + pct(old, tot) + ") carry the layer's oldest value, 1986, which likely means 1986 or earlier or not recorded. Streets repaved in 2025 and 2026 aren't in the layer yet.";
+    $("#poCycle").textContent = "Repaving all of the city's pavement once every 20 years means repaving 5% of it a year; once every 15 years, 6.7%. The pavement layer shows an average of " + (100 * avg5 / tot).toFixed(1) + "% a year from " + (lastY - 4) + " to " + lastY + ". If the layer recorded all of DPW's paving, that would be a cycle of about " + Math.round(tot / avg5) + " years, but the layer may not capture every street DPW repaves (" + (D.pave.city["2024"] ? "its 2024 total, " + (100 * D.pave.city["2024"] / tot).toFixed(1) + "%, is more than double any other year's" : "") + "), so treat this as a floor until it can be checked against DPW's own lane-mile counts. The 20-year figure is a yardstick for scale, not a standard: how long a street lasts depends on traffic, materials and upkeep.";
+    const ry = Object.keys(R.years).filter((y) => +y >= 2022).sort();
+    bars($("#poReq"), ry.map((y) => ({ k: y, v: R.years[y].n, light: y === ry[0] || y === TY(), label: pct(R.years[y].open, R.years[y].n) + " open" })), { label: "Bar chart of street repair requests per year", labelsNarrow: true, every: 1,
+      tip: (r) => { const x = R.years[r.k]; return "<b>" + r.k + "</b><br>" + n0(x.n) + " requests, " + n0(x.chuck) + " for potholes<br>" + n0(x.open) + " still marked open (" + pct(x.open, x.n) + ")" + (x.median != null ? "<br>Median " + x.median + " days to close" : ""); } });
+    const y25 = R.years[String(+TY() - 1)];
+    $("#poReqNote").textContent = "Requests to the Mayor's Action Center for street and alley repair, by the year in each request number. Labels are the share still marked open today. " + ry[0] + " starts in August, and " + TY() + " runs through " + fmtDate(D.reqLast) + " (lighter bars). The city's open data has request and close dates only for " + TY() + " requests, so how fast older ones were closed can't be measured. " + (y25 ? n0(y25.open) + " of " + (+TY() - 1) + "'s " + n0(y25.n) + " requests are still marked open, far more than any other year; that looks like a change in record-keeping rather than that many unrepaired potholes, and is a question for DPW." : "");
+  }
+
+  // ================= REPAIRS =================
+  function repairs() {
+    const R = D.req, t = R.years[TY()];
+    const openAll = Object.values(R.years).reduce((a, x) => a + x.open, 0), openPrev = Object.entries(R.years).reduce((a, [y, x]) => a + (y < TY() ? x.open : 0), 0);
+    $("#prTiles").innerHTML = [[n0(t.n), "street repair requests in " + TY() + " through " + fmtDate(D.reqLast) + ", " + pct(t.chuck, t.n) + " of them potholes"], [t.median == null ? "–" : t.median, "median days to close a " + TY() + " request; 1 in 10 took " + t.p90 + " days or more"], [pct(t.within7, t.timed), "of closed " + TY() + " requests were closed within a week"], [n0(openAll), "requests still marked open, " + n0(openPrev) + " of them from before " + TY()]]
+      .map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const rows = D.districts.map((x) => { const r = x.req[TY()] || { n: 0, closed: 0, timed: 0, within7: 0 }; return { n: x.n, member: x.member || "", nY: r.n, perMi: r.n / x.miles * 10, median: r.median, w7: r.timed ? r.within7 / r.timed : null, open: openOf(x), openOld: openBefore(x) }; });
+    let selD = null;
+    const SH = { median: [(x) => rows.find((r) => r.n === x.n).median, (v) => v == null ? "–" : Math.round(v) + " days", "Median days to close, " + TY()], perMi: [(x) => rows.find((r) => r.n === x.n).perMi, (v, short) => v == null ? "–" : v.toFixed(1) + (short ? "" : " requests per 10 pavement miles"), "Requests per 10 pavement miles, " + TY()], openOld: [(x) => rows.find((r) => r.n === x.n).openOld, (v) => n0(v), "Still open from before " + TY()] };
+    function shade() { const s = SH[$("#prShade").value]; distMap($("#prDistMap"), s[0], s[1], $("#prDistLegend"), s[2], pick, false); document.querySelectorAll("#prDistMap path").forEach((p) => p.classList.toggle("on", +p.dataset.n === selD)); }
+    $("#prShade").innerHTML = '<option value="median">Median days to close, ' + TY() + '</option><option value="perMi">Requests per pavement mile, ' + TY() + '</option><option value="openOld">Still open from before ' + TY() + "</option>";
+    $("#prShade").onchange = shade; shade();
+    const cols = [["n", "District", (r) => "District " + r.n, "l"], ["member", "Councilor", (r) => esc(r.member), "l"], ["nY", "Requests, " + TY(), (r) => n0(r.nY)], ["perMi", "Per 10 pavement miles", (r) => r.perMi.toFixed(1)], ["median", "Median days to close", (r) => r.median == null ? "–" : r.median], ["w7", "Closed within a week", (r) => r.w7 == null ? "–" : Math.round(100 * r.w7) + "%"], ["openOld", "Still open from before " + TY(), (r) => n0(r.openOld)]];
+    const redraw = sortTable("#prTable", cols, rows, ["median", -1], pick, () => selD);
+    $("#prNote").textContent = "Requests made in " + TY() + " through " + fmtDate(D.reqLast) + ", the only year the city's open data gives dates for. Requests per pavement mile use DPW's pavement layer, so districts with more streets aren't ranked worse just for being bigger. The last column counts requests from earlier years that are still marked open.";
+    // map of a district's requests
+    const map = baseMap("pwMap"); let layer = null, outline = null;
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    const homeB = L.latLngBounds(D.districts.flatMap((x) => x.polys.flatMap((p) => p[0].map(ll))));
+    map.fitBounds(homeB, { padding: [10, 10] });
+    $("#prDist").innerHTML = distOpts(true);
+    $("#prWhen").innerHTML = '<option value="y">Made in ' + TY() + '</option><option value="all">Since August 2022</option>';
+    const COL = { open: "#d4622a", fast: "#2f9465", slow: "#2f5aa8", gone: "#a8a395" };
+    async function pick(n, scroll) {
+      selD = n; $("#prDist").value = n || ""; redraw();
+      document.querySelectorAll("#prDistMap path").forEach((p) => p.classList.toggle("on", +p.dataset.n === n));
+      const q = new URLSearchParams(location.search); if (n) q.set("district", n); else q.delete("district"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      if (layer) { map.removeLayer(layer); layer = null; } if (outline) { map.removeLayer(outline); outline = null; }
+      if (!n) { $("#prDetail").innerHTML = '<p class="empty">Pick a district on the map above, in the table or in the list to see each request in it.</p>'; $("#prLegend").innerHTML = ""; return; }
+      const x = dist(n), P = await loadD(n, "#prLoading"), allY = $("#prWhen").value === "all";
+      const pts = P.req.filter((r) => allY ? r[2] >= 2022 : String(r[2]) === TY());
+      outline = L.polygon(polysLL(x.polys), { color: NAVY, weight: 2.4, fill: false, interactive: false }).addTo(map);
+      layer = L.layerGroup(pts.map((r) => { const c = r[3] === -1 ? COL.open : r[3] === -2 ? COL.gone : r[3] <= 7 ? COL.fast : COL.slow;
+        return L.circleMarker([r[0], r[1]], { radius: r[3] === -1 ? 3.6 : 2.8, stroke: false, fillColor: c, fillOpacity: r[3] === -1 ? 0.9 : 0.6 })
+          .bindTooltip(esc(D.activities[r[4]]) + "<br>Requested " + reqWhen(r) + "<br>" + reqState(r), { className: "dt-tt", direction: "top" }); })).addTo(map);
+      map.fitBounds(outline.getBounds(), { padding: [12, 12] });
+      $("#prMapTitle").textContent = "Street repair requests in District " + n;
+      $("#prLegend").innerHTML = '<div><span class="ts-dot" style="width:9px;height:9px;background:' + COL.open + '"></span>Still open</div><div><span class="ts-dot" style="width:8px;height:8px;background:' + COL.fast + '"></span>Closed within a week</div><div><span class="ts-dot" style="width:8px;height:8px;background:' + COL.slow + '"></span>Closed after more than a week</div><div><span class="ts-dot" style="width:8px;height:8px;background:' + COL.gone + '"></span>Closed, from before ' + TY() + " (no dates)</div>";
+      const yrs = Object.keys(x.req).filter((y) => +y >= 2022).sort();
+      $("#prDetail").innerHTML = '<div><span class="code">District ' + n + '</span> <span class="area">' + esc(x.member ? "Councilor " + x.member : "") + "</span></div>"
+        + '<div class="tbl-wrap"><table><thead><tr><th class="l">Requested</th><th>Requests</th><th>Still open</th><th>Median days</th></tr></thead><tbody>' + yrs.slice().reverse().map((y) => '<tr><td class="l">' + y + "</td><td>" + n0(x.req[y].n) + "</td><td>" + n0(x.req[y].open) + "</td><td>" + (x.req[y].median == null ? "–" : x.req[y].median) + "</td></tr>").join("") + "</tbody></table></div>"
+        + '<p class="note" style="margin:0">' + n0(pts.length) + " requests shown. Each dot is one request, placed where it was reported. Median days to close is for " + TY() + " requests only.</p>";
+      if (scroll) $("#pwMap").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    $("#prDist").onchange = () => pick(+$("#prDist").value || null);
+    $("#prWhen").onchange = () => pick(selD);
+    const qd = +new URLSearchParams(location.search).get("district"); pick(qd >= 1 && qd <= 25 ? qd : null);
+    // kinds, citywide: from district files is heavy; use the year totals by activity from a light pass over all district files on demand
+    const kinds = {}; let loaded = 0;
+    Promise.all(D.districts.map((x) => loadD(x.n))).then((all) => { all.forEach((P) => P.req.forEach((r) => { const k = kinds[r[4]] = kinds[r[4]] || { n: 0, open: 0, d: [] }; k.n++; if (r[3] === -1) k.open++; else if (r[3] >= 0) k.d.push(r[3]); }));
+      const med = (a) => { if (!a.length) return null; a.sort((x, y) => x - y); return a[Math.floor((a.length - 1) / 2)]; };
+      $("#prKinds tbody").innerHTML = Object.entries(kinds).sort((a, b) => b[1].n - a[1].n).map(([i, k]) => '<tr><td class="l">' + esc(D.activities[i]) + "</td><td>" + n0(k.n) + "</td><td>" + n0(k.open) + "</td><td>" + (med(k.d) ?? "–") + "</td></tr>").join(""); });
+  }
+
+  // ================= PAVING =================
+  function paving() {
+    const Y = YEAR(D);
+    const rows = D.districts.map((x) => ({ n: x.n, member: x.member || "", miles: x.miles, since15: milesSince(x, 2015) / x.miles, since20: milesSince(x, 2020) / x.miles, old: (x.miles - milesSince(x, Y - 20 + 1)) / x.miles, o86: miles1986(x) / x.miles, avg5: [0, 1, 2, 3, 4].reduce((a, i) => a + (x.paved[String(2024 - i)] || 0), 0) / 5 }));
+    let selD = null;
+    distMap($("#ppDistMap"), (x) => rows.find((r) => r.n === x.n).since15, (v, short) => v == null ? "–" : Math.round(100 * v) + "%" + (short ? "" : " of the pavement repaved since 2015"), $("#ppDistLegend"), "Share of pavement repaved since 2015", pick, true);
+    const cols = [["n", "District", (r) => "District " + r.n, "l"], ["member", "Councilor", (r) => esc(r.member), "l"], ["miles", "Pavement miles", (r) => n0(r.miles)], ["avg5", "Share repaved a year, 2020–24", (r) => (100 * r.avg5 / r.miles).toFixed(1) + "%"], ["since15", "Repaved since 2015", (r) => Math.round(100 * r.since15) + "%"], ["old", "Last repaved " + (Y - 20) + " or earlier", (r) => Math.round(100 * r.old) + "%"], ["o86", "1986 or not recorded", (r) => Math.round(100 * r.o86) + "%"]];
+    const redraw = sortTable("#ppTable", cols, rows, ["since15", 1], pick, () => selD);
+    $("#ppNote").textContent = "Pavement miles are the length of DPW's pavement layer, which draws many streets in two halves or by lane, so compare shares rather than miles. Each segment is assigned to the district holding its midpoint. \"1986 or not recorded\" is the layer's oldest value; see About the data. The layer stops at 2024.";
+    const map = baseMap("pwMap"); let layer = null, outline = null;
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    map.fitBounds(L.latLngBounds(D.districts.flatMap((x) => x.polys.flatMap((p) => p[0].map(ll)))), { padding: [10, 10] });
+    $("#ppDist").innerHTML = distOpts(true); $("#ppLegend").innerHTML = ageLegend();
+    async function pick(n) {
+      selD = n; $("#ppDist").value = n || ""; redraw();
+      document.querySelectorAll("#ppDistMap path").forEach((p) => p.classList.toggle("on", +p.dataset.n === n));
+      const q = new URLSearchParams(location.search); if (n) q.set("district", n); else q.delete("district"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      if (layer) { map.removeLayer(layer); layer = null; } if (outline) { map.removeLayer(outline); outline = null; }
+      if (!n) { $("#ppDetail").innerHTML = '<p class="empty">Pick a district on the map above, in the table or in the list to see every street in it, colored by the year it was last paved.</p>'; return; }
+      const x = dist(n), P = await loadD(n, "#ppLoading");
+      outline = L.polygon(polysLL(x.polys), { color: NAVY, weight: 2.4, fill: false, interactive: false }).addTo(map);
+      layer = L.layerGroup(P.segs.map((s) => L.polyline(s[2].map((p) => p.map(ll)), { color: AGE[ageOf(s[0])][2], weight: 3, opacity: 0.9 }).bindTooltip(s[0] > 1986 ? "Last paved " + s[0] : "1986 or earlier, or not recorded", { className: "dt-tt", sticky: true }))).addTo(map);
+      map.fitBounds(outline.getBounds(), { padding: [12, 12] });
+      $("#ppMapTitle").textContent = "District " + n + "'s streets, by year last paved";
+      const yrs = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015];
+      $("#ppDetail").innerHTML = '<div><span class="code">District ' + n + '</span> <span class="area">' + esc(x.member ? "Councilor " + x.member : "") + "</span></div>"
+        + '<div class="tbl-wrap"><table><thead><tr><th class="l">Year</th><th>Miles repaved</th></tr></thead><tbody>' + yrs.map((y) => '<tr><td class="l">' + y + "</td><td>" + (x.paved[String(y)] || 0).toFixed(1) + "</td></tr>").join("") + "</tbody></table></div>"
+        + '<p class="note" style="margin:0">' + n0(x.miles) + " pavement miles. Each counts only its most recent paving.</p>";
+    }
+    $("#ppDist").onchange = () => pick(+$("#ppDist").value || null);
+    const qd = +new URLSearchParams(location.search).get("district"); pick(qd >= 1 && qd <= 25 ? qd : null);
+  }
+
+  // ================= ROAD PROJECTS (shared loader) =================
+  async function loadProjects() {
+    try { const r = await fetch("/api/road-projects"); if (!r.ok) throw 0; const d = await r.json(); if (!d.projects || !d.projects.length) throw 0; return d; }
+    catch (e) { const d = await (await fetch(BASE + "projects.json")).json(); d.live = false; return d; }
+  }
+  const STC = { "Completed": "#0b6a44", "In-Progress": "#2f5aa8", "Posted": "#6b7390", "Suspended": "#a8401a", "Inactive": "#6b7390" };
+  const STN = { "Completed": "Completed", "In-Progress": "In progress", "Posted": "Planned", "Suspended": "Suspended", "Inactive": "Inactive", "Terminated": "Terminated", "Combined": "Combined" };
+  const badge = (s) => s ? '<span class="ts-st" style="color:' + (STC[s] || "#6b7390") + ";border-color:" + (STC[s] || "#6b7390") + '">' + esc(STN[s] || s) + "</span>" : "";
+  const today = () => new Date().toISOString().slice(0, 10);
+  const phase = (p) => { const t = today(); return p.start && p.start > t ? "soon" : p.end && p.end < t ? "done" : "now"; };
+  const PHC = { now: "#d4622a", soon: "#2f5aa8", done: "#a8a395" };
+  const distOfPt = (c) => { if (!c) return null; const x = D.districts.find((d) => d.polys.some((p) => inRing(c, p[0]) && !p.slice(1).some((h) => inRing(c, h)))); return x ? x.n : null; };
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  const mi = (a, b) => Math.hypot((b[1] - a[1]) * 69.172 * Math.cos(a[0] * Math.PI / 180), (b[0] - a[0]) * 69.0); // [lat, lon]
+
+  async function roads() {
+    const map = baseMap("pwRoadMap"); let layer = null, sel = null;
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    map.fitBounds(L.latLngBounds(D.districts.flatMap((x) => x.polys.flatMap((p) => p[0].map(ll)))), { padding: [10, 10] });
+    const X = await loadProjects(), all = X.projects.map((p) => ({ ...p, d: distOfPt(p.c), tr: p.no ? D.tracker[p.no] : null }));
+    const t = new Date(X.fetched);
+    $("#prLive").classList.toggle("old", !X.live);
+    $("#prLive span").textContent = (X.live ? "Live from the city's road closure system, checked " : "The city's feed didn't answer; showing the copy saved ") + t.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
+    const soon30 = all.filter((p) => phase(p) === "soon" && p.start <= new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10));
+    $("#pjTiles").innerHTML = [[n0(all.filter((p) => phase(p) === "now").length), "projects under way today"], [n0(soon30.length), "starting in the next 30 days"], [n0(all.filter((p) => phase(p) === "soon").length), "scheduled to start later"], [n0(all.filter((p) => p.tr).length), "matched to DPW's project tracker"]]
+      .map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const q0 = new URLSearchParams(location.search);
+    let when = ["now", "soon", "all"].includes(q0.get("when")) ? q0.get("when") : "now";
+    $("#pjDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join("");
+    if (+q0.get("district")) $("#pjDist").value = q0.get("district");
+    $("#pjLegend").innerHTML = '<div><span class="ts-line" style="background:' + PHC.now + '"></span>Under way</div><div><span class="ts-line" style="background:' + PHC.soon + '"></span>Starting later</div><div><span class="ts-line" style="background:' + PHC.done + '"></span>Ended</div>';
+    const shown = () => { const n = +$("#pjDist").value, s = $("#pjQ").value.trim().toLowerCase(); return all.filter((p) => (when === "all" ? true : phase(p) === when) && (!n || p.d === n) && (!s || (p.full + " " + p.from + " " + p.to + " " + p.agency).toLowerCase().includes(s))); };
+    function chips() { $("#pjWhen").innerHTML = [["now", "Under way"], ["soon", "Starting later"], ["all", "All, 2022 on"]].map(([k, l]) => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="' + (k === when) + '">' + l + "</button>").join("");
+      $("#pjWhen").querySelectorAll("button").forEach((b) => b.onclick = () => { when = b.dataset.k; draw(true); }); }
+    const dates = (p) => fmtDate(p.start) + " – " + fmtDate(p.end);
+    function detail() { const p = all.find((x) => x.id === sel), el = $("#pjDetail");
+      if (!p) { const s = shown(); el.innerHTML = '<p class="empty">' + plural(s.length, "project") + " shown. Click a line on the map or a row below for details.</p>"; return; }
+      el.innerHTML = '<div><span class="code">' + esc(p.name) + "</span></div>" + '<p class="area" style="margin:0">' + esc([p.from, p.to].filter(Boolean).join(" to ")) + (p.d ? " · District " + p.d : "") + "</p>"
+        + '<div class="tbl-wrap"><table><tbody><tr><td class="l">Dates in the closure system</td><td class="l">' + dates(p) + "</td></tr>" + (p.cs || p.ce ? '<tr><td class="l">Construction</td><td class="l">' + esc(p.cs) + (p.ce ? " – " + esc(p.ce) : "") + "</td></tr>" : "") + '<tr><td class="l">Agency</td><td class="l">' + esc(p.agency || "–") + "</td></tr>"
+        + (p.no ? '<tr><td class="l">DPW project</td><td class="l">' + esc(p.no) + "</td></tr>" : "") + (p.tr ? '<tr><td class="l">Status in DPW\'s tracker</td><td class="l">' + badge(p.tr.status) + (p.tr.finished ? " · finished " + fmtDate(p.tr.finished) : p.tr.planFinish ? " · planned to finish " + fmtDate(p.tr.planFinish) : "") + "</td></tr>" : "") + "</tbody></table></div>"
+        + '<p class="note" style="margin:0">' + esc(p.full) + "</p>"; }
+    function table() { const rs = shown().sort((a, b) => (a.start < b.start ? -1 : 1) * (when === "soon" ? 1 : -1));
+      $("#pjTitle").textContent = "Projects (" + rs.length + ")";
+      $("#pjTable tbody").innerHTML = rs.map((p) => '<tr tabindex="0" data-n="' + esc(p.id) + '"' + (p.id === sel ? ' class="sel"' : "") + '><td class="l" style="white-space:normal;min-width:200px">' + esc(p.name) + '</td><td class="l" style="white-space:normal">' + esc([p.from, p.to].filter(Boolean).join(" to ")) + (p.d ? '<br><span style="font-size:12.5px;color:var(--ink-2)">District ' + p.d + "</span>" : "") + '</td><td class="l" style="white-space:nowrap">' + dates(p) + '</td><td class="l">' + (p.tr ? badge(p.tr.status) : p.no ? '<span style="color:var(--ink-2)">' + esc(p.no) + "</span>" : "") + "</td></tr>").join("") || '<tr><td class="l" colspan="4">No projects match.</td></tr>';
+      $("#pjTable tbody").querySelectorAll("tr[data-n]").forEach((tr) => { const a = () => pick(tr.dataset.n, true); tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; }); }
+    const lines = {};
+    function draw(fit) { chips(); if (layer) map.removeLayer(layer); const s = shown();
+      layer = L.layerGroup(s.filter((p) => p.l.length || p.c).map((p) => { const st = { color: p.id === sel ? NAVY : PHC[phase(p)], weight: p.id === sel ? 7 : 4, opacity: 0.9 };
+        const g = p.l.length ? L.polyline(p.l.map((part) => part.map(ll)), st) : L.circleMarker(ll(p.c), { radius: 6, color: "#fffdf5", weight: 1.5, fillColor: st.color, fillOpacity: 0.9 });
+        lines[p.id] = g; return g.on("click", () => pick(p.id, false)).bindTooltip("<b>" + esc(p.name) + "</b><br>" + dates(p), { className: "dt-tt", sticky: true }); })).addTo(map);
+      if (fit && s.length) { const b = L.featureGroup(Object.values(layer._layers)).getBounds(); if (b.isValid()) map.fitBounds(b, { padding: [16, 16], maxZoom: 15 }); }
+      const w = new URLSearchParams(); if (when !== "now") w.set("when", when); if ($("#pjDist").value) w.set("district", $("#pjDist").value); history.replaceState(null, "", location.pathname + (w.toString() ? "?" + w : ""));
+      table(); detail(); }
+    function pick(id, zoom) { sel = sel === id && !zoom ? null : id; draw(false); if (sel && lines[sel]) { lines[sel].bringToFront && lines[sel].bringToFront(); if (zoom) { const g = lines[sel]; map.fitBounds(g.getBounds ? g.getBounds() : L.latLngBounds([g.getLatLng()]), { padding: [40, 40], maxZoom: 16 }); $("#pwRoadMap").scrollIntoView({ behavior: "smooth", block: "center" }); } } }
+    $("#pjDist").onchange = () => draw(true); let qt; $("#pjQ").oninput = () => { clearTimeout(qt); qt = setTimeout(() => draw(true), 200); };
+    draw(true);
+  }
+
+  // ================= MY STREET =================
+  function myStreet() {
+    const map = baseMap("pwStreetMap"); let layers = [];
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    map.fitBounds(L.latLngBounds(D.districts.flatMap((x) => x.polys.flatMap((p) => p[0].map(ll)))), { padding: [10, 10] });
+    $("#psLegend").innerHTML = ageLegend() + '<div><span class="ts-dot" style="width:9px;height:9px;background:#d4622a"></span>Repair request still open</div><div><span class="ts-dot" style="width:8px;height:8px;background:#4f566b"></span>Repair request closed</div><div><span class="ts-line" style="background:#c2378f"></span>Road project under way or coming</div>';
+    let projects = null;
+    const segDist = (pt, s) => { let m = Infinity; s[2].forEach((p) => p.forEach((c) => { m = Math.min(m, mi(pt, [c[1], c[0]])); })); return m; };
+    async function place(lat, lon, label) {
+      const pt = [lat, lon], home = D.districts.find((x) => x.polys.some((p) => inRing([lon, lat], p[0])));
+      layers.forEach((l) => map.removeLayer(l)); layers = [];
+      if (!home) { found(label + " isn't inside a council district on this map.", true); return; }
+      const near = D.districts.filter((x) => x.polys.some((p) => p[0].some((c) => mi(pt, [c[1], c[0]]) < 2.5)));
+      $("#dtLoading").hidden = false; const files = await Promise.all(near.map((x) => loadD(x.n))); $("#dtLoading").hidden = true;
+      const segs = files.flatMap((f) => f.segs).map((s) => [s, segDist(pt, s)]).filter(([, d]) => d <= 0.25).sort((a, b) => a[1] - b[1]);
+      const reqs = files.flatMap((f) => f.req).filter((r) => mi(pt, [r[0], r[1]]) <= 500 / 5280);
+      if (!projects) projects = await loadProjects();
+      const t = today(), pr = projects.projects.filter((p) => (p.end || "9") >= t && ((p.c && mi(pt, ll(p.c)) <= 0.5) || p.l.some((part) => part.some((c) => mi(pt, ll(c)) <= 0.5))));
+      layers.push(L.layerGroup(segs.map(([s]) => L.polyline(s[2].map((p) => p.map(ll)), { color: AGE[ageOf(s[0])][2], weight: 4, opacity: 0.9 }).bindTooltip(s[0] > 1986 ? "Last paved " + s[0] : "1986 or earlier, or not recorded", { className: "dt-tt", sticky: true }))).addTo(map));
+      layers.push(L.layerGroup(pr.map((p) => (p.l.length ? L.polyline(p.l.map((part) => part.map(ll)), { color: "#c2378f", weight: 6, opacity: 0.85 }) : L.circleMarker(ll(p.c), { radius: 7, color: "#c2378f" })).bindTooltip("<b>" + esc(p.name) + "</b><br>" + fmtDate(p.start) + " – " + fmtDate(p.end), { className: "dt-tt", sticky: true }))).addTo(map));
+      layers.push(L.layerGroup(reqs.map((r) => L.circleMarker([r[0], r[1]], { radius: r[3] === -1 ? 4.5 : 3.5, color: "#fffdf5", weight: 1, fillColor: r[3] === -1 ? "#d4622a" : "#4f566b", fillOpacity: 0.9 })
+        .bindTooltip(esc(D.activities[r[4]]) + "<br>Requested " + reqWhen(r) + "<br>" + reqState(r), { className: "dt-tt", direction: "top" }))).addTo(map));
+      layers.push(L.marker([lat, lon], { icon: PIN(), keyboard: false, title: label, zIndexOffset: 1000 }).addTo(map));
+      layers.push(L.circle([lat, lon], { radius: 152, color: NAVY, weight: 1.5, dashArray: "4 4", fill: false, interactive: false }).addTo(map));
+      map.setView([lat, lon], 16);
+      const nearest = segs[0] && segs[0][0], closed = reqs.filter((r) => r[3] >= 0), open = reqs.filter((r) => r[3] === -1);
+      const med = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)]; };
+      found(label + " is in District " + home.n + (home.member ? ", represented by " + home.member : "") + ".");
+      $("#psDetail").innerHTML = "<h3>Near " + esc(label) + "</h3>" + '<div class="tbl-wrap"><table><tbody>'
+        + '<tr><td class="l">Nearest street last repaved</td><td>' + (nearest ? (nearest[0] > 1986 ? nearest[0] : "1986 or earlier, or not recorded") : "–") + "</td></tr>"
+        + '<tr><td class="l">Streets within a quarter mile repaved since 2015</td><td>' + pct(segs.filter(([s]) => s[0] >= 2015).reduce((a, [s]) => a + s[1], 0), segs.reduce((a, [s]) => a + s[1], 0)) + "</td></tr>"
+        + '<tr><td class="l">Repair requests within 500 ft since Aug 2022</td><td>' + reqs.length + "</td></tr>"
+        + '<tr><td class="l">… still open</td><td>' + open.length + (open.length ? " (oldest from " + Math.min(...open.map((r) => r[2])) + ")" : "") + "</td></tr>"
+        + '<tr><td class="l">… median days to close, ' + TY() + '</td><td>' + (med(closed.map((r) => r[3])) ?? "–") + "</td></tr>"
+        + '<tr><td class="l">Road projects within half a mile, now or coming</td><td>' + pr.length + "</td></tr></tbody></table></div>"
+        + (pr.length ? '<ul style="margin:0;padding-left:18px;font-size:14px">' + pr.slice(0, 6).map((p) => "<li>" + esc(p.name) + ' <span style="color:var(--ink-2)">' + fmtDate(p.start) + " – " + fmtDate(p.end) + "</span></li>").join("") + "</ul>" : "")
+        + '<p class="note" style="margin:0">The dashed circle is 500 feet. Paving years are from DPW\'s pavement layer, which stops at 2024. <a href="/public-works/road-projects?district=' + home.n + '">Road projects in District ' + home.n + '</a> · <a href="/public-works/repairs?district=' + home.n + '">Repairs in District ' + home.n + "</a></p>";
+    }
+    // address search (same city locator as the crash map)
+    let sugg = [], active = -1, timer = null, seq = 0;
+    const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+    function showSugg() { const ul = $("#dtSugg"); ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join(""); ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+      ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); })); }
+    function closeSugg() { clearTimeout(timer); seq++; sugg = []; active = -1; showSugg(); }
+    async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg(); } catch (e) { } }
+    async function geocode(text, magicKey) { found("Looking up the address…");
+      try { let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text); if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
+        const r = await (await fetch(u)).json(), good = (r.candidates || []).filter((x) => x.score >= 80);
+        if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
+        await place(good[0].location.y, good[0].location.x, good[0].address);
+        const q = new URLSearchParams(); q.set("address", good[0].address); history.replaceState(null, "", location.pathname + "?" + q);
+      } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); } }
+    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => { if (!sugg.length) return; if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); } else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); } else if (e.key === "Escape") closeSugg(); else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); } });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    const a0 = new URLSearchParams(location.search).get("address"); if (a0) { inp.value = a0; geocode(a0); }
+  }
+  const PIN_SVG = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c-4.1 0-7.5 3.2-7.5 7.3 0 5.4 7.5 13.7 7.5 13.7s7.5-8.3 7.5-13.7c0-4.1-3.4-7.3-7.5-7.3z" fill="#f2c200" stroke="#17244f" stroke-width="1.6"/><circle cx="12" cy="9" r="2.8" fill="#17244f"/></svg>';
+  const PIN = () => L.divIcon({ className: "", html: '<span style="display:block;width:34px;height:34px;transform:translate(-50%,-100%)">' + PIN_SVG + "</span>", iconSize: [0, 0] });
+
+  // ---------- long tables fold, as on /tif ----------
+  document.querySelectorAll(".fold").forEach((f) => {
+    const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+    const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n + " " + f.dataset.unit + " ▾"; };
+    const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+    let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+    mark(); btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+  });
+
+  fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d;
+    document.querySelectorAll(".pw-upd").forEach((e) => { e.textContent = fmtDate(D.built); });
+    if ($("#paSegs")) $("#paSegs").textContent = "117,183";
+    if ($("#paReq")) $("#paReq").textContent = "Requests since August 2022, through " + fmtDate(D.reqLast) + ".";
+    const needsMap = ["street", "repairs", "paving", "roads"].includes(PAGE);
+    if (needsMap && !window.L) { const m = $("#pwMap") || $("#pwStreetMap") || $("#pwRoadMap"); if (m) m.innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>'; return; }
+    if (PAGE === "overview") overview();
+    else if (PAGE === "repairs") repairs();
+    else if (PAGE === "paving") paving();
+    else if (PAGE === "roads") roads();
+    else if (PAGE === "street") myStreet();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
+
+</body>
+</html>
