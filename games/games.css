@@ -1,4 +1,4 @@
-/* Indy AI Research Docs: Pinstripe styling for the hosted puzzle pages (games/puzzles/*.html).
+/* My Friend Fred Research Docs: Pinstripe styling for the hosted puzzle pages (games/puzzles/*.html).
    Loaded after each page's own <style>, so it only restyles the page around the game.
    The game board itself takes its colours from the canvas background: the puzzle code reads
    #puzzlecanvas's computed background-color and builds its palette from it. */

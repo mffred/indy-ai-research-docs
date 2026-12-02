@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Indy AI Research Docs: Retro Desktop</title>
-<meta name="description" content="Browse Indy AI Research Docs on a late-90s style computer desktop: every page opens in its own window.">
+<title>My Friend Fred Research Docs: Retro Desktop</title>
+<meta name="description" content="Browse My Friend Fred Research Docs on a late-90s style computer desktop: every page opens in its own window.">
 <meta name="robots" content="noindex, follow">
 <script>try{if(localStorage.getItem("desk.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -251,7 +251,7 @@ body.dragging .shield{display:block}
 <div id="boot" hidden>
   <div class="panel">
     __ICON_star__
-    <h1>Indy AI Research Docs</h1>
+    <h1>My Friend Fred Research Docs</h1>
     <p id="bootMsg">Starting up…</p>
     <div class="prog"><i id="bootBar"></i></div>
   </div>
@@ -442,7 +442,7 @@ function openItem(k, from){
       const f = document.createElement("iframe"); f.title = it.t; f.src = it.u; f.loading = "eager";
       f.addEventListener("load", () => {
         $(".loading", body) && $(".loading", body).remove();
-        try { const d = f.contentDocument; if (d && d.title) $(".tt", win).textContent = d.title.replace(/\s*[|:–-]\s*Indy AI Research Docs$/, ""); } catch(e) {}
+        try { const d = f.contentDocument; if (d && d.title) $(".tt", win).textContent = d.title.replace(/\s*[|:–-]\s*My Friend Fred Research Docs$/, ""); } catch(e) {}
         try { f.contentWindow.addEventListener("pointerdown", () => activate(win)); } catch(e) {}
       });
       body.prepend(f);
@@ -618,7 +618,7 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   if (act === "exit") return;
   e.preventDefault(); closeMenus();
   const front = $(".win.active"), sel = $(".ico.sel");
-  if (act === "about") dialog("About This Site", "star", `<b>Indy AI Research Docs</b><br>Plain-language research on Indianapolis and Marion County public records, drafted with AI and linked to every source.<br><br>Researched and built by Fred Miller (MFFRED). More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.<br><br>Retro desktop mode. No real computers were harmed.`);
+  if (act === "about") dialog("About This Site", "star", `<b>My Friend Fred Research Docs</b><br>Plain-language research on Indianapolis and Marion County public records, drafted with AI and linked to every source.<br><br>Researched and built by Fred Miller (MFFRED). More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.<br><br>Retro desktop mode. No real computers were harmed.`);
   if (act === "open" && sel) openItem(sel.dataset.k, sel);
   if (act === "newtab") { const k = sel && PAGES[sel.dataset.k] ? sel.dataset.k : front && front.dataset.k; if (PAGES[k]) open(PAGES[k].u, "_blank", "noopener"); }
   if (act === "close" && front) closeWin(front);

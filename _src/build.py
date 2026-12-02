@@ -84,7 +84,7 @@ def bar(current):
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
     # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
     inframe = '<style>' + _cur.stylesheet("html.in-desktop") + 'html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
-    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>{NAV_JS}'
+    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>{NAV_JS}'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
@@ -104,7 +104,7 @@ def notice(path, updated=UPDATED):
     return f'''<aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. {fix} Last updated {updated}.</div></aside>'''
 
 def foot(updated=UPDATED):
-    return f'''<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>'''
+    return f'''<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>'''
 
 FOOT = foot()
 
@@ -465,81 +465,88 @@ home_css = '''<style>
 .how p{margin:0;font-size:14px;color:var(--ink-2)}
 .who{max-width:72ch}.who p{margin:0 0 12px;color:var(--ink-2)}.who a{color:var(--accent);font-weight:600}
 .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.grp-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grp-h h2{font-size:24px;line-height:1.1;margin:0}
+.grp-h h2 a{color:var(--ink);text-decoration:none}
+.grp-h h2 a:hover{color:var(--accent)}
+.grp-h .upd{flex-basis:100%;margin:-4px 0 0 40px;font-size:12px;color:var(--muted)}
+.grp-s{margin:8px 0 10px;font-size:14.5px;color:var(--ink-2)}
+.grp ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.grp li{border-bottom:1px solid var(--line)}
+.grp li a{display:block;padding:8px 0 0;font-weight:600;font-size:15px;color:var(--accent);text-decoration:none}
+.grp li a::after{content:" →"}
+.grp li a:hover{text-decoration:underline}
+.grp li span{display:block;padding:0 0 8px;font-size:13.5px;color:var(--ink-2)}
+.grp li:first-child a{font-size:16.5px}
+.intro{display:flex;gap:24px;align-items:flex-start}
+.intro .logo{flex:none;width:120px;height:120px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font-weight:600;font-size:15px;padding:9px 16px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--surface);color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.d19 h2{font-size:22px;margin-bottom:10px}
+.d19-links{display:flex;flex-wrap:wrap;gap:8px}
+.d19-links a{font-size:14.5px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.d19-links a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:600px){.intro{flex-direction:column;gap:14px}.intro .logo{width:88px;height:88px}}
 </style>'''
+# Home page: the same groups as the menu, each with a one-line summary, its main page and the deeper pages
+_hicons = {**_di.all_icons(30), **_ti.all_icons(30)}
+HOME_GROUPS = [
+    ("Budgets", "ledger", BUDGET_UPDATED, "Where the money comes from and where it goes, for Indianapolis and Beech Grove.",
+     [("/budget", "City budget explorer", "Nine years of spending and all 35 departments in the $1.898B 2027 budget"),
+      ("/budget/vs-actual", "Budgeted vs. spent", "Proposed, adopted and actually spent, 2017 to 2027"),
+      ("/budget/annual-report", "Audited finances", "Ten years of audited results: savings, $2.2B of debt, pensions"),
+      ("/beech-grove-budget", "Beech Grove budget", "Every department and fund in the $19.7M 2027 budget")]),
+    ("City Council", "ballot", VOTES_UPDATED, "How the Council votes, how your councilor compares to you, and how the city votes.",
+     [("/council-votes", "How your councilor voted", "Every roll-call vote since 2021, by councilor and topic"),
+      ("/council-quiz", "Which councilor votes like you?", "A five-minute quiz built from real contested votes"),
+      ("/turnout", "How Indianapolis votes", "Turnout and margins in 621 precincts across six elections")]),
+    ("Streets", "light", TS_UPDATED, "Traffic deaths since 2016, the most dangerous streets, and what the city is doing about them.",
+     [("/traffic-safety", "Are streets getting safer?", "Deaths by year and district against the goal of zero by 2035"),
+      ("/traffic-safety/map", "Crash map", "Every death since 2016; look up any address"),
+      ("/traffic-safety/streets", "Most dangerous streets", "The 166 stretches with the most severe crashes"),
+      ("/traffic-safety/walking-biking", "Walking and biking", "When and where people on foot are killed, and why darkness matters"),
+      ("/traffic-safety/decisions", "Decisions and money", "Council votes, speed-limit cuts and federal projects built"),
+      ("/traffic-safety/plan", "Vision Zero plan", "Where each of the plan's 83 action items stands"),
+      ("/traffic-safety/intersection-studies", "Intersection studies", "What engineers found at 13 Marion County intersections")]),
+    ("Finance", "money", TIF_UPDATED, "Tax increment financing: the property taxes set aside in special districts, and what they pay for.",
+     [("/tif", "TIF explorer", "Every district in the county, rated and mapped"),
+      ("/tif/money", "TIF money in and out", "Ten years of what each district took in and spent"),
+      ("/tif/debt", "TIF borrowing and debt", "Every bond, and how much TIF money goes to paying it off")]),
+    ("Flock", "camera", FLOCK_UPDATED, "License plate readers in Indianapolis: every approval since 2021, and how other cities ended their contracts.",
+     [("/flock", "Flock timeline", "Every IMPD plate reader approval, the money and the open questions"),
+      ("/flock-cancellations", "How cities dropped Flock", "Campaigns that ended contracts, and what they didn't win")]),
+]
+home_groups = '<section class="groups" aria-label="Research by topic">' + "".join(
+    f'<div class="grp"><div class="grp-h">{_hicons[icon]}<h2><a href="{items[0][0]}">{html.escape(g)}</a></h2><span class="upd">Updated {html.escape(upd)}</span></div>'
+    f'<p class="grp-s">{html.escape(blurb)}</p><ul>'
+    + "".join(f'<li><a href="{h}">{html.escape(t)}</a><span>{html.escape(d)}</span></li>' for h, t, d in items) + "</ul></div>"
+    for g, icon, upd, blurb, items in HOME_GROUPS) + "</section>"
 home_body = f'''<main class="home">
-  <section>
-    <div class="eyebrow">Indianapolis and Marion County · Work in progress</div>
-    <h1>Indy AI Research Docs</h1>
-    <p class="lede">Preliminary research on how local government spends money and makes decisions, pulled from the city's own budget books, board packets and news coverage. Built with AI to get public information into a form people can actually read. Treat everything here as a first draft.</p>
+  <section class="intro">
+    <img class="logo" src="/assets/apple-touch-icon.png" width="120" height="120" alt="My Friend Fred, for City Council, District 19">
+    <div>
+      <div class="eyebrow">Fred Miller · District 19 · Beech Grove and Garfield Park</div>
+      <h1>My Friend Fred Research Docs</h1>
+      <p class="lede">For over a decade I watched tech companies build tools to nudge and track people. Now I use those same skills to explain how our city government spends money and makes decisions. These pages pull the city's own budget books, Council votes and public records into a form you can actually read, and every one links its sources so you can check the work.</p>
+      <div class="cta"><a class="btn" href="https://www.myfriendfred.org/" target="_blank" rel="noopener">Meet Fred at myfriendfred.org</a><a class="btn alt" href="mailto:fred@myfriendfred.org">Email Fred</a></div>
+    </div>
   </section>
-  <section class="docs" aria-label="Documents">
-    <a class="card" href="/budget">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {BUDGET_UPDATED}</span></div>
-      <h2>Indianapolis Budget Explorer</h2>
-      <p>Nine years of city-county spending, revenue by source, and a clickable breakdown of all 35 departments in the $1.898B 2027 budget the Council passed Oct 19: where each one's money comes from and what it pays for.</p>
-      <span class="go">Open the explorer →</span>
-    </a>
-    <a class="card" href="/beech-grove-budget">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {BG_UPDATED}</span></div>
-      <h2>Beech Grove Budget Explorer</h2>
-      <p>Eight years of Beech Grove's civil budget, spending by function and revenue by source, plus a line-by-line look at every department and fund in the $19.7M 2027 budget.</p>
-      <span class="go">Open the explorer →</span>
-    </a>
-    <a class="card" href="/budget/vs-actual">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {CF_UPDATED}</span></div>
-      <h2>Budgeted vs. Spent</h2>
-      <p>What the mayor proposed, what the Council adopted and what the city and county actually spent, 2017 to 2027, for every department.</p>
-      <span class="go">Open the comparison →</span>
-    </a>
-    <a class="card" href="/budget/annual-report">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {CF_UPDATED}</span></div>
-      <h2>Indianapolis City Finances</h2>
-      <p>Ten years of the city's audited finances, from its 2025 annual financial report: what it actually collected and spent, its savings, $2.2B of debt, pensions, the property tax base and city staff.</p>
-      <span class="go">Open the dashboard →</span>
-    </a>
-    <a class="card" href="/tif">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TIF_UPDATED}</span></div>
-      <h2>Marion County TIF Explorer</h2>
-      <p>Every tax increment financing district in the county: how much property value each one captures, what it took in and spent in 2024 and 2025, and how much of Indianapolis's TIF money goes to paying off debt.</p>
-      <span class="go">Open the explorer →</span>
-    </a>
-    <a class="card" href="/traffic-safety">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TS_UPDATED}</span></div>
-      <h2>Are Indianapolis Streets Getting Safer?</h2>
-      <p>Every traffic death IMPD has recorded since 2016, by year and council district, measured against the Council's goal of zero by 2035. A crash map with an address lookup, and the regional planning agency's list of the most dangerous streets.</p>
-      <span class="go">Open the dashboard →</span>
-    </a>
-    <a class="card" href="/flock">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {FLOCK_UPDATED}</span></div>
-      <h2>Flock and License Plate Reader Timeline</h2>
-      <p>Every IMPD license plate reader approval in the public record since 2021, the money involved, the open questions, and template public records requests anyone can send.</p>
-      <span class="go">Read the timeline →</span>
-    </a>
-    <a class="card" href="/flock-cancellations">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {FLOCK_UPDATED}</span></div>
-      <h2>How Cities Dropped Flock</h2>
-      <p>Campaigns that ended Flock contracts, how they won, and what they didn't win.</p>
-      <span class="go">See the campaigns →</span>
-    </a>
-    <a class="card" href="/council-votes">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {VOTES_UPDATED}</span></div>
-      <h2>How Your Councilor Voted</h2>
-      <p>Every recorded City-County Council roll-call vote since 2021, searchable by councilor, topic and year, from infrastructure funding to TIFs and rezoning, each linked to the official record.</p>
-      <span class="go">Look up a councilor →</span>
-    </a>
-    <a class="card" href="/council-quiz">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {VOTES_UPDATED}</span></div>
-      <h2>Which Councilor Votes Like You?</h2>
-      <p>A five-minute quiz built from real contested Council votes. See which councilors voted the way you would have, where your own councilor falls, and what the policies you picked have done since.</p>
-      <span class="go">Take the quiz →</span>
-    </a>
-    <a class="card" href="/turnout">
-      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {CITYMAP_UPDATED}</span></div>
-      <h2>How Indianapolis Votes</h2>
-      <p>A map of all 25 City-County Council districts and 621 precincts across six elections, 2023 to 2026: turnout, the margin between the parties, and every candidate in the 2023 mayor's race. Click a district to see its precincts, and a precinct for its numbers in every election.</p>
-      <span class="go">Explore the map →</span>
-    </a>
+  <section class="d19" aria-label="Start with District 19">
+    <h2>Start with District 19</h2>
+    <div class="d19-links">
+      <a href="/beech-grove-budget">Beech Grove's budget, line by line</a>
+      <a href="/traffic-safety/map?district=19">Every crash in District 19 since 2023</a>
+      <a href="/traffic-safety/streets?district=19">The most dangerous streets in District 19</a>
+      <a href="/turnout">How District 19 votes, precinct by precinct</a>
+      <a href="/budget">Where Indianapolis's $1.9 billion goes</a>
+    </div>
   </section>
+{home_groups}
   <section>
     <h2 style="font-size:26px;margin-bottom:14px">How these are made</h2>
     <div class="how">
@@ -550,14 +557,14 @@ home_body = f'''<main class="home">
   </section>
   <section class="who">
     <h2 style="font-size:26px;margin-bottom:14px">Who's behind this</h2>
-    <p>I'm Fred Miller. I've owned a home in Garfield Park since 2017. I spent over a decade in marketing technology, building the kind of automated systems companies use to track and nudge people. Since 2024 I've used those skills to explain city government instead: my videos as MFFRED cover utility bills, housing rules and how the city spends our money, and one has passed 2.5 million views.</p>
-    <p>I'm running for City-County Council in District 19 (Beech Grove and Garfield Park), so you should know who made this. Every page links its sources so you can check the work yourself, whatever you think of me.</p>
+    <p>I'm Fred Miller. I've owned a home in Garfield Park since 2017. I'm a working musician, the son of a disabled Air Force veteran, and I spent over a decade in marketing technology before leaving it. Since 2024 my videos as MFFRED have covered utility bills, housing rules and how the city spends our money, and one has passed 2.5 million views.</p>
+    <p>I'm running for City-County Council in District 19 (Beech Grove and Garfield Park), and these pages are part of that: I think people deserve to see how their government works before they're asked to vote on who runs it. The research sticks to public records and says where it's unsure, whatever you think of me.</p>
     <p><a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">Read more at myfriendfred.org →</a></p>
   </section>
 </main>'''
-home = (head("Indy AI Research Docs", "Preliminary, AI-assisted research on Indianapolis and Marion County government: budget breakdowns, surveillance contracts and public records.")
+home = (head("My Friend Fred Research Docs", "Research by Fred Miller, candidate for City-County Council in District 19, on how Indianapolis and Marion County government spends money and makes decisions: budgets, Council votes, traffic safety and public records.")
         + home_css + "</head>\n<body>\n" + bar("home") + notice("/") + home_body + FOOT + "\n</body>\n</html>\n")
-(ROOT / "index.html").write_text(theme(home, '<main class="home"', "Indy AI Research Docs"))
+(ROOT / "index.html").write_text(theme(home, '<main class="home"', "My Friend Fred Research Docs"))
 # ---------- Crew interest form ----------
 # Questions, options and labels come from lib/crew-options.json, the same file api/crew.js validates
 # against, so the form and the server can't drift. The page has no AI notice on purpose: it isn't research.

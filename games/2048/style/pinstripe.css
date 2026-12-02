@@ -1,4 +1,4 @@
-/* Indy AI Research Docs: Pinstripe colours and fonts for 2048, loaded after style/main.css.
+/* My Friend Fred Research Docs: Pinstripe colours and fonts for 2048, loaded after style/main.css.
    Tiles step from cream through sky and the site's greens to periwinkle and navy. */
 html,body{background:#fdf7e2;color:#17244f;font-family:"Bitter",Georgia,serif}
 .heading .title,.tile .tile-inner,.score-container,.best-container{font-family:"Young Serif",Georgia,serif;font-weight:400}

@@ -1,5 +1,5 @@
 name: Correction
-description: Report an error on an Indy AI Research Docs page, with a source that shows the right answer.
+description: Report an error on an My Friend Fred Research Docs page, with a source that shows the right answer.
 title: "Correction: "
 labels: ["correction"]
 body:
