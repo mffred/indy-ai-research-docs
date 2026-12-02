@@ -6,6 +6,7 @@
 <title>Indy AI Research Docs: Retro Desktop</title>
 <meta name="description" content="Browse Indy AI Research Docs on a late-90s style computer desktop: every page opens in its own window.">
 <meta name="robots" content="noindex, follow">
+<script>try{if(localStorage.getItem("desk.theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
@@ -21,6 +22,21 @@
 :root[data-pattern="sky"]{--desk-a:#c3ddef;--desk-b:#b6d3ea}
 :root[data-pattern="green"]{--desk-a:#3f8f6a;--desk-b:#398561}
 :root[data-pattern="navy"]{--desk-a:#26366a;--desk-b:#22305f}
+/* Dark mode (the ☾ switch at the right end of the menu bar). Same variable names, night values: panels go
+   dark, ink and borders go light. Pages inside windows keep their own light theme. */
+:root[data-theme="dark"]{
+  --cream:#161c33; --sky:#27345e; --peri:#3e4f86; --navy:#e8e2c9; --muted:#a9b2d4; --green:#2aa86d; --green-ink:#17704a;
+  --plat-hi:#3b4b80; --plat-lo:#111729; --sel-ink:#f4efd9; --dim:#7b86ad;
+  --drop-window:2px 2px 0 0 rgba(0,0,0,.6); --drop-menu:2px 2px 0 0 rgba(0,0,0,.7);
+  --desk-a:#232d55; --desk-b:#202a50;
+  color-scheme:dark;
+}
+:root[data-theme="dark"][data-pattern="sky"]{--desk-a:#1d3347;--desk-b:#1b3043}
+:root[data-theme="dark"][data-pattern="green"]{--desk-a:#183a2c;--desk-b:#163628}
+:root[data-theme="dark"][data-pattern="navy"]{--desk-a:#121a33;--desk-b:#10172e}
+/* The pixel icons are drawn with navy outlines: a faint light edge keeps them readable on a dark desk */
+:root[data-theme="dark"] .ico .img svg,:root[data-theme="dark"] .tb .t svg,:root[data-theme="dark"] #appIcon svg{filter:drop-shadow(0 0 1px rgba(244,239,217,.65))}
+:root[data-theme="dark"] .mb > button svg rect[fill="#17244f"]{fill:var(--navy)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--desk-a)}
 body{font:13px/1.35 var(--txt);color:var(--ink);user-select:none;-webkit-user-select:none}
@@ -38,11 +54,13 @@ button{font:inherit;color:inherit}
 .menu.open{display:block}
 .menu button,.menu a{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:3px 18px;font:500 13.5px/19px var(--ui);color:var(--ink);text-decoration:none;cursor:default;white-space:nowrap}
 .menu button:hover,.menu a:hover,.menu button:focus-visible,.menu a:focus-visible{background:var(--sel);color:var(--sel-ink);outline:none}
-.menu button[disabled]{color:var(--plat-lo);background:none}
+.menu button[disabled]{color:var(--dim, var(--plat-lo));background:none}
 .menu .k{color:inherit;opacity:.7;margin-left:24px}
 .menu hr{border:0;border-top:1px dotted var(--plat-lo);margin:3px 0}
 .menu .chk::before{content:"✓";position:absolute;margin-left:-13px}
 #clock{margin-left:auto;padding:0 8px;font:400 13px/22px var(--ui)}
+#themeBtn{border:0;border-left:1px solid var(--plat-lo);background:none;padding:0 10px;font:600 14px/22px var(--ui);color:var(--ink);cursor:default}
+#themeBtn:hover,#themeBtn:focus-visible{background:var(--sel);color:var(--sel-ink);outline:none}
 #appname{padding:0 8px 0 10px;font:600 13px/22px var(--ui);display:flex;align-items:center;gap:6px;border-left:1px solid var(--plat-lo)}
 
 /* Desktop */
@@ -113,7 +131,7 @@ body.dragging .shield{display:block}
 .music .row{display:flex;justify-content:center;gap:6px}
 .music .seg{font:600 15px/1 var(--ui);width:40px;height:30px;padding:0;background:var(--cream);border:1px solid var(--ink);border-radius:0;
   box-shadow:inset 1px 1px 0 var(--plat-hi),inset -1px -1px 0 var(--plat-lo);cursor:default;color:var(--ink)}
-.music .seg[aria-pressed="true"]{background:var(--green-ink);color:var(--cream);box-shadow:inset 1px 1px 0 rgba(0,0,0,.35)}
+.music .seg[aria-pressed="true"]{background:var(--green-ink);color:var(--sel-ink);box-shadow:inset 1px 1px 0 rgba(0,0,0,.35)}
 .music .seg:focus-visible,.music .kbtn:focus-visible,.music input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
 .music .play{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .music .play .seg{width:54px}
@@ -123,7 +141,7 @@ body.dragging .shield{display:block}
 .music .beats{display:flex;gap:6px;padding-right:4px}
 .music .beats i{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:var(--cream);transition:background .8s}
 .music .wheel{position:relative;width:176px;height:176px;margin:0 auto}
-.music .wheel svg{position:absolute;inset:0}
+.music .wheel svg{position:absolute;inset:0;color:var(--ink)}
 .music .kbtn{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1px solid var(--ink);padding:0;cursor:default;
   background:var(--c);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.25);transition:transform .2s}
 .music .kbtn.minor{width:14px;height:14px;margin:-7px 0 0 -7px}
@@ -208,6 +226,7 @@ body.dragging .shield{display:block}
     </div></div>
   <span id="clock" aria-hidden="true"></span>
   <span id="appname"><span id="appIcon"></span><span id="appText">Desktop</span></span>
+  <button type="button" id="themeBtn" aria-pressed="false" aria-label="Dark mode">☾</button>
 </div>
 <main id="desk" aria-label="Desktop"></main>
 <div id="phone" hidden>
@@ -482,10 +501,10 @@ function musicWin(){
   body.innerHTML =
     `<div class="play">${seg('data-act="play"', "▶", "Play")}<span class="beats" aria-hidden="true"></span></div>` +
     `<div class="wheel" role="group" aria-label="Key"><svg viewBox="0 0 176 176" width="176" height="176" aria-hidden="true">` +
-      `<polygon class="face" points="${pts.map(p => p.join(",")).join(" ")}" fill-opacity=".16" stroke="#17244f" stroke-width="1.5"/>` +
-      `<polygon points="${mpts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#17244f" stroke-opacity=".35" stroke-width="1"/>` +
-      `<line class="spoke" x1="${C}" y1="${C}" stroke="#17244f" stroke-width="1.5" stroke-dasharray="2 3"/>` +
-      `<circle class="hub" cx="${C}" cy="${C}" r="14" stroke="#17244f" stroke-width="1.5"/></svg>` +
+      `<polygon class="face" points="${pts.map(p => p.join(",")).join(" ")}" fill-opacity=".16" stroke="currentColor" stroke-width="1.5"/>` +
+      `<polygon points="${mpts.map(p => p.join(",")).join(" ")}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>` +
+      `<line class="spoke" x1="${C}" y1="${C}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>` +
+      `<circle class="hub" cx="${C}" cy="${C}" r="14" stroke="currentColor" stroke-width="1.5"/></svg>` +
       A.KEYS.map((k, i) => `<button type="button" class="kbtn" data-key="${k}" style="left:${pts[i][0]}px;top:${pts[i][1]}px;--c:${keyColor(i)}" aria-label="Key of ${keyName(k)}" aria-pressed="false"></button>`).join("") +
       A.MINOR_KEYS.map((k, j) => `<button type="button" class="kbtn minor" data-key="${k}" style="left:${mpts[j][0]}px;top:${mpts[j][1]}px;--c:${minorColor(j)}" aria-label="Key of ${keyName(k)}" aria-pressed="false"></button>`).join("") +
     `</div>` +
@@ -602,6 +621,14 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
 }));
 function setPattern(p){ if (p === "peri") delete document.documentElement.dataset.pattern; else document.documentElement.dataset.pattern = p; store.set("desk.pattern", p); }
 setPattern(store.get("desk.pattern") || "peri");
+function setTheme(t){
+  if (t === "dark") document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+  const b = $("#themeBtn"), dark = t === "dark";
+  b.textContent = dark ? "☀" : "☾"; b.setAttribute("aria-pressed", dark); b.title = "";
+  store.set("desk.theme", dark ? "dark" : "light");
+}
+setTheme(store.get("desk.theme") === "dark" ? "dark" : "light");
+$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 let musicWas = false;
 $("#offOn").onclick = () => { $("#off").hidden = true; boot(true); musicApi.resume(musicWas); };
 $("#offExit").onclick = () => { location.href = "/"; };
