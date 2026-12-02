@@ -24,3 +24,4 @@ _src/budget-vs-actual-data/books/
 # Raw crash and High Injury Network downloads for _src/traffic-data/build.py (re-downloadable)
 _src/traffic-data/raw/
 _src/public-works-data/raw/
+_src/contracts-data/raw/

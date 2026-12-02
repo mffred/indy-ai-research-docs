@@ -1,0 +1,384 @@
+<style>
+/*DT_CSS*/
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+@media (max-width:600px){.subnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.subnav a{flex:none}}
+.ts-chart{background:var(--surface);border:1px solid var(--line);padding:12px 12px 6px;position:relative;max-width:100%}
+.ts-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ts-chart text{font-family:var(--ps-sans,Georgia,serif);font-size:13px;fill:var(--ink-2)}
+.ts-chart .tick line{stroke:var(--grid)}
+.ts-chart .base{stroke:var(--axis)}
+.ts-chart .hit{fill:transparent;cursor:default}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-flag{border-left:4px solid #d4622a;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px}
+.ts-flag p{margin:0 0 8px;max-width:76ch}
+.ts-flag p:last-child{margin:0}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ts-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ct-table tbody tr[data-k]{cursor:pointer}
+.ct-table tbody tr[data-k]:hover{background:var(--accent-soft)}
+.ct-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.ct-table td.l{white-space:normal}
+.ct-docs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px}
+.ct-docs a{white-space:nowrap}
+.ct-search{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--axis);border-radius:6px;background:#fff;color:var(--ink);width:min(100%,520px)}
+.ct-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.ct-panel h3{margin:0 0 4px}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+@media (max-width:700px){.ts-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="City contracts pages">
+  <a href="/contracts" data-p="overview"><!--I:contract-->Who gets city contracts</a>
+  <a href="/contracts/vendors" data-p="vendors"><!--I:briefcase-->Look up a vendor</a>
+  <a href="/contracts/departments" data-p="depts"><!--I:civic-->By department</a>
+  <a href="/contracts/amendments" data-p="amend"><!--I:amend-->Contracts that grew</a>
+  <a href="/contracts/money-in-politics" data-p="politics"><!--I:politics-->Money in politics</a>
+  <a href="/contracts/about" data-p="about"><!--I:about-->About the data</a>
+  <a href="/contracts/contribute" data-p="contribute"><!--I:contribute-->Help improve this</a>
+</nav>
+
+<header data-page="overview">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Who gets city contracts?</h1>
+  <p class="lede">Every contract and amendment Indianapolis and Marion County have posted to their public contract search since 2007, grouped by contract and by vendor. The amounts are the most each contract allows the city to pay, not what was actually paid, and every row links to the city's own copy of the document.</p>
+</header>
+
+<section data-page="overview">
+  <div class="dt-tiles" id="coTiles"></div>
+</section>
+
+<section data-page="overview">
+  <h2>Contracts posted each year</h2>
+  <div class="ts-chart" id="coYears"></div>
+  <p class="note" id="coYearsNote"></p>
+</section>
+
+<section data-page="overview">
+  <h2>The largest vendors since 2007</h2>
+  <div class="fold" data-unit="vendors" data-rows="15"><div class="fold-body"><div class="tbl-wrap"><table id="coVendors" class="ct-table"><thead><tr><th class="l">Vendor</th><th>Contracts</th><th>Total contract value</th><th class="l">Main department</th><th class="l">Years</th></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note">The 400 largest by total contract value: the sum of each contract's largest amount on file, counted once however many times it was amended. Click a row for every contract. Big totals often come from a few long, large agreements, such as a building, a jail health care contract or a water utility management deal.</p>
+</section>
+
+<section data-page="overview">
+  <h2>By department</h2>
+  <div class="fold" data-unit="departments" data-rows="12"><div class="fold-body"><div class="tbl-wrap"><table id="coDepts" class="ct-table"><thead><tr><th class="l">Department</th><th>Contracts</th><th>Total contract value</th><th class="l">Largest vendor</th></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section data-page="overview">
+  <h2>Bid or not bid</h2>
+  <div class="ts-flag" id="coBid"></div>
+</section>
+
+<header data-page="vendors">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Look up a vendor</h1>
+  <p class="lede">Every contract a company or organization has with the city or county since 2007, with each signed contract and amendment linked to the city's copy.</p>
+</header>
+
+<section data-page="vendors">
+  <label for="cvQ" style="display:block;font-weight:600;margin-bottom:6px">Search for a vendor</label>
+  <input id="cvQ" class="ct-search" type="search" placeholder="Company or organization name" autocomplete="off">
+  <p class="note" id="cvCount" style="margin-top:6px"></p>
+  <div class="fold" data-unit="vendors" data-rows="12"><div class="fold-body"><div class="tbl-wrap"><table id="cvList" class="ct-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section data-page="vendors">
+  <div class="ct-panel" id="cvDetail" aria-live="polite"><h3>Pick a vendor</h3><p class="empty">Search above, or pick a row, to see every contract.</p></div>
+</section>
+
+<header data-page="depts">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Contracts by department</h1>
+  <p class="lede">Which vendors each city and county department contracts with most, what kinds of contracts it signs, and how that has changed since 2007.</p>
+</header>
+
+<section data-page="depts">
+  <label class="ts-check" for="cdSel">Department <select id="cdSel" class="ts-sel"></select></label>
+  <div class="dt-tiles" id="cdTiles" style="margin-top:12px"></div>
+</section>
+
+<section data-page="depts">
+  <h2 id="cdYearsTitle">Contracts each year</h2>
+  <div class="ts-chart" id="cdYears"></div>
+</section>
+
+<section data-page="depts">
+  <div class="ts-cols">
+    <div><h2>Largest vendors</h2><div class="tbl-wrap"><table id="cdTop" class="ct-table"><thead><tr><th class="l">Vendor</th><th>Total contract value</th></tr></thead><tbody></tbody></table></div></div>
+    <div><h2>Kinds of contracts</h2><div class="tbl-wrap"><table id="cdTypes"><thead><tr><th class="l">Type</th><th>Contracts</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</section>
+
+<section data-page="depts">
+  <h2>Every contract</h2>
+  <div class="fold" data-unit="contracts" data-rows="12"><div class="fold-body"><div class="tbl-wrap"><table id="cdList" class="ct-table"><thead><tr><th class="l">Started</th><th class="l">Vendor</th><th class="l">For</th><th>Value</th><th class="l">Documents</th></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<header data-page="amend">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Contracts that grew after they were signed</h1>
+  <p class="lede">Contracts whose amount went up through amendments: what each was first signed for, what it allows now, and the documents that show each step. Contracts grow for ordinary reasons, like added work or another year of service, so a large increase is a place to look, not a finding.</p>
+</header>
+
+<section data-page="amend">
+  <div class="dt-tiles" id="caTiles"></div>
+</section>
+
+<section data-page="amend">
+  <div class="ts-filters">
+    <label class="ts-check" for="caDept">Department <select id="caDept" class="ts-sel"></select></label>
+    <label class="ts-check" for="caSince">Started <select id="caSince" class="ts-sel"><option value="2007">Since 2007</option><option value="2017">Since 2017</option><option value="2022">Since 2022</option></select></label>
+  </div>
+  <div class="fold" data-unit="contracts" data-rows="15"><div class="fold-body"><div class="tbl-wrap"><table id="caList" class="ct-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note">"First amount" is the earliest document on file for the contract; "now" is the largest. Each amendment in the city's records restates the contract's new total, so the increase is the difference between the two.</p>
+</section>
+
+<header data-page="politics">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Money in politics</h1>
+  <p class="lede">Who gives to the campaigns of the people who approve and oversee city contracts. This page is a starting point: the county doesn't yet publish campaign finance reports as data, so the connections can't be checked here automatically.</p>
+</header>
+
+<section data-page="politics">
+  <h2>Where the records are</h2>
+  <ul>
+    <li><b>Campaign finance reports</b> for city and county offices (mayor, City-County Council, county offices) are filed with the Marion County Election Board and posted as scanned documents, which aren't searchable. Mirror Indy has reported that the Election Board is shopping for software that would let the public download the data.</li>
+    <li><b>Mirror Indy's donor database</b> covers contributions to the mayor since 2014: <a href="https://mirrorindy.org/indianapolis-mayor-joe-hogsett-campaign-finance-database-donations/" target="_blank" rel="noopener">Mirror Indy's campaign finance database</a>. WFYI built one for the 2023 mayor's race: <a href="https://www.wfyi.org/news/articles/database-indianapolis-mayor-election-2023-campaign-finance-hogsett-shreve" target="_blank" rel="noopener">WFYI's 2023 database</a>.</li>
+    <li><b>Ethics filings.</b> Mirror Indy and IndyStar built a "Disclose Indy" compilation of officials' ethics and financial disclosures because the city's promised portal hasn't launched: <a href="https://www.yahoo.com/news/articles/hogsett-hasn-t-delivered-disclose-100852753.html" target="_blank" rel="noopener">their report and tool</a>.</li>
+    <li><b>State offices</b> file with the state and are searchable on the <a href="https://campaignfinance.in.gov/" target="_blank" rel="noopener">Indiana Campaign Finance site</a>.</li>
+  </ul>
+  <h2>What the Council has voted on</h2>
+  <p>The Council's votes on its own ethics code are on the <a href="/council-votes?q=ethics">Council votes</a> page, including changes to the Ethics Code for Councilors (Proposal 284, 2024) and to the councilor disclosure statement (Proposal 145, 2026).</p>
+  <h2>How this page will work</h2>
+  <ul>
+    <li>Once contributions can be downloaded, this page will match donors to the vendors on these pages, for <b>every</b> officeholder who approves or oversees contracts, not one person or party.</li>
+    <li>A match will show the donation and the contract side by side, with links to both records. It won't say one caused the other: a donation and a contract to the same company can both be routine.</li>
+    <li>Individual donors who aren't contractors, executives of contractors or public officials won't be listed by name.</li>
+  </ul>
+</section>
+
+<header data-page="about">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>About the data</h1>
+  <p class="lede">Where the contract records come from, how they're counted, and what they can and can't tell you.</p>
+</header>
+
+<section data-page="about">
+  <ul>
+    <li><b>Source.</b> The city and county's public contract search on indy.gov (<a href="https://www.indy.gov/workflow/view-and-search-public-contracts" target="_blank" rel="noopener">View and Search Public Contracts</a>), run by the Office of Finance and Management's Purchasing Division. Municipal code Sec. 141-105 requires contracts to be posted within 21 days of final approval. This copy has <span id="caDocs"></span> documents from 2007 on, downloaded <span class="ct-upd"></span>.</li>
+    <li><b>One contract, many documents.</b> The search lists every signed contract and amendment as its own record. Each amendment restates the contract's new total (for example, contract 20425: an original $365,189 plus a $26,600 amendment, recorded as $391,789). So these pages group documents by contract number and count each contract once, at the largest total on file.</li>
+    <li><b>Value isn't spending.</b> A contract's amount is the most the city may pay under it, often a "not to exceed" ceiling for on-call work. The city may pay much less. Payments to vendors aren't published.</li>
+    <li><b>Placeholders left out.</b> <span id="caCaps"></span></li>
+    <li><b>Out-of-line amounts.</b> <span id="caOdd"></span></li>
+    <li><b>Older amendments.</b> In a small share of contracts, mostly from 2007 to 2013, an amendment records only the money added rather than the new total. Those contracts are counted at their largest single amount, which slightly undercounts them.</li>
+    <li><b>Posting is uneven.</b> The number of contracts posted swings from year to year: 2014 and 2015 have far fewer than the years around them. That looks like gaps in what was posted, not a drop in contracting, so the yearly charts mark thin years and these pages don't treat the counts as a trend.</li>
+    <li><b>Contract types.</b> The search's type field changed over time. "Competable" and "Non-competable" service labels appear mostly from 2020 on; before that most service contracts are simply "Professional." Indiana's purchasing law lets a local government buy services by whatever procedure it decides is appropriate (Indiana Code 5-22-6-1), while public works construction above set amounts must be bid (IC 36-1-12). So "Professional" doesn't mean a contract was or wasn't bid.</li>
+    <li><b>Vendor names</b> are cleaned so that spellings like "F A Wilhelm" and "FA Wilhelm Construction Co Inc" count together: capitalization, punctuation and endings like Inc., LLC and Co. are ignored. Different companies with similar names, and parent companies with subsidiaries, are kept apart. If two names should be merged or split, send a correction.</li>
+    <li><b>Departments</b> are as the search lists them. Some contracts are listed as "City/County" rather than one department.</li>
+    <li><b>What may be missing.</b> The search holds contracts and amendments. Smaller purchases made by purchasing card or purchase order may not appear, and separate public bodies that sign their own contracts, such as IndyGo, Indianapolis Public Schools and the Indianapolis Airport Authority, aren't part of it.</li>
+  </ul>
+</section>
+
+<header data-page="contribute">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Help improve this</h1>
+  <p class="lede">Open tasks for anyone who wants to make these pages better. Send what you find with the correction flag next to any section, with a link to your source.</p>
+</header>
+
+<section data-page="contribute">
+  <h2>Records to find</h2>
+  <ul>
+    <li><b>Payments to vendors.</b> What the city actually paid each vendor by year, from the Office of Finance and Management (a public records request), would turn these ceilings into spending.</li>
+    <li><b>Campaign finance reports as data</b> from the Marion County Election Board, to match contractors and their executives to contributions for every officeholder.</li>
+    <li><b>Board of Public Works awards</b>: who bid on each public works contract and for how much, from the board's agendas and minutes.</li>
+    <li><b>Why 2014 and 2015 have so few contracts</b> in the search, and whether the missing documents can be posted.</li>
+  </ul>
+  <h2>Analysis to do</h2>
+  <ul>
+    <li>Check the vendor name cleanup: which names should be merged (parent companies, renamed firms such as Fleetcor and Corpay) and which should stay apart.</li>
+    <li>Read a sample of the "Non-competable" contracts to see what justifications the city records.</li>
+    <li>Link contracts to the projects on the <a href="/public-works/road-projects">Road projects</a> page and the federally funded projects on <a href="/traffic-safety/decisions">Decisions and money</a>.</li>
+  </ul>
+  <h2>How the data and code work</h2>
+  <p>The pages are built by <code>_src/contracts-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which downloads the city's search in four amount ranges, checks the result against a separate search, and writes <a href="/contracts/data.json">data.json</a> and <a href="/contracts/contracts.json">contracts.json</a>.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>Contracts: City of Indianapolis and Marion County, Office of Finance and Management, <a href="https://www.indy.gov/workflow/view-and-search-public-contracts" target="_blank" rel="noopener">View and Search Public Contracts</a> (downloaded <span class="ct-upd"></span>). Document links open the city's copy of each contract or amendment.</li>
+    <li>Campaign finance: Marion County Election Board; Mirror Indy and WFYI campaign finance databases; Indiana Campaign Finance.</li>
+    <li>Council votes: this site's <a href="/council-votes">Council votes</a> page, from the City-County Council's minutes.</li>
+  </ol>
+</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (n, a, b) => n0(n) + " " + (n === 1 ? a : (b || a + "s"));
+  const M = (v) => v == null ? "–" : v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + n0(v);
+  const D$ = (v) => v == null ? "–" : "$" + n0(v);
+  const BASE = "/contracts/";
+  const cur = document.querySelector(".subnav [aria-current]"), PAGE = cur ? cur.dataset.p : "overview";
+  const NAVY = "#17244f";
+  let D, C = null;
+  { const nav = $(".subnav"), c = nav && nav.querySelector("[aria-current]"); if (c && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 16; }
+  const tip = $("#tsTip");
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+  function hover(el, html) { el.addEventListener("mouseenter", (e) => showTip(e, html())); el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, html()); }); el.addEventListener("blur", () => { tip.hidden = true; }); }
+  const svg = (w, h, inner, label) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '">' + inner + "</svg>";
+  const fmtDate = (s) => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+  const docLink = (f, label) => '<a href="' + D.docUrl + encodeURIComponent(f.id) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  const docs = (c) => '<div class="ct-docs">' + c.files.map((f, i) => docLink(f, (i === 0 ? "Contract" : "Amendment " + i) + (f.amt ? " " + M(f.amt) : ""))).join("") + "</div>";
+  const THIN = (y) => { const v = Object.values(D.byYear).map((t) => t.n).sort((a, b) => a - b), med = v[Math.floor(v.length / 2)]; return D.byYear[y] && D.byYear[y].n < med * 0.35; };
+
+  function bars(el, rows, opts) {
+    const W = Math.max(300, Math.min(960, el.clientWidth - 24)), narrow = W < 600, H = opts.h || 240, L0 = opts.l0 || 44, R0 = 8, T0 = 16, B0 = 28;
+    const mx = Math.max(...rows.map((r) => r.v), 1) * 1.12, bw = (W - L0 - R0) / rows.length, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / mx);
+    const mag = Math.pow(10, Math.floor(Math.log10(mx))), step = mx / mag > 5 ? mag * 2 : mx / mag > 2.5 ? mag : mag / 2;
+    let s = "";
+    for (let v = 0; v <= mx; v += step) s += '<g class="tick"><line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 6) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + (opts.money ? M(v) : n0(v)) + "</text></g>";
+    rows.forEach((r, i) => { const x = L0 + i * bw + Math.min(3, bw * 0.12), w = bw - 2 * Math.min(3, bw * 0.12), top = Yp(r.v);
+      if (r.v > 0) s += '<path d="M' + x + "," + Yp(0) + "V" + (top + 3) + "q0,-3 3,-3h" + Math.max(0, w - 6) + "q3,0 3,3V" + Yp(0) + 'Z" fill="' + (r.light ? "#9fb3dc" : "#2f5aa8") + '"/>';
+      if (!narrow || i % 3 === 0 || i === rows.length - 1) s += '<text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + (narrow ? "’" + r.k.slice(2) : r.k) + "</text>";
+      s += '<rect class="hit" tabindex="0" data-i="' + i + '" x="' + (L0 + i * bw) + '" y="' + T0 + '" width="' + bw + '" height="' + (Yp(0) - T0) + '"/>'; });
+    s += '<line class="base" x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+    el.innerHTML = svg(W, H, s, opts.label);
+    el.querySelectorAll(".hit").forEach((h) => hover(h, () => opts.tip(rows[+h.dataset.i])));
+  }
+  function sortTable(sel, cols, rows, sk0, onRow, selK) {
+    let sk = sk0[0], sd = sk0[1];
+    function draw() {
+      const rs = rows().slice().sort((a, b) => { const x = a[sk], y = b[sk]; return ((x == null) - (y == null)) || (x > y ? 1 : x < y ? -1 : 0) * sd; });
+      $(sel + " thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $(sel + " thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = ["name", "vendor"].includes(k) ? 1 : -1; } draw(); });
+      $(sel + " tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-k="' + esc(r.key) + '"' + (selK && selK() === r.key ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("") || '<tr><td class="l" colspan="' + cols.length + '">Nothing matches.</td></tr>';
+      if (onRow) $(sel + " tbody").querySelectorAll("tr[data-k]").forEach((tr) => { const a = () => onRow(tr.dataset.k); tr.onclick = (e) => { if (e.target.closest("a")) return; a(); }; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    draw(); return draw;
+  }
+  async function loadC() { if (!C) C = await (await fetch(BASE + "contracts.json")).json(); return C; }
+  const vendorUrl = (k) => BASE + "vendors?v=" + encodeURIComponent(k);
+
+  // ================= OVERVIEW =================
+  function overview() {
+    const Y = D.years, tot = Object.values(D.byYear).reduce((a, t) => a + t.value, 0);
+    const T = D.byTypeYear, since20 = (t) => Y.filter((y) => y >= 2020).reduce((a, y) => a + ((T[t] || {})[y] || { n: 0 }).n, 0);
+    const non = since20("Non-competable service"), comp = since20("Competable service"), prof = since20("Professional service");
+    $("#coTiles").innerHTML = [[n0(D.n), "contracts posted since 2007, in " + n0(D.docs) + " documents"], [M(tot), "total contract value, the most the city and county could pay under them"], [n0(D.nVendors), "vendors"], [n0(Object.values(D.byYear).reduce((a, t) => a + t.grew, 0)), "contracts whose amount grew after signing"]]
+      .map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const yy = Y.map(String);
+    bars($("#coYears"), yy.map((y) => ({ k: y, v: D.byYear[y].n, light: THIN(y) })), { label: "Bar chart of contracts posted each year since 2007", tip: (r) => { const t = D.byYear[r.k]; return "<b>" + r.k + "</b><br>" + plural(t.n, "contract") + " starting that year<br>" + M(t.value) + " total contract value" + (THIN(r.k) ? "<br><i>Far fewer than usual: likely a gap in what was posted</i>" : ""); } });
+    $("#coYearsNote").textContent = "Contracts by the year they started. Lighter bars are years with far fewer contracts posted than usual (" + yy.filter(THIN).join(", ") + "), which looks like gaps in the search rather than less contracting. The latest year is partial, and some contracts posted already start next year.";
+    $("#coVendors tbody").innerHTML = D.vendors.map((v) => '<tr tabindex="0" data-k="' + esc(v.k) + '"><td class="l"><a href="' + vendorUrl(v.k) + '">' + esc(v.name) + "</a></td><td>" + n0(v.n) + "</td><td>" + M(v.value) + '</td><td class="l">' + esc(Object.keys(v.depts)[0] || "") + '</td><td class="l">' + esc(v.first.slice(0, 4)) + (v.last.slice(0, 4) !== v.first.slice(0, 4) ? "–" + esc(v.last.slice(0, 4)) : "") + "</td></tr>").join("");
+    $("#coVendors tbody").querySelectorAll("tr").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.href = vendorUrl(tr.dataset.k); });
+    $("#coDepts tbody").innerHTML = D.byDept.map((d) => '<tr tabindex="0" data-k="' + esc(d.code) + '"><td class="l"><a href="' + BASE + "departments?d=" + encodeURIComponent(d.code) + '">' + esc(d.name) + "</a></td><td>" + n0(d.n) + "</td><td>" + M(d.value) + '</td><td class="l">' + esc(d.top[0] ? d.top[0][0] : "") + "</td></tr>").join("");
+    $("#coDepts tbody").querySelectorAll("tr").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.href = BASE + "departments?d=" + encodeURIComponent(tr.dataset.k); });
+    $("#coBid").innerHTML = "<p><b>The records don't say plainly which contracts were bid.</b> Since 2020 the search has marked some service contracts as \"Competable\" (" + n0(comp) + ") or \"Non-competable\" (" + n0(non) + "), but most are simply \"Professional service\" (" + n0(prof) + "). Indiana's purchasing law lets a local government buy services by whatever procedure it decides is appropriate (Indiana Code 5-22-6-1), while public works construction above set amounts must be bid (IC 36-1-12). So these pages show the labels as the city recorded them and don't count contracts as bid or not bid.</p><p>Who bid on each public works contract, and for how much, is in the Board of Public Works' agendas and minutes, which aren't published as data yet. See <a href=\"/contracts/contribute\">Help improve this</a>.</p>";
+  }
+
+  // ================= VENDORS =================
+  async function vendors() {
+    await loadC();
+    const byV = {};
+    C.forEach((c) => { const v = byV[c.v] = byV[c.v] || { key: c.v, name: c.vendor, n: 0, value: 0, grew: 0, first: "9", last: "", depts: {} };
+      v.n++; v.value += c.value || 0; if (c.value && c.first && c.value > c.first) v.grew++; if (c.start && c.start < v.first) v.first = c.start; if (c.start && c.start > v.last) v.last = c.start; v.depts[c.dept] = (v.depts[c.dept] || 0) + 1; });
+    const all = Object.values(byV), deptName = Object.fromEntries(D.byDept.map((d) => [d.code, d.name]));
+    let sel = new URLSearchParams(location.search).get("v");
+    const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    const shown = () => { const q = norm($("#cvQ").value); return q ? all.filter((v) => v.key.includes(q) || norm(v.name).includes(q)) : all; };
+    const cols = [["name", "Vendor", (v) => esc(v.name), "l"], ["n", "Contracts", (v) => n0(v.n)], ["value", "Total contract value", (v) => M(v.value)], ["last", "Latest", (v) => esc((v.last || "").slice(0, 4))]];
+    const redraw = sortTable("#cvList", cols, shown, ["value", -1], pick, () => sel);
+    function count() { const s = shown(); $("#cvCount").textContent = plural(s.length, "vendor") + (norm($("#cvQ").value) ? " match" : " in all") + "."; }
+    function pick(k, scroll) {
+      sel = k; const q = new URLSearchParams(location.search); if (k) q.set("v", k); else q.delete("v"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      redraw(); const v = byV[k], el = $("#cvDetail");
+      if (!v) { el.innerHTML = '<h3>Pick a vendor</h3><p class="empty">Search above, or pick a row, to see every contract.</p>'; return; }
+      const cs = C.filter((c) => c.v === k).sort((a, b) => (b.start || "") > (a.start || "") ? 1 : -1), yrs = {};
+      cs.forEach((c) => { const y = (c.start || "?").slice(0, 4); yrs[y] = yrs[y] || { n: 0, v: 0 }; yrs[y].n++; yrs[y].v += c.value || 0; });
+      el.innerHTML = "<h3>" + esc(v.name) + "</h3>" + '<p class="area" style="margin:0 0 10px">' + plural(v.n, "contract") + ", " + M(v.value) + " total contract value, " + esc((v.first || "").slice(0, 4)) + (v.last.slice(0, 4) !== v.first.slice(0, 4) ? "–" + esc(v.last.slice(0, 4)) : "") + ". " + Object.entries(v.depts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([d, n]) => esc(deptName[d] || d) + " (" + n + ")").join(", ") + "</p>"
+        + '<div class="tbl-wrap"><table class="ct-table"><thead><tr><th class="l">Started</th><th class="l">Department</th><th class="l">For</th><th>First amount</th><th>Now</th><th class="l">Documents</th></tr></thead><tbody>'
+        + cs.map((c) => '<tr><td class="l" style="white-space:nowrap">' + fmtDate(c.start) + '</td><td class="l">' + esc(deptName[c.dept] || c.dept) + '</td><td class="l">' + esc(c.what || "–") + " <span style=\"color:var(--ink-2);font-size:12.5px\">No. " + esc(c.no) + (c.odd ? " · one document's amount looks like an entry error and isn't counted" : "") + "</span></td><td>" + (c.cap ? "No fixed amount" : D$(c.first)) + "</td><td>" + (c.cap ? "–" : D$(c.value)) + '</td><td class="l">' + docs(c) + "</td></tr>").join("") + "</tbody></table></div>"
+        + '<p class="note" style="margin:8px 0 0">Amounts are the most each contract allows, not what was paid. Document links open the city\'s copy. ' + (v.name !== v.key ? "" : "") + "</p>";
+      if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    let t; $("#cvQ").oninput = () => { clearTimeout(t); t = setTimeout(() => { redraw(); count(); }, 150); };
+    count(); if (sel && byV[sel]) { const v = byV[sel]; $("#cvQ").value = v.name; redraw(); count(); pick(sel); } else pick(null);
+  }
+
+  // ================= DEPARTMENTS =================
+  async function depts() {
+    await loadC();
+    $("#cdSel").innerHTML = D.byDept.map((d) => '<option value="' + esc(d.code) + '">' + esc(d.name) + " (" + n0(d.n) + ")</option>").join("");
+    const q = new URLSearchParams(location.search).get("d"); if (q && D.byDept.some((d) => d.code === q)) $("#cdSel").value = q;
+    function draw() {
+      const d = D.byDept.find((x) => x.code === $("#cdSel").value), cs = C.filter((c) => c.dept === d.code).sort((a, b) => (b.start || "") > (a.start || "") ? 1 : -1);
+      const w = new URLSearchParams(); w.set("d", d.code); history.replaceState(null, "", location.pathname + "?" + w);
+      $("#cdTiles").innerHTML = [[n0(d.n), "contracts since 2007"], [M(d.value), "total contract value"], [n0(new Set(cs.map((c) => c.v)).size), "vendors"], [n0(d.grew), "contracts that grew after signing"]].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+      $("#cdYearsTitle").textContent = d.name + ": contracts each year";
+      bars($("#cdYears"), D.years.map(String).map((y) => ({ k: y, v: (d.years[y] || { n: 0 }).n, light: THIN(y) })), { label: "Contracts each year for " + d.name, tip: (r) => { const t = d.years[r.k] || { n: 0, value: 0 }; return "<b>" + r.k + "</b><br>" + plural(t.n, "contract") + "<br>" + M(t.value); } });
+      $("#cdTop tbody").innerHTML = d.top.map(([n, v]) => { const k = (cs.find((c) => c.vendor === n) || {}).v; return '<tr><td class="l">' + (k ? '<a href="' + vendorUrl(k) + '">' + esc(n) + "</a>" : esc(n)) + "</td><td>" + M(v) + "</td></tr>"; }).join("");
+      $("#cdTypes tbody").innerHTML = Object.entries(d.types).sort((a, b) => b[1] - a[1]).map(([t, n]) => '<tr><td class="l">' + esc(t) + "</td><td>" + n0(n) + "</td></tr>").join("");
+      $("#cdList tbody").innerHTML = cs.map((c) => '<tr><td class="l" style="white-space:nowrap">' + fmtDate(c.start) + '</td><td class="l"><a href="' + vendorUrl(c.v) + '">' + esc(c.vendor) + '</a></td><td class="l">' + esc(c.what || "–") + "</td><td>" + (c.cap ? "No fixed amount" : M(c.value)) + '</td><td class="l">' + docs(c) + "</td></tr>").join("");
+    }
+    $("#cdSel").onchange = draw; draw();
+  }
+
+  // ================= AMENDMENTS =================
+  async function amend() {
+    await loadC();
+    const grown = C.filter((c) => c.value && c.first && c.value > c.first).map((c) => ({ ...c, key: c.no, growth: c.value - c.first, pct: c.value / c.first - 1, nAm: c.files.length - 1 }));
+    const deptName = Object.fromEntries(D.byDept.map((d) => [d.code, d.name]));
+    $("#caDept").innerHTML = '<option value="">All departments</option>' + D.byDept.filter((d) => grown.some((c) => c.dept === d.code)).map((d) => '<option value="' + esc(d.code) + '">' + esc(d.name) + "</option>").join("");
+    const shown = () => grown.filter((c) => (!$("#caDept").value || c.dept === $("#caDept").value) && (c.start || "") >= $("#caSince").value);
+    function tiles() { const s = shown(), g = s.reduce((a, c) => a + c.growth, 0), pcts = s.map((c) => c.pct).sort((a, b) => a - b);
+      $("#caTiles").innerHTML = [[n0(s.length), "contracts whose amount went up after signing"], [M(g), "in increases, from first amount to now"], [pcts.length ? Math.round(100 * pcts[Math.floor(pcts.length / 2)]) + "%" : "–", "median increase"], [n0(s.filter((c) => c.pct >= 1).length), "at least doubled"]].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join(""); }
+    const cols = [["vendor", "Vendor", (c) => '<a href="' + vendorUrl(c.v) + '">' + esc(c.vendor) + "</a>", "l"], ["what", "For", (c) => esc(c.what || "–") + '<br><span style="font-size:12.5px;color:var(--ink-2)">' + esc(deptName[c.dept] || c.dept) + " · started " + fmtDate(c.start) + "</span>", "l"], ["first", "First amount", (c) => M(c.first)], ["value", "Now", (c) => M(c.value)], ["growth", "Increase", (c) => M(c.growth)], ["pct", "Change", (c) => "+" + Math.round(100 * c.pct) + "%"], ["nAm", "Documents", (c) => docs(c), "l"]];
+    const redraw = sortTable("#caList", cols, shown, ["growth", -1], null, null);
+    $("#caDept").onchange = () => { redraw(); tiles(); }; $("#caSince").onchange = () => { redraw(); tiles(); }; tiles();
+  }
+
+  // ---------- long tables fold, as on /tif ----------
+  document.querySelectorAll(".fold").forEach((f) => {
+    const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+    const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n0(n) + " " + f.dataset.unit + " ▾"; };
+    const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+    let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+    mark(); btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+  });
+
+  fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d;
+    document.querySelectorAll(".ct-upd").forEach((e) => { e.textContent = fmtDate(D.fetched); });
+    if ($("#caDocs")) $("#caDocs").textContent = n0(D.docs);
+    if ($("#caCaps")) $("#caCaps").innerHTML = D.caps.length ? plural(D.caps.length, "contract carries", "contracts carry") + " a stand-in amount like $999,000,000 rather than a real ceiling (" + D.caps.map((c) => esc(c.vendor) + ", " + esc((c.what || "").toLowerCase() || "no description")).join("; ") + "). They're listed with no fixed amount and left out of every total." : "No contracts carry a placeholder amount.";
+    if ($("#caOdd")) $("#caOdd").textContent = D.odd.length ? D.odd.length + " contracts have one document whose amount is more than three times every other document's and is followed by a lower one, almost surely an entry error (for example " + D.odd.slice(0, 3).map((c) => c.vendor + ", contract " + c.no).join("; ") + "). That document's amount is left out of the totals; the document is still linked." : "";
+    if (PAGE === "overview") overview();
+    else if (PAGE === "vendors") vendors();
+    else if (PAGE === "depts") depts();
+    else if (PAGE === "amend") amend();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
