@@ -314,6 +314,14 @@ const PAGES = {
   pwRoads: {t: "Road Projects", i: "pw_barricade", u: "/public-works/road-projects"},
   pwAbout: {t: "About the Street Data", i: "pw_about", u: "/public-works/about"},
   pwHelp:  {t: "Help Improve Public Works", i: "pw_contribute", u: "/public-works/contribute"},
+  // City contracts
+  ct:      {t: "Who Gets City Contracts", i: "ct_contract", u: "/contracts"},
+  ctVend:  {t: "Look Up a Vendor", i: "ct_briefcase", u: "/contracts/vendors"},
+  ctDept:  {t: "Contracts by Department", i: "ct_civic", u: "/contracts/departments"},
+  ctAmend: {t: "Contracts That Grew", i: "ct_amend", u: "/contracts/amendments"},
+  ctPol:   {t: "Money in Politics", i: "ct_politics", u: "/contracts/money-in-politics"},
+  ctAbout: {t: "About the Contract Data", i: "ct_about", u: "/contracts/about"},
+  ctHelp:  {t: "Help Improve Contracts", i: "ct_contribute", u: "/contracts/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
   // Games: open-source games hosted under /games, each credited and licensed (MIT) on its own page
   // s: [width, height] of the window, sized to the game so it opens without empty space around it
@@ -327,12 +335,13 @@ const PAGES = {
   zork:    {t: "Zork I", i: "lantern", u: "/games/zork/index.html", s: [720, 600]},
 };
 const FOLDERS = {
-  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "gamesF", "home", "readme", "mff", "mail"]},
+  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "contractsF", "gamesF", "home", "readme", "mff", "mail"]},
   budgets: {t: "Budgets", i: "folder", items: ["budget", "bva", "cityfin", "bg"]},
   council: {t: "Council", i: "folder", items: ["votes", "quiz"]},
   flockF:  {t: "Flock Cameras", i: "folder", items: ["flock", "cancel"]},
   tifF:    {t: "TIF Districts", i: "folder", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
   streetsF:{t: "Traffic Safety", i: "folder", items: ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsAbout", "tsHelp"]},
+  contractsF:{t: "City Contracts", i: "folder", items: ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]},
   worksF:  {t: "Public Works", i: "folder", items: ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "pwAbout", "pwHelp"]},
   gamesF:  {t: "Games", i: "folder", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
@@ -341,7 +350,7 @@ const SPECIAL = {readme: {t: "Read Me", i: "readme"}, help: {t: "Desktop Help", 
   starwars: {t: "Star Wars in ASCII", i: "tv", x: "https://www.asciimation.co.nz/", by: "Simon Jansen's Star Wars Asciimation"},
   mff:     {t: "myfriendfred.org", i: "fred", x: "https://www.myfriendfred.org/", msg: "Fred's campaign site, <b>myfriendfred.org</b>, has more about him and why he's running for City-County Council in District 19. Open it in a new tab?"},
   mail:    {t: "Email Fred", i: "mail", x: "mailto:fred@myfriendfred.org", msg: "Questions, ideas or corrections? Write to Fred at <b>fred@myfriendfred.org</b>. Open your email app?"}};
-const DESK = ["hd", "readme", "mff", "mail", "budgets", "council", "flockF", "tifF", "streetsF", "worksF", "turnout", "gamesF", "trash"];
+const DESK = ["hd", "readme", "mff", "mail", "budgets", "council", "flockF", "tifF", "streetsF", "worksF", "contractsF", "turnout", "gamesF", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indianapolis City Contracts That Grew After Signing</title>
+<meta name="description" content="Contracts whose amounts went up through amendments: what each was first signed for, what it allows now, and the documents that show each step.">
+<meta property="og:title" content="Indianapolis City Contracts That Grew After Signing">
+<meta property="og:description" content="Contracts whose amounts went up through amendments: what each was first signed for, what it allows now, and the documents that show each step.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+@media (max-width:600px){.subnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.subnav a{flex:none}}
+.ts-chart{background:var(--surface);border:1px solid var(--line);padding:12px 12px 6px;position:relative;max-width:100%}
+.ts-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ts-chart text{font-family:var(--ps-sans,Georgia,serif);font-size:13px;fill:var(--ink-2)}
+.ts-chart .tick line{stroke:var(--grid)}
+.ts-chart .base{stroke:var(--axis)}
+.ts-chart .hit{fill:transparent;cursor:default}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-flag{border-left:4px solid #d4622a;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px}
+.ts-flag p{margin:0 0 8px;max-width:76ch}
+.ts-flag p:last-child{margin:0}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ts-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ct-table tbody tr[data-k]{cursor:pointer}
+.ct-table tbody tr[data-k]:hover{background:var(--accent-soft)}
+.ct-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.ct-table td.l{white-space:normal}
+.ct-docs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px}
+.ct-docs a{white-space:nowrap}
+.ct-search{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--axis);border-radius:6px;background:#fff;color:var(--ink);width:min(100%,520px)}
+.ct-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.ct-panel h3{margin:0 0 4px}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+@media (max-width:700px){.ts-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site"><a href="/">All docs</a><details class="nav-group"><summary>Flock</summary><div class="menu"><a href="/flock">Flock timeline</a><a href="/flock-cancellations">How cities dropped Flock</a></div></details><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a></div></details><details class="nav-group"><summary>Budgets</summary><div class="menu"><a href="/budget">City budget</a><a href="/budget/vs-actual">Budget vs. actual</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a></div></details><details class="nav-group"><summary>Finance</summary><div class="menu"><a href="/tif">TIF districts</a><a href="/tif/money">TIF money in and out</a><a href="/tif/debt">TIF borrowing and debt</a></div></details><details class="nav-group"><summary>Streets</summary><div class="menu"><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/walking-biking">Walking and biking</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a></div></details><details class="nav-group has-current"><summary>Contracts</summary><div class="menu"><a href="/contracts">Who gets city contracts</a><a href="/contracts/vendors">Look up a vendor</a><a href="/contracts/departments">Contracts by department</a><a href="/contracts/amendments" aria-current="page">Contracts that grew</a><a href="/contracts/money-in-politics">Money in politics</a></div></details><details class="nav-group"><summary>Public Works</summary><div class="menu"><a href="/public-works">Is the city keeping up?</a><a href="/public-works/my-street">My street</a><a href="/public-works/repairs">Potholes and repairs</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/road-projects">Road projects</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 2, 2026.</div></aside><main data-ps-title="City Contracts" class="dt">
+<nav class="subnav" aria-label="City contracts pages">
+  <a href="/contracts" data-p="overview"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="10" height="1" fill="#17244f"/><rect x="2" y="1" width="1" height="1" fill="#17244f"/><rect x="3" y="1" width="8" height="1" fill="#fffdf5"/><rect x="11" y="1" width="2" height="1" fill="#17244f"/><rect x="2" y="2" width="1" height="1" fill="#17244f"/><rect x="3" y="2" width="1" height="1" fill="#fffdf5"/><rect x="4" y="2" width="5" height="1" fill="#17244f"/><rect x="9" y="2" width="2" height="1" fill="#fffdf5"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="1" height="1" fill="#fffdf5"/><rect x="13" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#17244f"/><rect x="3" y="3" width="8" height="1" fill="#fffdf5"/><rect x="11" y="3" width="4" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#17244f"/><rect x="3" y="4" width="1" height="1" fill="#fffdf5"/><rect x="4" y="4" width="7" height="1" fill="#17244f"/><rect x="11" y="4" width="3" height="1" fill="#fffdf5"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="11" height="1" fill="#fffdf5"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#fffdf5"/><rect x="4" y="6" width="8" height="1" fill="#17244f"/><rect x="12" y="6" width="2" height="1" fill="#fffdf5"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="11" height="1" fill="#fffdf5"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#fffdf5"/><rect x="4" y="8" width="6" height="1" fill="#17244f"/><rect x="10" y="8" width="4" height="1" fill="#fffdf5"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="11" height="1" fill="#fffdf5"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="6" height="1" fill="#fffdf5"/><rect x="9" y="10" width="3" height="1" fill="#17244f"/><rect x="12" y="10" width="2" height="1" fill="#fffdf5"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="5" height="1" fill="#fffdf5"/><rect x="8" y="11" width="1" height="1" fill="#17244f"/><rect x="9" y="11" width="3" height="1" fill="#e2b43b"/><rect x="12" y="11" width="1" height="1" fill="#17244f"/><rect x="13" y="11" width="1" height="1" fill="#fffdf5"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="5" height="1" fill="#fffdf5"/><rect x="8" y="12" width="1" height="1" fill="#17244f"/><rect x="9" y="12" width="1" height="1" fill="#e2b43b"/><rect x="10" y="12" width="1" height="1" fill="#b8891f"/><rect x="11" y="12" width="1" height="1" fill="#e2b43b"/><rect x="12" y="12" width="1" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#fffdf5"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="1" height="1" fill="#17244f"/><rect x="3" y="13" width="5" height="1" fill="#fffdf5"/><rect x="8" y="13" width="1" height="1" fill="#17244f"/><rect x="9" y="13" width="3" height="1" fill="#e2b43b"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="1" height="1" fill="#fffdf5"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="14" width="7" height="1" fill="#17244f"/><rect x="9" y="14" width="1" height="1" fill="#c8432b"/><rect x="10" y="14" width="1" height="1" fill="#17244f"/><rect x="11" y="14" width="1" height="1" fill="#c8432b"/><rect x="12" y="14" width="3" height="1" fill="#17244f"/><rect x="8" y="15" width="1" height="1" fill="#17244f"/><rect x="9" y="15" width="1" height="1" fill="#c8432b"/><rect x="11" y="15" width="1" height="1" fill="#c8432b"/><rect x="12" y="15" width="1" height="1" fill="#17244f"/></svg>Who gets city contracts</a>
+  <a href="/contracts/vendors" data-p="vendors"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="2" width="6" height="1" fill="#17244f"/><rect x="5" y="3" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="14" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="12" height="1" fill="#b8891f"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="12" height="1" fill="#b8891f"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="5" height="1" fill="#b8891f"/><rect x="7" y="7" width="2" height="1" fill="#17244f"/><rect x="9" y="7" width="5" height="1" fill="#b8891f"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="6" height="1" fill="#17244f"/><rect x="7" y="8" width="2" height="1" fill="#e2b43b"/><rect x="9" y="8" width="6" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="5" height="1" fill="#b8891f"/><rect x="7" y="9" width="2" height="1" fill="#17244f"/><rect x="9" y="9" width="5" height="1" fill="#b8891f"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="12" height="1" fill="#b8891f"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="12" height="1" fill="#b8891f"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="12" height="1" fill="#b8891f"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="14" height="1" fill="#17244f"/></svg>Look up a vendor</a>
+  <a href="/contracts/departments" data-p="depts"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="0" width="2" height="1" fill="#17244f"/><rect x="5" y="1" width="2" height="1" fill="#17244f"/><rect x="7" y="1" width="2" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="3" y="2" width="2" height="1" fill="#17244f"/><rect x="5" y="2" width="6" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="2" height="1" fill="#17244f"/><rect x="1" y="3" width="14" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="12" height="1" fill="#fffdf5"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="14" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#fffdf5"/><rect x="4" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#fffdf5"/><rect x="8" y="6" width="1" height="1" fill="#17244f"/><rect x="10" y="6" width="1" height="1" fill="#17244f"/><rect x="11" y="6" width="1" height="1" fill="#fffdf5"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="1" height="1" fill="#fffdf5"/><rect x="4" y="7" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="1" height="1" fill="#fffdf5"/><rect x="8" y="7" width="1" height="1" fill="#17244f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="11" y="7" width="1" height="1" fill="#fffdf5"/><rect x="12" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#fffdf5"/><rect x="4" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="1" height="1" fill="#17244f"/><rect x="7" y="8" width="1" height="1" fill="#fffdf5"/><rect x="8" y="8" width="1" height="1" fill="#17244f"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="11" y="8" width="1" height="1" fill="#fffdf5"/><rect x="12" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#fffdf5"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="6" y="9" width="1" height="1" fill="#17244f"/><rect x="7" y="9" width="1" height="1" fill="#fffdf5"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="10" y="9" width="1" height="1" fill="#17244f"/><rect x="11" y="9" width="1" height="1" fill="#fffdf5"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#fffdf5"/><rect x="4" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="1" height="1" fill="#17244f"/><rect x="7" y="10" width="1" height="1" fill="#fffdf5"/><rect x="8" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="1" height="1" fill="#fffdf5"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="7" y="11" width="1" height="1" fill="#fffdf5"/><rect x="8" y="11" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#fffdf5"/><rect x="12" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="14" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="12" height="1" fill="#9aa3b8"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="0" y="14" width="16" height="1" fill="#17244f"/></svg>By department</a>
+  <a href="/contracts/amendments" data-p="amend" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="9" height="1" fill="#17244f"/><rect x="2" y="1" width="1" height="1" fill="#17244f"/><rect x="3" y="1" width="7" height="1" fill="#fffdf5"/><rect x="10" y="1" width="2" height="1" fill="#17244f"/><rect x="2" y="2" width="1" height="1" fill="#17244f"/><rect x="3" y="2" width="1" height="1" fill="#fffdf5"/><rect x="4" y="2" width="5" height="1" fill="#17244f"/><rect x="9" y="2" width="1" height="1" fill="#fffdf5"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#fffdf5"/><rect x="12" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#17244f"/><rect x="3" y="3" width="7" height="1" fill="#fffdf5"/><rect x="10" y="3" width="4" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#17244f"/><rect x="3" y="4" width="1" height="1" fill="#fffdf5"/><rect x="4" y="4" width="6" height="1" fill="#17244f"/><rect x="10" y="4" width="3" height="1" fill="#fffdf5"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="10" height="1" fill="#fffdf5"/><rect x="13" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#fffdf5"/><rect x="4" y="6" width="7" height="1" fill="#17244f"/><rect x="11" y="6" width="2" height="1" fill="#fffdf5"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="10" height="1" fill="#fffdf5"/><rect x="13" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#fffdf5"/><rect x="4" y="8" width="5" height="1" fill="#17244f"/><rect x="9" y="8" width="1" height="1" fill="#fffdf5"/><rect x="10" y="8" width="5" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="6" height="1" fill="#fffdf5"/><rect x="9" y="9" width="1" height="1" fill="#17244f"/><rect x="10" y="9" width="5" height="1" fill="#3d9868"/><rect x="15" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="6" height="1" fill="#fffdf5"/><rect x="9" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#3d9868"/><rect x="12" y="10" width="1" height="1" fill="#fffdf5"/><rect x="13" y="10" width="2" height="1" fill="#3d9868"/><rect x="15" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="6" height="1" fill="#fffdf5"/><rect x="9" y="11" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#3d9868"/><rect x="11" y="11" width="3" height="1" fill="#fffdf5"/><rect x="14" y="11" width="1" height="1" fill="#3d9868"/><rect x="15" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="6" height="1" fill="#fffdf5"/><rect x="9" y="12" width="1" height="1" fill="#17244f"/><rect x="10" y="12" width="2" height="1" fill="#3d9868"/><rect x="12" y="12" width="1" height="1" fill="#fffdf5"/><rect x="13" y="12" width="2" height="1" fill="#3d9868"/><rect x="15" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="8" height="1" fill="#17244f"/><rect x="10" y="13" width="5" height="1" fill="#3d9868"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="10" y="14" width="5" height="1" fill="#17244f"/></svg>Contracts that grew</a>
+  <a href="/contracts/money-in-politics" data-p="politics"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="1" fill="#17244f"/><rect x="5" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="2" width="4" height="1" fill="#fffdf5"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#fffdf5"/><rect x="7" y="3" width="2" height="1" fill="#17244f"/><rect x="9" y="3" width="1" height="1" fill="#fffdf5"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#fffdf5"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="12" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="6" width="4" height="1" fill="#17244f"/><rect x="10" y="6" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="9" width="4" height="1" fill="#fffdf5"/><rect x="10" y="9" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="10" width="4" height="1" fill="#fffdf5"/><rect x="10" y="10" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="12" height="1" fill="#17244f"/></svg>Money in politics</a>
+  <a href="/contracts/about" data-p="about"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg>About the data</a>
+  <a href="/contracts/contribute" data-p="contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a>
+</nav>
+
+<header data-page="amend">
+  <div class="eyebrow">Indianapolis and Marion County · City contracts</div>
+  <h1>Contracts that grew after they were signed</h1>
+  <p class="lede">Contracts whose amount went up through amendments: what each was first signed for, what it allows now, and the documents that show each step. Contracts grow for ordinary reasons, like added work or another year of service, so a large increase is a place to look, not a finding.</p>
+</header>
+
+<section data-page="amend">
+  <div class="dt-tiles" id="caTiles"></div>
+</section>
+
+<section data-page="amend">
+  <div class="ts-filters">
+    <label class="ts-check" for="caDept">Department <select id="caDept" class="ts-sel"></select></label>
+    <label class="ts-check" for="caSince">Started <select id="caSince" class="ts-sel"><option value="2007">Since 2007</option><option value="2017">Since 2017</option><option value="2022">Since 2022</option></select></label>
+  </div>
+  <div class="fold" data-unit="contracts" data-rows="15"><div class="fold-body"><div class="tbl-wrap"><table id="caList" class="ct-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note">"First amount" is the earliest document on file for the contract; "now" is the largest. Each amendment in the city's records restates the contract's new total, so the increase is the difference between the two.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>Contracts: City of Indianapolis and Marion County, Office of Finance and Management, <a href="https://www.indy.gov/workflow/view-and-search-public-contracts" target="_blank" rel="noopener">View and Search Public Contracts</a> (downloaded <span class="ct-upd"></span>). Document links open the city's copy of each contract or amendment.</li>
+    <li>Campaign finance: Marion County Election Board; Mirror Indy and WFYI campaign finance databases; Indiana Campaign Finance.</li>
+    <li>Council votes: this site's <a href="/council-votes">Council votes</a> page, from the City-County Council's minutes.</li>
+  </ol>
+</footer>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 2, 2026.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (n, a, b) => n0(n) + " " + (n === 1 ? a : (b || a + "s"));
+  const M = (v) => v == null ? "–" : v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : v >= 1e3 ? "$" + Math.round(v / 1e3) + "K" : "$" + n0(v);
+  const D$ = (v) => v == null ? "–" : "$" + n0(v);
+  const BASE = "/contracts/";
+  const cur = document.querySelector(".subnav [aria-current]"), PAGE = cur ? cur.dataset.p : "overview";
+  const NAVY = "#17244f";
+  let D, C = null;
+  { const nav = $(".subnav"), c = nav && nav.querySelector("[aria-current]"); if (c && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = c.offsetLeft - nav.offsetLeft - 16; }
+  const tip = $("#tsTip");
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+  function hover(el, html) { el.addEventListener("mouseenter", (e) => showTip(e, html())); el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, html()); }); el.addEventListener("blur", () => { tip.hidden = true; }); }
+  const svg = (w, h, inner, label) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '">' + inner + "</svg>";
+  const fmtDate = (s) => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+  const docLink = (f, label) => '<a href="' + D.docUrl + encodeURIComponent(f.id) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  const docs = (c) => '<div class="ct-docs">' + c.files.map((f, i) => docLink(f, (i === 0 ? "Contract" : "Amendment " + i) + (f.amt ? " " + M(f.amt) : ""))).join("") + "</div>";
+  const THIN = (y) => { const v = Object.values(D.byYear).map((t) => t.n).sort((a, b) => a - b), med = v[Math.floor(v.length / 2)]; return D.byYear[y] && D.byYear[y].n < med * 0.35; };
+
+  function bars(el, rows, opts) {
+    const W = Math.max(300, Math.min(960, el.clientWidth - 24)), narrow = W < 600, H = opts.h || 240, L0 = opts.l0 || 44, R0 = 8, T0 = 16, B0 = 28;
+    const mx = Math.max(...rows.map((r) => r.v), 1) * 1.12, bw = (W - L0 - R0) / rows.length, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / mx);
+    const mag = Math.pow(10, Math.floor(Math.log10(mx))), step = mx / mag > 5 ? mag * 2 : mx / mag > 2.5 ? mag : mag / 2;
+    let s = "";
+    for (let v = 0; v <= mx; v += step) s += '<g class="tick"><line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 6) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + (opts.money ? M(v) : n0(v)) + "</text></g>";
+    rows.forEach((r, i) => { const x = L0 + i * bw + Math.min(3, bw * 0.12), w = bw - 2 * Math.min(3, bw * 0.12), top = Yp(r.v);
+      if (r.v > 0) s += '<path d="M' + x + "," + Yp(0) + "V" + (top + 3) + "q0,-3 3,-3h" + Math.max(0, w - 6) + "q3,0 3,3V" + Yp(0) + 'Z" fill="' + (r.light ? "#9fb3dc" : "#2f5aa8") + '"/>';
+      if (!narrow || i % 3 === 0 || i === rows.length - 1) s += '<text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + (narrow ? "’" + r.k.slice(2) : r.k) + "</text>";
+      s += '<rect class="hit" tabindex="0" data-i="' + i + '" x="' + (L0 + i * bw) + '" y="' + T0 + '" width="' + bw + '" height="' + (Yp(0) - T0) + '"/>'; });
+    s += '<line class="base" x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+    el.innerHTML = svg(W, H, s, opts.label);
+    el.querySelectorAll(".hit").forEach((h) => hover(h, () => opts.tip(rows[+h.dataset.i])));
+  }
+  function sortTable(sel, cols, rows, sk0, onRow, selK) {
+    let sk = sk0[0], sd = sk0[1];
+    function draw() {
+      const rs = rows().slice().sort((a, b) => { const x = a[sk], y = b[sk]; return ((x == null) - (y == null)) || (x > y ? 1 : x < y ? -1 : 0) * sd; });
+      $(sel + " thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $(sel + " thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = ["name", "vendor"].includes(k) ? 1 : -1; } draw(); });
+      $(sel + " tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-k="' + esc(r.key) + '"' + (selK && selK() === r.key ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("") || '<tr><td class="l" colspan="' + cols.length + '">Nothing matches.</td></tr>';
+      if (onRow) $(sel + " tbody").querySelectorAll("tr[data-k]").forEach((tr) => { const a = () => onRow(tr.dataset.k); tr.onclick = (e) => { if (e.target.closest("a")) return; a(); }; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    draw(); return draw;
+  }
+  async function loadC() { if (!C) C = await (await fetch(BASE + "contracts.json")).json(); return C; }
+  const vendorUrl = (k) => BASE + "vendors?v=" + encodeURIComponent(k);
+
+  // ================= OVERVIEW =================
+  function overview() {
+    const Y = D.years, tot = Object.values(D.byYear).reduce((a, t) => a + t.value, 0);
+    const T = D.byTypeYear, since20 = (t) => Y.filter((y) => y >= 2020).reduce((a, y) => a + ((T[t] || {})[y] || { n: 0 }).n, 0);
+    const non = since20("Non-competable service"), comp = since20("Competable service"), prof = since20("Professional service");
+    $("#coTiles").innerHTML = [[n0(D.n), "contracts posted since 2007, in " + n0(D.docs) + " documents"], [M(tot), "total contract value, the most the city and county could pay under them"], [n0(D.nVendors), "vendors"], [n0(Object.values(D.byYear).reduce((a, t) => a + t.grew, 0)), "contracts whose amount grew after signing"]]
+      .map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const yy = Y.map(String);
+    bars($("#coYears"), yy.map((y) => ({ k: y, v: D.byYear[y].n, light: THIN(y) })), { label: "Bar chart of contracts posted each year since 2007", tip: (r) => { const t = D.byYear[r.k]; return "<b>" + r.k + "</b><br>" + plural(t.n, "contract") + " starting that year<br>" + M(t.value) + " total contract value" + (THIN(r.k) ? "<br><i>Far fewer than usual: likely a gap in what was posted</i>" : ""); } });
+    $("#coYearsNote").textContent = "Contracts by the year they started. Lighter bars are years with far fewer contracts posted than usual (" + yy.filter(THIN).join(", ") + "), which looks like gaps in the search rather than less contracting. The latest year is partial, and some contracts posted already start next year.";
+    $("#coVendors tbody").innerHTML = D.vendors.map((v) => '<tr tabindex="0" data-k="' + esc(v.k) + '"><td class="l"><a href="' + vendorUrl(v.k) + '">' + esc(v.name) + "</a></td><td>" + n0(v.n) + "</td><td>" + M(v.value) + '</td><td class="l">' + esc(Object.keys(v.depts)[0] || "") + '</td><td class="l">' + esc(v.first.slice(0, 4)) + (v.last.slice(0, 4) !== v.first.slice(0, 4) ? "–" + esc(v.last.slice(0, 4)) : "") + "</td></tr>").join("");
+    $("#coVendors tbody").querySelectorAll("tr").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.href = vendorUrl(tr.dataset.k); });
+    $("#coDepts tbody").innerHTML = D.byDept.map((d) => '<tr tabindex="0" data-k="' + esc(d.code) + '"><td class="l"><a href="' + BASE + "departments?d=" + encodeURIComponent(d.code) + '">' + esc(d.name) + "</a></td><td>" + n0(d.n) + "</td><td>" + M(d.value) + '</td><td class="l">' + esc(d.top[0] ? d.top[0][0] : "") + "</td></tr>").join("");
+    $("#coDepts tbody").querySelectorAll("tr").forEach((tr) => tr.onclick = (e) => { if (!e.target.closest("a")) location.href = BASE + "departments?d=" + encodeURIComponent(tr.dataset.k); });
+    $("#coBid").innerHTML = "<p><b>The records don't say plainly which contracts were bid.</b> Since 2020 the search has marked some service contracts as \"Competable\" (" + n0(comp) + ") or \"Non-competable\" (" + n0(non) + "), but most are simply \"Professional service\" (" + n0(prof) + "). Indiana's purchasing law lets a local government buy services by whatever procedure it decides is appropriate (Indiana Code 5-22-6-1), while public works construction above set amounts must be bid (IC 36-1-12). So these pages show the labels as the city recorded them and don't count contracts as bid or not bid.</p><p>Who bid on each public works contract, and for how much, is in the Board of Public Works' agendas and minutes, which aren't published as data yet. See <a href=\"/contracts/contribute\">Help improve this</a>.</p>";
+  }
+
+  // ================= VENDORS =================
+  async function vendors() {
+    await loadC();
+    const byV = {};
+    C.forEach((c) => { const v = byV[c.v] = byV[c.v] || { key: c.v, name: c.vendor, n: 0, value: 0, grew: 0, first: "9", last: "", depts: {} };
+      v.n++; v.value += c.value || 0; if (c.value && c.first && c.value > c.first) v.grew++; if (c.start && c.start < v.first) v.first = c.start; if (c.start && c.start > v.last) v.last = c.start; v.depts[c.dept] = (v.depts[c.dept] || 0) + 1; });
+    const all = Object.values(byV), deptName = Object.fromEntries(D.byDept.map((d) => [d.code, d.name]));
+    let sel = new URLSearchParams(location.search).get("v");
+    const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    const shown = () => { const q = norm($("#cvQ").value); return q ? all.filter((v) => v.key.includes(q) || norm(v.name).includes(q)) : all; };
+    const cols = [["name", "Vendor", (v) => esc(v.name), "l"], ["n", "Contracts", (v) => n0(v.n)], ["value", "Total contract value", (v) => M(v.value)], ["last", "Latest", (v) => esc((v.last || "").slice(0, 4))]];
+    const redraw = sortTable("#cvList", cols, shown, ["value", -1], pick, () => sel);
+    function count() { const s = shown(); $("#cvCount").textContent = plural(s.length, "vendor") + (norm($("#cvQ").value) ? " match" : " in all") + "."; }
+    function pick(k, scroll) {
+      sel = k; const q = new URLSearchParams(location.search); if (k) q.set("v", k); else q.delete("v"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      redraw(); const v = byV[k], el = $("#cvDetail");
+      if (!v) { el.innerHTML = '<h3>Pick a vendor</h3><p class="empty">Search above, or pick a row, to see every contract.</p>'; return; }
+      const cs = C.filter((c) => c.v === k).sort((a, b) => (b.start || "") > (a.start || "") ? 1 : -1), yrs = {};
+      cs.forEach((c) => { const y = (c.start || "?").slice(0, 4); yrs[y] = yrs[y] || { n: 0, v: 0 }; yrs[y].n++; yrs[y].v += c.value || 0; });
+      el.innerHTML = "<h3>" + esc(v.name) + "</h3>" + '<p class="area" style="margin:0 0 10px">' + plural(v.n, "contract") + ", " + M(v.value) + " total contract value, " + esc((v.first || "").slice(0, 4)) + (v.last.slice(0, 4) !== v.first.slice(0, 4) ? "–" + esc(v.last.slice(0, 4)) : "") + ". " + Object.entries(v.depts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([d, n]) => esc(deptName[d] || d) + " (" + n + ")").join(", ") + "</p>"
+        + '<div class="tbl-wrap"><table class="ct-table"><thead><tr><th class="l">Started</th><th class="l">Department</th><th class="l">For</th><th>First amount</th><th>Now</th><th class="l">Documents</th></tr></thead><tbody>'
+        + cs.map((c) => '<tr><td class="l" style="white-space:nowrap">' + fmtDate(c.start) + '</td><td class="l">' + esc(deptName[c.dept] || c.dept) + '</td><td class="l">' + esc(c.what || "–") + " <span style=\"color:var(--ink-2);font-size:12.5px\">No. " + esc(c.no) + (c.odd ? " · one document's amount looks like an entry error and isn't counted" : "") + "</span></td><td>" + (c.cap ? "No fixed amount" : D$(c.first)) + "</td><td>" + (c.cap ? "–" : D$(c.value)) + '</td><td class="l">' + docs(c) + "</td></tr>").join("") + "</tbody></table></div>"
+        + '<p class="note" style="margin:8px 0 0">Amounts are the most each contract allows, not what was paid. Document links open the city\'s copy. ' + (v.name !== v.key ? "" : "") + "</p>";
+      if (scroll) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    let t; $("#cvQ").oninput = () => { clearTimeout(t); t = setTimeout(() => { redraw(); count(); }, 150); };
+    count(); if (sel && byV[sel]) { const v = byV[sel]; $("#cvQ").value = v.name; redraw(); count(); pick(sel); } else pick(null);
+  }
+
+  // ================= DEPARTMENTS =================
+  async function depts() {
+    await loadC();
+    $("#cdSel").innerHTML = D.byDept.map((d) => '<option value="' + esc(d.code) + '">' + esc(d.name) + " (" + n0(d.n) + ")</option>").join("");
+    const q = new URLSearchParams(location.search).get("d"); if (q && D.byDept.some((d) => d.code === q)) $("#cdSel").value = q;
+    function draw() {
+      const d = D.byDept.find((x) => x.code === $("#cdSel").value), cs = C.filter((c) => c.dept === d.code).sort((a, b) => (b.start || "") > (a.start || "") ? 1 : -1);
+      const w = new URLSearchParams(); w.set("d", d.code); history.replaceState(null, "", location.pathname + "?" + w);
+      $("#cdTiles").innerHTML = [[n0(d.n), "contracts since 2007"], [M(d.value), "total contract value"], [n0(new Set(cs.map((c) => c.v)).size), "vendors"], [n0(d.grew), "contracts that grew after signing"]].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+      $("#cdYearsTitle").textContent = d.name + ": contracts each year";
+      bars($("#cdYears"), D.years.map(String).map((y) => ({ k: y, v: (d.years[y] || { n: 0 }).n, light: THIN(y) })), { label: "Contracts each year for " + d.name, tip: (r) => { const t = d.years[r.k] || { n: 0, value: 0 }; return "<b>" + r.k + "</b><br>" + plural(t.n, "contract") + "<br>" + M(t.value); } });
+      $("#cdTop tbody").innerHTML = d.top.map(([n, v]) => { const k = (cs.find((c) => c.vendor === n) || {}).v; return '<tr><td class="l">' + (k ? '<a href="' + vendorUrl(k) + '">' + esc(n) + "</a>" : esc(n)) + "</td><td>" + M(v) + "</td></tr>"; }).join("");
+      $("#cdTypes tbody").innerHTML = Object.entries(d.types).sort((a, b) => b[1] - a[1]).map(([t, n]) => '<tr><td class="l">' + esc(t) + "</td><td>" + n0(n) + "</td></tr>").join("");
+      $("#cdList tbody").innerHTML = cs.map((c) => '<tr><td class="l" style="white-space:nowrap">' + fmtDate(c.start) + '</td><td class="l"><a href="' + vendorUrl(c.v) + '">' + esc(c.vendor) + '</a></td><td class="l">' + esc(c.what || "–") + "</td><td>" + (c.cap ? "No fixed amount" : M(c.value)) + '</td><td class="l">' + docs(c) + "</td></tr>").join("");
+    }
+    $("#cdSel").onchange = draw; draw();
+  }
+
+  // ================= AMENDMENTS =================
+  async function amend() {
+    await loadC();
+    const grown = C.filter((c) => c.value && c.first && c.value > c.first).map((c) => ({ ...c, key: c.no, growth: c.value - c.first, pct: c.value / c.first - 1, nAm: c.files.length - 1 }));
+    const deptName = Object.fromEntries(D.byDept.map((d) => [d.code, d.name]));
+    $("#caDept").innerHTML = '<option value="">All departments</option>' + D.byDept.filter((d) => grown.some((c) => c.dept === d.code)).map((d) => '<option value="' + esc(d.code) + '">' + esc(d.name) + "</option>").join("");
+    const shown = () => grown.filter((c) => (!$("#caDept").value || c.dept === $("#caDept").value) && (c.start || "") >= $("#caSince").value);
+    function tiles() { const s = shown(), g = s.reduce((a, c) => a + c.growth, 0), pcts = s.map((c) => c.pct).sort((a, b) => a - b);
+      $("#caTiles").innerHTML = [[n0(s.length), "contracts whose amount went up after signing"], [M(g), "in increases, from first amount to now"], [pcts.length ? Math.round(100 * pcts[Math.floor(pcts.length / 2)]) + "%" : "–", "median increase"], [n0(s.filter((c) => c.pct >= 1).length), "at least doubled"]].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join(""); }
+    const cols = [["vendor", "Vendor", (c) => '<a href="' + vendorUrl(c.v) + '">' + esc(c.vendor) + "</a>", "l"], ["what", "For", (c) => esc(c.what || "–") + '<br><span style="font-size:12.5px;color:var(--ink-2)">' + esc(deptName[c.dept] || c.dept) + " · started " + fmtDate(c.start) + "</span>", "l"], ["first", "First amount", (c) => M(c.first)], ["value", "Now", (c) => M(c.value)], ["growth", "Increase", (c) => M(c.growth)], ["pct", "Change", (c) => "+" + Math.round(100 * c.pct) + "%"], ["nAm", "Documents", (c) => docs(c), "l"]];
+    const redraw = sortTable("#caList", cols, shown, ["growth", -1], null, null);
+    $("#caDept").onchange = () => { redraw(); tiles(); }; $("#caSince").onchange = () => { redraw(); tiles(); }; tiles();
+  }
+
+  // ---------- long tables fold, as on /tif ----------
+  document.querySelectorAll(".fold").forEach((f) => {
+    const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+    const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n0(n) + " " + f.dataset.unit + " ▾"; };
+    const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+    let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+    mark(); btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+  });
+
+  fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d;
+    document.querySelectorAll(".ct-upd").forEach((e) => { e.textContent = fmtDate(D.fetched); });
+    if ($("#caDocs")) $("#caDocs").textContent = n0(D.docs);
+    if ($("#caCaps")) $("#caCaps").innerHTML = D.caps.length ? plural(D.caps.length, "contract carries", "contracts carry") + " a stand-in amount like $999,000,000 rather than a real ceiling (" + D.caps.map((c) => esc(c.vendor) + ", " + esc((c.what || "").toLowerCase() || "no description")).join("; ") + "). They're listed with no fixed amount and left out of every total." : "No contracts carry a placeholder amount.";
+    if ($("#caOdd")) $("#caOdd").textContent = D.odd.length ? D.odd.length + " contracts have one document whose amount is more than three times every other document's and is followed by a lower one, almost surely an entry error (for example " + D.odd.slice(0, 3).map((c) => c.vendor + ", contract " + c.no).join("; ") + "). That document's amount is left out of the totals; the document is still linked." : "";
+    if (PAGE === "overview") overview();
+    else if (PAGE === "vendors") vendors();
+    else if (PAGE === "depts") depts();
+    else if (PAGE === "amend") amend();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
+
+</body>
+</html>

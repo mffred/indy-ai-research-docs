@@ -38,6 +38,7 @@ NAV_GROUPS = [
     ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
     ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies")]),
+    ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
     ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
@@ -116,7 +117,7 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
 _icons = _di.all_icons(32)
 # the traffic safety and public works tab icons, prefixed so they can't clash with the desktop's own
-for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py")):
+for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py"), ("ct_", "contracts-icons.py")):
     _s = _ilu.spec_from_file_location(_file[:-3].replace("-", "_"), SRC / _file); _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     _icons.update({_pref + k: v for k, v in _m.all_icons(32).items()})
 d = (SRC / "desktop.html").read_text()
@@ -350,6 +351,33 @@ for key, sub, navkey, title, desc in PW_PAGES:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(pw_page, '<main class="dt', "Public Works").replace('<main class="dt data-ps-title="Public Works"', '<main data-ps-title="Public Works" class="dt', 1))
 
+# ---------- City contracts pages (/contracts) ----------
+# Data: _src/contracts-data/ (built by _src/contracts-data/build.py from the city's public contract search).
+CT_UPDATED = "December 2, 2026"
+(ROOT / "contracts").mkdir(parents=True, exist_ok=True)
+for f in ("data.json", "contracts.json"):
+    shutil.copyfile(SRC / "contracts-data" / f, ROOT / "contracts" / f)
+_cspec = _ilu.spec_from_file_location("contracts_icons", SRC / "contracts-icons.py"); _ci = _ilu.module_from_spec(_cspec); _cspec.loader.exec_module(_ci)
+_cticons = _ci.all_icons(18)
+csrc = re.sub(r"<!--I:(\w+)-->", lambda m: _cticons[m.group(1)], (SRC / "contracts.html").read_text())
+csrc = csrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+CT_PAGES = [("overview", "", "ct", "Who Gets Indianapolis City Contracts?", "Every contract and amendment Indianapolis and Marion County have posted since 2007, grouped by vendor and department, with links to the city's copy of each document."),
+            ("vendors", "vendors", "ct-vendors", "Look Up an Indianapolis City Contractor", "Search any company or organization to see every contract it has with Indianapolis and Marion County since 2007, with each signed contract and amendment."),
+            ("depts", "departments", "ct-depts", "Indianapolis City Contracts by Department", "Which vendors each Indianapolis and Marion County department contracts with most, what kinds of contracts it signs, and how that has changed since 2007."),
+            ("amend", "amendments", "ct-amend", "Indianapolis City Contracts That Grew After Signing", "Contracts whose amounts went up through amendments: what each was first signed for, what it allows now, and the documents that show each step."),
+            ("politics", "money-in-politics", "ct-politics", "Money in Indianapolis Politics: Where the Records Are", "Where to find campaign contributions to the officials who approve city contracts, and how this site will match donors to contractors once the data can be downloaded."),
+            ("about", "about", "ct-about", "Indianapolis Contract Data: What It Shows and What It Doesn't", "Where the contract records come from, how contracts and amendments are counted, and what the records can and can't tell you."),
+            ("contribute", "contribute", "ct-contribute", "Help Improve the City Contracts Pages", "Open tasks for anyone who wants to improve the Indianapolis city contracts pages: records to find, analysis to do, and how the data and code work.")]
+for key, sub, navkey, title, desc in CT_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", csrc, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/contracts" + ("/" + sub if sub else "")
+    ct_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, CT_UPDATED)
+               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(CT_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    out_dir = ROOT / "contracts" / sub if sub else ROOT / "contracts"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(ct_page, '<main class="dt', "City Contracts").replace('<main class="dt data-ps-title="City Contracts"', '<main data-ps-title="City Contracts" class="dt', 1))
+
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
 # shared site bar and notice, which replaces the page's own AI warning so it doesn't show two.
@@ -529,7 +557,7 @@ home_css = '''<style>
 @media (max-width:600px){.intro{flex-direction:column;gap:14px}.intro .logo{width:88px;height:88px}}
 </style>'''
 # Home page: the same groups as the menu, each with a one-line summary, its main page and the deeper pages
-_hicons = {**_di.all_icons(30), **_ti.all_icons(30), **{"pw_" + k: v for k, v in _pi.all_icons(30).items()}}
+_hicons = {**_di.all_icons(30), **_ti.all_icons(30), **{"pw_" + k: v for k, v in _pi.all_icons(30).items()}, **{"ct_" + k: v for k, v in _ci.all_icons(30).items()}}
 HOME_GROUPS = [
     ("Budgets", "ledger", BUDGET_UPDATED, "Where the money comes from and where it goes, for Indianapolis and Beech Grove.",
      [("/budget", "City budget explorer", "Nine years of spending and all 35 departments in the $1.898B 2027 budget"),
@@ -548,6 +576,12 @@ HOME_GROUPS = [
       ("/traffic-safety/decisions", "Decisions and money", "Council votes, speed-limit cuts and federal projects built"),
       ("/traffic-safety/plan", "Vision Zero plan", "Where each of the plan's 83 action items stands"),
       ("/traffic-safety/intersection-studies", "Intersection studies", "What engineers found at 13 Marion County intersections")]),
+    ("Contracts", "ct_contract", CT_UPDATED, "Who the city and county hire: every contract posted since 2007, by vendor and department, with the documents.",
+     [("/contracts", "Who gets city contracts", "The largest vendors and departments, and what the records say about bidding"),
+      ("/contracts/vendors", "Look up a vendor", "Every contract a company has with the city, with each document"),
+      ("/contracts/departments", "By department", "Each department's biggest vendors and kinds of contracts"),
+      ("/contracts/amendments", "Contracts that grew", "Contracts whose amounts went up after signing"),
+      ("/contracts/money-in-politics", "Money in politics", "Where the campaign finance records are, and what's coming")]),
     ("Public Works", "pw_cone", PW_UPDATED, "Paving, potholes and road work: whether the city is keeping up with its streets, and what's happening on yours.",
      [("/public-works", "Is the city keeping up?", "Share of pavement repaved each year, repair times, and benchmarks"),
       ("/public-works/my-street", "My street", "When nearby streets were repaved, open requests, and road work coming"),
