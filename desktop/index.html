@@ -45,8 +45,8 @@ body{font:13px/1.35 var(--txt);color:var(--ink);user-select:none;-webkit-user-se
 svg.px{display:block;image-rendering:pixelated}
 button{font:inherit;color:inherit}
 
-/* The campaign logo as a sticker in the desktop's top-left corner (icons line up on the right), behind the windows */
-#sticker{position:fixed;left:30px;top:48px;width:132px;height:132px;background:#119561 url(/assets/apple-touch-icon.png) center/cover no-repeat;border:6px solid #fffdf5;outline:2px solid #17244f;box-shadow:5px 5px 0 rgba(23,36,79,.5);transform:rotate(-5deg);z-index:1;pointer-events:none}
+/* The campaign logo, part of the desktop background in the top-left corner: windows and icons draw over it */
+#sticker{position:absolute;left:30px;top:26px;width:132px;height:132px;background:#119561 url(/assets/apple-touch-icon.png) center/cover no-repeat;border:6px solid #fffdf5;outline:2px solid #17244f;box-shadow:5px 5px 0 rgba(23,36,79,.5);transform:rotate(-5deg);z-index:0;pointer-events:none}
 #sticker span{position:absolute;left:-14px;right:-14px;bottom:-38px;transform:rotate(3deg);text-align:center;font:600 12px var(--ui);color:var(--cream);text-shadow:0 1px 0 rgba(0,0,0,.35)}
 :root[data-pattern="sky"] #sticker span{color:var(--navy);text-shadow:none}
 .logo-img{display:block;width:96px;height:96px;margin:0 auto 10px;border:2px solid var(--navy);box-shadow:3px 3px 0 rgba(23,36,79,.45)}
@@ -248,8 +248,7 @@ html,html *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:
   <span id="appname"><span id="appIcon"></span><span id="appText">Desktop</span></span>
   <button type="button" id="themeBtn" aria-pressed="false" aria-label="Dark mode">☾</button>
 </div>
-<main id="desk" aria-label="Desktop"></main>
-<div id="sticker" aria-hidden="true"><span>District 19 · Beech Grove &amp; Garfield Park</span></div>
+<main id="desk" aria-label="Desktop"><div id="sticker" aria-hidden="true"><span>District 19 · Beech Grove &amp; Garfield Park</span></div></main>
 <div id="phone" hidden>
   <div class="panel">
     <img class="logo-img" src="/assets/apple-touch-icon.png" alt="" width="96" height="96">
