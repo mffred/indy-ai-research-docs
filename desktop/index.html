@@ -104,6 +104,35 @@ body.dragging .shield{display:block}
 .pbtn:active{background:var(--sky)}
 .pbtn.def{background:var(--green-ink);color:var(--cream)}
 
+/* Music window (assets/ambient.js): opens at start up in the bottom-left corner, can be moved or
+   collapsed, but not closed. No words: keys sit on the corners of a 12-sided shape, colored around the
+   color wheel; everything else is a symbol or a number. */
+.win.music{width:252px;height:auto !important;min-height:0}
+.music .tb .t{font-size:16px}
+.music .body{padding:10px 12px 12px;overflow:visible;font:13px/1.35 var(--txt);display:flex;flex-direction:column;gap:10px}
+.music .row{display:flex;justify-content:center;gap:6px}
+.music .seg{font:600 15px/1 var(--ui);width:40px;height:30px;padding:0;background:var(--cream);border:1px solid var(--ink);border-radius:0;
+  box-shadow:inset 1px 1px 0 var(--plat-hi),inset -1px -1px 0 var(--plat-lo);cursor:default;color:var(--ink)}
+.music .seg[aria-pressed="true"]{background:var(--green-ink);color:var(--cream);box-shadow:inset 1px 1px 0 rgba(0,0,0,.35)}
+.music .seg:focus-visible,.music .kbtn:focus-visible,.music input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.music .play{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music .play .seg{width:54px}
+.music .play .seg.waiting{animation:mpulse 2.4s ease-in-out infinite}
+@keyframes mpulse{50%{background:var(--sky)}}
+@media (prefers-reduced-motion:reduce){.music .play .seg.waiting{animation:none}}
+.music .beats{display:flex;gap:6px;padding-right:4px}
+.music .beats i{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:var(--cream);transition:background .8s}
+.music .wheel{position:relative;width:176px;height:176px;margin:0 auto}
+.music .wheel svg{position:absolute;inset:0}
+.music .kbtn{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:1px solid var(--ink);padding:0;cursor:default;
+  background:var(--c);box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(0,0,0,.25);transition:transform .2s}
+.music .kbtn.minor{width:14px;height:14px;margin:-7px 0 0 -7px}
+.music .kbtn[aria-pressed="true"]{transform:scale(1.45);box-shadow:0 0 0 2px var(--cream),0 0 0 3px var(--ink)}
+.music .hub,.music .face{transition:fill 1.2s}
+.music .mix{display:grid;grid-template-columns:22px 1fr;gap:6px 8px;align-items:center;border-top:1px dotted var(--plat-lo);padding-top:10px}
+.music .mix .sym{font:600 15px/1 var(--ui);text-align:center;color:var(--muted)}
+.music .mix input{width:100%;accent-color:var(--green-ink)}
+
 /* Zoom rectangles */
 .zr{position:fixed;border:1px dotted var(--navy);pointer-events:none;z-index:99999}
 
@@ -206,6 +235,7 @@ body.dragging .shield{display:block}
   <div style="display:flex;gap:10px"><button type="button" id="offOn">Start up</button><button type="button" id="offExit">Regular site</button></div>
 </div>
 
+<script src="/assets/ambient.js"></script>
 <script>
 (function(){
 "use strict";
@@ -360,6 +390,7 @@ function drag(handle, win, move, start){
   });
 }
 function closeWin(win){
+  if (win.dataset.k === "music") return;   // the music window stays open
   const k = win.dataset.k; wins.delete(k); win.remove();
   document.querySelectorAll(`.ico[data-k="${k}"]`).forEach(b => b.classList.remove("open"));
   const rest = [...document.querySelectorAll(".win")].sort((a, b) => b.style.zIndex - a.style.zIndex);
@@ -411,6 +442,116 @@ const HELP = `<h2>Desktop Help</h2>
 <p><b>Games.</b> The Games folder holds open-source games by other people: Mines, Same Game, Net and Flood from Simon Tatham's Portable Puzzle Collection, Gabriele Cirulli's 2048, Michael Cook's Snake, Brent Ely's FreeCell, and Infocom's 1980 text adventure Zork I (released as open source by Microsoft in 2025), played with Parchment. Each game's page credits its authors and links its licence. <b>Star Wars in ASCII</b> links out to Simon Jansen's Asciimation on his own site.</p>
 <p><a href="/" target="_top">Go back to the regular site</a></p>`;
 
+// ---------- Music window ----------
+// Always on: it opens with the desktop in the bottom-left corner and can't be closed (only moved or
+// collapsed). Browsers only allow sound after the visitor clicks or types, so the music starts on the
+// first click anywhere and then plays until someone presses Stop. Settings are remembered in this browser.
+// On purpose, nothing on screen says what a control is: only symbols, numbers and colors. Screen readers
+// still get real names through aria-label.
+const A = window.Ambient;
+// Vibes: Drift (after Brian Eno), Console (after '90s PlayStation menus), Lo-fi, Sunrise (after Tycho)
+const VIBE_SYM = {ambient: ["○", "Drift"], console: ["△", "Console"], lofi: ["□", "Lo-fi"], sunrise: ["◇", "Sunrise"]};
+const DRUM_SYM = ["∙", "∶", "⁖", "⁘"];                      // Lo-fi, Half-time, Jazz ride, House
+const MIX = [["bass", "●", "Bass"], ["rhythm", "≡", "Rhythm"], ["lead", "✦", "Lead"], ["drums", "⁘", "Drums"]];
+const keyHue = i => (120 + i * 30) % 360;   // C is green; each step around the shape moves 30 degrees around the color wheel
+const keyColor = i => `hsl(${keyHue(i)} 58% 47%)`;
+// Minor keys sit on an inner ring between the center and the outer shape, at the angle halfway between the
+// two majors whose scales they share (E minor between C and G): a smaller, darker dot in the hue halfway
+// between its neighbors. MINOR_KEYS[j] sits just before KEYS[j].
+const minorColor = j => `hsl(${(keyHue(j) + 345) % 360} 52% 33%)`;
+function musicWin(){
+  if (!A) return;
+  let saved = {}; try { saved = JSON.parse(store.get("music.v1") || "{}"); } catch(e) {}
+  const S = Object.assign({key: "C", prog: 0, vibe: "ambient", drums: false, pattern: 0, bpm: 60, on: true}, saved);
+  S.vol = Object.assign({bass: 0.7, rhythm: 0.7, lead: 0.55, drums: 0.6}, saved.vol || {});
+  const save = () => store.set("music.v1", JSON.stringify(S));
+  A.set({key: S.key, prog: S.prog, vibe: S.vibe, drums: S.drums, pattern: S.pattern, bpm: S.bpm, vol: S.vol});
+
+  const c0 = cascade, win = makeWin("music", "∿", null, "music", 304, 400);
+  cascade = c0;
+  win.setAttribute("aria-label", "Music player");
+  $(".close", win).remove(); $(".zoom", win).remove(); $(".grip", win).remove();
+  const body = $(".body", win);
+  const seg = (attrs, text, label) => `<button type="button" class="seg" ${attrs} aria-label="${label}" aria-pressed="false">${text}</button>`;
+  const R = 70, C = 88;
+  const pts = A.KEYS.map((k, i) => { const a = (-90 + i * 30) * Math.PI / 180; return [C + R * Math.cos(a), C + R * Math.sin(a)]; });
+  const RM = 44;   // inner ring: between the center circle (r 14) and the outer shape (r 70)
+  const mpts = A.MINOR_KEYS.map((k, j) => { const a = (-90 + j * 30 - 15) * Math.PI / 180; return [C + RM * Math.cos(a), C + RM * Math.sin(a)]; });
+  const keyInfo = k => { const i = A.KEYS.indexOf(k); if (i >= 0) return {pt: pts[i], color: keyColor(i)}; const j = A.MINOR_KEYS.indexOf(k); return {pt: mpts[j], color: minorColor(j)}; };
+  const keyName = k => (k.endsWith("m") ? k.slice(0, -1) : k).replace(/b$/, " flat").replace("#", " sharp") + (k.endsWith("m") ? " minor" : " major");
+  body.innerHTML =
+    `<div class="play">${seg('data-act="play"', "▶", "Play")}<span class="beats" aria-hidden="true"></span></div>` +
+    `<div class="wheel" role="group" aria-label="Key"><svg viewBox="0 0 176 176" width="176" height="176" aria-hidden="true">` +
+      `<polygon class="face" points="${pts.map(p => p.join(",")).join(" ")}" fill-opacity=".16" stroke="#17244f" stroke-width="1.5"/>` +
+      `<polygon points="${mpts.map(p => p.join(",")).join(" ")}" fill="none" stroke="#17244f" stroke-opacity=".35" stroke-width="1"/>` +
+      `<line class="spoke" x1="${C}" y1="${C}" stroke="#17244f" stroke-width="1.5" stroke-dasharray="2 3"/>` +
+      `<circle class="hub" cx="${C}" cy="${C}" r="14" stroke="#17244f" stroke-width="1.5"/></svg>` +
+      A.KEYS.map((k, i) => `<button type="button" class="kbtn" data-key="${k}" style="left:${pts[i][0]}px;top:${pts[i][1]}px;--c:${keyColor(i)}" aria-label="Key of ${keyName(k)}" aria-pressed="false"></button>`).join("") +
+      A.MINOR_KEYS.map((k, j) => `<button type="button" class="kbtn minor" data-key="${k}" style="left:${mpts[j][0]}px;top:${mpts[j][1]}px;--c:${minorColor(j)}" aria-label="Key of ${keyName(k)}" aria-pressed="false"></button>`).join("") +
+    `</div>` +
+    `<div class="row" role="group" aria-label="Chord progression">${A.PROGS.map((p, i) => seg(`data-prog="${i}"`, i + 1, `Progression ${i + 1}`)).join("")}</div>` +
+    `<div class="row" role="group" aria-label="Sound">${A.VIBES.map(v => seg(`data-vibe="${v}"`, VIBE_SYM[v][0], VIBE_SYM[v][1])).join("")}</div>` +
+    `<div class="row" role="group" aria-label="Drums (press the lit one again to stop)">${A.PATTERNS.map((p, i) => seg(`data-pat2="${i}"`, DRUM_SYM[i], `${p.name} drums`)).join("")}</div>` +
+    `<div class="mix" role="group" aria-label="Mixer">` +
+      `<span class="sym" aria-hidden="true">◷</span><input type="range" min="40" max="100" step="1" data-tempo="1" value="${S.bpm}" aria-label="Tempo, beats per minute">` +
+      MIX.map(([k, sym, t]) => `<span class="sym" aria-hidden="true">${sym}</span><input type="range" min="0" max="1" step="0.01" data-vol="${k}" value="${S.vol[k]}" aria-label="${t} volume">`).join("") +
+    `</div>`;
+
+  // Beat dots: one per chord of the progression, the current one lit in the key's color
+  const beats = $(".beats", body);
+  function drawBeats(active){
+    const n = A.PROGS[S.prog].chords.length, col = keyInfo(S.key).color;
+    beats.innerHTML = Array.from({length: n}, (_, i) => `<i style="${i === active && A.isPlaying() ? `background:${col}` : ""}"></i>`).join("");
+  }
+  function sync(){
+    const K = keyInfo(S.key);
+    body.querySelectorAll(".kbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === S.key));
+    $(".face", body).setAttribute("fill", K.color); $(".hub", body).setAttribute("fill", K.color);
+    $(".spoke", body).setAttribute("x2", K.pt[0]); $(".spoke", body).setAttribute("y2", K.pt[1]);
+    body.querySelectorAll("[data-prog]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.prog === S.prog));
+    body.querySelectorAll("[data-vibe]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vibe === S.vibe));
+    body.querySelectorAll("[data-pat2]").forEach(b => b.setAttribute("aria-pressed", S.drums && +b.dataset.pat2 === S.pattern));
+    const p = $('[data-act="play"]', body), on = A.isPlaying();
+    p.textContent = on ? "■" : "▶"; p.setAttribute("aria-label", on ? "Stop" : "Play"); p.setAttribute("aria-pressed", on);
+    p.classList.toggle("waiting", !on && S.on);   // pulses gently until the first click starts it
+    if (!on) drawBeats(-1);
+  }
+  A.onChord(c => { if (c.prog === S.prog) drawBeats(c.index); });
+
+  body.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.key) { S.key = b.dataset.key; A.set({key: S.key}); }
+    if (b.dataset.prog) { S.prog = +b.dataset.prog; A.set({prog: S.prog}); drawBeats(-1); }
+    if (b.dataset.vibe) { S.vibe = b.dataset.vibe; A.set({vibe: S.vibe}); }
+    // Drums: a rhythm button turns that rhythm on; pressing the lit one again turns the drums off
+    if (b.dataset.pat2) { const i = +b.dataset.pat2; S.drums = !(S.drums && S.pattern === i); S.pattern = i; A.set({pattern: i, drums: S.drums}); }
+    if (b.dataset.act === "play") { if (A.isPlaying()) { A.stop(); S.on = false; } else { A.start(); S.on = true; } }
+    save(); sync();
+  });
+  body.addEventListener("input", e => { if (e.target.dataset.tempo) { S.bpm = +e.target.value; A.set({bpm: S.bpm}); save(); return; } const k = e.target.dataset.vol; if (!k) return; S.vol[k] = +e.target.value; A.set({vol: {[k]: S.vol[k]}}); save(); });
+
+  // Bottom-left unless it was moved before; kept on screen when the window size changes
+  const place = () => {
+    const H = desk.clientHeight, W = desk.clientWidth, h = win.offsetHeight;
+    let [x, y] = S.pos || [8, H - h - 8];
+    x = Math.max(0, Math.min(W - 80, x)); y = Math.max(0, Math.min(H - 24, y));
+    win.style.left = x + "px"; win.style.top = y + "px";
+  };
+  place();
+  if (document.fonts) document.fonts.ready.then(place);   // the height changes once the fonts load
+  addEventListener("resize", place);
+  $(".tb", win).addEventListener("pointerup", () => { S.pos = [win.offsetLeft, win.offsetTop]; save(); });
+  activate(null);
+  sync();
+
+  // Start on the first click or key press anywhere, unless it was turned off last time
+  const unlock = () => { removeEventListener("pointerdown", unlock, true); removeEventListener("keydown", unlock, true); if (S.on && !A.isPlaying()) { A.start(); sync(); } };
+  addEventListener("pointerdown", unlock, true); addEventListener("keydown", unlock, true);
+  musicApi.pauseForShutdown = () => { const was = A.isPlaying(); A.stop(); sync(); return was; };
+  musicApi.resume = was => { if (was) { A.start(); sync(); } };
+}
+const musicApi = {pauseForShutdown: () => false, resume: () => {}};
+
 // ---------- Dialogs ----------
 function dialog(title, iconKey, msg, buttons){
   buttons = buttons || [["OK", null]];
@@ -456,12 +597,13 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   if (act === "cleanup") layoutDesk(true);
   if (act === "trash") dialog("Empty Trash", "trash", "Are you sure you want to empty the Trash? It contains 0 items.", [["Cancel", null], ["OK", () => dialog("Trash", "trash", "The Trash is already empty. Public records don't get thrown away here.")]]);
   if (act === "restart") boot(true);
-  if (act === "shutdown") { document.querySelectorAll(".win").forEach(closeWin); $("#off").hidden = false; $("#offOn").focus(); }
+  if (act === "shutdown") { document.querySelectorAll(".win").forEach(closeWin); musicWas = musicApi.pauseForShutdown(); $("#off").hidden = false; $("#offOn").focus(); }
   if (act === "help") openItem("help", null);
 }));
 function setPattern(p){ if (p === "peri") delete document.documentElement.dataset.pattern; else document.documentElement.dataset.pattern = p; store.set("desk.pattern", p); }
 setPattern(store.get("desk.pattern") || "peri");
-$("#offOn").onclick = () => { $("#off").hidden = true; boot(true); };
+let musicWas = false;
+$("#offOn").onclick = () => { $("#off").hidden = true; boot(true); musicApi.resume(musicWas); };
 $("#offExit").onclick = () => { location.href = "/"; };
 
 addEventListener("keydown", e => {
@@ -491,6 +633,7 @@ function finish(){ layoutDesk(); const hd = document.querySelector('#desk > .ico
 // Turned off on phone-width screens: show a note pointing back to the regular site instead.
 if (matchMedia("(max-width:700px)").matches) { $("#phone").hidden = false; $("#menubar").hidden = true; desk.hidden = true; return; }
 layoutDesk();
+musicWin();
 boot(false);
 addEventListener("resize", () => layoutDesk());
 })();
