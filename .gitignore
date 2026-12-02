@@ -20,3 +20,6 @@ _src/tif-data/afr-raw/
 _src/city-finance-data/acfr-2025.pdf
 # City budget books for _src/budget-vs-actual-data (re-downloadable)
 _src/budget-vs-actual-data/books/
+
+# Raw crash and High Injury Network downloads for _src/traffic-data/build.py (re-downloadable)
+_src/traffic-data/raw/

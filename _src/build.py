@@ -24,6 +24,10 @@ def head(title, desc):
 <meta property="og:description" content="{html.escape(desc)}">
 <meta name="robots" content="index, follow">
 {FONTS}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 '''
 
@@ -33,6 +37,7 @@ NAV_GROUPS = [
     ("City Council", [("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]),
     ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
+    ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
 NAV_CSS = (
@@ -275,6 +280,41 @@ for key, sub, title, desc in TIF_PAGES:
 for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boundaries.geojson"]):
     (ROOT / "tif" / "data" / f.name).write_bytes(f.read_bytes())
 
+# ---------- Traffic safety pages (/traffic-safety) ----------
+# Data: _src/traffic-data/ (built by _src/traffic-data/build.py, which checks its totals against the city's crash server):
+# data.json has citywide and district totals, every fatal crash and the High Injury Network; d/<n>.json has every crash
+# in one council district since 2023, loaded on the map page. Styles are the election map's, plus the page's own.
+import shutil
+TS_UPDATED = "December 2, 2026"
+(ROOT / "traffic-safety" / "d").mkdir(parents=True, exist_ok=True)
+for f in ("data.json", "walk.json", "decisions.json", "studies.json", "plan.json"):
+    shutil.copyfile(SRC / "traffic-data" / f, ROOT / "traffic-safety" / f)
+for f in (SRC / "traffic-data" / "d").glob("*.json"):
+    shutil.copyfile(f, ROOT / "traffic-safety" / "d" / f.name)
+_tspec = _ilu.spec_from_file_location("traffic_icons", SRC / "traffic-icons.py"); _ti = _ilu.module_from_spec(_tspec); _tspec.loader.exec_module(_ti)
+_tsicons = _ti.all_icons(18)
+tsrc = re.sub(r"<!--I:(\w+)-->", lambda m: _tsicons[m.group(1)], (SRC / "traffic.html").read_text())
+tsrc = tsrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+# One source, nine pages, as on /tif: each <header>/<section> carries data-page, and a page keeps only its own.
+TS_PAGES = [("overview", "", "ts", "Are Indianapolis Streets Getting Safer?", "Traffic deaths in Indianapolis every year since 2016, who was killed, and every City-County Council district, measured against the Council's goal of zero by 2035."),
+            ("map", "map", "ts-map", "Indianapolis Crash Map", "Every traffic death IMPD has recorded since 2016, every crash since 2023 by council district, and what has happened within a quarter mile of any address."),
+            ("streets", "streets", "ts-streets", "The Most Dangerous Streets in Indianapolis", "The 166 Marion County stretches on the regional planning agency's 2026 High Injury Network, ranked by crashes that killed or seriously injured someone from 2020 to 2025."),
+            ("walk", "walking-biking", "ts-walk", "Walking and Biking in Indianapolis", "When and where people walking and biking have been killed on Indianapolis streets since 2016, and what was nearby: the most dangerous streets, bus stops, sidewalks and bike lanes."),
+            ("decisions", "decisions", "ts-decisions", "Street Safety: Decisions and Money", "City-County Council votes on street safety, 131 neighborhood speed-limit cuts, federally funded safety projects, and the Department of Public Works budget."),
+            ("plan", "plan", "ts-plan", "Indianapolis Vision Zero Action Plan: Where Each Step Stands", "All 83 action items in Indianapolis's Vision Zero Action Plan, adopted in December 2025, with the status the city reported for each in its 2025 annual report, and what the report says happened."),
+            ("studies", "intersection-studies", "ts-studies", "2026 Intersection Safety Studies, Indianapolis Region", "The regional planning agency's 25 road safety audits from 2026, 13 of them in Marion County: what went wrong at each intersection, what the engineers recommended, and what it would cost."),
+            ("about", "about", "ts-about", "Indianapolis Crash Data: What It Shows and What It Doesn't", "Every measure in the city's crash records by year since 2016, where the records break, and questions for the city."),
+            ("contribute", "contribute", "ts-contribute", "Help Improve the Traffic Safety Pages", "Open tasks for anyone who wants to improve the Indianapolis traffic safety pages: records to find, analysis to do, and how the data and code work.")]
+for key, sub, navkey, title, desc in TS_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", tsrc, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/traffic-safety" + ("/" + sub if sub else "")
+    ts_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, TS_UPDATED)
+               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(TS_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    out_dir = ROOT / "traffic-safety" / sub if sub else ROOT / "traffic-safety"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(ts_page, '<main class="dt', "Traffic Safety").replace('<main class="dt data-ps-title="Traffic Safety"', '<main data-ps-title="Traffic Safety" class="dt', 1))
+
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
 # shared site bar and notice, which replaces the page's own AI warning so it doesn't show two.
@@ -462,6 +502,12 @@ home_body = f'''<main class="home">
       <h2>Marion County TIF Explorer</h2>
       <p>Every tax increment financing district in the county: how much property value each one captures, what it took in and spent in 2024 and 2025, and how much of Indianapolis's TIF money goes to paying off debt.</p>
       <span class="go">Open the explorer →</span>
+    </a>
+    <a class="card" href="/traffic-safety">
+      <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {TS_UPDATED}</span></div>
+      <h2>Are Indianapolis Streets Getting Safer?</h2>
+      <p>Every traffic death IMPD has recorded since 2016, by year and council district, measured against the Council's goal of zero by 2035. A crash map with an address lookup, and the regional planning agency's list of the most dangerous streets.</p>
+      <span class="go">Open the dashboard →</span>
     </a>
     <a class="card" href="/flock">
       <div class="meta"><span class="pill">AI draft</span><span class="pill q">Updated {FLOCK_UPDATED}</span></div>
