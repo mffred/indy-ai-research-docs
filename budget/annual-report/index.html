@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indianapolis City Finances, 2016 to 2025</title>
+<meta name="description" content="Ten years of the City of Indianapolis&#x27;s audited finances: revenue, spending, savings, debt, pensions, the property tax base and city staff, from the city&#x27;s 2025 annual financial report.">
+<meta property="og:title" content="Indianapolis City Finances, 2016 to 2025">
+<meta property="og:description" content="Ten years of the City of Indianapolis&#x27;s audited finances: revenue, spending, savings, debt, pensions, the property tax base and city staff, from the city&#x27;s 2025 annual financial report.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+
+:root{
+  --bg:#f5f7f6; --surface:#fcfcfb; --ink:#101614; --ink-2:#4b5552; --muted:#7f8784;
+  --grid:#e1e4e2; --axis:#c3c8c5; --line:rgba(16,22,20,.12);
+  --accent:#1c5cab; --accent-soft:#e3edf9; --up:#006300; --down:#b3261e;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4;
+  --tip-bg:#101614; --tip-ink:#ffffff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e1110; --surface:#171b1a; --ink:#f3f5f4; --ink-2:#c1c7c4; --muted:#8b9390;
+    --grid:#262c2a; --axis:#39403d; --line:rgba(255,255,255,.12);
+    --accent:#6da7ec; --accent-soft:#16263a; --up:#0ca30c; --down:#e66767;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+    --tip-bg:#f3f5f4; --tip-ink:#101614;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1110; --surface:#171b1a; --ink:#f3f5f4; --ink-2:#c1c7c4; --muted:#8b9390;
+  --grid:#262c2a; --axis:#39403d; --line:rgba(255,255,255,.12);
+  --accent:#6da7ec; --accent-soft:#16263a; --up:#0ca30c; --down:#e66767;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181;
+  --tip-bg:#f3f5f4; --tip-ink:#101614;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;padding-inline:16px;padding-block:0 56px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.02;font-weight:700}
+h2{font-size:28px;line-height:1.1;font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:17px;color:var(--ink-2)}
+header{display:flex;flex-direction:column;gap:14px}
+.calendar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.date{display:flex;gap:10px;align-items:baseline;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:8px 12px;font-size:13.5px}
+.date b{font-family:"Barlow Semi Condensed",sans-serif;font-size:16px;font-weight:700;white-space:nowrap}
+.date.now{border-color:var(--accent);background:var(--accent-soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.tile .v{font-family:"Barlow Semi Condensed",sans-serif;font-size:34px;font-weight:700;line-height:1}
+.tile .l{font-size:13px;color:var(--ink-2)}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+section{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bar-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;padding:5px 11px;border:0;background:transparent;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:focus-visible,.link-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart-scroll{overflow-x:auto}
+.chart-scroll svg{display:block;width:100%;min-width:560px;height:auto}
+svg text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--muted);font-size:12px}
+svg .val{fill:var(--ink);font-weight:600}
+svg .yr{fill:var(--ink-2);font-weight:500}
+.note{font-size:13px;color:var(--muted)}
+.link-btn{font:inherit;font-size:13px;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--ink-2);font-size:12.5px;border-bottom:1px solid var(--axis)}
+tfoot td{font-weight:700;border-top:1px solid var(--axis);border-bottom:0}
+.up{color:var(--up)} .down{color:var(--down)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:10;font-variant-numeric:tabular-nums;max-width:260px}
+.tip b{font-weight:700}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.sources{font-size:13px;color:var(--ink-2)}
+.sources a{color:var(--accent)}
+.sources ol{padding-left:18px;margin:6px 0 0;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:no-preference){ .chart-scroll rect{transition:opacity .12s} }
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--ink)}
+.chip:focus-visible,.dept-btn:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.toolbar label{font-size:13px;color:var(--ink-2);display:flex;gap:8px;align-items:center}
+select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.dept-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.dept{border-top:1px solid var(--grid)}
+.dept:first-child{border-top:0}
+.dept-btn{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 92px 118px 18px;gap:14px;align-items:center;padding:11px 14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.dept-btn:hover{background:var(--accent-soft)}
+.dept-name{display:flex;flex-direction:column;min-width:0}
+.dept-name b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dept-name small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:12px;background:var(--grid);border-radius:3px;position:relative;overflow:hidden}
+.track span{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.amt{text-align:right;font-weight:600}
+.chg{text-align:right;font-size:13px}
+.caret{color:var(--muted);transition:transform .15s}
+.dept.open .caret{transform:rotate(90deg)}
+.dept.open>.dept-btn{background:var(--accent-soft)}
+@media (max-width:700px){
+  .dept-btn{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:"n a c" "t g c";row-gap:6px}
+  .dept-name{grid-area:n}.track{grid-area:t}.amt{grid-area:a}.chg{grid-area:g}.caret{grid-area:c}
+}
+.detail{padding:4px 16px 22px;display:flex;flex-direction:column;gap:18px;border-top:1px solid var(--grid);background:var(--bg)}
+.detail h4{margin:0 0 6px;font-family:"Barlow Semi Condensed",sans-serif;font-size:17px;font-weight:700}
+.detail .sum{font-size:14.5px;color:var(--ink-2);max-width:78ch;margin-top:14px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mini svg{width:100%;height:auto;display:block}
+.drivers{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.stackbar{display:flex;height:22px;border-radius:4px;overflow:hidden;gap:2px;background:var(--surface)}
+.stackbar span{height:100%}
+.klegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2)}
+.klegend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.detail table{font-size:13px}
+.detail td:first-child{white-space:normal;min-width:170px}
+.muted-row td{color:var(--muted)}
+.pdf-link{font-size:13px;color:var(--accent)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gloss div{font-size:13.5px;color:var(--ink-2)}
+#departments .panel td:last-child{white-space:normal;min-width:220px;text-align:left}
+.cats{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cats li{display:flex;gap:10px;font-size:13.5px}
+.cats i{flex:none;width:10px;height:10px;border-radius:2px;margin-top:5px}
+.cats .amtc{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cats .def{color:var(--ink-2)}
+.cats .dn{display:block;margin-top:3px;color:var(--ink)}
+.cats .dn::before{content:"Here: ";font-weight:600}
+.gloss .note{display:block;margin-bottom:4px}
+.gloss b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+.two > .panel{min-width:0}
+.bar-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 104px 104px;gap:14px;align-items:center;padding:9px 14px;border-top:1px solid var(--grid);font-variant-numeric:tabular-nums;font-size:14px}
+.bar-row.head{font-size:12.5px;color:var(--ink-2);font-weight:600;border-top:0;border-bottom:1px solid var(--axis)}
+.bar-row .r{text-align:right}
+.bar-row .name{min-width:0;display:flex;flex-direction:column}
+.bar-row .name small{font-size:12px;color:var(--muted)}
+.dual{display:flex;flex-direction:column;gap:3px}
+.dual .track{height:9px}
+.list{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+@media (max-width:700px){
+  .bar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n a" "t t" "b b"}
+  .bar-row.head{display:none}
+  .bar-row .name{grid-area:n}.bar-row .dual,.bar-row .track{grid-area:t}.bar-row .r.a{grid-area:a}.bar-row .r.b{grid-area:b;text-align:left;font-size:12.5px;color:var(--muted)}
+}
+.warn{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--s4);border-left-width:4px;background:var(--surface);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--ink-2);max-width:78ch}
+.warn b{color:var(--ink)}
+.warn-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--s4);color:#101614;white-space:nowrap}
+@media (max-width:600px){.warn{flex-direction:column;gap:8px}}
+.findings{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;max-width:76ch}
+.srcline{font-size:12.5px;color:var(--muted)}
+.srcline a{color:var(--accent)}
+td.wrap{white-space:normal;text-align:left;min-width:180px}
+.policy{display:flex;flex-wrap:wrap;gap:8px}
+.policy span{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 10px;font-size:13px}
+.chart-scroll svg#preChart{min-width:0}
+.mo{display:none}
+@media (max-width:700px){.mo{display:inline}}
+.policy b{font-family:"Barlow Semi Condensed",sans-serif;font-size:16px;margin-right:4px}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}</style><header class="site-bar"><a class="brand" href="/">Indy AI Research Docs</a><nav aria-label="Site"><a href="/">All docs</a><details class="nav-group"><summary>Flock</summary><div class="menu"><a href="/flock">Flock timeline</a><a href="/flock-cancellations">How cities dropped Flock</a></div></details><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a></div></details><details class="nav-group has-current"><summary>Budgets</summary><div class="menu"><a href="/budget">City budget</a><a href="/budget/vs-actual">Budget vs. actual</a><a href="/budget/annual-report" aria-current="page">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a></div></details><details class="nav-group"><summary>Finance</summary><div class="menu"><a href="/tif">TIF districts</a><a href="/tif/money">TIF money in and out</a><a href="/tif/debt">TIF borrowing and debt</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 1, 2026.</div></aside>
+<div class="wrap" data-ps-title="City Budget" style="padding-top:20px">
+<style>.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.px{flex:none;image-rendering:pixelated}</style><nav class="subnav" aria-label="Budget explorer pages"><a href="/budget"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="8" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#17244f"/><rect x="4" y="2" width="8" height="1" fill="#e2b43b"/><rect x="12" y="2" width="2" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="2" height="1" fill="#e2b43b"/><rect x="4" y="3" width="2" height="1" fill="#fffdf5"/><rect x="6" y="3" width="8" height="1" fill="#e2b43b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#b8891f"/><rect x="3" y="4" width="10" height="1" fill="#e2b43b"/><rect x="13" y="4" width="1" height="1" fill="#b8891f"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="2" height="1" fill="#17244f"/><rect x="3" y="5" width="2" height="1" fill="#b8891f"/><rect x="5" y="5" width="6" height="1" fill="#e2b43b"/><rect x="11" y="5" width="2" height="1" fill="#b8891f"/><rect x="13" y="5" width="2" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#e2b43b"/><rect x="3" y="6" width="10" height="1" fill="#17244f"/><rect x="13" y="6" width="1" height="1" fill="#e2b43b"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#b8891f"/><rect x="3" y="7" width="10" height="1" fill="#e2b43b"/><rect x="13" y="7" width="1" height="1" fill="#b8891f"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="2" height="1" fill="#17244f"/><rect x="3" y="8" width="2" height="1" fill="#b8891f"/><rect x="5" y="8" width="6" height="1" fill="#e2b43b"/><rect x="11" y="8" width="2" height="1" fill="#b8891f"/><rect x="13" y="8" width="2" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#e2b43b"/><rect x="3" y="9" width="10" height="1" fill="#17244f"/><rect x="13" y="9" width="1" height="1" fill="#e2b43b"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#b8891f"/><rect x="3" y="10" width="10" height="1" fill="#e2b43b"/><rect x="13" y="10" width="1" height="1" fill="#b8891f"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="2" height="1" fill="#17244f"/><rect x="3" y="11" width="2" height="1" fill="#b8891f"/><rect x="5" y="11" width="6" height="1" fill="#e2b43b"/><rect x="11" y="11" width="2" height="1" fill="#b8891f"/><rect x="13" y="11" width="2" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#e2b43b"/><rect x="3" y="12" width="10" height="1" fill="#17244f"/><rect x="13" y="12" width="1" height="1" fill="#e2b43b"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="13" width="8" height="1" fill="#b8891f"/><rect x="12" y="13" width="2" height="1" fill="#17244f"/><rect x="4" y="14" width="8" height="1" fill="#17244f"/></svg>Budget explorer</a><a href="/budget/vs-actual"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="10" height="1" fill="#17244f"/><rect x="3" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="2" width="9" height="1" fill="#3d9868"/><rect x="13" y="2" width="1" height="1" fill="#17244f"/><rect x="3" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#3d9868"/><rect x="5" y="3" width="7" height="1" fill="#fffdf5"/><rect x="12" y="3" width="1" height="1" fill="#3d9868"/><rect x="13" y="3" width="1" height="1" fill="#17244f"/><rect x="3" y="4" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#3d9868"/><rect x="5" y="4" width="1" height="1" fill="#fffdf5"/><rect x="6" y="4" width="5" height="1" fill="#9aa3b8"/><rect x="11" y="4" width="1" height="1" fill="#fffdf5"/><rect x="12" y="4" width="1" height="1" fill="#3d9868"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="1" height="1" fill="#17244f"/><rect x="4" y="5" width="1" height="1" fill="#3d9868"/><rect x="5" y="5" width="7" height="1" fill="#fffdf5"/><rect x="12" y="5" width="1" height="1" fill="#3d9868"/><rect x="13" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="6" width="9" height="1" fill="#3d9868"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="1" height="1" fill="#17244f"/><rect x="4" y="7" width="9" height="1" fill="#3d9868"/><rect x="13" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="8" width="9" height="1" fill="#3d9868"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="9" height="1" fill="#3d9868"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="9" height="1" fill="#3d9868"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#17244f"/><rect x="4" y="11" width="9" height="1" fill="#3d9868"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="1" height="1" fill="#17244f"/><rect x="4" y="12" width="9" height="1" fill="#3d9868"/><rect x="13" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#17244f"/><rect x="4" y="13" width="9" height="1" fill="#fffdf5"/><rect x="13" y="13" width="1" height="1" fill="#17244f"/><rect x="3" y="14" width="11" height="1" fill="#17244f"/></svg>Budget vs. actual</a><a href="/budget/annual-report" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="14" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="12" height="1" fill="#3d9868"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#3d9868"/><rect x="3" y="5" width="10" height="1" fill="#fffdf5"/><rect x="13" y="5" width="1" height="1" fill="#3d9868"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="2" height="1" fill="#fffdf5"/><rect x="4" y="6" width="3" height="1" fill="#17244f"/><rect x="7" y="6" width="7" height="1" fill="#fffdf5"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#fffdf5"/><rect x="3" y="7" width="1" height="1" fill="#17244f"/><rect x="4" y="7" width="3" height="1" fill="#e2b43b"/><rect x="7" y="7" width="1" height="1" fill="#17244f"/><rect x="8" y="7" width="1" height="1" fill="#fffdf5"/><rect x="9" y="7" width="4" height="1" fill="#9aa3b8"/><rect x="13" y="7" width="1" height="1" fill="#fffdf5"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#fffdf5"/><rect x="3" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="8" width="3" height="1" fill="#e2b43b"/><rect x="7" y="8" width="1" height="1" fill="#17244f"/><rect x="8" y="8" width="6" height="1" fill="#fffdf5"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#fffdf5"/><rect x="3" y="9" width="5" height="1" fill="#17244f"/><rect x="8" y="9" width="1" height="1" fill="#fffdf5"/><rect x="9" y="9" width="3" height="1" fill="#9aa3b8"/><rect x="12" y="9" width="2" height="1" fill="#fffdf5"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#fffdf5"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="3" height="1" fill="#a9c6f0"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="8" y="10" width="6" height="1" fill="#fffdf5"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#fffdf5"/><rect x="3" y="11" width="1" height="1" fill="#17244f"/><rect x="4" y="11" width="3" height="1" fill="#a9c6f0"/><rect x="7" y="11" width="1" height="1" fill="#17244f"/><rect x="8" y="11" width="1" height="1" fill="#fffdf5"/><rect x="9" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#fffdf5"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="12" height="1" fill="#fffdf5"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="14" height="1" fill="#17244f"/></svg>Audited finances</a><a href="/budget/contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a></nav>
+<header>
+  <div class="eyebrow">City of Indianapolis · Audited annual financial report</div>
+  <h1>Indianapolis's finances, 2016 to 2025</h1>
+  <p class="lede">Each June the city publishes an audited report on the year before: what it actually collected and spent, what it has saved, and what it owes. The 2025 report came out June 24, 2026, and its statistical section repeats ten years of figures. This page charts them. The <a href="/budget">budget explorer</a> shows what the Council <i>planned</i> to spend; this page shows what happened.</p>
+</header>
+
+<div class="tiles" id="tiles"></div>
+
+<section id="overview">
+  <h2>What stands out</h2>
+  <ul class="findings" id="findings"></ul>
+  <p class="srcline">Figures from the city's 2025 Annual Comprehensive Financial Report, governmental funds (Schedules 1 to 18). See <a href="#sources">sources</a>.</p>
+</section>
+
+<section id="in-out">
+  <h2>Money in and money out</h2>
+  <p>Total revenue and spending across the city's governmental funds: the General Fund plus the special revenue, debt service and capital project funds. Since 2017 spending has been higher than revenue every year. Borrowed money and savings covered the difference. Most of the recent growth is capital spending paid for with bonds sold earlier.</p>
+  <div class="panel">
+    <div class="legend" id="ioLegend"></div>
+    <div class="chart-scroll"><svg id="ioChart" role="img" aria-label="Line chart of governmental fund revenue and spending, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="ioTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="ioTable" hidden></div>
+  </div>
+  <p class="srcline">Schedule 5, Changes in Fund Balances – Governmental Funds (<a data-pg="200">report p. 148</a>).</p>
+</section>
+
+<section id="revenue">
+  <h2>Where the money comes from</h2>
+  <p>Taxes are nearly three-fifths of revenue. "State and federal money" is money from other governments. It jumped in 2020 with federal pandemic aid and the American Rescue Plan, and it has stayed well above its 2019 level since.</p>
+  <div class="panel">
+    <div class="bar-head">
+      <div class="legend" id="revLegend"></div>
+      <div class="seg" role="group" aria-label="Chart units">
+        <button type="button" data-mode="rev" data-share="0" aria-pressed="true">Dollars</button>
+        <button type="button" data-mode="rev" data-share="1" aria-pressed="false">Share of total</button>
+      </div>
+    </div>
+    <div class="chart-scroll"><svg id="revChart" role="img" aria-label="Stacked bar chart of revenue by source, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="revTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="revTable" hidden></div>
+    <ul class="cats" id="revDefs"></ul>
+  </div>
+  <p class="srcline">Schedule 5 (<a data-pg="200">report p. 148</a>).</p>
+</section>
+
+<section id="taxes">
+  <h2>Taxes by source</h2>
+  <p>Property tax and the local income tax bring in nearly all of the city's tax money. Assessed values rose 64% over the decade, while the city's tax rate fell from 0.714% to 0.584%. Property tax revenue rose 42% over the same years.</p>
+  <div class="panel">
+    <div class="legend" id="taxLegend"></div>
+    <div class="chart-scroll"><svg id="taxChart" role="img" aria-label="Stacked bar chart of tax revenue by source, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="taxTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="taxTable" hidden></div>
+    <p class="note">The income tax is the city's share of the county's local income tax. Unlike property tax, it has fallen in some years (2017 and 2022). "Other" is mostly the financial institutions tax and other local taxes.</p>
+  </div>
+  <p class="srcline">Schedule 6, Tax Revenues by Source (<a data-pg="201">report p. 149</a>); tax rate from Schedule 7 (<a data-pg="202">p. 150</a>).</p>
+</section>
+
+<section id="spending">
+  <h2>Where the money goes</h2>
+  <p>Police and fire (public safety) are the largest operating cost, and they grew every year. They're a smaller share of the total now only because capital spending grew much faster. In 2025 capital outlays, which are construction, equipment and other long-lived assets, reached <span id="cap25"></span>.</p>
+  <div class="panel">
+    <div class="bar-head">
+      <div class="legend" id="spLegend"></div>
+      <div class="seg" role="group" aria-label="Chart units">
+        <button type="button" data-mode="sp" data-share="0" aria-pressed="true">Dollars</button>
+        <button type="button" data-mode="sp" data-share="1" aria-pressed="false">Share of total</button>
+      </div>
+    </div>
+    <div class="chart-scroll"><svg id="spChart" role="img" aria-label="Stacked bar chart of spending by function, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="spTableBtn" aria-expanded="false">Show every line as a table</button>
+    <div class="tbl-wrap" id="spTable" hidden></div>
+    <ul class="cats" id="spDefs"></ul>
+  </div>
+  <p class="srcline">Schedule 5 (<a data-pg="200">report p. 148</a>).</p>
+</section>
+
+<section id="general-fund">
+  <h2>2025 General Fund: budget vs. actual</h2>
+  <p>The General Fund pays for day-to-day operations. The Council passed the original budget, then amended it during the year (the final budget). In 2025 taxes came in <span id="gfTaxOver"></span> over the final budget, and spending ended up close to it.</p>
+  <div class="panel">
+    <div class="tbl-wrap" id="gfTable"></div>
+    <p class="note">These are on the state's budgetary basis, so they won't exactly match the General Fund lines in the charts above, which use standard accounting rules. Positive variance means better than budget: more revenue or less spending.</p>
+  </div>
+  <p class="srcline">Budget and Actual – General Fund, required supplementary information (<a data-pg="134">report p. 94</a>).</p>
+</section>
+
+<section id="reserves">
+  <h2>Savings: the General Fund balance</h2>
+  <p>What's left in the General Fund at year end, by how freely it can be spent. "Unassigned" is the true rainy-day money. The Council's 2016 ordinance requires at least 10% of General Fund spending in unassigned balance and 17% in unrestricted (committed, assigned and unassigned together). In 2025 the city also set itself higher internal targets.</p>
+  <div class="policy" id="policy"></div>
+  <div class="panel">
+    <div class="legend" id="gfbLegend"></div>
+    <div class="chart-scroll"><svg id="gfbChart" role="img" aria-label="Stacked bar chart of General Fund balance by type, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="gfbTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="gfbTable" hidden></div>
+    <p class="note" id="otherBal"></p>
+  </div>
+  <p class="srcline">Schedule 4, Fund Balances – Governmental Funds (<a data-pg="199">report p. 147</a>); policy and 2025 percentages from Management's Discussion and Analysis (<a data-pg="40">p. 4</a>).</p>
+</section>
+
+<section id="debt">
+  <h2>What the city owes: debt</h2>
+  <p>Outstanding governmental debt nearly doubled over the decade. The biggest jump came in 2023, when revenue bonds rose by about $430 million and tax increment (TIF) bonds by about $190 million. The <a href="/tif/debt">TIF debt page</a> goes bond by bond.</p>
+  <div class="panel">
+    <div class="legend" id="debtLegend"></div>
+    <div class="chart-scroll"><svg id="debtChart" role="img" aria-label="Stacked bar chart of outstanding debt by type, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="debtTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="debtTable" hidden></div>
+    <p class="note">Bond amounts include unamortized premiums. Lease, software subscription and financed purchase balances appear only after new accounting rules took effect (GASB 87 in 2022, GASB 96 in 2023), so part of the rise in "Leases and other" is new reporting, not new borrowing.</p>
+  </div>
+  <p class="srcline">Schedule 11, Ratios of Outstanding Debt by Type (<a data-pg="206">report p. 154</a>); debt payments from Schedule 5 (<a data-pg="200">p. 148</a>).</p>
+</section>
+
+<section id="pensions">
+  <h2>What the city owes: pensions and retiree health</h2>
+  <p>Besides bonds, the city owes future pension and retiree health benefits. The report puts the unfunded pension liability at <b id="penTot"></b> at the end of 2025. The two pre-1977 police and fire plans make up <span id="penState"></span> of that. Since 2009 the State of Indiana has paid those plans' benefits, so the city doesn't fund them itself.</p>
+  <div class="list" id="penList"></div>
+  <div class="two">
+    <div class="panel"><h3>Pre-1977 plans, ten years</h3><div class="chart-scroll"><svg id="preChart" role="img" aria-label="Line chart of the pre-1977 police and fire net pension liability, 2016 to 2025"></svg></div><p class="note">These plans closed to new members in 1977, so the liability shrinks as retirees age.</p></div>
+    <div class="panel"><h3>Retiree health (OPEB)</h3><p>The city also owes <b>$153.8 million</b> in retiree health benefits for police officers and firefighters. The city doesn't plan to fund it in advance beyond the yearly payments its labor contracts require, and no law requires it to. Plan changes in 2025 reduced it, and the city booked that as a one-time $108.0 million gain.</p></div>
+  </div>
+  <p class="srcline">Net pension liabilities by plan, Management's Discussion and Analysis (<a data-pg="52">report p. 16</a>) and p. 4 (<a data-pg="40">p. 4</a>); pre-1977 plans, Schedule of Net Pension Liability and Related Ratios (<a data-pg="140">p. 100</a>); OPEB special item, Schedule 2 (<a data-pg="197">p. 145</a>).</p>
+</section>
+
+<section id="tax-base">
+  <h2>The property tax base</h2>
+  <p>Taxable assessed value, by class of property. Homes are the fastest-growing part. Residential value doubled from 2016 to 2025 and is now 55% of the total, up from 44%.</p>
+  <div class="panel">
+    <div class="legend" id="avLegend"></div>
+    <div class="chart-scroll"><svg id="avChart" role="img" aria-label="Stacked bar chart of taxable assessed value by property class, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="avTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="avTable" hidden></div>
+    <p class="note">Each year's value is the January 1 assessment of the year before, for taxes paid that year. The 2025 total includes $6.83 billion of value inside the county's TIF districts.</p>
+  </div>
+  <h3>Largest property taxpayers, 2025</h3>
+  <div class="list" id="payers"></div>
+  <p class="srcline">Schedule 7, Assessed Value (<a data-pg="202">report p. 150</a>); Schedule 9, Principal Property Taxpayers (<a data-pg="204">p. 152</a>). Taxpayer names are as the report prints them.</p>
+</section>
+
+<section id="staff">
+  <h2>City staff</h2>
+  <p>Full-time-equivalent city employees by department. The total barely moved, around 4,400, but the mix shifted. The police department is down <span id="polDrop"></span> from its 2021 peak, while the fire department grew.</p>
+  <div class="panel">
+    <div class="legend" id="fteLegend"></div>
+    <div class="chart-scroll"><svg id="fteChart" role="img" aria-label="Line chart of full-time-equivalent employees by department, 2016 to 2025"></svg></div>
+    <button type="button" class="link-btn" id="fteTableBtn" aria-expanded="false">Show as table</button>
+    <div class="tbl-wrap" id="fteTable" hidden></div>
+    <p class="note">FTEs are total labor hours divided by 2,080, so they count hours worked, not authorized positions.</p>
+  </div>
+  <p class="srcline">Schedule 18, Full-Time Equivalent City Government Employees (<a data-pg="215">report p. 163</a>).</p>
+</section>
+
+<section id="reading">
+  <h2>Reading the numbers</h2>
+  <ul class="plain">
+    <li><b>The City only, not the county.</b> This report covers the City of Indianapolis: police, fire, public works, parks and the other city departments. Marion County government, including the courts, sheriff and prosecutor, files its own annual report. So do separate bodies like IndyGo and the library. That's why these totals are smaller than the $1.9 billion city-county budget.</li>
+    <li><b>Actuals, not plans.</b> Budgets are what the Council authorizes. This report shows what was actually collected and spent, and an outside auditor reviewed the financial statements. The statistical section, where the ten-year tables come from, is unaudited.</li>
+    <li><b>Governmental funds.</b> The charts use the "modified accrual" fund statements, which track cash-like resources: money in, money out, money left. The government-wide statements (net position) use full accrual accounting, which counts long-term liabilities like pensions. The two can tell different stories in the same year.</li>
+    <li><b>Transfers are left out.</b> Money moved between the city's own funds (<span id="xfer"></span> in 2025) isn't counted as revenue or spending here, so nothing is double counted.</li>
+    <li><b>Checked against the report's totals.</b> The script that read these tables stops if any table doesn't add up to the report's own printed total. Schedule 6's tax total differs from Schedule 5's by up to $1.0 million in a few years (2018, 2020). Those are the report's own differences, and the tax chart uses Schedule 6.</li>
+    <li><b>2025 population and income are placeholders.</b> The report repeats 2024's population (901,116) and personal income for 2025 because the Census and BEA hadn't released new figures yet. So 2025 per-resident figures use the 2024 population.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <div class="sources">
+    <ol>
+      <li><a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmqz9gufm2d0s07lil6trn2it" target="_blank" rel="noopener">City of Indianapolis, Annual Comprehensive Financial Report, year ended December 31, 2025</a> (Office of Finance and Management, June 24, 2026; 217-page PDF). Page links on this page open the PDF at that table.</li>
+      <li><a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmrcb1n710hz507ljjqcvakxe" target="_blank" rel="noopener">City of Indianapolis, Popular Annual Financial Report, 2025</a>: the city's own 21-page plain-language summary of the same report.</li>
+      <li>The data behind every chart: <a href="/budget/annual-report/data.json">data.json</a>, made by <code>_src/city-finance-data/parse_acfr.py</code> in the <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">site's public repository</a>.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="site-foot">Indy AI Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 1, 2026.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = {"source":"https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmqz9gufm2d0s07lil6trn2it","years":[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"revenue":{"Taxes":[601328,563213,590330,642666,694410,736102,713210,768940,819365,853951],"Licenses and permits":[13952,14362,15974,17834,15594,16072,17770,15704,16071,16724],"Charges for services":[76844,75395,80594,83320,80551,83890,84147,85061,87643,88279],"Intergovernmental revenues":[146074,149804,157487,160836,345914,335430,338173,419955,341698,368784],"Intragovernmental revenues":[1909,2974,11327,7420,7521,11249,8047,8050,16761,8596],"Traffic violations and court fees":[6771,5861,7025,5590,6689,6236,6605,5004,6918,5586],"Interest and other operating revenues":[53004,55987,51818,116588,59297,52301,142635,117782,228446,115971]},"revenue_total":[899882,867596,914555,1034254,1209976,1241280,1310587,1420496,1516902,1457891],"spending":{"General government":[24720,26591,29174,41093,41200,49537,160337,78838,73138,61028],"Public safety":[452435,469029,484947,496092,529844,531564,561426,575547,604956,632577],"Public works":[107520,101343,114599,124049,130816,128412,127102,126916,136466,143854],"Health and welfare":[7832,7694,7778,7211,40082,14123,21187,14842,13568,18593],"Cultural and recreation":[14910,24606,23816,24682,25745,26276,28869,29246,31846,32727],"Urban redevelopment and housing":[17641,14023,18476,18567,56821,146714,58390,37396,26664,29754],"Economic development and assistance":[20163,27326,23327,44627,52594,58039,27136,126018,75663,70162],"Capital outlays":[78901,134973,205552,203925,210516,164478,252256,397271,444352,664511],"Redemption of bonds, notes and financed purchase and subscription obligations":[72787,83575,94026,188013,87544,179519,204076,118647,316273,100929],"Interest on bonds and notes":[49835,53807,42353,42237,76914,44265,46855,50340,80178,87569],"Bond and note issuance costs":[1358,3288,2670,2129,2401,2265,4806,15748,4120,878],"Lease payments and other":[16662,2337,4808,3123,25962,2704,20640,23380,20713,23947]},"spending_total":[864764,948592,1051526,1195748,1280439,1347896,1513080,1594189,1827937,1866529],"bonds_issued":[10707,128132,118627,180490,142353,69014,294359,726099,326820,73226],"net_change":[51538,71096,3786,75657,126286,60876,176220,567370,45082,-329577],"debt_service":[122622,137382,136379,230250,164458,223784,250931,168987,396451,188498],"debt_service_pct":[15,16,16,23,15,19,20,14,27,15],"taxes":{"Property":[299225,295484,316100,331187,349786,366080,372651,398221,408589,425658],"Local income tax":[266834,230417,237319,272699,303772,327197,297989,329136,372701,387714],"Wheel tax":[13644,14843,15354,15527,16000,16409,15623,15661,15422,16500],"Other":[21625,22469,22574,23253,25075,26416,26949,25922,22653,24080]},"taxes_total":[601328,563213,591347,642666,694633,736102,713212,768940,819365,853952],"gf_balance":{"Restricted":[89454,105276,85591,87641,85604,93833,91746,74435,80271,93108],"Committed":[2749,659,5040,10861,30518,52209,12273,5915,1122,444],"Assigned":[77923,77726,76505,85825,111348,134095,105202,66909,58670,67193],"Unassigned":[94093,99761,107099,104667,168492,142409,118588,146567,157008,156768]},"gf_balance_total":[264219,283422,274235,288994,395962,422546,327809,293826,297071,317513],"other_balance_total":[310065,361958,374931,435829,455147,489439,760396,1361749,1403586,1053567],"net_position":{"Net investment in capital assets":[658793,682445,706470,676215,653339,856341,973164,1043190,1089860,1366463],"Restricted":[180615,176332,164849,166495,238525,572906,433235,480954,340834,629798],"Unrestricted (deficit)":[-980497,-1016080,-998291,-1089813,-899633,-1254617,-920638,-864153,-596519,-864926]},"debt":{"General obligation bonds":[85898,135822,124440,121652,324760,344837,349908,331464,374866,372331],"Tax increment bonds":[624750,602630,598565,614661,623875,592530,713204,901025,842716,817693],"Revenue bonds":[335028,332753,360653,453785,316043,296342,337399,766017,815429,802465],"Notes and certificates of participation":[82197,119288,166076,104601,119772,130723,91905,95498,71759,64776],"Capital leases (before 2022)":[10619,9659,12182,39997,28473,41291,0,0,0,0],"Lease liabilities":[0,0,0,0,0,0,46131,35971,34154,25312],"Software subscriptions":[0,0,0,0,0,0,0,18312,17615,15850],"Financed purchases":[0,0,0,0,0,0,31929,61227,81675,101132]},"debt_total":[1138492,1200152,1261916,1334696,1412923,1405723,1570476,2209514,2238214,2199559],"debt_pct_income":[2.44,2.51,2.49,2.54,2.47,2.21,2.44,3.43,3.08,2.99],"debt_per_capita":[1325,1390,1449,1523,1592,1596,1786,2513,2378,2441],"av":{"Residential":[18531258,19125058,19839568,21199690,23259818,25141091,27631773,34053134,35208334,38302422],"Commercial":[13631932,13538083,14114626,14886845,15085633,15524519,15579045,17238519,18341715,18070909],"Industrial":[3139384,3066967,3150699,3244769,3378670,3542094,3623218,4216573,4244550,4186368],"Personal property":[6325056,6659770,6700531,6837711,6906428,7095509,7133793,7393407,7760278,8176044],"Other":[903782,885892,894001,910314,956093,948461,988396,1096321,1027973,1031158]},"av_total":[42531412,43275770,44699425,47079329,49586642,52251674,54956225,63997954,66582850,69766901],"tax_rate":[0.7136,0.7313,0.7243,0.7092,0.704,0.6973,0.6796,0.6136,0.6103,0.5841],"taxpayers":[{"name":"Eli Lilly and Company","av":1469960,"pct":2.107},{"name":"Citizens Energy Group","av":590189,"pct":0.846},{"name":"Indianapolis Power and Light Company","av":295471,"pct":0.424},{"name":"Federal Express Corporation","av":272036,"pct":0.39},{"name":"Allison Transmission Inc.","av":236312,"pct":0.339},{"name":"White Legacy Properties, LLC","av":227143,"pct":0.326},{"name":"SFT Property LLC","av":168351,"pct":0.241},{"name":"Rolls-Royce Corporation","av":145643,"pct":0.209},{"name":"Cellco Partnership","av":130740,"pct":0.187},{"name":"KATC Property LLC","av":106032,"pct":0.152},{"name":"Corteva Agriscience LLC","av":99259,"pct":0.142},{"name":"SVC Manufacturing Inc.","av":98856,"pct":0.142},{"name":"PFP 7 360 Market Square","av":95401,"pct":0.137},{"name":"Southwest Airlines","av":81296,"pct":0.117},{"name":"American United Life Insurance Company","av":76705,"pct":0.11},{"name":"Westin Indpls LLC","av":76029,"pct":0.109},{"name":"IMD2 LLC","av":68940,"pct":0.099},{"name":"Indy Penn Center Hotel Owner LLC","av":68610,"pct":0.098},{"name":"Indianapolis Motor Speedway LLC","av":66858,"pct":0.096},{"name":"OVB Indianapolis Industrial LLC","av":66294,"pct":0.095}],"population":[859049,863478,870960,876384,887642,880621,879293,891484,901116,901116],"fte":{"General Government":[190,195,194,199,190,191,183,192,200,200],"Police Department":[1647,1654,1653,1660,1628,1684,1573,1527,1446,1399],"Fire Department":[1184,1184,1179,1189,1192,1256,1214,1288,1296,1313],"Other (Civilian)":[331,340,342,392,379,362,312,303,359,356],"Public Works":[648,649,684,694,713,681,631,670,681,716],"Parks and Recreation":[104,117,119,123,119,183,127,138,147,144],"Redevelopment":[239,254,247,251,231,211,217,228,239,257]},"gf_budget":{"revenue":{"Taxes":[532910,530422,580402],"Licenses and permits":[17231,17231,16062],"Charges for services":[84639,84639,80817],"Intergovernmental revenues":[101035,101035,104969],"Traffic violations and court fees":[1860,1860,1693],"Intragovernmental revenues":[11973,11973,6944],"Interest and other operating revenues":[25564,25564,25975]},"spending":{"General government":[35571,40017,40740],"Public safety":[540894,570093,566514],"Public works":[139153,141850,139697],"Health and welfare":[766,5280,4306],"Cultural and recreation":[31583,33091,33214],"Urban redevelopment and housing":[10051,11116,12824],"Economic development and assistance":[2678,3112,2774],"Capital outlays":[19715,20205,18239]},"revenue_total":[775212,772724,816862],"spending_total":[780411,824764,818308]},"pensions":{"Pre-1977 Police":{"2025":248597,"2024":261844},"Pre-1977 Fire":{"2025":230122,"2024":241724},"PERF":{"2025":46044,"2024":55272},"1977 Police & Fire":{"2025":230820,"2024":250141}},"pre1977":{"Police":[432305,437801,407368,430891,402667,380211,290179,280090,261844,248597],"Fire":[399594,398274,371207,390998,366078,353276,274116,263165,241724,230122]}};
+const YRS = D.years, N = YRS.length, LAST = N - 1;
+const ACFR = D.source;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const sum = a => a.reduce((x,y) => x+y, 0);
+const add = (...arrs) => arrs[0].map((_,i) => sum(arrs.map(a => a[i])));
+// Amounts arrive in $ thousands
+const money = k => { const a = Math.abs(k), s = k < 0 ? "−" : ""; return a >= 1e6 ? `${s}$${(a/1e6).toFixed(2)}B` : a >= 1e3 ? `${s}$${(a/1e3).toFixed(1)}M` : `${s}$${Math.round(a)}K`; };
+const axisMoney = m => m === 0 ? "$0" : m >= 1000 ? `$${+(m/1000).toFixed(2)}B` : `$${m}M`;
+const pctUp = (a,b) => `${a>=b?"+":"−"}${Math.abs((a/b-1)*100).toFixed(0)}%`;
+const NS = "http://www.w3.org/2000/svg";
+const el = (t,a,p) => { const e = document.createElementNS(NS,t); for (const k in a) e.setAttribute(k,a[k]); p && p.appendChild(e); return e; };
+const $id = id => document.getElementById(id);
+const tip = $id("tip");
+function showTip(ev,html){ tip.innerHTML = html; tip.hidden = false; moveTip(ev); }
+function moveTip(ev){ const w = tip.offsetWidth, h = tip.offsetHeight; let x = ev.clientX+14, y = ev.clientY-h-10; if (x+w > innerWidth-8) x = ev.clientX-w-14; if (y < 8) y = ev.clientY+16; tip.style.left = x+"px"; tip.style.top = y+"px"; }
+function hideTip(){ tip.hidden = true; }
+document.querySelectorAll("a[data-pg]").forEach(a => { a.href = `${ACFR}#page=${a.dataset.pg}`; a.target = "_blank"; a.rel = "noopener"; });
+
+// Each category: {n: name, c: color var, v: ten values (thousands, or a plain count when o.count)}
+function stacked(svgId, cats, o = {}){
+  const svg = $id(svgId); svg.innerHTML = "";
+  const W = 760, Ht = 340, L = 60, R = 12, T = 26, B = 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`);
+  const tot = YRS.map((_,i) => sum(cats.map(c => c.v[i])));
+  const scale = o.count ? 1 : 1000, f = o.fmt || money;
+  const max = o.share ? 100 : Math.ceil(Math.max(...tot)/scale/o.step)*o.step;
+  const y = v => T + (Ht-T-B)*(1 - v/max);
+  for (let v = 0; v <= max + 1e-9; v += o.share ? 25 : o.step) {
+    el("line", {x1:L, x2:W-R, y1:y(v), y2:y(v), stroke:css(v===0?"--axis":"--grid"), "stroke-width":1}, svg);
+    el("text", {x:L-8, y:y(v)+4, "text-anchor":"end"}, svg).textContent = o.share ? v+"%" : (o.axis || axisMoney)(v);
+  }
+  const bw = (W-L-R)/N, barW = Math.min(46, bw*.62), groups = [];
+  YRS.forEach((yr,i) => {
+    const cx = L + bw*i + bw/2; let acc = 0;
+    const g = el("g", {}, svg); groups.push(g);
+    cats.forEach((c,ci) => {
+      const v = o.share ? c.v[i]/tot[i]*100 : c.v[i]/scale;
+      const y0 = y(acc), y1 = y(acc+v); acc += v;
+      el("rect", {x:cx-barW/2, y:y1, width:barW, height:Math.max(0, y0-y1-(ci<cats.length-1?1.5:0)), fill:css(c.c), rx:ci===cats.length-1?3:0}, g);
+    });
+    if (!o.share && (i === 0 || i === LAST || o.allLabels)) el("text", {x:cx, y:y(tot[i]/scale)-8, "text-anchor":"middle", class:"val"}, svg).textContent = f(tot[i]);
+    el("text", {x:cx, y:Ht-B+18, "text-anchor":"middle", class:"yr"}, svg).textContent = yr;
+    const hit = el("rect", {x:L+bw*i, y:T, width:bw, height:Ht-T-B, fill:"transparent"}, svg);
+    const html = `<b>${yr}</b>` + cats.slice().reverse().map(c => `<div class="r"><span><i style="background:${css(c.c)}"></i>${c.n}</span><span>${f(c.v[i])} · ${(c.v[i]/tot[i]*100).toFixed(0)}%</span></div>`).join("") +
+      `<div class="r" style="margin-top:3px"><b>Total</b><b>${f(tot[i])}</b></div>`;
+    hit.addEventListener("pointerenter", e => { groups.forEach(o2 => o2.style.opacity = o2 === g ? 1 : .45); showTip(e, html); });
+    hit.addEventListener("pointermove", moveTip);
+    hit.addEventListener("pointerleave", () => { groups.forEach(o2 => o2.style.opacity = 1); hideTip(); });
+  });
+}
+
+// Lines: one value per year per series, same units rules as stacked()
+function lines(svgId, series, o = {}){
+  const svg = $id(svgId); svg.innerHTML = "";
+  const W = o.w || 760, Ht = o.h || 320, L = 60, R = o.r ?? 110, T = 18, B = 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Ht}`);
+  const scale = o.count ? 1 : 1000, f = o.fmt || money;
+  const all = series.flatMap(s => s.v.map(v => v/scale));
+  const max = Math.ceil(Math.max(...all)/o.step)*o.step, min = o.zero === false ? Math.floor(Math.min(...all)/o.step)*o.step : 0;
+  const x = i => L + (W-L-R)*i/(N-1), y = v => T + (Ht-T-B)*(1 - (v-min)/(max-min));
+  for (let v = min; v <= max + 1e-9; v += o.step) {
+    el("line", {x1:L, x2:W-R, y1:y(v), y2:y(v), stroke:css(v===min?"--axis":"--grid"), "stroke-width":1}, svg);
+    el("text", {x:L-8, y:y(v)+4, "text-anchor":"end"}, svg).textContent = (o.axis || axisMoney)(v);
+  }
+  YRS.forEach((yr,i) => { if (o.every2 && i % 2) return; el("text", {x:x(i), y:Ht-B+18, "text-anchor":"middle", class:"yr"}, svg).textContent = yr; });
+  const ends = [];
+  series.forEach(s => {
+    el("polyline", {points:s.v.map((v,i) => `${x(i)},${y(v/scale)}`).join(" "), fill:"none", stroke:css(s.c), "stroke-width":2.5, "stroke-linejoin":"round", "stroke-dasharray":s.dash||""}, svg);
+    s.v.forEach((v,i) => el("circle", {cx:x(i), cy:y(v/scale), r:3, fill:css(s.c)}, svg));
+    if (R > 40) ends.push({s, y:y(s.v[LAST]/scale)});
+  });
+  // End labels, nudged apart so they don't overlap
+  ends.sort((a,b) => a.y-b.y).forEach((e,i,arr) => { if (i && e.y - arr[i-1].y < 15) e.y = arr[i-1].y + 15;
+    el("text", {x:W-R+8, y:e.y+4, class:"val"}, svg).textContent = f(e.s.v[LAST]); });
+  const guide = el("line", {x1:0, x2:0, y1:T, y2:Ht-B, stroke:css("--axis"), "stroke-dasharray":"3 3", opacity:0}, svg);
+  YRS.forEach((yr,i) => {
+    const hit = el("rect", {x:x(i)-(W-L-R)/(N-1)/2, y:T, width:(W-L-R)/(N-1), height:Ht-T-B, fill:"transparent"}, svg);
+    const html = `<b>${yr}</b>` + series.map(s => `<div class="r"><span><i style="background:${css(s.c)}"></i>${s.n}</span><span>${f(s.v[i])}</span></div>`).join("") + (o.extra ? o.extra(i) : "");
+    hit.addEventListener("pointerenter", e => { guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i)); guide.setAttribute("opacity", 1); showTip(e, html); });
+    hit.addEventListener("pointermove", moveTip);
+    hit.addEventListener("pointerleave", () => { guide.setAttribute("opacity", 0); hideTip(); });
+  });
+}
+const legend = (id, cats) => $id(id).innerHTML = cats.map(c => `<span><i style="background:var(${c.c})"></i>${esc(c.n)}</span>`).join("");
+function table(cats, o = {}){
+  const f = o.fmt || money, tot = YRS.map((_,i) => sum(cats.map(c => c.v[i])));
+  return `<table><thead><tr><th>${o.unit || ""}</th>${YRS.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
+    cats.map(c => `<tr><td>${esc(c.n)}</td>${c.v.map(v => `<td>${f(v)}</td>`).join("")}</tr>`).join("") + `</tbody>` +
+    (o.noTotal ? "" : `<tfoot><tr><td>Total</td>${tot.map(v => `<td>${f(v)}</td>`).join("")}</tr></tfoot>`) +
+    (o.extra ? `<tbody>${o.extra}</tbody>` : "") + `</table>`;
+}
+function toggle(btnId, boxId){ const bt = $id(btnId), x = $id(boxId), a = bt.textContent, b = "Hide table"; bt.onclick = () => { x.hidden = !x.hidden; bt.setAttribute("aria-expanded", !x.hidden); bt.textContent = x.hidden ? a : b; }; }
+const defs = (id, cats, text) => $id(id).innerHTML = cats.map(c => `<li><i style="background:var(${c.c})"></i><span><b>${esc(c.n)}</b> <span class="amtc">${money(c.v[LAST])} in 2025 (${(c.v[LAST]/sum(cats.map(k => k.v[LAST]))*100).toFixed(0)}%, ${pctUp(c.v[LAST], c.v[0])} since 2016)</span><br><span class="def">${text[c.n]}</span></span></li>`).join("");
+
+// ---------- Categories ----------
+const R = D.revenue, S = D.spending;
+const REV = [
+  {n:"Taxes", c:"--s1", v:R["Taxes"]},
+  {n:"State and federal money", c:"--s2", v:R["Intergovernmental revenues"]},
+  {n:"Charges for services", c:"--s3", v:R["Charges for services"]},
+  {n:"Interest and other", c:"--s4", v:R["Interest and other operating revenues"]},
+  {n:"Licenses, fines and other", c:"--s5", v:add(R["Licenses and permits"], R["Traffic violations and court fees"], R["Intragovernmental revenues"])},
+];
+const REV_DEF = {
+  "Taxes": "Property, local income, wheel and other local taxes (broken out below).",
+  "State and federal money": "Grants and shared revenue from other governments: state road funds, federal grants, and the 2020–2024 pandemic and American Rescue Plan aid.",
+  "Charges for services": "Fees for city services, such as trash collection and other user charges.",
+  "Interest and other": "Investment earnings and miscellaneous receipts. It swings with interest rates and one-time items, peaking at $228.4M in 2024.",
+  "Licenses, fines and other": "Licenses and permits, traffic and court fees, and charges to other parts of the consolidated government.",
+};
+const SP = [
+  {n:"Public safety", c:"--s1", v:S["Public safety"]},
+  {n:"Public works", c:"--s3", v:S["Public works"]},
+  {n:"Other departments", c:"--s5", v:add(S["General government"], S["Health and welfare"], S["Cultural and recreation"], S["Urban redevelopment and housing"], S["Economic development and assistance"])},
+  {n:"Debt payments", c:"--s2", v:add(S["Redemption of bonds, notes and financed purchase and subscription obligations"], S["Interest on bonds and notes"], S["Bond and note issuance costs"], S["Lease payments and other"])},
+  {n:"Capital outlays", c:"--s4", v:S["Capital outlays"]},
+];
+const SP_DEF = {
+  "Public safety": "Police (IMPD), fire, emergency management and related operations.",
+  "Public works": "Streets, trash and recycling, fleet and other DPW operations.",
+  "Other departments": "General government, parks and recreation, health and welfare, housing and redevelopment, and economic development.",
+  "Debt payments": "Principal and interest on bonds and notes, plus issuance costs and lease payments. The 2019 and 2024 spikes are years with unusually large principal repayments.",
+  "Capital outlays": "Construction and equipment across all departments, much of it paid for with bond proceeds, including the convention center hotel project.",
+};
+const SP_LINES = [["General government"],["Public safety"],["Public works"],["Health and welfare"],["Cultural and recreation"],["Urban redevelopment and housing"],["Economic development and assistance"],["Capital outlays"],["Redemption of bonds, notes and financed purchase and subscription obligations","Bond principal repaid"],["Interest on bonds and notes"],["Bond and note issuance costs"],["Lease payments and other"]]
+  .map(([k,n]) => ({n:n||k, v:S[k]}));
+const T = D.taxes;
+const TAX = [{n:"Property tax", c:"--s1", v:T["Property"]}, {n:"Local income tax", c:"--s2", v:T["Local income tax"]}, {n:"Wheel tax", c:"--s3", v:T["Wheel tax"]}, {n:"Other taxes", c:"--s4", v:T["Other"]}];
+const G = D.gf_balance;
+const GFB = [{n:"Unassigned", c:"--s1", v:G["Unassigned"]}, {n:"Assigned", c:"--s3", v:G["Assigned"]}, {n:"Committed", c:"--s4", v:G["Committed"]}, {n:"Restricted", c:"--s5", v:G["Restricted"]}];
+const DB = D.debt;
+const DEBT = [{n:"General obligation bonds", c:"--s1", v:DB["General obligation bonds"]}, {n:"Tax increment (TIF) bonds", c:"--s2", v:DB["Tax increment bonds"]}, {n:"Revenue bonds", c:"--s3", v:DB["Revenue bonds"]},
+  {n:"Notes and certificates", c:"--s4", v:DB["Notes and certificates of participation"]},
+  {n:"Leases and other", c:"--s5", v:add(DB["Capital leases (before 2022)"], DB["Lease liabilities"], DB["Software subscriptions"], DB["Financed purchases"])}];
+const A = D.av;
+const AV = [{n:"Residential", c:"--s1", v:A["Residential"]}, {n:"Commercial", c:"--s2", v:A["Commercial"]}, {n:"Industrial", c:"--s3", v:A["Industrial"]}, {n:"Personal property", c:"--s4", v:A["Personal property"]}, {n:"Other", c:"--s5", v:A["Other"]}];
+const F = D.fte;
+const FTE = [{n:"Police", c:"--s1", v:F["Police Department"]}, {n:"Fire", c:"--s2", v:F["Fire Department"]}, {n:"Public works", c:"--s3", v:F["Public Works"]},
+  {n:"General government and civilian public safety", c:"--s4", v:add(F["General Government"], F["Other (Civilian)"])}, {n:"Parks and redevelopment", c:"--s5", v:add(F["Parks and Recreation"], F["Redevelopment"])}];
+const count = v => Math.round(v).toLocaleString("en-US");
+
+// ---------- Tiles and findings ----------
+const rev = D.revenue_total, sp = D.spending_total, dt = D.debt_total;
+const pen = D.pensions, penTot = sum(Object.values(pen).map(p => p["2025"])), penState = pen["Pre-1977 Police"]["2025"] + pen["Pre-1977 Fire"]["2025"];
+$id("tiles").innerHTML = [
+  [money(rev[LAST]), "2025 revenue, governmental funds"],
+  [money(sp[LAST]), "2025 spending, including " + money(S["Capital outlays"][LAST]) + " of capital projects"],
+  [money(dt[LAST]), `debt outstanding: $${D.debt_per_capita[LAST].toLocaleString("en-US")} per resident`],
+  ["18%", "unassigned General Fund reserve (policy minimum: 10%)"],
+].map(([v,l]) => `<div class="tile"><span class="v">${v}</span><span class="l">${l}</span></div>`).join("");
+const polPeak = Math.max(...F["Police Department"]), polPeakYr = YRS[F["Police Department"].indexOf(polPeak)];
+const gb = D.gf_budget;
+$id("findings").innerHTML = [
+  `<b>Revenue grew ${pctUp(rev[LAST], rev[0])} and spending ${pctUp(sp[LAST], sp[0])}</b> from 2016 to 2025. Spending has outrun revenue every year since 2017, by ${money(-(rev[LAST]-sp[LAST]))} in 2025. The gap was covered by bonds and by savings set aside earlier, mostly capital project money.`,
+  `<b>Capital spending rose about eightfold</b>, from ${money(S["Capital outlays"][0])} to ${money(S["Capital outlays"][LAST])}. Bonds sold in 2023 (${money(D.bonds_issued[7])}, the most in the decade) built up restricted balances that are now being spent down.`,
+  `<b>Debt nearly doubled</b>, from ${money(dt[0])} to ${money(dt[LAST])}, or $${D.debt_per_capita[0].toLocaleString("en-US")} to $${D.debt_per_capita[LAST].toLocaleString("en-US")} per resident. Debt payments were ${D.debt_service_pct[LAST]}% of non-capital spending in 2025.`,
+  `<b>Taxes came in ${money(gb.revenue.Taxes[2]-gb.revenue.Taxes[1])} over budget</b> in the 2025 General Fund. The rainy-day reserve sits at 18% of spending, above the 10% the law requires and the city's own 15% target.`,
+  `<b>The police department has ${count(polPeak - F["Police Department"][LAST])} fewer full-time equivalents than in ${polPeakYr}</b> (${count(polPeak)} to ${count(F["Police Department"][LAST])}), while fire grew from ${count(F["Fire Department"][0])} to ${count(F["Fire Department"][LAST])}.`,
+].map(t => `<li>${t}</li>`).join("");
+
+// ---------- Money in and out ----------
+const IO = [{n:"Revenue", c:"--s1", v:rev}, {n:"Spending", c:"--s2", v:sp}];
+legend("ioLegend", IO);
+lines("ioChart", IO, {step:250, extra: i => `<div class="r" style="margin-top:3px"><b>Gap</b><b>${money(rev[i]-sp[i])}</b></div>`});
+$id("ioTable").innerHTML = table(IO, {noTotal:true, unit:"Governmental funds", extra:
+  `<tr><td>Revenue minus spending</td>${YRS.map((_,i) => `<td>${money(rev[i]-sp[i])}</td>`).join("")}</tr>` +
+  `<tr><td>Bonds and notes issued</td>${D.bonds_issued.map(v => `<td>${money(v)}</td>`).join("")}</tr>` +
+  `<tr><td>Net change in fund balances</td>${D.net_change.map(v => `<td>${money(v)}</td>`).join("")}</tr>`});
+toggle("ioTableBtn", "ioTable");
+
+// ---------- Revenue, spending (with share toggles) ----------
+const modes = {rev: () => stacked("revChart", REV, {step:250, share:modes.revShare}), sp: () => stacked("spChart", SP, {step:250, share:modes.spShare}), revShare:false, spShare:false};
+document.querySelectorAll("button[data-mode]").forEach(b => b.onclick = () => {
+  const m = b.dataset.mode; modes[m+"Share"] = b.dataset.share === "1";
+  document.querySelectorAll(`button[data-mode="${m}"]`).forEach(o => o.setAttribute("aria-pressed", o === b));
+  modes[m]();
+});
+legend("revLegend", REV); modes.rev();
+$id("revTable").innerHTML = table(REV, {unit:"Revenue"}); toggle("revTableBtn", "revTable");
+defs("revDefs", REV, REV_DEF);
+legend("spLegend", SP); modes.sp();
+$id("spTable").innerHTML = table(SP_LINES, {unit:"Spending, as the report lists it"}); toggle("spTableBtn", "spTable");
+defs("spDefs", SP, SP_DEF);
+$id("cap25").textContent = money(S["Capital outlays"][LAST]);
+
+// ---------- Taxes ----------
+legend("taxLegend", TAX); stacked("taxChart", TAX, {step:200});
+$id("taxTable").innerHTML = table(TAX, {unit:"Taxes", extra:`<tr><td>City tax rate (per $100 of assessed value)</td>${D.tax_rate.map(v => `<td>$${v.toFixed(4)}</td>`).join("")}</tr>`});
+toggle("taxTableBtn", "taxTable");
+
+// ---------- General Fund budget vs actual ----------
+(function(){
+  const NAMES = {"Intergovernmental revenues":"State and federal money", "Interest and other operating revenues":"Interest and other", "Intragovernmental revenues":"From other parts of the consolidated government"};
+  const row = (k, v, rev) => { const d = rev ? v[2]-v[1] : v[1]-v[2];
+    return `<tr><td>${esc(NAMES[k] || k)}</td><td>${money(v[0])}</td><td>${money(v[1])}</td><td>${money(v[2])}</td><td class="${d>=0?"up":"down"}">${d>=0?"+":""}${money(d)}</td></tr>`; };
+  const head = h => `<tr><th>${h}</th><th>Original budget</th><th>Final budget</th><th>Actual</th><th>Variance</th></tr>`;
+  const tot = (v, rev) => { const d = rev ? v[2]-v[1] : v[1]-v[2]; return `<tr><td><b>Total</b></td><td><b>${money(v[0])}</b></td><td><b>${money(v[1])}</b></td><td><b>${money(v[2])}</b></td><td class="${d>=0?"up":"down"}"><b>${d>=0?"+":""}${money(d)}</b></td></tr>`; };
+  $id("gfTable").innerHTML = `<table><thead>${head("Revenue")}</thead><tbody>` +
+    Object.entries(gb.revenue).map(([k,v]) => row(k, v, true)).join("") + tot(gb.revenue_total, true) +
+    `</tbody><thead>${head("Spending")}</thead><tbody>` +
+    Object.entries(gb.spending).map(([k,v]) => row(k, v, false)).join("") + tot(gb.spending_total, false) + `</tbody></table>`;
+  $id("gfTaxOver").textContent = money(gb.revenue.Taxes[2] - gb.revenue.Taxes[1]);
+})();
+
+// ---------- Reserves ----------
+$id("policy").innerHTML = [["18%","unassigned, 2025"],["10%","unassigned, legal minimum"],["15%","unassigned, internal target"],["26%","unrestricted, 2025"],["17%","unrestricted, legal minimum"],["22%","unrestricted, internal target"]]
+  .map(([v,l]) => `<span><b>${v}</b>${l}</span>`).join("");
+legend("gfbLegend", GFB); stacked("gfbChart", GFB, {step:100});
+$id("gfbTable").innerHTML = table(GFB, {unit:"General Fund balance", extra:`<tr><td>All other governmental funds</td>${D.other_balance_total.map(v => `<td>${money(v)}</td>`).join("")}</tr>`});
+toggle("gfbTableBtn", "gfbTable");
+$id("otherBal").textContent = `Not shown: the city's other governmental funds, mostly restricted capital project and debt money. They grew from ${money(D.other_balance_total[0])} in 2016 to ${money(D.other_balance_total[8])} in 2024, then fell to ${money(D.other_balance_total[LAST])} in 2025 as bond proceeds were spent.`;
+
+// ---------- Debt ----------
+legend("debtLegend", DEBT); stacked("debtChart", DEBT, {step:500});
+$id("debtTable").innerHTML = table(DEBT, {unit:"Outstanding debt", extra:
+  `<tr><td>Per resident</td>${D.debt_per_capita.map(v => `<td>$${v.toLocaleString("en-US")}</td>`).join("")}</tr>` +
+  `<tr><td>Share of personal income</td>${D.debt_pct_income.map(v => `<td>${v}%</td>`).join("")}</tr>` +
+  `<tr><td>Principal and interest paid</td>${D.debt_service.map(v => `<td>${money(v)}</td>`).join("")}</tr>` +
+  `<tr><td>Debt payments as share of non-capital spending</td>${D.debt_service_pct.map(v => `<td>${v}%</td>`).join("")}</tr>`});
+toggle("debtTableBtn", "debtTable");
+
+// ---------- Pensions ----------
+$id("penTot").textContent = money(penTot);
+$id("penState").textContent = `${money(penState)} (${Math.round(penState/penTot*100)}%)`;
+(function(){
+  const PLAN = {"Pre-1977 Police":["Pre-1977 police plan","Paid by the State of Indiana since 2009"], "Pre-1977 Fire":["Pre-1977 firefighters' plan","Paid by the State of Indiana since 2009"],
+    "1977 Police & Fire":["1977 Police Officers' and Firefighters' Fund","Statewide plan; the city's share"], "PERF":["Public Employees' Retirement Fund","Statewide plan for civilian staff; the city's share"]};
+  const rows = Object.entries(pen).sort((a,b) => b[1]["2025"]-a[1]["2025"]), mx = rows[0][1]["2024"];
+  $id("penList").innerHTML = `<div class="bar-row head"><span>Plan</span><span></span><span class="r">2025</span><span class="r">2024</span></div>` +
+    rows.map(([k,v]) => `<div class="bar-row"><span class="name"><b>${PLAN[k][0]}</b><small>${PLAN[k][1]}</small></span>
+      <span class="dual"><span class="track"><span style="width:${v["2025"]/mx*100}%;background:var(${k.startsWith("Pre")?"--s3":"--s2"})"></span></span><span class="track"><span style="width:${v["2024"]/mx*100}%;background:var(--axis)"></span></span></span>
+      <span class="r a"><b>${money(v["2025"])}</b></span><span class="r b">${money(v["2024"])}<span class="mo"> in 2024</span></span></div>`).join("") +
+    `<div class="bar-row"><span class="name"><b>Total</b></span><span></span><span class="r a"><b>${money(penTot)}</b></span><span class="r b">${money(sum(rows.map(r => r[1]["2024"])))}<span class="mo"> in 2024</span></span></div>`;
+  const PRE = [{n:"Police", c:"--s1", v:D.pre1977.Police}, {n:"Fire", c:"--s2", v:D.pre1977.Fire}];
+  lines("preChart", PRE, {step:100, w:460, h:260, r:70, every2:true});
+})();
+
+// ---------- Tax base ----------
+legend("avLegend", AV); stacked("avChart", AV, {step:10000, axis: v => `$${v/1000}B`});
+$id("avTable").innerHTML = table(AV, {unit:"Taxable assessed value"}); toggle("avTableBtn", "avTable");
+(function(){
+  const top = D.taxpayers.slice(0, 10), mx = top[0].av;
+  $id("payers").innerHTML = `<div class="bar-row head"><span>Taxpayer</span><span></span><span class="r">Assessed value</span><span class="r">Share of city</span></div>` +
+    top.map(p => `<div class="bar-row"><span class="name"><b>${esc(p.name)}</b></span><span class="track"><span style="width:${p.av/mx*100}%;background:var(--s1)"></span></span><span class="r a"><b>${money(p.av)}</b></span><span class="r b">${p.pct.toFixed(2)}%<span class="mo"> of the city</span></span></div>`).join("") +
+    `<div class="bar-row"><span class="name"><b>Top 20 together</b></span><span></span><span class="r a"><b>${money(sum(D.taxpayers.map(p => p.av)))}</b></span><span class="r b">6.37%</span></div>`;
+})();
+
+// ---------- Staff ----------
+legend("fteLegend", FTE);
+lines("fteChart", FTE, {count:true, step:250, fmt:count, axis: v => v.toLocaleString("en-US"), r:70});
+$id("fteTable").innerHTML = table(FTE, {unit:"Full-time equivalents", fmt:count}); toggle("fteTableBtn", "fteTable");
+$id("polDrop").textContent = `${count(polPeak - F["Police Department"][LAST])} FTEs (${Math.round((1 - F["Police Department"][LAST]/polPeak)*100)}%)`;
+
+$id("xfer").textContent = "$357.5M";
+</script>
+
+</body>
+</html>

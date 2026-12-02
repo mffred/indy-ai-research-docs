@@ -99,3 +99,39 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .title-row .fix{margin-left:0;align-self:center}
 .fix-row{display:flex;justify-content:flex-end;margin-bottom:-8px}
 .fix-row .fix{margin-left:0;padding:0 8px 0 5px}
+
+/* Feedback form (assets/corrections.js): the dialog each correction flag opens. A Pinstripe window:
+   cream panel, navy border, hard drop shadow, sky inputs. */
+button.fix{cursor:pointer;font:500 12px/1 var(--ps-sans)}
+dialog.fb{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--ps-navy);border-radius:0;
+  background:var(--ps-cream);color:var(--ps-navy);box-shadow:var(--ps-drop-window);font:400 15px/1.5 var(--ps-sans)}
+dialog.fb::backdrop{background:rgba(23,36,79,.45)}
+dialog.fb form{display:flex;flex-direction:column;gap:12px;padding:0 18px 18px}
+.fb-head{display:flex;justify-content:space-between;align-items:center;margin:0 -18px;padding:8px 10px 8px 18px;background:var(--ps-sky);border-bottom:1px solid var(--ps-navy)}
+.fb-head h2{font:400 20px/1.2 var(--ps-title);margin:0}
+.fb-x{width:28px;height:28px;border:1px solid var(--ps-navy);background:var(--ps-cream);box-shadow:var(--ps-bevel-raised);font-size:18px;line-height:1;cursor:pointer;color:var(--ps-navy)}
+.fb-where{margin:0;font-size:14px;color:var(--ps-ink-muted)}
+.fb-where b{color:var(--ps-navy)}
+.fb-kinds{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px}
+.fb-kinds legend{font-weight:600;font-size:14px;margin-bottom:4px;padding:0}
+.fb-kinds label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.fb-f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px;min-width:0}
+.fb-opt{font-weight:400;color:var(--ps-ink-muted)}
+.fb-f input,.fb-f textarea{font:400 15px/1.4 var(--ps-sans);color:var(--ps-navy);background:var(--ps-sky);border:1px solid var(--ps-navy);box-shadow:var(--ps-bevel-sunken);padding:7px 9px;border-radius:0;width:100%;box-sizing:border-box}
+.fb-f textarea{resize:vertical;min-height:110px}
+.fb-f input:focus-visible,.fb-f textarea:focus-visible,.fb-x:focus-visible,.fb-actions button:focus-visible,.fix:focus-visible{outline:2px solid var(--ps-focus,var(--ps-navy));outline-offset:2px}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.fb-row{grid-template-columns:1fr}}
+.fb-err{font-weight:500;font-size:13px;color:var(--ps-stop)}
+.fb-err:empty{display:none}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-note{margin:0;font-size:13px;color:var(--ps-ink-muted)}
+.fb-status{margin:0;font-size:14px}
+.fb-status:empty{display:none}
+.fb-status.ok{color:var(--ps-green-ink);font-weight:600}
+.fb-status.bad{color:var(--ps-stop)}
+.fb-status a{color:inherit}
+.fb-actions{display:flex;justify-content:flex-end;gap:10px}
+.fb-actions button{font:600 14px/1 var(--ps-sans);padding:9px 16px;border:1px solid var(--ps-navy);background:var(--ps-cream);color:var(--ps-navy);box-shadow:var(--ps-bevel-raised);cursor:pointer}
+.fb-actions .fb-send{background:var(--ps-green-ink);color:#fff}
+.fb-actions .fb-send:disabled{opacity:.6;cursor:default}

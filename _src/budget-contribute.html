@@ -1,0 +1,72 @@
+<title>Help Improve the Budget Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*BUDGET_CSS*/
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 8px}
+.ways .card h3{font-size:17px;margin:0 0 6px}
+.ways .card p{font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.tier{font-size:19px;margin:26px 0 4px}
+.tier + p{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+.needs{display:flex;flex-direction:column;gap:12px}
+.needs .card h3{font-size:17px}
+.needs .card p{font-size:14px;color:var(--ink-2)}
+.needs .card .ask{font-size:13.5px;color:var(--ink)}
+.card a{color:var(--accent)}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+</style>
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Budgets and finances</div>
+  <h1>Help improve this</h1>
+  <p class="lede">These pages are built only from public records: the city's budget books and its audited annual financial reports. Every number can be checked. They still have gaps: budget books that aren't posted, tables that disagree with each other, and questions the records don't answer yet. If you know where a record lives, can file a records request, or are good with spreadsheets, here's where help would matter most.</p>
+</header>
+
+<section id="ways">
+  <h2>Three ways to help</h2>
+  <div class="ways">
+    <div class="card"><h3>Spot an error</h3><p>If a number, name or date is wrong, tell us what it should be and where that's written down. Every section has a red flag button that opens the same form, already pointed at that section.</p><p><a href="#" data-feedback="Budget pages (general)">Send a correction</a></p></div>
+    <div class="card"><h3>Share a record</h3><p>Have a document that fills one of the gaps below, such as a missing budget book, a records-request response or a city spreadsheet? Send a link, or attach the PDF.</p><p><a href="#" data-feedback="Budget pages: a record to share">Share a record</a></p></div>
+    <div class="card"><h3>Work with the data</h3><p>Every chart's data can be downloaded, and the scripts that read and check the city's PDFs are public. You can fix a reading, add a year or take on a task below.</p><p><a href="#how">How the data and code work</a></p></div>
+  </div>
+  <p class="note">No account or login is needed. Notes go to a private review sheet, and someone checks each one against its source before anything on the site changes. The most useful ones point to a primary source: a budget book, ordinance, audit or meeting record. To attach a file, paste a link to it (Google Drive, Dropbox or similar). People who use GitHub can still <a href="__CORRECTION__" target="_blank" rel="noopener">open an issue there</a>.</p>
+</section>
+
+<section id="open">
+  <h2>Open tasks</h2>
+  <p>These are the known gaps, roughly from easiest to hardest. Each one says what's missing, where the answer probably is, and what would close it.</p>
+
+  <h3 class="tier">Find a record</h3>
+  <p>No special skills needed: a phone call, an email or a records request.</p>
+  <div class="needs">
+    <div class="card"><h3>The 2025 proposed and adopted budget books</h3><p>indy.gov lists budget books for 2026 and 2027, and the city's older download folder has 2018 to 2024, but 2025's are in neither place, and the Wayback Machine doesn't have them. Without them, <a href="/budget/vs-actual">2025 has no proposed figures</a>, and its adopted figures come secondhand from the 2026 books.</p><p class="ask">Where to start: ask the Office of Finance and Management for the 2025 Proposed and Adopted Budget books, or file a public records request.</p></div>
+    <div class="card"><h3>2019 and 2023 proposals by department</h3><p>The 2019 proposed book has only a chart of five spending groups, and the 2023 proposed book has no department table at all. So those two years' proposals can't be compared department by department.</p><p class="ask">Where to start: the introduced budget ordinances for 2019 and 2023 (Council proposals in August 2018 and August 2022) list appropriations by department and fund. Adding them up by department would fill the gap.</p></div>
+    <div class="card"><h3>What federal pandemic aid paid for</h3><p>"Non-departmental" spending, mostly federal pandemic (ARPA) aid, explains much of the gap between adopted budgets and actual spending from 2021 to 2024: $183.3M, $235.8M, $157.3M and $99.7M. The budget books don't break it down.</p><p class="ask">Where to start: the city's ARPA reports to the U.S. Treasury (Recovery Plan Performance Reports and Project and Expenditure Reports) list each project and what it spent.</p></div>
+    <div class="card"><h3>Older audited reports</h3><p>The <a href="/budget/annual-report">audited finances page</a> covers 2016 to 2025, the ten years in the 2025 report's statistical section. Earlier reports would extend the trend back.</p><p class="ask">Where to start: the Indiana State Board of Accounts posts the city's audited reports; the 2015 report's statistical section covers 2006 to 2015.</p></div>
+  </div>
+
+  <h3 class="tier">Explain a difference</h3>
+  <p>For people comfortable reading budget documents.</p>
+  <div class="needs">
+    <div class="card"><h3>$189M of debt spending in 2020</h3><p>For 2020 and 2021, the budget books' summary table ("Revenues and Expenses by Function") reports $189.1M and $183.5M more debt and pension spending than their own department tables. The <a href="/budget">budget explorer</a> uses the summary; <a href="/budget/vs-actual">budget vs. actual</a> uses the department tables. Neither book explains the difference.</p><p class="ask">Where to start: the 2023 proposed book, p. 15 (summary) and the 2022 and 2023 books' department tables. The 2020 debt service funds in the city's 2020 audited report may show a refunding or early payoff that one table counts and the other doesn't.</p></div>
+    <div class="card"><h3>The 2015 and 2016 totals that don't add up</h3><p>In the 2018 and 2019 budget books, the 2015 and 2016 department rows add up to about $11.3M less than the printed group totals, so those years are left off the comparison.</p><p class="ask">Where to start: compare the 2018 book's table (p. 28) with the 2017 book's. A department may have dropped out of the rows but not the totals.</p></div>
+    <div class="card"><h3>Why Metropolitan Development spends below budget every year</h3><p>From 2021 to 2025, the Department of Metropolitan Development spent $30M to $44M less than its adopted budget each year. It may be grant money budgeted but spent in later years, or projects that slipped.</p><p class="ask">Where to start: DMD's fund-level pages in the budget books ("Sources and Uses") and its grant funds in the audited report's combining statements.</p></div>
+    <div class="card"><h3>Budget books vs. the audited report</h3><p>The budget books cover the city and county together on the state's budgetary basis; the audited report covers the City only, using accounting standards. Nobody has lined the two up yet.</p><p class="ask">Where to start: the audited report's General Fund budget-to-actual schedule (2025 report, p. 94) against the budget book's General Fund pages for the same year.</p></div>
+  </div>
+
+  <h3 class="tier">Analyze the data</h3>
+  <p>For people comfortable with spreadsheets or code.</p>
+  <div class="needs">
+    <div class="card"><h3>Which Council votes changed each budget</h3><p>The revised budget is the adopted budget plus changes the Council approved during the year, often hundreds of millions of dollars. Each change is a Council vote on an additional appropriation.</p><p class="ask">Where to start: the <a href="/council-votes">council votes</a> data lists every roll call 2021 to 2026. Matching "additional appropriation" proposals to departments would show where mid-year money went.</p></div>
+    <div class="card"><h3>Check our judgment calls</h3><p>A few things here are choices, not records: counting police and fire pensions as public safety in every year, using each year's latest restated actuals, and grouping the city's revenue and spending lines into five categories on the audited page.</p><p class="ask">Where to start: "Reading the numbers" on each page explains the choice. If you'd make a different one, open an issue and say why.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How the data and code work</h2>
+  <ul class="plain">
+    <li><b>Budget vs. actual</b>: <code>_src/budget-vs-actual-data/parse_books.py</code> downloads the city's budget books, reads each "Budget by Department by Service" table, and stops unless the departments add up to the printed totals. Output: <a href="/budget/vs-actual/data.json">data.json</a>.</li>
+    <li><b>Audited finances</b>: <code>_src/city-finance-data/parse_acfr.py</code> reads the 2025 audited report's ten-year tables and checks each against its printed total. Output: <a href="/budget/annual-report/data.json">data.json</a>.</li>
+    <li><b>Budget explorer</b>: figures are entered in <code>_src/budget.html</code> from the 2027 introduced budget book, with page references.</li>
+    <li>The site is rebuilt by <code>python3 _src/build.py</code>. All of it is in the <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">site's public repository</a>.</li>
+  </ul>
+</section>

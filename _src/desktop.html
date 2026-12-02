@@ -213,6 +213,8 @@ const ICON = __ICONS__;
 const PAGES = {
   budget:  {t: "City Budget", i: "money", u: "/budget"},
   bg:      {t: "Beech Grove Budget", i: "ledger", u: "/beech-grove-budget"},
+  cityfin: {t: "Audited City Finances", i: "badge", u: "/budget/annual-report"},
+  bva:     {t: "Budget vs. Actual", i: "ledger", u: "/budget/vs-actual"},
   votes:   {t: "Council Votes", i: "ballot", u: "/council-votes"},
   quiz:    {t: "Councilor Quiz", i: "quiz", u: "/council-quiz"},
   flock:   {t: "Flock Timeline", i: "camera", u: "/flock"},
@@ -237,7 +239,7 @@ const PAGES = {
 };
 const FOLDERS = {
   hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "gamesF", "home", "readme"]},
-  budgets: {t: "Budgets", i: "folder", items: ["budget", "bg"]},
+  budgets: {t: "Budgets", i: "folder", items: ["budget", "bva", "cityfin", "bg"]},
   council: {t: "Council", i: "folder", items: ["votes", "quiz"]},
   flockF:  {t: "Flock Cameras", i: "folder", items: ["flock", "cancel"]},
   tifF:    {t: "TIF Districts", i: "folder", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},

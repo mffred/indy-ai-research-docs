@@ -16,3 +16,7 @@ _src/turnout-data/raw/
 # City annual financial report PDFs for _src/tif-data/parse_acfr.py (re-downloadable)
 _src/tif-data/acfr-raw/
 _src/tif-data/afr-raw/
+# The city's 2025 annual financial report for _src/city-finance-data/parse_acfr.py (re-downloadable)
+_src/city-finance-data/acfr-2025.pdf
+# City budget books for _src/budget-vs-actual-data (re-downloadable)
+_src/budget-vs-actual-data/books/
