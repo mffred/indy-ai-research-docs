@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Census Neighborhood Data: What It Shows and What It Doesn&#x27;t</title>
+<meta name="description" content="Where the Indianapolis council district and census tract profiles come from, how tracts are split between districts, how margins of error are worked out, and what the figures can&#x27;t tell you.">
+<meta property="og:title" content="Census Neighborhood Data: What It Shows and What It Doesn&#x27;t">
+<meta property="og:description" content="Where the Indianapolis council district and census tract profiles come from, how tracts are split between districts, how margins of error are worked out, and what the figures can&#x27;t tell you.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-dmap svg{display:block;width:100%;height:auto;max-height:560px}
+.ts-dmap path{stroke:#fdf7e2;stroke-width:1.2;cursor:pointer}
+.ts-dmap path:hover,.ts-dmap path:focus,.ts-dmap path.on{stroke:#17244f;stroke-width:2.6;outline:none}
+.ts-dmap .dlab{font-family:var(--ps-title,Georgia,serif);font-size:15px;fill:#17244f;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ce-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.ce-pick .dt-search{margin:0}
+.dt-tile .moe{font-size:13px;color:var(--ink-2);font-family:var(--ps-sans,inherit)}
+.dt-tile .co{font-size:13px;color:var(--ink);margin-top:4px}
+.ce-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ce-bars{background:var(--surface);border:1px solid var(--line);padding:12px 14px}
+.ce-bars h3{margin:0 0 8px}
+.ce-row{margin:0 0 9px;font-size:13.5px}
+.ce-row .t{display:flex;justify-content:space-between;gap:8px}
+.ce-row .t span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ce-bar{position:relative;height:9px;background:var(--grid,#eee);margin-top:3px}
+.ce-bar b{position:absolute;left:0;top:0;bottom:0;background:#2f5aa8}
+.ce-bar.co b{background:#b9c3dc}
+.ce-bar s{position:absolute;top:-2px;bottom:-2px;background:rgba(23,36,79,.28)}
+.pw-table tbody tr[data-n]{cursor:pointer}
+.pw-table tbody tr[data-n]:hover{background:var(--accent-soft)}
+.pw-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+#ceTractMap{height:clamp(440px,70vh,680px);width:100%;background:var(--surface)}
+.ce-sw{display:inline-block;width:16px;height:12px;border:1px solid rgba(23,36,79,.35)}
+.ce-sw.weak{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(23,36,79,.45) 3px 4px)}
+.leaflet-container path.ce-weak{fill:url(#ceStripe)}
+.ce-det table td{font-size:13.5px}
+.ce-det .weak{color:#a8401a;font-weight:600}
+@media (max-width:600px){#ceTractMap{height:440px}}
+@media (max-width:900px){.ce-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ce-pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site"><a href="/">All docs</a><details class="nav-group"><summary>Flock</summary><div class="menu"><a href="/flock">Flock timeline</a><a href="/flock-cancellations">How cities dropped Flock</a></div></details><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a></div></details><details class="nav-group"><summary>Budgets</summary><div class="menu"><a href="/budget">City budget</a><a href="/budget/vs-actual">Budget vs. actual</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a></div></details><details class="nav-group"><summary>Finance</summary><div class="menu"><a href="/tif">TIF districts</a><a href="/tif/money">TIF money in and out</a><a href="/tif/debt">TIF borrowing and debt</a></div></details><details class="nav-group"><summary>Streets</summary><div class="menu"><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/walking-biking">Walking and biking</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a></div></details><details class="nav-group"><summary>Contracts</summary><div class="menu"><a href="/contracts">Who gets city contracts</a><a href="/contracts/vendors">Look up a vendor</a><a href="/contracts/departments">Contracts by department</a><a href="/contracts/amendments">Contracts that grew</a><a href="/contracts/money-in-politics">Money in politics</a></div></details><details class="nav-group"><summary>Public Works</summary><div class="menu"><a href="/public-works">Is the city keeping up?</a><a href="/public-works/my-street">My street</a><a href="/public-works/repairs">Potholes and repairs</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/road-projects">Road projects</a></div></details><details class="nav-group"><summary>Neighborhoods</summary><div class="menu"><a href="/census">Who lives in each district</a><a href="/census/tracts">Census tract map</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 2, 2026.</div></aside><main data-ps-title="Neighborhoods" class="dt">
+<nav class="subnav" aria-label="Neighborhood profile pages">
+  <a href="/census" data-p="overview"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="1" fill="#17244f"/><rect x="5" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="2" width="4" height="1" fill="#c8432b"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="6" height="1" fill="#c8432b"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="3" y="4" width="10" height="1" fill="#17244f"/><rect x="3" y="5" width="1" height="1" fill="#17244f"/><rect x="4" y="5" width="8" height="1" fill="#fffdf5"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="6" width="1" height="1" fill="#fffdf5"/><rect x="5" y="6" width="2" height="1" fill="#a9c6f0"/><rect x="7" y="6" width="2" height="1" fill="#fffdf5"/><rect x="9" y="6" width="2" height="1" fill="#17244f"/><rect x="11" y="6" width="1" height="1" fill="#fffdf5"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="3" height="1" fill="#17244f"/><rect x="5" y="7" width="1" height="1" fill="#fffdf5"/><rect x="6" y="7" width="1" height="1" fill="#a9c6f0"/><rect x="7" y="7" width="2" height="1" fill="#17244f"/><rect x="9" y="7" width="2" height="1" fill="#e2b43b"/><rect x="11" y="7" width="2" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="2" height="1" fill="#e2b43b"/><rect x="4" y="8" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="2" height="1" fill="#fffdf5"/><rect x="7" y="8" width="1" height="1" fill="#17244f"/><rect x="8" y="8" width="4" height="1" fill="#e2b43b"/><rect x="12" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#e2b43b"/><rect x="4" y="9" width="4" height="1" fill="#17244f"/><rect x="8" y="9" width="4" height="1" fill="#e2b43b"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="0" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="4" height="1" fill="#3d9868"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="7" y="10" width="2" height="1" fill="#17244f"/><rect x="9" y="10" width="2" height="1" fill="#e2b43b"/><rect x="11" y="10" width="2" height="1" fill="#17244f"/><rect x="0" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="5" height="1" fill="#3d9868"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="7" y="11" width="6" height="1" fill="#3d9868"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="0" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="5" height="1" fill="#3d9868"/><rect x="6" y="12" width="1" height="1" fill="#17244f"/><rect x="7" y="12" width="7" height="1" fill="#3d9868"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="0" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="5" height="1" fill="#3d9868"/><rect x="6" y="13" width="1" height="1" fill="#17244f"/><rect x="7" y="13" width="7" height="1" fill="#3d9868"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="0" y="14" width="15" height="1" fill="#17244f"/></svg>Who lives here</a>
+  <a href="/census/tracts" data-p="tracts"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="1" fill="#17244f"/><rect x="5" y="1" width="1" height="1" fill="#17244f"/><rect x="6" y="1" width="4" height="1" fill="#c8432b"/><rect x="10" y="1" width="1" height="1" fill="#17244f"/><rect x="4" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="2" width="2" height="1" fill="#c8432b"/><rect x="7" y="2" width="2" height="1" fill="#fffdf5"/><rect x="9" y="2" width="2" height="1" fill="#c8432b"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="2" height="1" fill="#c8432b"/><rect x="7" y="3" width="2" height="1" fill="#fffdf5"/><rect x="9" y="3" width="2" height="1" fill="#c8432b"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="6" height="1" fill="#c8432b"/><rect x="11" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="4" height="1" fill="#c8432b"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="2" height="1" fill="#c8432b"/><rect x="9" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="14" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="3" height="1" fill="#3d9868"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="11" y="8" width="3" height="1" fill="#3d9868"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="3" height="1" fill="#3d9868"/><rect x="5" y="9" width="1" height="1" fill="#17244f"/><rect x="6" y="9" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="9" width="1" height="1" fill="#17244f"/><rect x="11" y="9" width="3" height="1" fill="#3d9868"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#3d9868"/><rect x="3" y="10" width="1" height="1" fill="#fffdf5"/><rect x="4" y="10" width="1" height="1" fill="#3d9868"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="3" height="1" fill="#3d9868"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="3" height="1" fill="#3d9868"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="2" height="1" fill="#a9c6f0"/><rect x="8" y="11" width="1" height="1" fill="#fffdf5"/><rect x="9" y="11" width="1" height="1" fill="#a9c6f0"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#3d9868"/><rect x="12" y="11" width="1" height="1" fill="#fffdf5"/><rect x="13" y="11" width="1" height="1" fill="#3d9868"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="3" height="1" fill="#3d9868"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="12" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="3" height="1" fill="#3d9868"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="3" height="1" fill="#3d9868"/><rect x="5" y="13" width="1" height="1" fill="#17244f"/><rect x="6" y="13" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="3" height="1" fill="#3d9868"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>Tract map</a>
+  <a href="/census/about" data-p="about" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg>About the data</a>
+  <a href="/census/contribute" data-p="contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a>
+</nav>
+
+<header data-page="about">
+  <div class="eyebrow">Indianapolis and Marion County · Census neighborhood profiles</div>
+  <h1>About the Census data</h1>
+  <p class="lede">Where the neighborhood profile numbers come from, how census tracts become council districts, how the margins of error are worked out, and what the figures can and can't tell you.</p>
+</header>
+
+<section data-page="about">
+  <h2>What the numbers are</h2>
+  <p>Every figure comes from the Census Bureau's American Community Survey (ACS), which asks about 3.5 million addresses across the country a year about their households. The Bureau publishes 5-year estimates, which pool five years of answers, for areas as small as census tracts. These pages use the <span class="ce-acs"></span> estimates, the newest available. Dollar figures are in 2024 dollars.</p>
+  <p>Because the figures come from a sample, each has a margin of error. The ± shown with every figure is the Census Bureau's 90% margin: there's a 90% chance the true value lies within that range of the estimate.</p>
+</section>
+
+<section data-page="about">
+  <h2>From census tracts to council districts</h2>
+  <p>The Bureau publishes these figures for census tracts, areas of a few thousand people each, not for City-County Council districts. Marion County has 253 tracts. Many sit wholly inside one district; others straddle a district line.</p>
+  <p>To split them, this site uses the 2020 Census, which counted every person by census block (often a single city block). Each block goes to the council district that contains its center point. A tract's share in a district is the share of its 2020 population living in those blocks, and each district's figures are the tracts' estimates multiplied by those shares and added up.</p>
+  <p>This is population overlap, not area overlap: a tract that is half park and half houses goes with the district that has the houses. It assumes that each part of a tract looks like the tract as a whole, and it uses where people lived in 2020, not today. Where a tract straddles a line between very different neighborhoods, the district figures will blur that difference. The tables on <a href="/census">Who lives here</a> and the <a href="/census/tracts">Tract map</a> show each tract's share in each district.</p>
+</section>
+
+<section data-page="about">
+  <h2>Margins of error</h2>
+  <ul>
+    <li><b>For district counts</b>, such as population or renter households, the margin is the square root of the sum of the squared tract margins, each multiplied by the tract's share in the district. This is the Census Bureau's standard approximation.</li>
+    <li><b>For shares</b>, such as the poverty rate, the margin uses the Bureau's formula for a proportion: the square root of (the part's margin squared, minus the share squared times the whole's margin squared), divided by the whole. Where that difference is negative, the Bureau's rule is to add instead of subtract, and this site does.</li>
+    <li><b>These are approximations.</b> They ignore the correlation between tracts, and the Bureau notes they get less exact as more areas are combined. Treat district margins as a guide to how much a figure could move, not an exact range.</li>
+    <li><b>Wide margins on the tract map.</b> The <a href="/census/tracts">Tract map</a> stripes tracts whose coefficient of variation, the standard error divided by the estimate, is over 30%: the margin of error is more than about half the estimate. Many analysts treat such estimates as unreliable. Small shares are hit hardest: a tract with 2% transit commuters can have a margin bigger than 2 points.</li>
+    <li><b>Marion County totals have no margin for population.</b> The Bureau fixes county population totals to its official population estimates, so they carry no sampling margin.</li>
+  </ul>
+</section>
+
+<section data-page="about">
+  <h2>Median household income</h2>
+  <p>Medians can't be added up the way counts can, so a district's median isn't any combination of its tracts' medians. Instead, this site adds up the district's households in each of the 16 income brackets the Census Bureau publishes (table B19001), finds the bracket with the middle household, and assumes incomes are spread evenly within it. The Bureau uses a similar method for its own published medians.</p>
+  <p>This site doesn't compute a margin for the district median. Beside it, <a href="/census">Who lives here</a> shows the range of the published medians of the tracts that are mostly inside the district. Run on the whole county, the method gives <span id="ceMedCheck"></span></p>
+</section>
+
+<section data-page="about">
+  <h2>Checked against the Census Bureau</h2>
+  <p id="ceCheck"></p>
+</section>
+
+<section data-page="about">
+  <h2>What each measure means</h2>
+  <div class="tbl-wrap"><table><thead><tr><th class="l">Measure</th><th class="l">Who's counted</th><th class="l">Census table</th></tr></thead><tbody>
+    <tr><td class="l">Population</td><td class="l" style="white-space:normal">Everyone living there, including people in group quarters such as dorms, nursing homes and prisons.</td><td class="l">B01003</td></tr>
+    <tr><td class="l">Median household income</td><td class="l" style="white-space:normal">Households: everyone living in a home, related or not. Income in the past 12 months, in 2024 dollars.</td><td class="l">B19013, B19001</td></tr>
+    <tr><td class="l">Poverty rate</td><td class="l" style="white-space:normal">People whose poverty status can be determined, under the federal poverty measure. Leaves out people in group quarters such as dorms and nursing homes, and children under 15 living with no relatives.</td><td class="l">B17001</td></tr>
+    <tr><td class="l">Owners and renters</td><td class="l" style="white-space:normal">Occupied homes, by whether the household owns (with or without a mortgage) or rents.</td><td class="l">B25003</td></tr>
+    <tr><td class="l">Rent burden</td><td class="l" style="white-space:normal">Renter households paying 30% or more (and 50% or more) of household income in gross rent, which includes utilities. Leaves out renters paying no cash rent or with no or negative income.</td><td class="l">B25070</td></tr>
+    <tr><td class="l">Broadband, no internet</td><td class="l" style="white-space:normal">Households with any broadband subscription, including a cellular data plan, and households with no internet access at all.</td><td class="l">B28002</td></tr>
+    <tr><td class="l">Age</td><td class="l" style="white-space:normal">Everyone, in four age groups.</td><td class="l">B01001</td></tr>
+    <tr><td class="l">Race and ethnicity</td><td class="l" style="white-space:normal">Everyone, as they describe themselves. Hispanic or Latino people of any race are one group; the other groups are people who are not Hispanic or Latino. "Other" is American Indian and Alaska Native, Native Hawaiian and Pacific Islander, and some other race.</td><td class="l">B03002</td></tr>
+    <tr><td class="l">Getting to work</td><td class="l" style="white-space:normal">Workers 16 and older, by how they usually got to work in the week before the survey. "Worked from home" counts people who mostly worked from home that week.</td><td class="l">B08301</td></tr>
+  </tbody></table></div>
+</section>
+
+<section data-page="about">
+  <h2>What the numbers can't tell you</h2>
+  <ul>
+    <li><b>What's happening now.</b> A 5-year estimate describes the whole period. Changes in the last year or two, such as new apartments or rising rents, show up slowly. The Census Bureau usually releases new 5-year estimates each December; these pages will be rebuilt when the 2021–2025 figures are out.</li>
+    <li><b>Changes over time, yet.</b> Comparing two 5-year periods that overlap isn't straightforward, and these pages don't do it.</li>
+    <li><b>Anything about a single home or person.</b> The Census Bureau publishes only totals for areas, and protects the privacy of the people who answer.</li>
+    <li><b>Why.</b> A higher poverty rate or rent burden in a district says nothing on its own about the cause.</li>
+  </ul>
+  <p>The pages are built by <code>_src/census-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/census/data.json">data.json</a> (districts and county) and <a href="/census/tracts.json">tracts.json</a> (each tract and its outline).</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>U.S. Census Bureau, American Community Survey <span class="ce-acs"></span> 5-year estimates, tables B01001, B01003, B03002, B08301, B17001, B19001, B19013, B25003, B25070 and B28002, by census tract, from the <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/" target="_blank" rel="noopener">ACS summary files</a>. Marion County's published figures can be checked on <a href="https://data.census.gov/profile/Marion_County,_Indiana?g=050XX00US18097" target="_blank" rel="noopener">data.census.gov</a>.</li>
+    <li>2020 Census blocks and populations: U.S. Census Bureau, <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10" target="_blank" rel="noopener">TIGERweb, Census 2020 blocks</a>.</li>
+    <li>Margin-of-error formulas: U.S. Census Bureau, <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a> (2020), chapter 8.</li>
+    <li>Census tract outlines (2020 tracts, used by ACS releases since 2022): U.S. Census Bureau, <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb, Census 2020 tracts</a>. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+    <li>Council districts and councilors: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator.</li>
+  </ol>
+</footer>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 2, 2026.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ceStripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" fill="rgba(23,36,79,.5)"/></pattern></defs></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const cur = document.querySelector(".subnav [aria-current]"), PAGE = cur ? cur.dataset.p : "overview";
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pc = (v) => v == null ? "–" : (100 * v).toFixed(v < 0.1 ? 1 : 0) + "%";
+  const pm = (m) => !m ? "" : "± " + (100 * m).toFixed(1) + " pts";
+  const usd = (v) => v == null ? "–" : "$" + n0(v);
+  const usdK = (v) => v == null ? "–" : "$" + Math.round(v / 1000) + "K";
+  const BASE = "/census/";
+  const NAVY = "#17244f", GREEN = ["#e9e4cf", "#d9ecd9", "#a9d6b8", "#6fb78f", "#2f9465", "#0b6a44"];
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyAddresses/GeocodeServer";
+  let D, sel = null;
+  const tip = $("#tsTip");
+  function showTip(e, h) { tip.innerHTML = h; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+  function hover(el, h) { el.addEventListener("mouseenter", (e) => showTip(e, h())); el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, h()); }); el.addEventListener("blur", () => { tip.hidden = true; }); }
+  const dist = (n) => D.districts.find((x) => x.n === n);
+  const SHADE = {
+    poverty: ["Poverty rate", (x) => x.poverty[0], pc],
+    medInc: ["Median household income (estimated)", (x) => x.medInc, usdK],
+    owners: ["Homes lived in by their owners", (x) => x.owners[0], pc],
+    rentBurden: ["Renters paying 30%+ of income in rent", (x) => x.rentBurden[0], pc],
+    broadband: ["Households with broadband", (x) => x.broadband[0], pc],
+    pop: ["Population", (x) => x.pop[0], (v) => n0(v)],
+  };
+
+  function distMap() {
+    const [title, valueOf, fmt] = SHADE[$("#ceShade").value], el = $("#ceMap");
+    const vals = D.districts.map(valueOf), lo = Math.min(...vals), hi = Math.max(...vals), br = [0, 1, 2, 3, 4, 5].map((i) => lo + (hi - lo) * i / 5);
+    const shade = (v) => { let k = 1; while (k < 5 && v > br[k]) k++; return GREEN[k]; };
+    let x0 = 180, x1 = -180, y0 = 90, y1 = -90; D.districts.forEach((d) => d.polys.forEach((p) => p[0].forEach(([a, c]) => { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, c); y1 = Math.max(y1, c); })));
+    const kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), MW = 600, MH = MW * (y1 - y0) / ((x1 - x0) * kx), px = (a) => (a - x0) / (x1 - x0) * MW, py = (c) => (y1 - c) / (y1 - y0) * MH;
+    let m = "";
+    D.districts.forEach((x) => { const dd = x.polys.map((p) => p.map((ring) => "M" + ring.map(([a, c]) => px(a).toFixed(1) + "," + py(c).toFixed(1)).join("L") + "Z").join("")).join(""); m += '<path tabindex="0" data-n="' + x.n + '" d="' + dd + '" fill="' + shade(valueOf(x)) + '" aria-label="District ' + x.n + '"/>'; });
+    D.districts.forEach((x) => { let best = null, ba = 0; x.polys.forEach((p) => { const r = p[0]; let a = 0, cx = 0, cy = 0; for (let i = 0; i < r.length - 1; i++) { const f = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; a += f; cx += (r[i][0] + r[i + 1][0]) * f; cy += (r[i][1] + r[i + 1][1]) * f; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [cx / (3 * a), cy / (3 * a)]; } });
+      if (best) m += '<text class="dlab" x="' + px(best[0]) + '" y="' + (py(best[1]) + 5) + '" text-anchor="middle">' + x.n + "</text>"; });
+    el.innerHTML = '<svg viewBox="0 0 ' + MW + " " + MH.toFixed(0) + '">' + m + "</svg>";
+    el.querySelectorAll("path").forEach((p) => { const x = dist(+p.dataset.n); p.classList.toggle("on", x.n === sel);
+      hover(p, () => "<b>District " + x.n + "</b> · " + esc(x.member || "") + "<br>" + esc(title) + ": " + fmt(valueOf(x)));
+      const go = () => show(x.n); p.addEventListener("click", go); p.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+    $("#ceLegend").innerHTML = '<span style="color:var(--ink-2)">' + esc(title) + ":</span>" + [1, 2, 3, 4, 5].map((k) => '<span><i style="background:' + GREEN[k] + '"></i>' + fmt(br[k - 1]) + "–" + fmt(br[k]) + "</span>").join("");
+  }
+
+  function tiles(x) {
+    const C = D.county, isD = x !== C;
+    const t = (v, moe, label, co) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="moe">' + moe + '</span><span class="l">' + label + "</span>" + (isD ? '<span class="co">Marion County: ' + co + "</span>" : "") + "</div>";
+    const inc = isD ? (x.incRange ? "Its tracts' medians: " + usdK(x.incRange[0]) + " to " + usdK(x.incRange[1]) : "") : "Published: " + usd(C.pubMedInc[0]) + " ± " + n0(C.pubMedInc[1]);
+    $("#ceTiles").innerHTML = [
+      t(n0(x.pop[0]), x.pop[1] ? "± " + n0(x.pop[1]) : "Set to the official population estimate, so no margin", "people", n0(C.pop[0])),
+      t(usd(x.medInc), inc, "median household income, estimated from income brackets", usd(C.medInc) + " by the same method"),
+      t(pc(x.poverty[0]), pm(x.poverty[1]), "of people live below the poverty line", pc(C.poverty[0])),
+      t(pc(x.owners[0]), pm(x.owners[1]), "of homes are lived in by their owners; " + n0(x.renterHH[0]) + " households rent", pc(C.owners[0])),
+      t(pc(x.rentBurden[0]), pm(x.rentBurden[1]), "of renters pay 30% or more of their income in rent (" + pc(x.rentBurden50[0]) + " pay half or more)", pc(C.rentBurden[0])),
+      t(pc(x.broadband[0]), pm(x.broadband[1]), "of households have broadband; " + pc(x.noInternet[0]) + " have no internet at all", pc(C.broadband[0])),
+    ].join("");
+  }
+
+  function barRows(el, rows, co) {
+    const mx = Math.max(...rows.map((r) => r[1] + (r[2] || 0)), ...(co ? co.map((r) => r[1]) : [0]));
+    el.innerHTML = rows.map((r, i) => { const w = (v) => (100 * v / mx).toFixed(1) + "%";
+      return '<div class="ce-row"><div class="t"><span>' + esc(r[0]) + "</span><span>" + pc(r[1]) + (co ? " " + pm(r[2]) + " · county " + pc(co[i][1]) : " " + pm(r[2])) + "</span></div>"
+        + '<div class="ce-bar"><b style="width:' + w(r[1]) + '"></b><s style="left:' + w(Math.max(0, r[1] - r[2])) + ";width:" + w(Math.min(r[1], r[2]) + r[2]) + '"></s></div>'
+        + (co ? '<div class="ce-bar co"><b style="width:' + w(co[i][1]) + '"></b></div>' : "") + "</div>"; }).join("");
+  }
+
+  function show(n, keepUrl) {
+    sel = n || null;
+    const x = sel ? dist(sel) : D.county, C = D.county;
+    $("#ceDist").value = sel || "";
+    $("#ceTitle").textContent = sel ? "District " + sel + (x.member ? " · " + x.member : "") : "Marion County";
+    $("#ceSub").textContent = sel ? "Compared with Marion County as a whole. Built from " + x.tracts.length + " census tracts, all or part." : "All of Marion County, including Beech Grove, Lawrence, Southport and Speedway. Pick a district to compare it.";
+    tiles(x);
+    barRows($("#ceAge"), x.age, sel && C.age); barRows($("#ceRace"), x.race, sel && C.race); barRows($("#ceCommute"), x.commute, sel && C.commute);
+    $("#ceBarLegend").innerHTML = sel ? '<span><i style="background:#2f5aa8"></i>District ' + sel + '</span><span><i style="background:rgba(23,36,79,.28)"></i>Margin of error</span><span><i style="background:#b9c3dc"></i>Marion County</span>' : "";
+    $("#ceTractSec").hidden = !sel;
+    if (sel) {
+      $("#ceTractTitle").textContent = "Census tracts in District " + sel;
+      $("#ceTracts tbody").innerHTML = x.tracts.map((t) => '<tr><td class="l">' + (+t.t / 100).toFixed(2).replace(/\.00$/, "") + "</td><td>" + Math.round(100 * t.w) + "%</td><td>" + n0(t.pop) + ' <span style="color:var(--ink-2)">± ' + n0(t.popM) + "</span></td><td>" + (t.inc ? usd(t.inc) + ' <span style="color:var(--ink-2)">± ' + n0(t.incM) + "</span>" : "–") + "</td></tr>").join("");
+    }
+    document.querySelectorAll("#ceMap path").forEach((p) => p.classList.toggle("on", +p.dataset.n === sel));
+    if (drawTable) drawTable();
+    if (!keepUrl) history.replaceState(null, "", location.pathname + (sel ? "?district=" + sel : ""));
+  }
+
+  let drawTable = null;
+  function sortTable() {
+    const cols = [["n", "District", (r) => r.n, false], ["member", "Councilor", (r) => esc(r.member), true], ["pop", "People", (r) => n0(r.pop)], ["medInc", "Median income", (r) => usdK(r.medInc)],
+      ["poverty", "Poverty", (r) => pc(r.poverty)], ["owners", "Owners", (r) => pc(r.owners)], ["rentBurden", "Rent burden", (r) => pc(r.rentBurden)], ["broadband", "Broadband", (r) => pc(r.broadband)]];
+    const rows = D.districts.map((x) => ({ n: x.n, member: x.member, pop: x.pop[0], medInc: x.medInc, poverty: x.poverty[0], owners: x.owners[0], rentBurden: x.rentBurden[0], broadband: x.broadband[0] }));
+    let sk = "n", sd = 1;
+    drawTable = function () {
+      const rs = rows.slice().sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#ceTable thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#ceTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } drawTable(); });
+      $("#ceTable tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (sel === r.n ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $("#ceTable tbody").querySelectorAll("tr").forEach((tr) => { const a = () => { show(+tr.dataset.n); $("#ceTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }; tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    };
+    drawTable();
+  }
+
+  // ---------- address search (same city locator as the crash map and My street) ----------
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  function search() {
+    let sugg = [], active = -1, timer = null, seq = 0;
+    const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+    function showSugg() { const ul = $("#dtSugg"); ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join(""); ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+      ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); })); }
+    function closeSugg() { clearTimeout(timer); seq++; sugg = []; active = -1; showSugg(); }
+    async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg(); } catch (e) { } }
+    async function geocode(text, magicKey) { found("Looking up the address…");
+      try { let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text); if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
+        const r = await (await fetch(u)).json(), good = (r.candidates || []).filter((x) => x.score >= 80);
+        if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
+        const c = good[0], home = D.districts.find((x) => x.polys.some((p) => inRing([c.location.x, c.location.y], p[0])));
+        if (!home) { found(c.address + " isn't inside a council district on this map.", true); return; }
+        found(c.address + " is in District " + home.n + (home.member ? ", represented by " + home.member : "") + ".");
+        show(home.n, true); history.replaceState(null, "", location.pathname + "?address=" + encodeURIComponent(c.address));
+      } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); } }
+    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => { if (!sugg.length) return; if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); } else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); } else if (e.key === "Escape") closeSugg(); else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); } });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    return geocode;
+  }
+
+  // ---------- long tables fold, as on /tif ----------
+  function folds() {
+    document.querySelectorAll(".fold").forEach((f) => {
+      const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+      const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n + " " + f.dataset.unit + " ▾"; };
+      const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+      let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+      mark(); btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+    });
+  }
+
+  // ================= TRACT MAP =================
+  const BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  const sh = (i) => (t) => t[i] && t[i][0] != null ? [t[i][0], t[i][1]] : null;
+  const arr = (k, i) => (t) => t[k][i][0] != null ? [t[k][i][0], t[k][i][1]] : null;
+  const MEAS = {
+    poverty: ["Poverty rate", sh("poverty"), pc, pm],
+    inc: ["Median household income", (t) => t.inc, usdK, (m) => "± " + usdK(m)],
+    owners: ["Homes lived in by their owners", sh("owners"), pc, pm],
+    rentBurden: ["Renters paying 30%+ of income in rent", sh("rentBurden"), pc, pm],
+    broadband: ["Households with broadband", sh("broadband"), pc, pm],
+    noInternet: ["Households with no internet", sh("noInternet"), pc, pm],
+    u18: ["Under 18", arr("age", 0), pc, pm], o65: ["65 and older", arr("age", 3), pc, pm],
+    white: ["White", arr("race", 0), pc, pm], black: ["Black", arr("race", 1), pc, pm], hisp: ["Hispanic or Latino", arr("race", 2), pc, pm], asian: ["Asian", arr("race", 3), pc, pm],
+    wfh: ["Workers who work from home", arr("commute", 2), pc, pm], transit: ["Workers who take transit", arr("commute", 3), pc, pm],
+    pop: ["Population", (t) => t.pop, n0, (m) => "± " + n0(m)],
+  };
+  // coefficient of variation over 30%: the margin (at 90%) is large next to the estimate
+  const weak = (v) => !v || !v[0] || (v[1] / 1.645) / v[0] > 0.3;
+  async function tractPage() {
+    const [T, DD] = await Promise.all([fetch(BASE + "tracts.json").then((r) => r.json()), fetch(BASE + "data.json").then((r) => r.json())]);
+    D = DD; document.querySelectorAll(".ce-acs").forEach((e) => { e.textContent = T.acs; });
+    if (!window.L) { $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>'; return; }
+    const q = new URLSearchParams(location.search);
+    let mk = MEAS[q.get("show")] ? q.get("show") : "poverty", dSel = +q.get("district") || null, tSel = q.get("tract"), layer = null, sk = "v", sd = -1;
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    $("#ctShow").innerHTML = Object.entries(MEAS).map(([k, m]) => '<option value="' + k + '">' + esc(m[0]) + "</option>").join(""); $("#ctShow").value = mk;
+    $("#ctDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join(""); $("#ctDist").value = dSel || "";
+    const map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18, preferCanvas: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    map.getContainer().addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 0.5 : -0.5)); } }, { passive: false });
+    const ll = (c) => [c[1], c[0]];
+    const distLines = L.layerGroup(D.districts.map((x) => L.polygon(x.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.2, opacity: 0.55, fill: false, interactive: false }))).addTo(map);
+    const all = L.latLngBounds(T.tracts.flatMap((t) => t.rings.flatMap((r) => r.map(ll))));
+    // stripes for weak estimates: an SVG pattern in Leaflet's own svg
+    const fit = () => { const x = dSel && D.districts.find((d) => d.n === dSel); map.fitBounds(x ? L.latLngBounds(x.polys.flatMap((p) => p[0].map(ll))) : all, { padding: [12, 12] }); };
+    function detail() {
+      const t = T.tracts.find((x) => x.t === tSel), el = $("#ctDetail");
+      if (!t) { el.innerHTML = '<h3>Click a tract</h3><p class="empty">Each tract\'s own published estimates appear here, with the share of its 2020 population in each council district.</p>'; return; }
+      const rows = Object.entries(MEAS).filter(([k]) => k !== "pop").map(([k, m]) => { const v = m[1](t); return '<tr><td class="l">' + esc(m[0]) + "</td><td>" + (v ? m[2](v[0]) + ' <span style="color:var(--ink-2)">' + m[3](v[1]) + "</span>" + (weak(v) ? ' <span class="weak" title="Margin of error is large next to the estimate">*</span>' : "") : "–") + "</td></tr>"; }).join("");
+      const ds = Object.entries(t.dw).sort((a, b) => b[1] - a[1]).map(([n, w]) => '<a href="/census?district=' + n + '">District ' + n + "</a>" + (w < 0.995 ? " (" + Math.round(100 * w) + "%)" : "")).join(", ");
+      el.innerHTML = '<span class="code">Tract ' + name(t) + "</span><p style=\"margin:0;font-size:14px\">" + n0(t.pop[0]) + " people ± " + n0(t.pop[1]) + ", " + n0(t.hh) + " households<br>In " + ds + '</p><div class="tbl-wrap"><table><tbody>' + rows + '</tbody></table></div><p class="note" style="margin:0"><span class="weak">*</span> Margin of error is more than about half the estimate (coefficient of variation over 30%): treat it as a rough guide.</p>';
+    }
+    function draw() {
+      const m = MEAS[mk], vals = T.tracts.map((t) => m[1](t)).filter((v) => v && v[0] != null).map((v) => v[0]).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]), cls = (v) => { let k = 0; while (k < 4 && v >= br[k]) k++; return k; };
+      const stripe = $("#ctWeak").checked;
+      if (layer) map.removeLayer(layer);
+      layer = L.layerGroup(T.tracts.map((t) => { const v = m[1](t), on = t.t === tSel, inD = !dSel || t.dw[dSel];
+        const pg = L.polygon(t.rings.map((r) => r.map(ll)), { color: on ? NAVY : "#fffdf5", weight: on ? 3 : 0.8, fillColor: v ? BLUE[cls(v[0])] : "#cfcfcf", fillOpacity: inD ? 0.78 : 0.25 });
+        pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + esc(m[0]) + ": " + (v ? m[2](v[0]) + " " + m[3](v[1]) + (weak(v) ? "<br><i>Wide margin: a rough guide</i>" : "") : "no estimate"), { className: "dt-tt", sticky: true });
+        pg.on("click", () => pick(t.t));
+        return stripe && v && weak(v) ? L.layerGroup([pg, L.polygon(t.rings.map((r) => r.map(ll)), { stroke: false, fillOpacity: 1, className: "ce-weak", interactive: false })]) : pg; })).addTo(map);
+      distLines.eachLayer((l) => l.bringToFront());
+      layer.eachLayer((l) => { if (l.options && l.options.weight === 3) l.bringToFront(); });
+      const fm = m[2];
+      $("#ctLegTitle").textContent = m[0];
+      $("#ctLegend").innerHTML = BLUE.map((c, i) => '<div><span class="ce-sw" style="background:' + c + '"></span>' + (i === 0 ? "Under " + fm(br[0]) : i === 4 ? fm(br[3]) + " or more" : fm(br[i - 1]) + " to " + fm(br[i])) + "</div>").join("")
+        + '<div><span class="ce-sw" style="background:#cfcfcf"></span>No estimate</div>' + (stripe ? '<div><span class="ce-sw weak" style="background-color:#7d9dd4"></span>Wide margin (CV over 30%)</div>' : "")
+        + '<span class="cap">' + T.tracts.filter((t) => { const v = m[1](t); return v && weak(v); }).length + " of " + T.tracts.length + " tracts have a wide margin on this measure.</span>";
+      table(); detail(); url();
+    }
+    function table() {
+      const m = MEAS[mk], rs = T.tracts.filter((t) => !dSel || t.dw[dSel]).map((t) => { const v = m[1](t); return { t, v: v ? v[0] : null, e: v ? v[1] : null, w: dSel ? t.dw[dSel] : null, pop: t.pop[0] }; });
+      rs.sort((a, b) => ((a[sk] == null) - (b[sk] == null)) || (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#ctTableTitle").textContent = dSel ? "Tracts in District " + dSel + ", all or part" : "All " + T.tracts.length + " tracts";
+      const cols = [["t", "Tract", (r) => name(r.t), true], ["pop", "People", (r) => n0(r.pop)], ["v", esc(m[0]), (r) => r.v == null ? "–" : m[2](r.v) + (weak([r.v, r.e]) ? ' <span class="weak">*</span>' : "")], ["e", "Margin", (r) => r.e == null ? "" : m[3](r.e)]].concat(dSel ? [["w", "Share in district", (r) => Math.round(100 * r.w) + "%"]] : []);
+      $("#ctTable thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#ctTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "t" ? 1 : -1; } table(); });
+      $("#ctTable tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-t="' + r.t.t + '"' + (r.t.t === tSel ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $("#ctTable tbody").querySelectorAll("tr").forEach((tr) => { const a = () => { pick(tr.dataset.t, true); $("#ceTractMap").scrollIntoView({ behavior: "smooth", block: "center" }); }; tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    function pick(t, zoom) { tSel = tSel === t && !zoom ? null : t; draw(); const x = T.tracts.find((y) => y.t === tSel); if (zoom && x) map.fitBounds(L.latLngBounds(x.rings.flatMap((r) => r.map(ll))), { padding: [60, 60], maxZoom: 15 }); }
+    function url() { const u = new URLSearchParams(); if (mk !== "poverty") u.set("show", mk); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); }
+    $("#ctShow").onchange = () => { mk = $("#ctShow").value; draw(); };
+    $("#ctDist").onchange = () => { dSel = +$("#ctDist").value || null; draw(); fit(); };
+    $("#ctWeak").onchange = draw;
+    fit(); draw(); folds();
+  }
+
+  if (PAGE === "tracts") tractPage().catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+  else fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d; const C = D.county;
+    document.querySelectorAll(".ce-acs").forEach((e) => { e.textContent = D.acs; });
+    if (PAGE === "contribute") return;
+    if (PAGE === "about") {
+      $("#ceMedCheck").textContent = usd(C.medInc) + " for Marion County, against the Census Bureau's published " + usd(C.pubMedInc[0]) + " ± " + n0(C.pubMedInc[1]) + ", well within the published margin.";
+      const TC = { poverty: "poverty rate", owners: "owner share", rentBurden: "rent burden", broadband: "broadband share" };
+      $("#ceCheck").textContent = "The Census Bureau publishes Marion County's own figures alongside its tracts. Adding up the 253 tracts gives " + n0(C.sumCheck) + " people, the same as the published county total (ACS " + D.acs + ", table B01003; county totals are fixed to the Bureau's official population estimates, so they carry no margin). Rebuilt from the tracts the same way the districts are, the county's " + Object.entries(TC).map(([k, l]) => l + " is " + pc(C.tractCheck[k]) + " against the published " + pc(C[k][0])).join(", ") + ". The 25 districts together hold " + n0(D.districts.reduce((a, x) => a + x.pop[0], 0)) + " people" + (D.unplaced2020 ? "; " + n0(D.unplaced2020) + " people counted in 2020 lived in blocks outside the district outlines." : ": every populated 2020 block falls inside a district.");
+      return;
+    }
+    $("#ceDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join("");
+    $("#ceDist").onchange = () => show(+$("#ceDist").value || null);
+    $("#ceShade").innerHTML = Object.entries(SHADE).map(([k, s]) => '<option value="' + k + '">' + esc(s[0]) + "</option>").join("");
+    $("#ceShade").onchange = distMap;
+    distMap(); sortTable(); folds();
+    const geocode = search(), q = new URLSearchParams(location.search), a0 = q.get("address"), d0 = +q.get("district");
+    show(d0 >= 1 && d0 <= 25 ? d0 : null, true);
+    if (a0) { $("#dtAddr").value = a0; geocode(a0); }
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
+
+</body>
+</html>
