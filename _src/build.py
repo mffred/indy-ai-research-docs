@@ -40,6 +40,7 @@ NAV_GROUPS = [
     ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies")]),
     ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
     ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads")]),
+    ("Neighborhoods", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
 NAV_CSS = (
@@ -117,7 +118,7 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
 _icons = _di.all_icons(32)
 # the traffic safety and public works tab icons, prefixed so they can't clash with the desktop's own
-for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py"), ("ct_", "contracts-icons.py")):
+for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py"), ("ct_", "contracts-icons.py"), ("ce_", "census-icons.py")):
     _s = _ilu.spec_from_file_location(_file[:-3].replace("-", "_"), SRC / _file); _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     _icons.update({_pref + k: v for k, v in _m.all_icons(32).items()})
 d = (SRC / "desktop.html").read_text()
@@ -378,6 +379,30 @@ for key, sub, navkey, title, desc in CT_PAGES:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(ct_page, '<main class="dt', "City Contracts").replace('<main class="dt data-ps-title="City Contracts"', '<main data-ps-title="City Contracts" class="dt', 1))
 
+# ---------- Census neighborhood profile pages (/census) ----------
+# Data: _src/census-data/data.json (built by _src/census-data/build.py from ACS 5-year tract estimates).
+CE_UPDATED = "December 2, 2026"
+(ROOT / "census").mkdir(parents=True, exist_ok=True)
+for f in ("data.json", "tracts.json"):
+    shutil.copyfile(SRC / "census-data" / f, ROOT / "census" / f)
+_cespec = _ilu.spec_from_file_location("census_icons", SRC / "census-icons.py"); _cei = _ilu.module_from_spec(_cespec); _cespec.loader.exec_module(_cei)
+_ceicons = _cei.all_icons(18)
+cesrc = re.sub(r"<!--I:(\w+)-->", lambda m: _ceicons[m.group(1)], (SRC / "census.html").read_text())
+cesrc = cesrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+CE_PAGES = [("overview", "", "ce", "Who Lives in Each Indianapolis Council District?", "Census estimates for each Indianapolis City-County Council district next to Marion County: population, income, poverty, owners and renters, rent burden, ages, commuting, internet access, race and ethnicity, with margins of error."),
+            ("tracts", "tracts", "ce-tracts", "Marion County Census Tract Map", "Census survey estimates for each of Marion County's 253 census tracts on a map: income, poverty, renters, ages, race and ethnicity, commuting and internet access, with margins of error."),
+            ("about", "about", "ce-about", "Census Neighborhood Data: What It Shows and What It Doesn't", "Where the Indianapolis council district and census tract profiles come from, how tracts are split between districts, how margins of error are worked out, and what the figures can't tell you."),
+            ("contribute", "contribute", "ce-contribute", "Help Improve the Census Neighborhood Pages", "Open tasks for anyone who wants to improve the Indianapolis council district and census tract profiles: data to add, analysis to do, and how the data and code work.")]
+for key, sub, navkey, title, desc in CE_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", cesrc, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/census" + ("/" + sub if sub else "")
+    ce_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, CE_UPDATED)
+               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(CE_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    out_dir = ROOT / "census" / sub if sub else ROOT / "census"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(ce_page, '<main class="dt', "Neighborhoods").replace('<main class="dt data-ps-title="Neighborhoods"', '<main data-ps-title="Neighborhoods" class="dt', 1))
+
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
 # shared site bar and notice, which replaces the page's own AI warning so it doesn't show two.
@@ -557,7 +582,7 @@ home_css = '''<style>
 @media (max-width:600px){.intro{flex-direction:column;gap:14px}.intro .logo{width:88px;height:88px}}
 </style>'''
 # Home page: the same groups as the menu, each with a one-line summary, its main page and the deeper pages
-_hicons = {**_di.all_icons(30), **_ti.all_icons(30), **{"pw_" + k: v for k, v in _pi.all_icons(30).items()}, **{"ct_" + k: v for k, v in _ci.all_icons(30).items()}}
+_hicons = {**_di.all_icons(30), **_ti.all_icons(30), **{"pw_" + k: v for k, v in _pi.all_icons(30).items()}, **{"ct_" + k: v for k, v in _ci.all_icons(30).items()}, **{"ce_" + k: v for k, v in _cei.all_icons(30).items()}}
 HOME_GROUPS = [
     ("Budgets", "ledger", BUDGET_UPDATED, "Where the money comes from and where it goes, for Indianapolis and Beech Grove.",
      [("/budget", "City budget explorer", "Nine years of spending and all 35 departments in the $1.898B 2027 budget"),
@@ -588,6 +613,9 @@ HOME_GROUPS = [
       ("/public-works/repairs", "Potholes and repairs", "Requests and close times for all 25 council districts"),
       ("/public-works/paving", "Paving by district", "Every street on a map, colored by the year it was last paved"),
       ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly")]),
+    ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
+     [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
+      ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide")]),
     ("Finance", "money", TIF_UPDATED, "Tax increment financing: the property taxes set aside in special districts, and what they pay for.",
      [("/tif", "TIF explorer", "Every district in the county, rated and mapped"),
       ("/tif/money", "TIF money in and out", "Ten years of what each district took in and spent"),

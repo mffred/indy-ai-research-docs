@@ -1,0 +1,521 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/*DT_CSS*/
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-dmap svg{display:block;width:100%;height:auto;max-height:560px}
+.ts-dmap path{stroke:#fdf7e2;stroke-width:1.2;cursor:pointer}
+.ts-dmap path:hover,.ts-dmap path:focus,.ts-dmap path.on{stroke:#17244f;stroke-width:2.6;outline:none}
+.ts-dmap .dlab{font-family:var(--ps-title,Georgia,serif);font-size:15px;fill:#17244f;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ce-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.ce-pick .dt-search{margin:0}
+.dt-tile .moe{font-size:13px;color:var(--ink-2);font-family:var(--ps-sans,inherit)}
+.dt-tile .co{font-size:13px;color:var(--ink);margin-top:4px}
+.ce-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ce-bars{background:var(--surface);border:1px solid var(--line);padding:12px 14px}
+.ce-bars h3{margin:0 0 8px}
+.ce-row{margin:0 0 9px;font-size:13.5px}
+.ce-row .t{display:flex;justify-content:space-between;gap:8px}
+.ce-row .t span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ce-bar{position:relative;height:9px;background:var(--grid,#eee);margin-top:3px}
+.ce-bar b{position:absolute;left:0;top:0;bottom:0;background:#2f5aa8}
+.ce-bar.co b{background:#b9c3dc}
+.ce-bar s{position:absolute;top:-2px;bottom:-2px;background:rgba(23,36,79,.28)}
+.pw-table tbody tr[data-n]{cursor:pointer}
+.pw-table tbody tr[data-n]:hover{background:var(--accent-soft)}
+.pw-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+#ceTractMap{height:clamp(440px,70vh,680px);width:100%;background:var(--surface)}
+.ce-sw{display:inline-block;width:16px;height:12px;border:1px solid rgba(23,36,79,.35)}
+.ce-sw.weak{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(23,36,79,.45) 3px 4px)}
+.leaflet-container path.ce-weak{fill:url(#ceStripe)}
+.ce-det table td{font-size:13.5px}
+.ce-det .weak{color:#a8401a;font-weight:600}
+@media (max-width:600px){#ceTractMap{height:440px}}
+@media (max-width:900px){.ce-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ce-pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="Neighborhood profile pages">
+  <a href="/census" data-p="overview"><!--I:people-->Who lives here</a>
+  <a href="/census/tracts" data-p="tracts"><!--I:overview-->Tract map</a>
+  <a href="/census/about" data-p="about"><!--I:about-->About the data</a>
+  <a href="/census/contribute" data-p="contribute"><!--I:contribute-->Help improve this</a>
+</nav>
+
+<header data-page="overview">
+  <div class="eyebrow">Indianapolis and Marion County · Census neighborhood profiles</div>
+  <h1>Who lives in each council district?</h1>
+  <p class="lede">Pick a City-County Council district, or type an address, to see who lives there next to Marion County as a whole: population, income, poverty, owners and renters, rent burden, ages, how people get to work, internet access, race and ethnicity. Every number is a Census Bureau survey estimate with its margin of error.</p>
+</header>
+
+<section data-page="overview">
+  <div class="ce-pick">
+    <div>
+      <div class="ts-filters"><label class="ts-check" for="ceDist">District <select id="ceDist" class="ts-sel"></select></label></div>
+      <div class="dt-search">
+        <label for="dtAddr">Or find an address</label>
+        <form id="dtSearch" autocomplete="off" role="search">
+          <div class="dt-field">
+            <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+            <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+          </div>
+          <button type="submit" class="dt-go">Look it up</button>
+        </form>
+        <p class="dt-found" id="dtFound" role="status" hidden></p>
+        <p class="note" id="dtPriv" style="margin:0">Addresses are looked up with the City of Indianapolis address service. This site doesn't save what you type.</p>
+      </div>
+      <p class="note">Or click a district on the map. The map is shaded by the measure you choose below it.</p>
+    </div>
+    <div>
+      <div class="ts-dmap" id="ceMap" role="group" aria-label="Map of the 25 council districts"></div>
+      <div class="ts-filters" style="margin:6px 0 0"><label class="ts-check" for="ceShade">Shade by <select id="ceShade" class="ts-sel"></select></label></div>
+      <div class="ts-legend" id="ceLegend"></div>
+    </div>
+  </div>
+</section>
+
+<section data-page="overview">
+  <h2 id="ceTitle">Marion County</h2>
+  <p id="ceSub" class="note" style="margin-top:-6px"></p>
+  <div class="dt-tiles" id="ceTiles"></div>
+  <p class="note">± is the margin of error at 90% confidence: the survey's estimate is likely within that much of the true number. Where a district's range and the county's overlap, the difference may not be real.</p>
+</section>
+
+<section data-page="overview">
+  <div class="ts-legend" id="ceBarLegend"></div>
+  <div class="ce-cols">
+    <div class="ce-bars"><h3>Age</h3><div id="ceAge"></div></div>
+    <div class="ce-bars"><h3>Race and ethnicity</h3><div id="ceRace"></div></div>
+    <div class="ce-bars"><h3>Getting to work</h3><div id="ceCommute"></div></div>
+  </div>
+  <p class="note">Race and ethnicity: "White", "Black", "Asian" and "Two or more races" count people who are not Hispanic or Latino; Hispanic or Latino people can be of any race. "Other" is American Indian and Alaska Native, Native Hawaiian and Pacific Islander, and some other race. Getting to work counts workers 16 and older by how they usually got to work in the week before the survey.</p>
+</section>
+
+<section data-page="overview">
+  <h2>All 25 districts</h2>
+  <p>Click a column to sort, or a row to see that district above.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="ceTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section data-page="overview" id="ceTractSec" hidden>
+  <h2 id="ceTractTitle">Census tracts in this district</h2>
+  <p>Each tract's own published estimates. Tracts are the smallest areas these figures are published for, a few thousand people each, so their margins are wide. The share column is how much of each tract's 2020 population lived inside the district.</p>
+  <div class="fold" data-unit="tracts" data-rows="8"><div class="fold-body"><div class="tbl-wrap"><table id="ceTracts" class="pw-table"><thead><tr><th class="l">Tract</th><th>Share in district</th><th>Population</th><th>Median household income</th></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section data-page="overview">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>They're survey estimates, not a count.</b> They pool five years of answers (<span class="ce-acs"></span>), so they describe that period, not today, and every figure has a margin of error.</li>
+    <li><b>Census tracts don't follow council lines.</b> Each tract is split between districts by where its people lived in the 2020 Census, not by area.</li>
+    <li><b>District medians are estimates of estimates.</b> Median income is rebuilt from income brackets; it can't be added up from tracts.</li>
+  </ul>
+  <p><a href="/census/about">About the data</a> explains each step, the formulas, every definition, and how the numbers were checked against the Census Bureau's own county figures.</p>
+</section>
+
+<header data-page="tracts">
+  <div class="eyebrow">Indianapolis and Marion County · Census neighborhood profiles</div>
+  <h1>Census tract map</h1>
+  <p class="lede">The same Census survey estimates for each of Marion County's 253 census tracts, the smallest areas they're published for, a few thousand people each. Pick a measure to shade the map, and click a tract to see all of its numbers with their margins of error.</p>
+</header>
+
+<section data-page="tracts">
+  <div class="ts-filters">
+    <label class="ts-check" for="ctShow">Shade by <select id="ctShow" class="ts-sel"></select></label>
+    <label class="ts-check" for="ctDist">District <select id="ctDist" class="ts-sel"></select></label>
+    <label class="ts-check" for="ctWeak"><input type="checkbox" id="ctWeak" checked> Stripe estimates with wide margins</label>
+  </div>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Marion County census tracts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="ctLegTitle">Colors</h3><div class="dt-legend" id="ctLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="ctDetail" aria-live="polite"><h3>Click a tract</h3><p class="empty">Each tract's own published estimates appear here, with the share of its 2020 population in each council district.</p></div>
+    </div>
+  </div>
+  <p class="note">Shades split the tracts into five groups of about the same size, so each color is a fifth of the county's tracts, not an equal step in value. Thin lines are council districts.</p>
+</section>
+
+<section data-page="tracts">
+  <h2 id="ctTableTitle">Tracts</h2>
+  <p>Click a row to find the tract on the map. Click a column to sort.</p>
+  <div class="fold" data-unit="tracts" data-rows="12"><div class="fold-body"><div class="tbl-wrap"><table id="ctTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section data-page="tracts">
+  <h2>Reading a tract map</h2>
+  <ul>
+    <li><b>Margins are wide at this size.</b> A tract's estimate rests on a few hundred survey answers pooled over five years (<span class="ce-acs"></span>). Striped tracts have a coefficient of variation over 30%: the margin of error is large next to the estimate itself, and the Census Bureau and most analysts treat such numbers as unreliable. Two neighboring tracts with different colors may not truly differ.</li>
+    <li><b>Small shares are the noisiest.</b> A share like 2% transit commuters can have a margin as large as the share itself. Compare tracts on measures that are common, such as owners and renters, before rare ones.</li>
+    <li><b>Some tracts have few households.</b> Tracts made up mostly of a college, an airport, a prison or industrial land can have too few households for some measures; those show as gray, with no estimate.</li>
+    <li><b>Tracts don't follow council lines.</b> A tract can sit in more than one district. The detail panel lists each district's share of the tract's 2020 population, the same weights the <a href="/census">district profiles</a> use.</li>
+  </ul>
+</section>
+
+<header data-page="about">
+  <div class="eyebrow">Indianapolis and Marion County · Census neighborhood profiles</div>
+  <h1>About the Census data</h1>
+  <p class="lede">Where the neighborhood profile numbers come from, how census tracts become council districts, how the margins of error are worked out, and what the figures can and can't tell you.</p>
+</header>
+
+<section data-page="about">
+  <h2>What the numbers are</h2>
+  <p>Every figure comes from the Census Bureau's American Community Survey (ACS), which asks about 3.5 million addresses across the country a year about their households. The Bureau publishes 5-year estimates, which pool five years of answers, for areas as small as census tracts. These pages use the <span class="ce-acs"></span> estimates, the newest available. Dollar figures are in 2024 dollars.</p>
+  <p>Because the figures come from a sample, each has a margin of error. The ± shown with every figure is the Census Bureau's 90% margin: there's a 90% chance the true value lies within that range of the estimate.</p>
+</section>
+
+<section data-page="about">
+  <h2>From census tracts to council districts</h2>
+  <p>The Bureau publishes these figures for census tracts, areas of a few thousand people each, not for City-County Council districts. Marion County has 253 tracts. Many sit wholly inside one district; others straddle a district line.</p>
+  <p>To split them, this site uses the 2020 Census, which counted every person by census block (often a single city block). Each block goes to the council district that contains its center point. A tract's share in a district is the share of its 2020 population living in those blocks, and each district's figures are the tracts' estimates multiplied by those shares and added up.</p>
+  <p>This is population overlap, not area overlap: a tract that is half park and half houses goes with the district that has the houses. It assumes that each part of a tract looks like the tract as a whole, and it uses where people lived in 2020, not today. Where a tract straddles a line between very different neighborhoods, the district figures will blur that difference. The tables on <a href="/census">Who lives here</a> and the <a href="/census/tracts">Tract map</a> show each tract's share in each district.</p>
+</section>
+
+<section data-page="about">
+  <h2>Margins of error</h2>
+  <ul>
+    <li><b>For district counts</b>, such as population or renter households, the margin is the square root of the sum of the squared tract margins, each multiplied by the tract's share in the district. This is the Census Bureau's standard approximation.</li>
+    <li><b>For shares</b>, such as the poverty rate, the margin uses the Bureau's formula for a proportion: the square root of (the part's margin squared, minus the share squared times the whole's margin squared), divided by the whole. Where that difference is negative, the Bureau's rule is to add instead of subtract, and this site does.</li>
+    <li><b>These are approximations.</b> They ignore the correlation between tracts, and the Bureau notes they get less exact as more areas are combined. Treat district margins as a guide to how much a figure could move, not an exact range.</li>
+    <li><b>Wide margins on the tract map.</b> The <a href="/census/tracts">Tract map</a> stripes tracts whose coefficient of variation, the standard error divided by the estimate, is over 30%: the margin of error is more than about half the estimate. Many analysts treat such estimates as unreliable. Small shares are hit hardest: a tract with 2% transit commuters can have a margin bigger than 2 points.</li>
+    <li><b>Marion County totals have no margin for population.</b> The Bureau fixes county population totals to its official population estimates, so they carry no sampling margin.</li>
+  </ul>
+</section>
+
+<section data-page="about">
+  <h2>Median household income</h2>
+  <p>Medians can't be added up the way counts can, so a district's median isn't any combination of its tracts' medians. Instead, this site adds up the district's households in each of the 16 income brackets the Census Bureau publishes (table B19001), finds the bracket with the middle household, and assumes incomes are spread evenly within it. The Bureau uses a similar method for its own published medians.</p>
+  <p>This site doesn't compute a margin for the district median. Beside it, <a href="/census">Who lives here</a> shows the range of the published medians of the tracts that are mostly inside the district. Run on the whole county, the method gives <span id="ceMedCheck"></span></p>
+</section>
+
+<section data-page="about">
+  <h2>Checked against the Census Bureau</h2>
+  <p id="ceCheck"></p>
+</section>
+
+<section data-page="about">
+  <h2>What each measure means</h2>
+  <div class="tbl-wrap"><table><thead><tr><th class="l">Measure</th><th class="l">Who's counted</th><th class="l">Census table</th></tr></thead><tbody>
+    <tr><td class="l">Population</td><td class="l" style="white-space:normal">Everyone living there, including people in group quarters such as dorms, nursing homes and prisons.</td><td class="l">B01003</td></tr>
+    <tr><td class="l">Median household income</td><td class="l" style="white-space:normal">Households: everyone living in a home, related or not. Income in the past 12 months, in 2024 dollars.</td><td class="l">B19013, B19001</td></tr>
+    <tr><td class="l">Poverty rate</td><td class="l" style="white-space:normal">People whose poverty status can be determined, under the federal poverty measure. Leaves out people in group quarters such as dorms and nursing homes, and children under 15 living with no relatives.</td><td class="l">B17001</td></tr>
+    <tr><td class="l">Owners and renters</td><td class="l" style="white-space:normal">Occupied homes, by whether the household owns (with or without a mortgage) or rents.</td><td class="l">B25003</td></tr>
+    <tr><td class="l">Rent burden</td><td class="l" style="white-space:normal">Renter households paying 30% or more (and 50% or more) of household income in gross rent, which includes utilities. Leaves out renters paying no cash rent or with no or negative income.</td><td class="l">B25070</td></tr>
+    <tr><td class="l">Broadband, no internet</td><td class="l" style="white-space:normal">Households with any broadband subscription, including a cellular data plan, and households with no internet access at all.</td><td class="l">B28002</td></tr>
+    <tr><td class="l">Age</td><td class="l" style="white-space:normal">Everyone, in four age groups.</td><td class="l">B01001</td></tr>
+    <tr><td class="l">Race and ethnicity</td><td class="l" style="white-space:normal">Everyone, as they describe themselves. Hispanic or Latino people of any race are one group; the other groups are people who are not Hispanic or Latino. "Other" is American Indian and Alaska Native, Native Hawaiian and Pacific Islander, and some other race.</td><td class="l">B03002</td></tr>
+    <tr><td class="l">Getting to work</td><td class="l" style="white-space:normal">Workers 16 and older, by how they usually got to work in the week before the survey. "Worked from home" counts people who mostly worked from home that week.</td><td class="l">B08301</td></tr>
+  </tbody></table></div>
+</section>
+
+<section data-page="about">
+  <h2>What the numbers can't tell you</h2>
+  <ul>
+    <li><b>What's happening now.</b> A 5-year estimate describes the whole period. Changes in the last year or two, such as new apartments or rising rents, show up slowly. The Census Bureau usually releases new 5-year estimates each December; these pages will be rebuilt when the 2021–2025 figures are out.</li>
+    <li><b>Changes over time, yet.</b> Comparing two 5-year periods that overlap isn't straightforward, and these pages don't do it.</li>
+    <li><b>Anything about a single home or person.</b> The Census Bureau publishes only totals for areas, and protects the privacy of the people who answer.</li>
+    <li><b>Why.</b> A higher poverty rate or rent burden in a district says nothing on its own about the cause.</li>
+  </ul>
+  <p>The pages are built by <code>_src/census-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/census/data.json">data.json</a> (districts and county) and <a href="/census/tracts.json">tracts.json</a> (each tract and its outline).</p>
+</section>
+
+<header data-page="contribute">
+  <div class="eyebrow">Indianapolis and Marion County · Census neighborhood profiles</div>
+  <h1>Help improve this</h1>
+  <p class="lede">Open tasks for anyone who wants to make these pages better. Send what you find with the correction flag next to any section, with a link to your source.</p>
+</header>
+
+<section data-page="contribute">
+  <h2>Data to add</h2>
+  <ul>
+    <li><b>The 2021–2025 estimates.</b> The Census Bureau usually releases new 5-year estimates each December. When they're out, rerunning the build script with the new year brings every page up to date; the numbers should then be checked against the county's published figures again.</li>
+    <li><b>Look up by ZIP code.</b> The Census Bureau publishes the same tables for ZIP Code Tabulation Areas, which follow ZIP codes roughly but not exactly. A ZIP lookup would need to say so plainly.</li>
+    <li><b>Beech Grove, Lawrence, Southport and Speedway.</b> The Bureau publishes figures for each of these cities directly, with no splitting of tracts needed, so they could be compared with the rest of the county.</li>
+    <li><b>Named neighborhoods.</b> Profiles for the neighborhood areas the city's GIS maps, built from tracts or block groups the same way the districts are.</li>
+    <li><b>More measures.</b> Households without a car, people with a disability, languages spoken at home, veterans, health insurance, and the age of the housing, all published for tracts.</li>
+  </ul>
+  <h2>Analysis to do</h2>
+  <ul>
+    <li><b>Change over time.</b> Comparing these figures with 2015–2019, the last period that doesn't overlap, needs the Bureau's files that match 2010 tracts to 2020 tracts, and care with margins of error on the difference.</li>
+    <li><b>A margin for district median income</b>, using the Bureau's published method for medians built from income brackets, so the district median can carry a ± like every other figure.</li>
+    <li><b>How much the method matters.</b> Rebuilding the district figures with area overlap, or from block groups instead of tracts, and reporting how much each district's numbers move.</li>
+    <li><b>Links to the rest of this site.</b> Street repair requests and traffic deaths per resident by district, alongside the <a href="/public-works/repairs">Public Works</a> and <a href="/traffic-safety">Traffic Safety</a> pages; transit commuters against bus routes.</li>
+  </ul>
+  <h2>How the data and code work</h2>
+  <p>The pages are built by <code>_src/census-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>. It reads the Census Bureau's ACS summary files for each table, keeping only Marion County's rows; places each 2020 census block in a council district; and writes <a href="/census/data.json">data.json</a> (districts and county) and <a href="/census/tracts.json">tracts.json</a> (each tract, its outline and its share in each district). Downloads are cached so a rebuild doesn't fetch them again. The script's own notes list each step, and <a href="/census/about">About the data</a> explains the method.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>U.S. Census Bureau, American Community Survey <span class="ce-acs"></span> 5-year estimates, tables B01001, B01003, B03002, B08301, B17001, B19001, B19013, B25003, B25070 and B28002, by census tract, from the <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/" target="_blank" rel="noopener">ACS summary files</a>. Marion County's published figures can be checked on <a href="https://data.census.gov/profile/Marion_County,_Indiana?g=050XX00US18097" target="_blank" rel="noopener">data.census.gov</a>.</li>
+    <li>2020 Census blocks and populations: U.S. Census Bureau, <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10" target="_blank" rel="noopener">TIGERweb, Census 2020 blocks</a>.</li>
+    <li>Margin-of-error formulas: U.S. Census Bureau, <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a> (2020), chapter 8.</li>
+    <li>Census tract outlines (2020 tracts, used by ACS releases since 2022): U.S. Census Bureau, <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb, Census 2020 tracts</a>. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+    <li>Council districts and councilors: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator.</li>
+  </ol>
+</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ceStripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" fill="rgba(23,36,79,.5)"/></pattern></defs></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const cur = document.querySelector(".subnav [aria-current]"), PAGE = cur ? cur.dataset.p : "overview";
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pc = (v) => v == null ? "–" : (100 * v).toFixed(v < 0.1 ? 1 : 0) + "%";
+  const pm = (m) => !m ? "" : "± " + (100 * m).toFixed(1) + " pts";
+  const usd = (v) => v == null ? "–" : "$" + n0(v);
+  const usdK = (v) => v == null ? "–" : "$" + Math.round(v / 1000) + "K";
+  const BASE = "/census/";
+  const NAVY = "#17244f", GREEN = ["#e9e4cf", "#d9ecd9", "#a9d6b8", "#6fb78f", "#2f9465", "#0b6a44"];
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyAddresses/GeocodeServer";
+  let D, sel = null;
+  const tip = $("#tsTip");
+  function showTip(e, h) { tip.innerHTML = h; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 16 : e.clientY - h - 12) + "px"; }
+  function hover(el, h) { el.addEventListener("mouseenter", (e) => showTip(e, h())); el.addEventListener("mousemove", moveTip); el.addEventListener("mouseleave", () => { tip.hidden = true; });
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, h()); }); el.addEventListener("blur", () => { tip.hidden = true; }); }
+  const dist = (n) => D.districts.find((x) => x.n === n);
+  const SHADE = {
+    poverty: ["Poverty rate", (x) => x.poverty[0], pc],
+    medInc: ["Median household income (estimated)", (x) => x.medInc, usdK],
+    owners: ["Homes lived in by their owners", (x) => x.owners[0], pc],
+    rentBurden: ["Renters paying 30%+ of income in rent", (x) => x.rentBurden[0], pc],
+    broadband: ["Households with broadband", (x) => x.broadband[0], pc],
+    pop: ["Population", (x) => x.pop[0], (v) => n0(v)],
+  };
+
+  function distMap() {
+    const [title, valueOf, fmt] = SHADE[$("#ceShade").value], el = $("#ceMap");
+    const vals = D.districts.map(valueOf), lo = Math.min(...vals), hi = Math.max(...vals), br = [0, 1, 2, 3, 4, 5].map((i) => lo + (hi - lo) * i / 5);
+    const shade = (v) => { let k = 1; while (k < 5 && v > br[k]) k++; return GREEN[k]; };
+    let x0 = 180, x1 = -180, y0 = 90, y1 = -90; D.districts.forEach((d) => d.polys.forEach((p) => p[0].forEach(([a, c]) => { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, c); y1 = Math.max(y1, c); })));
+    const kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), MW = 600, MH = MW * (y1 - y0) / ((x1 - x0) * kx), px = (a) => (a - x0) / (x1 - x0) * MW, py = (c) => (y1 - c) / (y1 - y0) * MH;
+    let m = "";
+    D.districts.forEach((x) => { const dd = x.polys.map((p) => p.map((ring) => "M" + ring.map(([a, c]) => px(a).toFixed(1) + "," + py(c).toFixed(1)).join("L") + "Z").join("")).join(""); m += '<path tabindex="0" data-n="' + x.n + '" d="' + dd + '" fill="' + shade(valueOf(x)) + '" aria-label="District ' + x.n + '"/>'; });
+    D.districts.forEach((x) => { let best = null, ba = 0; x.polys.forEach((p) => { const r = p[0]; let a = 0, cx = 0, cy = 0; for (let i = 0; i < r.length - 1; i++) { const f = r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; a += f; cx += (r[i][0] + r[i + 1][0]) * f; cy += (r[i][1] + r[i + 1][1]) * f; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [cx / (3 * a), cy / (3 * a)]; } });
+      if (best) m += '<text class="dlab" x="' + px(best[0]) + '" y="' + (py(best[1]) + 5) + '" text-anchor="middle">' + x.n + "</text>"; });
+    el.innerHTML = '<svg viewBox="0 0 ' + MW + " " + MH.toFixed(0) + '">' + m + "</svg>";
+    el.querySelectorAll("path").forEach((p) => { const x = dist(+p.dataset.n); p.classList.toggle("on", x.n === sel);
+      hover(p, () => "<b>District " + x.n + "</b> · " + esc(x.member || "") + "<br>" + esc(title) + ": " + fmt(valueOf(x)));
+      const go = () => show(x.n); p.addEventListener("click", go); p.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+    $("#ceLegend").innerHTML = '<span style="color:var(--ink-2)">' + esc(title) + ":</span>" + [1, 2, 3, 4, 5].map((k) => '<span><i style="background:' + GREEN[k] + '"></i>' + fmt(br[k - 1]) + "–" + fmt(br[k]) + "</span>").join("");
+  }
+
+  function tiles(x) {
+    const C = D.county, isD = x !== C;
+    const t = (v, moe, label, co) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="moe">' + moe + '</span><span class="l">' + label + "</span>" + (isD ? '<span class="co">Marion County: ' + co + "</span>" : "") + "</div>";
+    const inc = isD ? (x.incRange ? "Its tracts' medians: " + usdK(x.incRange[0]) + " to " + usdK(x.incRange[1]) : "") : "Published: " + usd(C.pubMedInc[0]) + " ± " + n0(C.pubMedInc[1]);
+    $("#ceTiles").innerHTML = [
+      t(n0(x.pop[0]), x.pop[1] ? "± " + n0(x.pop[1]) : "Set to the official population estimate, so no margin", "people", n0(C.pop[0])),
+      t(usd(x.medInc), inc, "median household income, estimated from income brackets", usd(C.medInc) + " by the same method"),
+      t(pc(x.poverty[0]), pm(x.poverty[1]), "of people live below the poverty line", pc(C.poverty[0])),
+      t(pc(x.owners[0]), pm(x.owners[1]), "of homes are lived in by their owners; " + n0(x.renterHH[0]) + " households rent", pc(C.owners[0])),
+      t(pc(x.rentBurden[0]), pm(x.rentBurden[1]), "of renters pay 30% or more of their income in rent (" + pc(x.rentBurden50[0]) + " pay half or more)", pc(C.rentBurden[0])),
+      t(pc(x.broadband[0]), pm(x.broadband[1]), "of households have broadband; " + pc(x.noInternet[0]) + " have no internet at all", pc(C.broadband[0])),
+    ].join("");
+  }
+
+  function barRows(el, rows, co) {
+    const mx = Math.max(...rows.map((r) => r[1] + (r[2] || 0)), ...(co ? co.map((r) => r[1]) : [0]));
+    el.innerHTML = rows.map((r, i) => { const w = (v) => (100 * v / mx).toFixed(1) + "%";
+      return '<div class="ce-row"><div class="t"><span>' + esc(r[0]) + "</span><span>" + pc(r[1]) + (co ? " " + pm(r[2]) + " · county " + pc(co[i][1]) : " " + pm(r[2])) + "</span></div>"
+        + '<div class="ce-bar"><b style="width:' + w(r[1]) + '"></b><s style="left:' + w(Math.max(0, r[1] - r[2])) + ";width:" + w(Math.min(r[1], r[2]) + r[2]) + '"></s></div>'
+        + (co ? '<div class="ce-bar co"><b style="width:' + w(co[i][1]) + '"></b></div>' : "") + "</div>"; }).join("");
+  }
+
+  function show(n, keepUrl) {
+    sel = n || null;
+    const x = sel ? dist(sel) : D.county, C = D.county;
+    $("#ceDist").value = sel || "";
+    $("#ceTitle").textContent = sel ? "District " + sel + (x.member ? " · " + x.member : "") : "Marion County";
+    $("#ceSub").textContent = sel ? "Compared with Marion County as a whole. Built from " + x.tracts.length + " census tracts, all or part." : "All of Marion County, including Beech Grove, Lawrence, Southport and Speedway. Pick a district to compare it.";
+    tiles(x);
+    barRows($("#ceAge"), x.age, sel && C.age); barRows($("#ceRace"), x.race, sel && C.race); barRows($("#ceCommute"), x.commute, sel && C.commute);
+    $("#ceBarLegend").innerHTML = sel ? '<span><i style="background:#2f5aa8"></i>District ' + sel + '</span><span><i style="background:rgba(23,36,79,.28)"></i>Margin of error</span><span><i style="background:#b9c3dc"></i>Marion County</span>' : "";
+    $("#ceTractSec").hidden = !sel;
+    if (sel) {
+      $("#ceTractTitle").textContent = "Census tracts in District " + sel;
+      $("#ceTracts tbody").innerHTML = x.tracts.map((t) => '<tr><td class="l">' + (+t.t / 100).toFixed(2).replace(/\.00$/, "") + "</td><td>" + Math.round(100 * t.w) + "%</td><td>" + n0(t.pop) + ' <span style="color:var(--ink-2)">± ' + n0(t.popM) + "</span></td><td>" + (t.inc ? usd(t.inc) + ' <span style="color:var(--ink-2)">± ' + n0(t.incM) + "</span>" : "–") + "</td></tr>").join("");
+    }
+    document.querySelectorAll("#ceMap path").forEach((p) => p.classList.toggle("on", +p.dataset.n === sel));
+    if (drawTable) drawTable();
+    if (!keepUrl) history.replaceState(null, "", location.pathname + (sel ? "?district=" + sel : ""));
+  }
+
+  let drawTable = null;
+  function sortTable() {
+    const cols = [["n", "District", (r) => r.n, false], ["member", "Councilor", (r) => esc(r.member), true], ["pop", "People", (r) => n0(r.pop)], ["medInc", "Median income", (r) => usdK(r.medInc)],
+      ["poverty", "Poverty", (r) => pc(r.poverty)], ["owners", "Owners", (r) => pc(r.owners)], ["rentBurden", "Rent burden", (r) => pc(r.rentBurden)], ["broadband", "Broadband", (r) => pc(r.broadband)]];
+    const rows = D.districts.map((x) => ({ n: x.n, member: x.member, pop: x.pop[0], medInc: x.medInc, poverty: x.poverty[0], owners: x.owners[0], rentBurden: x.rentBurden[0], broadband: x.broadband[0] }));
+    let sk = "n", sd = 1;
+    drawTable = function () {
+      const rs = rows.slice().sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#ceTable thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#ceTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } drawTable(); });
+      $("#ceTable tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (sel === r.n ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $("#ceTable tbody").querySelectorAll("tr").forEach((tr) => { const a = () => { show(+tr.dataset.n); $("#ceTitle").scrollIntoView({ behavior: "smooth", block: "start" }); }; tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    };
+    drawTable();
+  }
+
+  // ---------- address search (same city locator as the crash map and My street) ----------
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  function search() {
+    let sugg = [], active = -1, timer = null, seq = 0;
+    const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+    function showSugg() { const ul = $("#dtSugg"); ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join(""); ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+      ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); })); }
+    function closeSugg() { clearTimeout(timer); seq++; sugg = []; active = -1; showSugg(); }
+    async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg(); } catch (e) { } }
+    async function geocode(text, magicKey) { found("Looking up the address…");
+      try { let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text); if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
+        const r = await (await fetch(u)).json(), good = (r.candidates || []).filter((x) => x.score >= 80);
+        if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
+        const c = good[0], home = D.districts.find((x) => x.polys.some((p) => inRing([c.location.x, c.location.y], p[0])));
+        if (!home) { found(c.address + " isn't inside a council district on this map.", true); return; }
+        found(c.address + " is in District " + home.n + (home.member ? ", represented by " + home.member : "") + ".");
+        show(home.n, true); history.replaceState(null, "", location.pathname + "?address=" + encodeURIComponent(c.address));
+      } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); } }
+    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => { if (!sugg.length) return; if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); } else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); } else if (e.key === "Escape") closeSugg(); else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); } });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    return geocode;
+  }
+
+  // ---------- long tables fold, as on /tif ----------
+  function folds() {
+    document.querySelectorAll(".fold").forEach((f) => {
+      const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+      const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n + " " + f.dataset.unit + " ▾"; };
+      const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+      let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+      mark(); btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+    });
+  }
+
+  // ================= TRACT MAP =================
+  const BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  const sh = (i) => (t) => t[i] && t[i][0] != null ? [t[i][0], t[i][1]] : null;
+  const arr = (k, i) => (t) => t[k][i][0] != null ? [t[k][i][0], t[k][i][1]] : null;
+  const MEAS = {
+    poverty: ["Poverty rate", sh("poverty"), pc, pm],
+    inc: ["Median household income", (t) => t.inc, usdK, (m) => "± " + usdK(m)],
+    owners: ["Homes lived in by their owners", sh("owners"), pc, pm],
+    rentBurden: ["Renters paying 30%+ of income in rent", sh("rentBurden"), pc, pm],
+    broadband: ["Households with broadband", sh("broadband"), pc, pm],
+    noInternet: ["Households with no internet", sh("noInternet"), pc, pm],
+    u18: ["Under 18", arr("age", 0), pc, pm], o65: ["65 and older", arr("age", 3), pc, pm],
+    white: ["White", arr("race", 0), pc, pm], black: ["Black", arr("race", 1), pc, pm], hisp: ["Hispanic or Latino", arr("race", 2), pc, pm], asian: ["Asian", arr("race", 3), pc, pm],
+    wfh: ["Workers who work from home", arr("commute", 2), pc, pm], transit: ["Workers who take transit", arr("commute", 3), pc, pm],
+    pop: ["Population", (t) => t.pop, n0, (m) => "± " + n0(m)],
+  };
+  // coefficient of variation over 30%: the margin (at 90%) is large next to the estimate
+  const weak = (v) => !v || !v[0] || (v[1] / 1.645) / v[0] > 0.3;
+  async function tractPage() {
+    const [T, DD] = await Promise.all([fetch(BASE + "tracts.json").then((r) => r.json()), fetch(BASE + "data.json").then((r) => r.json())]);
+    D = DD; document.querySelectorAll(".ce-acs").forEach((e) => { e.textContent = T.acs; });
+    if (!window.L) { $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>'; return; }
+    const q = new URLSearchParams(location.search);
+    let mk = MEAS[q.get("show")] ? q.get("show") : "poverty", dSel = +q.get("district") || null, tSel = q.get("tract"), layer = null, sk = "v", sd = -1;
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    $("#ctShow").innerHTML = Object.entries(MEAS).map(([k, m]) => '<option value="' + k + '">' + esc(m[0]) + "</option>").join(""); $("#ctShow").value = mk;
+    $("#ctDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join(""); $("#ctDist").value = dSel || "";
+    const map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18, preferCanvas: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    map.getContainer().addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 0.5 : -0.5)); } }, { passive: false });
+    const ll = (c) => [c[1], c[0]];
+    const distLines = L.layerGroup(D.districts.map((x) => L.polygon(x.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.2, opacity: 0.55, fill: false, interactive: false }))).addTo(map);
+    const all = L.latLngBounds(T.tracts.flatMap((t) => t.rings.flatMap((r) => r.map(ll))));
+    // stripes for weak estimates: an SVG pattern in Leaflet's own svg
+    const fit = () => { const x = dSel && D.districts.find((d) => d.n === dSel); map.fitBounds(x ? L.latLngBounds(x.polys.flatMap((p) => p[0].map(ll))) : all, { padding: [12, 12] }); };
+    function detail() {
+      const t = T.tracts.find((x) => x.t === tSel), el = $("#ctDetail");
+      if (!t) { el.innerHTML = '<h3>Click a tract</h3><p class="empty">Each tract\'s own published estimates appear here, with the share of its 2020 population in each council district.</p>'; return; }
+      const rows = Object.entries(MEAS).filter(([k]) => k !== "pop").map(([k, m]) => { const v = m[1](t); return '<tr><td class="l">' + esc(m[0]) + "</td><td>" + (v ? m[2](v[0]) + ' <span style="color:var(--ink-2)">' + m[3](v[1]) + "</span>" + (weak(v) ? ' <span class="weak" title="Margin of error is large next to the estimate">*</span>' : "") : "–") + "</td></tr>"; }).join("");
+      const ds = Object.entries(t.dw).sort((a, b) => b[1] - a[1]).map(([n, w]) => '<a href="/census?district=' + n + '">District ' + n + "</a>" + (w < 0.995 ? " (" + Math.round(100 * w) + "%)" : "")).join(", ");
+      el.innerHTML = '<span class="code">Tract ' + name(t) + "</span><p style=\"margin:0;font-size:14px\">" + n0(t.pop[0]) + " people ± " + n0(t.pop[1]) + ", " + n0(t.hh) + " households<br>In " + ds + '</p><div class="tbl-wrap"><table><tbody>' + rows + '</tbody></table></div><p class="note" style="margin:0"><span class="weak">*</span> Margin of error is more than about half the estimate (coefficient of variation over 30%): treat it as a rough guide.</p>';
+    }
+    function draw() {
+      const m = MEAS[mk], vals = T.tracts.map((t) => m[1](t)).filter((v) => v && v[0] != null).map((v) => v[0]).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]), cls = (v) => { let k = 0; while (k < 4 && v >= br[k]) k++; return k; };
+      const stripe = $("#ctWeak").checked;
+      if (layer) map.removeLayer(layer);
+      layer = L.layerGroup(T.tracts.map((t) => { const v = m[1](t), on = t.t === tSel, inD = !dSel || t.dw[dSel];
+        const pg = L.polygon(t.rings.map((r) => r.map(ll)), { color: on ? NAVY : "#fffdf5", weight: on ? 3 : 0.8, fillColor: v ? BLUE[cls(v[0])] : "#cfcfcf", fillOpacity: inD ? 0.78 : 0.25 });
+        pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + esc(m[0]) + ": " + (v ? m[2](v[0]) + " " + m[3](v[1]) + (weak(v) ? "<br><i>Wide margin: a rough guide</i>" : "") : "no estimate"), { className: "dt-tt", sticky: true });
+        pg.on("click", () => pick(t.t));
+        return stripe && v && weak(v) ? L.layerGroup([pg, L.polygon(t.rings.map((r) => r.map(ll)), { stroke: false, fillOpacity: 1, className: "ce-weak", interactive: false })]) : pg; })).addTo(map);
+      distLines.eachLayer((l) => l.bringToFront());
+      layer.eachLayer((l) => { if (l.options && l.options.weight === 3) l.bringToFront(); });
+      const fm = m[2];
+      $("#ctLegTitle").textContent = m[0];
+      $("#ctLegend").innerHTML = BLUE.map((c, i) => '<div><span class="ce-sw" style="background:' + c + '"></span>' + (i === 0 ? "Under " + fm(br[0]) : i === 4 ? fm(br[3]) + " or more" : fm(br[i - 1]) + " to " + fm(br[i])) + "</div>").join("")
+        + '<div><span class="ce-sw" style="background:#cfcfcf"></span>No estimate</div>' + (stripe ? '<div><span class="ce-sw weak" style="background-color:#7d9dd4"></span>Wide margin (CV over 30%)</div>' : "")
+        + '<span class="cap">' + T.tracts.filter((t) => { const v = m[1](t); return v && weak(v); }).length + " of " + T.tracts.length + " tracts have a wide margin on this measure.</span>";
+      table(); detail(); url();
+    }
+    function table() {
+      const m = MEAS[mk], rs = T.tracts.filter((t) => !dSel || t.dw[dSel]).map((t) => { const v = m[1](t); return { t, v: v ? v[0] : null, e: v ? v[1] : null, w: dSel ? t.dw[dSel] : null, pop: t.pop[0] }; });
+      rs.sort((a, b) => ((a[sk] == null) - (b[sk] == null)) || (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#ctTableTitle").textContent = dSel ? "Tracts in District " + dSel + ", all or part" : "All " + T.tracts.length + " tracts";
+      const cols = [["t", "Tract", (r) => name(r.t), true], ["pop", "People", (r) => n0(r.pop)], ["v", esc(m[0]), (r) => r.v == null ? "–" : m[2](r.v) + (weak([r.v, r.e]) ? ' <span class="weak">*</span>' : "")], ["e", "Margin", (r) => r.e == null ? "" : m[3](r.e)]].concat(dSel ? [["w", "Share in district", (r) => Math.round(100 * r.w) + "%"]] : []);
+      $("#ctTable thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#ctTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "t" ? 1 : -1; } table(); });
+      $("#ctTable tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-t="' + r.t.t + '"' + (r.t.t === tSel ? ' class="sel"' : "") + ">" + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $("#ctTable tbody").querySelectorAll("tr").forEach((tr) => { const a = () => { pick(tr.dataset.t, true); $("#ceTractMap").scrollIntoView({ behavior: "smooth", block: "center" }); }; tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    function pick(t, zoom) { tSel = tSel === t && !zoom ? null : t; draw(); const x = T.tracts.find((y) => y.t === tSel); if (zoom && x) map.fitBounds(L.latLngBounds(x.rings.flatMap((r) => r.map(ll))), { padding: [60, 60], maxZoom: 15 }); }
+    function url() { const u = new URLSearchParams(); if (mk !== "poverty") u.set("show", mk); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "")); }
+    $("#ctShow").onchange = () => { mk = $("#ctShow").value; draw(); };
+    $("#ctDist").onchange = () => { dSel = +$("#ctDist").value || null; draw(); fit(); };
+    $("#ctWeak").onchange = draw;
+    fit(); draw(); folds();
+  }
+
+  if (PAGE === "tracts") tractPage().catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+  else fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d; const C = D.county;
+    document.querySelectorAll(".ce-acs").forEach((e) => { e.textContent = D.acs; });
+    if (PAGE === "contribute") return;
+    if (PAGE === "about") {
+      $("#ceMedCheck").textContent = usd(C.medInc) + " for Marion County, against the Census Bureau's published " + usd(C.pubMedInc[0]) + " ± " + n0(C.pubMedInc[1]) + ", well within the published margin.";
+      const TC = { poverty: "poverty rate", owners: "owner share", rentBurden: "rent burden", broadband: "broadband share" };
+      $("#ceCheck").textContent = "The Census Bureau publishes Marion County's own figures alongside its tracts. Adding up the 253 tracts gives " + n0(C.sumCheck) + " people, the same as the published county total (ACS " + D.acs + ", table B01003; county totals are fixed to the Bureau's official population estimates, so they carry no margin). Rebuilt from the tracts the same way the districts are, the county's " + Object.entries(TC).map(([k, l]) => l + " is " + pc(C.tractCheck[k]) + " against the published " + pc(C[k][0])).join(", ") + ". The 25 districts together hold " + n0(D.districts.reduce((a, x) => a + x.pop[0], 0)) + " people" + (D.unplaced2020 ? "; " + n0(D.unplaced2020) + " people counted in 2020 lived in blocks outside the district outlines." : ": every populated 2020 block falls inside a district.");
+      return;
+    }
+    $("#ceDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join("");
+    $("#ceDist").onchange = () => show(+$("#ceDist").value || null);
+    $("#ceShade").innerHTML = Object.entries(SHADE).map(([k, s]) => '<option value="' + k + '">' + esc(s[0]) + "</option>").join("");
+    $("#ceShade").onchange = distMap;
+    distMap(); sortTable(); folds();
+    const geocode = search(), q = new URLSearchParams(location.search), a0 = q.get("address"), d0 = +q.get("district");
+    show(d0 >= 1 && d0 <= 25 ? d0 : null, true);
+    if (a0) { $("#dtAddr").value = a0; geocode(a0); }
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>

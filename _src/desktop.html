@@ -322,6 +322,10 @@ const PAGES = {
   ctPol:   {t: "Money in Politics", i: "ct_politics", u: "/contracts/money-in-politics"},
   ctAbout: {t: "About the Contract Data", i: "ct_about", u: "/contracts/about"},
   ctHelp:  {t: "Help Improve Contracts", i: "ct_contribute", u: "/contracts/contribute"},
+  ce:      {t: "Who Lives Here", i: "ce_people", u: "/census"},
+  ceTract: {t: "Census Tract Map", i: "ce_overview", u: "/census/tracts"},
+  ceAbout: {t: "About the Census Data", i: "ce_about", u: "/census/about"},
+  ceHelp:  {t: "Help Improve Census Pages", i: "ce_contribute", u: "/census/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
   // Games: open-source games hosted under /games, each credited and licensed (MIT) on its own page
   // s: [width, height] of the window, sized to the game so it opens without empty space around it
@@ -336,13 +340,14 @@ const PAGES = {
 };
 // Each folder shows its topic's icon, the same one as on the home page
 const FOLDERS = {
-  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "contractsF", "gamesF", "home", "readme", "mff", "mail"]},
+  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "contractsF", "censusF", "gamesF", "home", "readme", "mff", "mail"]},
   budgets: {t: "Budgets", i: "ledger", items: ["budget", "bva", "cityfin", "bg"]},
   council: {t: "Council", i: "ballot", items: ["votes", "quiz"]},
   flockF:  {t: "Flock Cameras", i: "camera", items: ["flock", "cancel"]},
   tifF:    {t: "TIF Districts", i: "money", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
   streetsF:{t: "Traffic Safety", i: "ts_light", items: ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsAbout", "tsHelp"]},
   contractsF:{t: "City Contracts", i: "ct_contract", items: ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]},
+  censusF: {t: "Neighborhoods", i: "ce_people", items: ["ce", "ceTract", "ceAbout", "ceHelp"]},
   worksF:  {t: "Public Works", i: "pw_cone", items: ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "pwAbout", "pwHelp"]},
   gamesF:  {t: "Games", i: "cards", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
@@ -351,7 +356,7 @@ const SPECIAL = {readme: {t: "Read Me", i: "readme"}, help: {t: "Desktop Help", 
   starwars: {t: "Star Wars in ASCII", i: "tv", x: "https://www.asciimation.co.nz/", by: "Simon Jansen's Star Wars Asciimation"},
   mff:     {t: "myfriendfred.org", i: "fred", x: "https://www.myfriendfred.org/", msg: "Fred's campaign site, <b>myfriendfred.org</b>, has more about him and why he's running for City-County Council in District 19. Open it in a new tab?"},
   mail:    {t: "Email Fred", i: "mail", x: "mailto:fred@myfriendfred.org", msg: "Questions, ideas or corrections? Write to Fred at <b>fred@myfriendfred.org</b>. Open your email app?"}};
-const DESK = ["hd", "readme", "mff", "mail", "budgets", "council", "flockF", "tifF", "streetsF", "worksF", "contractsF", "turnout", "gamesF", "trash"];
+const DESK = ["hd", "readme", "mff", "mail", "budgets", "council", "flockF", "tifF", "streetsF", "worksF", "contractsF", "censusF", "turnout", "gamesF", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
