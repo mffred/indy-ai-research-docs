@@ -334,16 +334,17 @@ const PAGES = {
   freecell:{t: "FreeCell", i: "cards", u: "/games/freecell/index.html", s: [960, 720]},
   zork:    {t: "Zork I", i: "lantern", u: "/games/zork/index.html", s: [720, 600]},
 };
+// Each folder shows its topic's icon, the same one as on the home page
 const FOLDERS = {
   hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "contractsF", "gamesF", "home", "readme", "mff", "mail"]},
-  budgets: {t: "Budgets", i: "folder", items: ["budget", "bva", "cityfin", "bg"]},
-  council: {t: "Council", i: "folder", items: ["votes", "quiz"]},
-  flockF:  {t: "Flock Cameras", i: "folder", items: ["flock", "cancel"]},
-  tifF:    {t: "TIF Districts", i: "folder", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
-  streetsF:{t: "Traffic Safety", i: "folder", items: ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsAbout", "tsHelp"]},
-  contractsF:{t: "City Contracts", i: "folder", items: ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]},
-  worksF:  {t: "Public Works", i: "folder", items: ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "pwAbout", "pwHelp"]},
-  gamesF:  {t: "Games", i: "folder", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
+  budgets: {t: "Budgets", i: "ledger", items: ["budget", "bva", "cityfin", "bg"]},
+  council: {t: "Council", i: "ballot", items: ["votes", "quiz"]},
+  flockF:  {t: "Flock Cameras", i: "camera", items: ["flock", "cancel"]},
+  tifF:    {t: "TIF Districts", i: "money", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
+  streetsF:{t: "Traffic Safety", i: "ts_light", items: ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsAbout", "tsHelp"]},
+  contractsF:{t: "City Contracts", i: "ct_contract", items: ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]},
+  worksF:  {t: "Public Works", i: "pw_cone", items: ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "pwAbout", "pwHelp"]},
+  gamesF:  {t: "Games", i: "cards", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
 const SPECIAL = {readme: {t: "Read Me", i: "readme"}, help: {t: "Desktop Help", i: "readme"}, trash: {t: "Trash", i: "trash"},
   // Links out: someone else's site, opened in a new tab rather than inside a window
