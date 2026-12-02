@@ -151,6 +151,13 @@ body.dragging .shield{display:block}
 .music .mix .sym{font:600 15px/1 var(--ui);text-align:center;color:var(--muted)}
 .music .mix input{width:100%;accent-color:var(--green-ink)}
 
+/* Night video window (pops up when dark mode is switched on) */
+.win.nite{min-width:0;min-height:0}
+.nite .body{margin:3px;background:#000;overflow:hidden}
+.nite .body a,.nite .body video{display:block;width:100%;height:100%}
+.nite .body video{object-fit:cover}
+.nite .body a:focus-visible{outline:2px solid var(--sel);outline-offset:-2px}
+
 /* Retro mouse cursors, filled in by the build from _src/make-cursors.py */
 html,html *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html a,html a *,html summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html textarea,html input:not([type]),html input[type=text],html input[type=search],html input[type=email],html input[type=url],html input[type=number],html .body.text p,html .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html .grip{cursor:nwse-resize !important}@media (forced-colors:active){html,html *{cursor:auto !important}}
 
@@ -631,7 +638,25 @@ function setTheme(t){
   store.set("desk.theme", dark ? "dark" : "light");
 }
 setTheme(store.get("desk.theme") === "dark" ? "dark" : "light");
-$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+// Night video: switching to dark mode (by clicking, not when a saved dark mode loads) pops up a short night
+// clip by Chandu Prem in a small window under the switch. It plays muted on a loop so it doesn't clash with
+// the music; clicking it opens the reel on Instagram in a new tab. Switching back to light closes it.
+const NITE = {src: "/assets/media/nite.mp4", poster: "/assets/media/nite-poster.jpg", href: "https://www.instagram.com/reels/DdcoMfPpFwf/", by: "Chandu Prem"};
+function niteWin(){
+  if (wins.has("nite")) { const w = wins.get("nite"); w.classList.remove("shaded"); return activate(w); }
+  const c0 = cascade, win = makeWin("nite", "☾", null, "nite", 224, 414);
+  cascade = c0; wins.set("nite", win);
+  win.setAttribute("aria-label", `Night video by ${NITE.by}`);
+  $(".zoom", win).remove(); $(".grip", win).remove();
+  win.style.left = Math.max(8, desk.clientWidth - 224 - 112) + "px"; win.style.top = "8px";
+  $(".body", win).innerHTML = `<a href="${NITE.href}" target="_blank" rel="noopener" aria-label="Night video by ${NITE.by}. Opens the reel on Instagram in a new tab.">` +
+    `<video src="${NITE.src}" poster="${NITE.poster}" muted loop playsinline ${calm ? "" : "autoplay"} preload="auto" aria-hidden="true"></video></a>`;
+}
+$("#themeBtn").onclick = () => {
+  const dark = document.documentElement.dataset.theme !== "dark";
+  setTheme(dark ? "dark" : "light");
+  if (dark) niteWin(); else if (wins.has("nite")) closeWin(wins.get("nite"));
+};
 let musicWas = false;
 $("#offOn").onclick = () => { $("#off").hidden = true; boot(true); musicApi.resume(musicWas); };
 $("#offExit").onclick = () => { location.href = "/"; };
