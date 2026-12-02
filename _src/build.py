@@ -38,6 +38,7 @@ NAV_GROUPS = [
     ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
     ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies")]),
+    ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
 NAV_CSS = (
@@ -114,9 +115,13 @@ FOOT = foot()
 import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
 _icons = _di.all_icons(32)
+# the traffic safety and public works tab icons, prefixed so they can't clash with the desktop's own
+for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py")):
+    _s = _ilu.spec_from_file_location(_file[:-3].replace("-", "_"), SRC / _file); _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
+    _icons.update({_pref + k: v for k, v in _m.all_icons(32).items()})
 d = (SRC / "desktop.html").read_text()
 d = d.replace("/*__CURSORS__*/", _cur.stylesheet("html"))
-d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"])
+d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"]).replace("__ICON_fred__", _icons["fred"])
 (ROOT / "desktop").mkdir(exist_ok=True)
 (ROOT / "desktop" / "index.html").write_text(d)
 
@@ -315,6 +320,36 @@ for key, sub, navkey, title, desc in TS_PAGES:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(ts_page, '<main class="dt', "Traffic Safety").replace('<main class="dt data-ps-title="Traffic Safety"', '<main data-ps-title="Traffic Safety" class="dt', 1))
 
+# ---------- Public works pages (/public-works) ----------
+# Data: _src/public-works-data/ (built by _src/public-works-data/build.py). Road projects load live through
+# api/road-projects.js; projects.json is the fallback copy. Same one-source, many-pages pattern as /traffic-safety.
+PW_UPDATED = "December 2, 2026"
+(ROOT / "public-works" / "p").mkdir(parents=True, exist_ok=True)
+for f in ("data.json", "projects.json"):
+    shutil.copyfile(SRC / "public-works-data" / f, ROOT / "public-works" / f)
+for f in (SRC / "public-works-data" / "p").glob("*.json"):
+    shutil.copyfile(f, ROOT / "public-works" / "p" / f.name)
+_pspec = _ilu.spec_from_file_location("public_works_icons", SRC / "public-works-icons.py"); _pi = _ilu.module_from_spec(_pspec); _pspec.loader.exec_module(_pi)
+_pwicons = _pi.all_icons(18)
+psrc = re.sub(r"<!--I:(\w+)-->", lambda m: _pwicons[m.group(1)], (SRC / "public-works.html").read_text())
+psrc = psrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+PW_PAGES = [("overview", "", "pw", "Is Indianapolis Keeping Up With Its Streets?", "How much of Indianapolis's pavement gets repaved each year, how fast street repair requests are closed, and benchmarks from the city's own pavement study and other Indiana cities."),
+            ("street", "my-street", "pw-street", "My Street: Paving, Potholes and Road Work", "Type an Indianapolis address to see when nearby streets were last repaved, repair requests reported nearby and whether they were closed, and road projects coming up."),
+            ("repairs", "repairs", "pw-repairs", "Potholes and Street Repairs by Council District", "Every street and alley repair request to the Mayor's Action Center since August 2022, by council district: how many, how fast they were closed, and how many are still open."),
+            ("paving", "paving", "pw-paving", "Street Paving by Council District", "When each Indianapolis council district's streets were last repaved, from DPW's pavement map, with every street on a map."),
+            ("roads", "road-projects", "pw-roads", "Indianapolis Road Projects, Updated Hourly", "Every project in the city's road closure system, loaded fresh within the hour, with each city project's status in DPW's capital project tracker."),
+            ("about", "about", "pw-about", "Indianapolis Street Data: What It Shows and What It Doesn't", "Where the paving, repair request and road project numbers come from, and what the city's records can and can't tell you."),
+            ("contribute", "contribute", "pw-contribute", "Help Improve the Public Works Pages", "Open tasks for anyone who wants to improve the Indianapolis public works pages: records to find, analysis to do, and how the data and code work.")]
+for key, sub, navkey, title, desc in PW_PAGES:
+    pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", psrc, flags=re.S)
+    pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
+    path = "/public-works" + ("/" + sub if sub else "")
+    pw_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, PW_UPDATED)
+               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(PW_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    out_dir = ROOT / "public-works" / sub if sub else ROOT / "public-works"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(pw_page, '<main class="dt', "Public Works").replace('<main class="dt data-ps-title="Public Works"', '<main data-ps-title="Public Works" class="dt', 1))
+
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
 # shared site bar and notice, which replaces the page's own AI warning so it doesn't show two.
@@ -494,7 +529,7 @@ home_css = '''<style>
 @media (max-width:600px){.intro{flex-direction:column;gap:14px}.intro .logo{width:88px;height:88px}}
 </style>'''
 # Home page: the same groups as the menu, each with a one-line summary, its main page and the deeper pages
-_hicons = {**_di.all_icons(30), **_ti.all_icons(30)}
+_hicons = {**_di.all_icons(30), **_ti.all_icons(30), **{"pw_" + k: v for k, v in _pi.all_icons(30).items()}}
 HOME_GROUPS = [
     ("Budgets", "ledger", BUDGET_UPDATED, "Where the money comes from and where it goes, for Indianapolis and Beech Grove.",
      [("/budget", "City budget explorer", "Nine years of spending and all 35 departments in the $1.898B 2027 budget"),
@@ -513,6 +548,12 @@ HOME_GROUPS = [
       ("/traffic-safety/decisions", "Decisions and money", "Council votes, speed-limit cuts and federal projects built"),
       ("/traffic-safety/plan", "Vision Zero plan", "Where each of the plan's 83 action items stands"),
       ("/traffic-safety/intersection-studies", "Intersection studies", "What engineers found at 13 Marion County intersections")]),
+    ("Public Works", "pw_cone", PW_UPDATED, "Paving, potholes and road work: whether the city is keeping up with its streets, and what's happening on yours.",
+     [("/public-works", "Is the city keeping up?", "Share of pavement repaved each year, repair times, and benchmarks"),
+      ("/public-works/my-street", "My street", "When nearby streets were repaved, open requests, and road work coming"),
+      ("/public-works/repairs", "Potholes and repairs", "Requests and close times for all 25 council districts"),
+      ("/public-works/paving", "Paving by district", "Every street on a map, colored by the year it was last paved"),
+      ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly")]),
     ("Finance", "money", TIF_UPDATED, "Tax increment financing: the property taxes set aside in special districts, and what they pay for.",
      [("/tif", "TIF explorer", "Every district in the county, rated and mapped"),
       ("/tif/money", "TIF money in and out", "Ten years of what each district took in and spent"),
