@@ -189,7 +189,7 @@
 .ti-sub{margin:26px 0 8px}
 .tp-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:6px 0 4px}
 .tp-key span{display:inline-flex;align-items:center;gap:6px}
-.tp-dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+.tp-dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin:10px 0}
 .tp-dtile{border:1px solid var(--axis);border-radius:8px;background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .tp-dtile b{font-size:16px}
 .tp-dtile > div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
@@ -1079,12 +1079,14 @@
     }
     // cost dot chart: one row per segment, one dot per option
     function cost() {
-      const W = 720, rowH = 46, left = 190, right = 20, top = 26, H = top + S.length * rowH + 10, mx = 4.5, x = (v) => left + (W - left - right) * v / mx;
+      // on a phone the chart is drawn at the screen's width, with each segment's name above its row instead of beside it
+      const cw = $("#tpCost").clientWidth || 720, narrow = cw < 560;
+      const W = narrow ? Math.max(300, cw) : 720, rowH = narrow ? 54 : 46, left = narrow ? 20 : 190, right = narrow ? 16 : 20, top = 26, H = top + S.length * rowH + 10, mx = 4.5, x = (v) => left + (W - left - right) * v / mx;
       let g = "";
       for (let v = 0; v <= mx; v += 0.5) g += '<line x1="' + x(v) + '" x2="' + x(v) + '" y1="' + (top - 6) + '" y2="' + (H - 6) + '" stroke="#e3dcc4"/>' + (v % 1 === 0 ? '<text x="' + x(v) + '" y="' + (top - 10) + '" text-anchor="middle" font-size="12" fill="#5a6385">$' + v + "B</text>" : "");
       S.forEach((s, i) => {
-        const y = top + i * rowH + rowH / 2, on = !sel || s.k === sel;
-        g += '<text x="' + (left - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="13" fill="' + (on ? "#17244f" : "#9aa3b8") + '">' + esc(short(s.name)) + "</text>";
+        const y = top + i * rowH + (narrow ? 34 : rowH / 2), on = !sel || s.k === sel;
+        g += '<text x="' + (narrow ? left : left - 10) + '" y="' + (narrow ? y - 16 : y + 4) + '" text-anchor="' + (narrow ? "start" : "end") + '" font-size="13" font-weight="' + (narrow ? 600 : 400) + '" fill="' + (on ? "#17244f" : "#9aa3b8") + '">' + esc(short(s.name)) + "</text>";
         const cs = s.alts.filter((a) => a.cost != null);
         g += '<line x1="' + x(Math.min(...cs.map((a) => a.cost))) + '" x2="' + x(Math.max(...cs.map((a) => a.cost))) + '" y1="' + y + '" y2="' + y + '" stroke="' + SEGC[i] + '" stroke-width="2" opacity="' + (on ? 0.5 : 0.2) + '"/>';
         cs.forEach((a) => { const same = cs.filter((b) => b.cost === a.cost), j = same.indexOf(a), dy = same.length > 1 ? (j - (same.length - 1) / 2) * 12 : 0; g += '<circle cx="' + x(a.cost) + '" cy="' + (y + dy) + '" r="' + (a.transf ? 7 : 5.5) + '" fill="' + (a.kept ? SEGC[i] : "#fffdf5") + '" stroke="' + SEGC[i] + '" stroke-width="2" opacity="' + (on ? 1 : 0.3) + '" data-t="' + esc(s.name + ": " + a.name + ", " + bn(a.cost) + (a.kept ? " (kept)" : " (eliminated)")) + '"/>'; });
