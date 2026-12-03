@@ -37,7 +37,7 @@ NAV_GROUPS = [
     ("City Council", [("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]),
     ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
-    ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies")]),
+    ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies"), ("/traffic-safety/interstates", "Interstate plans", "ts-propel")]),
     ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
     ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads")]),
     ("Neighborhoods", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
@@ -85,9 +85,9 @@ def bar(current):
         items = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
         groups.append(f'<details class="nav-group{" has-current" if here else ""}"><summary>{name}</summary><div class="menu">{items}</div></details>')
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
-    # "Retro desktop" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
+    # "Retro mode" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
     inframe = '<style>' + _cur.stylesheet("html.in-desktop") + 'html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
-    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro desktop</a></nav></header>{NAV_JS}'
+    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header>{NAV_JS}'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
@@ -294,7 +294,7 @@ for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boun
 import shutil
 TS_UPDATED = "December 2, 2026"
 (ROOT / "traffic-safety" / "d").mkdir(parents=True, exist_ok=True)
-for f in ("data.json", "walk.json", "decisions.json", "studies.json", "plan.json"):
+for f in ("data.json", "walk.json", "decisions.json", "studies.json", "plan.json", "propel.json"):
     shutil.copyfile(SRC / "traffic-data" / f, ROOT / "traffic-safety" / f)
 for f in (SRC / "traffic-data" / "d").glob("*.json"):
     shutil.copyfile(f, ROOT / "traffic-safety" / "d" / f.name)
@@ -302,7 +302,7 @@ _tspec = _ilu.spec_from_file_location("traffic_icons", SRC / "traffic-icons.py")
 _tsicons = _ti.all_icons(18)
 tsrc = re.sub(r"<!--I:(\w+)-->", lambda m: _tsicons[m.group(1)], (SRC / "traffic.html").read_text())
 tsrc = tsrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
-# One source, nine pages, as on /tif: each <header>/<section> carries data-page, and a page keeps only its own.
+# One source, ten pages, as on /tif: each <header>/<section> carries data-page, and a page keeps only its own.
 TS_PAGES = [("overview", "", "ts", "Are Indianapolis Streets Getting Safer?", "Traffic deaths in Indianapolis every year since 2016, who was killed, and every City-County Council district, measured against the Council's goal of zero by 2035."),
             ("map", "map", "ts-map", "Indianapolis Crash Map", "Every traffic death IMPD has recorded since 2016, every crash since 2023 by council district, and what has happened within a quarter mile of any address."),
             ("streets", "streets", "ts-streets", "The Most Dangerous Streets in Indianapolis", "The 166 Marion County stretches on the regional planning agency's 2026 High Injury Network, ranked by crashes that killed or seriously injured someone from 2020 to 2025."),
@@ -310,6 +310,7 @@ TS_PAGES = [("overview", "", "ts", "Are Indianapolis Streets Getting Safer?", "T
             ("decisions", "decisions", "ts-decisions", "Street Safety: Decisions and Money", "City-County Council votes on street safety, 131 neighborhood speed-limit cuts, federally funded safety projects, and the Department of Public Works budget."),
             ("plan", "plan", "ts-plan", "Indianapolis Vision Zero Action Plan: Where Each Step Stands", "All 83 action items in Indianapolis's Vision Zero Action Plan, adopted in December 2025, with the status the city reported for each in its 2025 annual report, and what the report says happened."),
             ("studies", "intersection-studies", "ts-studies", "2026 Intersection Safety Studies, Indianapolis Region", "The regional planning agency's 25 road safety audits from 2026, 13 of them in Marion County: what went wrong at each intersection, what the engineers recommended, and what it would cost."),
+            ("propel", "interstates", "ts-propel", "Plans for the Interstates Through Indianapolis", "Five plans and projects for I-65, I-70 and I-465 in Marion County, including INDOT's ProPEL Indy study, the I-65 Safety and Efficiency widening and the Southeast Gateway cap proposal: what each seeks to do, who is behind it, what it costs, where it stands and which council districts it touches."),
             ("about", "about", "ts-about", "Indianapolis Crash Data: What It Shows and What It Doesn't", "Every measure in the city's crash records by year since 2016, where the records break, and questions for the city."),
             ("contribute", "contribute", "ts-contribute", "Help Improve the Traffic Safety Pages", "Open tasks for anyone who wants to improve the Indianapolis traffic safety pages: records to find, analysis to do, and how the data and code work.")]
 for key, sub, navkey, title, desc in TS_PAGES:
@@ -600,7 +601,8 @@ HOME_GROUPS = [
       ("/traffic-safety/walking-biking", "Walking and biking", "When and where people on foot are killed, and why darkness matters"),
       ("/traffic-safety/decisions", "Decisions and money", "Council votes, speed-limit cuts and federal projects built"),
       ("/traffic-safety/plan", "Vision Zero plan", "Where each of the plan's 83 action items stands"),
-      ("/traffic-safety/intersection-studies", "Intersection studies", "What engineers found at 13 Marion County intersections")]),
+      ("/traffic-safety/intersection-studies", "Intersection studies", "What engineers found at 13 Marion County intersections"),
+      ("/traffic-safety/interstates", "Interstate plans", "Five studies and projects for I-65, I-70 and I-465, and what each would do")]),
     ("Contracts", "ct_contract", CT_UPDATED, "Who the city and county hire: every contract posted since 2007, by vendor and department, with the documents.",
      [("/contracts", "Who gets city contracts", "The largest vendors and departments, and what the records say about bidding"),
       ("/contracts/vendors", "Look up a vendor", "Every contract a company has with the city, with each document"),
