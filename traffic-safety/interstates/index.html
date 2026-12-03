@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plans for the Interstates Through Indianapolis</title>
+<meta name="description" content="Five plans and projects for I-65, I-70 and I-465 in Marion County, including INDOT&#x27;s ProPEL Indy study, the I-65 Safety and Efficiency widening and the Southeast Gateway cap proposal: what each seeks to do, who is behind it, what it costs, where it stands and which council districts it touches.">
+<meta property="og:title" content="Plans for the Interstates Through Indianapolis">
+<meta property="og:description" content="Five plans and projects for I-65, I-70 and I-465 in Marion County, including INDOT&#x27;s ProPEL Indy study, the I-65 Safety and Efficiency widening and the Southeast Gateway cap proposal: what each seeks to do, who is behind it, what it costs, where it stands and which council districts it touches.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+@media (max-width:600px){.subnav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.subnav a{flex:none}} /* seven tabs: one swipeable row on phones */
+.ts-chart{background:var(--surface);border:1px solid var(--line);padding:12px 12px 6px;position:relative}
+.ts-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ts-chart text{font-family:var(--ps-sans,Georgia,serif);font-size:13px;fill:var(--ink-2)}
+.ts-chart .tick line{stroke:var(--grid)}
+.ts-chart .base{stroke:var(--axis)}
+.ts-chart .hit{fill:transparent;cursor:default}
+.ts-chart .hit:hover+.bar-hl,.ts-chart .hit:focus+.bar-hl{opacity:1}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-legend i.dash{height:0;border-top:2px dashed var(--ink-2);border-radius:0;width:20px}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-flag{border-left:4px solid #d4622a;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px}
+.ts-flag p{margin:0 0 8px;max-width:76ch}
+.ts-flag p:last-child{margin:0}
+.ts-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ts-dmap svg{display:block;width:100%;height:auto}
+.ts-dmap path{stroke:#fdf7e2;stroke-width:1.2;cursor:pointer}
+.ts-dmap path:hover,.ts-dmap path:focus{stroke:#17244f;stroke-width:2.4;outline:none}
+.ts-dmap .dlab{font-family:var(--ps-title,Georgia,serif);font-size:15px;fill:#17244f;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+#tsMap,#tsSegMap,#twMap{height:clamp(440px,70vh,680px);width:100%;background:var(--surface)}
+/* Long tables show their first rows, with a button to show the rest (as on /tif) */
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fold.short .fold-more{display:none}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ts-bars{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:6px 12px;align-items:center;font-size:14px}
+.ts-bars .bar{display:flex;height:18px;border-radius:3px;overflow:hidden;gap:2px;background:var(--surface)}
+.ts-bars .bar span{display:block;height:100%}
+.ts-bars .lab{color:var(--ink-2);text-align:right}
+.ts-bars .n{font-variant-numeric:tabular-nums}
+.ts-hbar{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr) 3ch;gap:5px 10px;align-items:center;font-size:14px}
+.ts-hbar i{display:block;height:12px;border-radius:0 3px 3px 0;background:#2f5aa8}
+.ts-st{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:10px;white-space:nowrap;border:1px solid var(--line)}
+.ts-list{margin:4px 0 0;padding-left:20px}
+.ts-list li{margin:2px 0}
+.ts-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#tsStudyMap,#tiMap{height:clamp(420px,62vh,620px);width:100%;background:var(--surface)}
+/* open-and-close headings, same look as the TIF district panel */
+.ts-sec{margin-top:8px;border-top:1px solid var(--grid);padding-top:6px}
+.ts-sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.ts-sec>summary::-webkit-details-marker{display:none}
+.ts-sec>summary::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--ink);transition:transform .15s}
+.ts-sec[open]>summary::before{transform:rotate(90deg)}
+.ts-sec>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ts-sec>summary .area{font-weight:400}
+.ts-sec>summary h2{margin:0}
+.ts-hbar .hb-hide{display:none}
+.ti-sub{margin:26px 0 8px}
+.tp-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:6px 0 4px}
+.tp-key span{display:inline-flex;align-items:center;gap:6px}
+.tp-dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+.tp-dtile{border:1px solid var(--axis);border-radius:8px;background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tp-dtile b{font-size:16px}
+.tp-dtile > div{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tp-pill{font:inherit;font-size:12.5px;font-weight:600;color:#fff;border:0;border-radius:999px;padding:3px 9px;cursor:pointer}
+.tp-pill:hover{filter:brightness(1.12)}
+.tp-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* the other plans: cards two across, each with a small map; click one to read the whole plan */
+.ti-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ti-card{border:1px solid var(--axis);border-radius:8px;background:var(--surface);overflow:hidden;box-shadow:2px 2px 0 var(--axis);scroll-margin-top:16px}
+[data-view][hidden],#tiSide[hidden]{display:none!important}
+.ti-card.wide{grid-column:1/-1}
+.ti-card{cursor:pointer}
+.ti-card:hover{background:var(--accent-soft)}
+.ti-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (max-width:700px){.ti-cols{grid-template-columns:minmax(0,1fr)}}
+.ti-thumb{height:180px;cursor:pointer;background:var(--surface)}
+.ti-card.wide .ti-thumb{height:220px}
+.ti-head{padding:12px 14px;cursor:pointer}
+.ti-toggle{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.ti-head h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center}
+.ti-head:hover h3{text-decoration:underline}
+.ti-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ti-head .ti-goal{display:block;font-size:14.5px;margin-top:6px}
+.ti-head .ti-more{display:inline-block;margin-top:8px;font-weight:600;font-size:14px;color:var(--accent)}
+.ti-body{padding:0 14px 14px}
+.ti-body h4{margin:16px 0 4px}
+@media (max-width:700px){.ti-cards{grid-template-columns:minmax(0,1fr)}}
+.ti-key{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:10px}
+.ti-meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px;margin:10px 0}
+.ti-meta dt{font-weight:600}
+.ti-meta dd{margin:0}
+#tsStudyTable tbody tr,#tpTable tbody tr{cursor:default}
+#tsStudyTable tbody tr{cursor:pointer}
+#tsStudyTable tbody tr:hover{background:var(--accent-soft)}
+#tsStudyTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+@media (max-width:700px){.ts-cols{grid-template-columns:minmax(0,1fr)}}
+.ts-stack{display:flex;flex-direction:column;gap:12px}
+.ts-dmap svg{max-height:680px;width:100%}
+.ts-chart{max-width:100%}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-dot{display:inline-block;border-radius:50%;border:1.5px solid #fffdf5;box-shadow:0 0 0 1px rgba(23,36,79,.35)}
+.ts-line{display:inline-block;width:22px;height:4px;border-radius:2px}
+#tsSegTable tbody tr,#tsDistTable tbody tr{cursor:pointer}
+#tsSegTable tbody tr:hover,#tsDistTable tbody tr:hover{background:var(--accent-soft)}
+#tsSegTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#tsSegTable tbody tr:focus-visible,#tsDistTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.ts-up{color:var(--down,#b2182b)}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+@media (max-width:960px){.ts-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){#tsMap,#tsSegMap,#twMap{height:480px}}
+@media (max-width:600px){#tsMap,#tsSegMap,#twMap,#tsStudyMap,#tiMap{height:420px}.ti-meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site"><a href="/">All docs</a><details class="nav-group"><summary>Flock</summary><div class="menu"><a href="/flock">Flock timeline</a><a href="/flock-cancellations">How cities dropped Flock</a></div></details><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a></div></details><details class="nav-group"><summary>Budgets</summary><div class="menu"><a href="/budget">City budget</a><a href="/budget/vs-actual">Budget vs. actual</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a></div></details><details class="nav-group"><summary>Finance</summary><div class="menu"><a href="/tif">TIF districts</a><a href="/tif/money">TIF money in and out</a><a href="/tif/debt">TIF borrowing and debt</a></div></details><details class="nav-group has-current"><summary>Streets</summary><div class="menu"><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/walking-biking">Walking and biking</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a><a href="/traffic-safety/interstates" aria-current="page">Interstate plans</a></div></details><details class="nav-group"><summary>Contracts</summary><div class="menu"><a href="/contracts">Who gets city contracts</a><a href="/contracts/vendors">Look up a vendor</a><a href="/contracts/departments">Contracts by department</a><a href="/contracts/amendments">Contracts that grew</a><a href="/contracts/money-in-politics">Money in politics</a></div></details><details class="nav-group"><summary>Public Works</summary><div class="menu"><a href="/public-works">Is the city keeping up?</a><a href="/public-works/my-street">My street</a><a href="/public-works/repairs">Potholes and repairs</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/road-projects">Road projects</a></div></details><details class="nav-group"><summary>Neighborhoods</summary><div class="menu"><a href="/census">Who lives in each district</a><a href="/census/tracts">Census tract map</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 2, 2026.</div></aside><main data-ps-title="Traffic Safety" class="dt">
+<nav class="subnav" aria-label="Traffic safety pages">
+  <a href="/traffic-safety" data-p="overview"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="1" fill="#17244f"/><rect x="5" y="1" width="6" height="1" fill="#17244f"/><rect x="5" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="2" width="4" height="1" fill="#c8432b"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#c8432b"/><rect x="7" y="3" width="1" height="1" fill="#fffdf5"/><rect x="8" y="3" width="2" height="1" fill="#c8432b"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#c8432b"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="6" height="1" fill="#17244f"/><rect x="5" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="4" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#17244f"/><rect x="5" y="7" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#e2b43b"/><rect x="7" y="7" width="1" height="1" fill="#fffdf5"/><rect x="8" y="7" width="2" height="1" fill="#e2b43b"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#e2b43b"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="6" height="1" fill="#17244f"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="4" height="1" fill="#3d9868"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="1" height="1" fill="#3d9868"/><rect x="7" y="11" width="1" height="1" fill="#fffdf5"/><rect x="8" y="11" width="2" height="1" fill="#3d9868"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="4" height="1" fill="#3d9868"/><rect x="10" y="12" width="1" height="1" fill="#17244f"/><rect x="5" y="13" width="6" height="1" fill="#17244f"/><rect x="7" y="14" width="2" height="1" fill="#17244f"/><rect x="7" y="15" width="2" height="1" fill="#17244f"/></svg>Is it getting safer?</a>
+  <a href="/traffic-safety/map" data-p="map"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="4" height="1" fill="#17244f"/><rect x="5" y="1" width="1" height="1" fill="#17244f"/><rect x="6" y="1" width="4" height="1" fill="#c8432b"/><rect x="10" y="1" width="1" height="1" fill="#17244f"/><rect x="4" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="2" width="2" height="1" fill="#c8432b"/><rect x="7" y="2" width="2" height="1" fill="#fffdf5"/><rect x="9" y="2" width="2" height="1" fill="#c8432b"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="4" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="2" height="1" fill="#c8432b"/><rect x="7" y="3" width="2" height="1" fill="#fffdf5"/><rect x="9" y="3" width="2" height="1" fill="#c8432b"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="6" height="1" fill="#c8432b"/><rect x="11" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="4" height="1" fill="#c8432b"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="2" height="1" fill="#c8432b"/><rect x="9" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="14" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="3" height="1" fill="#3d9868"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="8" width="1" height="1" fill="#17244f"/><rect x="11" y="8" width="3" height="1" fill="#3d9868"/><rect x="14" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="3" height="1" fill="#3d9868"/><rect x="5" y="9" width="1" height="1" fill="#17244f"/><rect x="6" y="9" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="9" width="1" height="1" fill="#17244f"/><rect x="11" y="9" width="3" height="1" fill="#3d9868"/><rect x="14" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#3d9868"/><rect x="3" y="10" width="1" height="1" fill="#fffdf5"/><rect x="4" y="10" width="1" height="1" fill="#3d9868"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="3" height="1" fill="#3d9868"/><rect x="14" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="3" height="1" fill="#3d9868"/><rect x="5" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="11" width="2" height="1" fill="#a9c6f0"/><rect x="8" y="11" width="1" height="1" fill="#fffdf5"/><rect x="9" y="11" width="1" height="1" fill="#a9c6f0"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#3d9868"/><rect x="12" y="11" width="1" height="1" fill="#fffdf5"/><rect x="13" y="11" width="1" height="1" fill="#3d9868"/><rect x="14" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="3" height="1" fill="#3d9868"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="12" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="3" height="1" fill="#3d9868"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="3" height="1" fill="#3d9868"/><rect x="5" y="13" width="1" height="1" fill="#17244f"/><rect x="6" y="13" width="4" height="1" fill="#a9c6f0"/><rect x="10" y="13" width="1" height="1" fill="#17244f"/><rect x="11" y="13" width="3" height="1" fill="#3d9868"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>Crash map</a>
+  <a href="/traffic-safety/streets" data-p="streets"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="2" height="1" fill="#e2b43b"/><rect x="9" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#17244f"/><rect x="7" y="3" width="2" height="1" fill="#e2b43b"/><rect x="9" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#e2b43b"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="5" width="1" height="1" fill="#e2b43b"/><rect x="7" y="5" width="2" height="1" fill="#17244f"/><rect x="9" y="5" width="1" height="1" fill="#e2b43b"/><rect x="10" y="5" width="1" height="1" fill="#17244f"/><rect x="4" y="6" width="1" height="1" fill="#17244f"/><rect x="5" y="6" width="2" height="1" fill="#e2b43b"/><rect x="7" y="6" width="2" height="1" fill="#17244f"/><rect x="9" y="6" width="2" height="1" fill="#e2b43b"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="7" width="2" height="1" fill="#e2b43b"/><rect x="7" y="7" width="2" height="1" fill="#17244f"/><rect x="9" y="7" width="2" height="1" fill="#e2b43b"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="8" width="3" height="1" fill="#e2b43b"/><rect x="7" y="8" width="2" height="1" fill="#17244f"/><rect x="9" y="8" width="3" height="1" fill="#e2b43b"/><rect x="12" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="3" height="1" fill="#e2b43b"/><rect x="7" y="9" width="2" height="1" fill="#17244f"/><rect x="9" y="9" width="3" height="1" fill="#e2b43b"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="10" height="1" fill="#e2b43b"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="4" height="1" fill="#e2b43b"/><rect x="7" y="11" width="2" height="1" fill="#17244f"/><rect x="9" y="11" width="4" height="1" fill="#e2b43b"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="5" height="1" fill="#e2b43b"/><rect x="7" y="12" width="2" height="1" fill="#17244f"/><rect x="9" y="12" width="5" height="1" fill="#e2b43b"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="12" height="1" fill="#e2b43b"/><rect x="14" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="14" height="1" fill="#17244f"/></svg>Most dangerous streets</a>
+  <a href="/traffic-safety/walking-biking" data-p="walk"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="0" width="2" height="1" fill="#17244f"/><rect x="7" y="1" width="4" height="1" fill="#17244f"/><rect x="7" y="2" width="4" height="1" fill="#17244f"/><rect x="8" y="3" width="2" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#17244f"/><rect x="5" y="5" width="6" height="1" fill="#17244f"/><rect x="4" y="6" width="2" height="1" fill="#17244f"/><rect x="7" y="6" width="3" height="1" fill="#17244f"/><rect x="11" y="6" width="2" height="1" fill="#17244f"/><rect x="3" y="7" width="2" height="1" fill="#17244f"/><rect x="7" y="7" width="3" height="1" fill="#17244f"/><rect x="12" y="7" width="2" height="1" fill="#17244f"/><rect x="7" y="8" width="3" height="1" fill="#17244f"/><rect x="6" y="9" width="2" height="1" fill="#17244f"/><rect x="9" y="9" width="2" height="1" fill="#17244f"/><rect x="5" y="10" width="2" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#17244f"/><rect x="4" y="11" width="2" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#17244f"/><rect x="1" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="4" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="7" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="10" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="1" y="15" width="2" height="1" fill="#9aa3b8"/><rect x="4" y="15" width="2" height="1" fill="#9aa3b8"/><rect x="7" y="15" width="2" height="1" fill="#9aa3b8"/><rect x="10" y="15" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="15" width="2" height="1" fill="#9aa3b8"/></svg>Walking and biking</a>
+  <a href="/traffic-safety/decisions" data-p="decisions"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="1" fill="#17244f"/><rect x="5" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="2" width="4" height="1" fill="#fffdf5"/><rect x="10" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#fffdf5"/><rect x="7" y="3" width="2" height="1" fill="#17244f"/><rect x="9" y="3" width="1" height="1" fill="#fffdf5"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="4" height="1" fill="#fffdf5"/><rect x="10" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="12" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="6" width="4" height="1" fill="#17244f"/><rect x="10" y="6" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="9" width="4" height="1" fill="#fffdf5"/><rect x="10" y="9" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="3" height="1" fill="#a9c6f0"/><rect x="6" y="10" width="4" height="1" fill="#fffdf5"/><rect x="10" y="10" width="3" height="1" fill="#a9c6f0"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="10" height="1" fill="#a9c6f0"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="12" height="1" fill="#17244f"/></svg>Decisions and money</a>
+  <a href="/traffic-safety/plan" data-p="plan"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="0" width="6" height="1" fill="#17244f"/><rect x="2" y="1" width="4" height="1" fill="#17244f"/><rect x="6" y="1" width="4" height="1" fill="#e2b43b"/><rect x="10" y="1" width="4" height="1" fill="#17244f"/><rect x="2" y="2" width="1" height="1" fill="#17244f"/><rect x="3" y="2" width="2" height="1" fill="#b8891f"/><rect x="5" y="2" width="6" height="1" fill="#17244f"/><rect x="11" y="2" width="2" height="1" fill="#b8891f"/><rect x="13" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#17244f"/><rect x="3" y="3" width="1" height="1" fill="#b8891f"/><rect x="4" y="3" width="8" height="1" fill="#fffdf5"/><rect x="12" y="3" width="1" height="1" fill="#b8891f"/><rect x="13" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#17244f"/><rect x="3" y="4" width="1" height="1" fill="#b8891f"/><rect x="4" y="4" width="1" height="1" fill="#fffdf5"/><rect x="5" y="4" width="1" height="1" fill="#3d9868"/><rect x="6" y="4" width="2" height="1" fill="#fffdf5"/><rect x="8" y="4" width="3" height="1" fill="#17244f"/><rect x="11" y="4" width="1" height="1" fill="#fffdf5"/><rect x="12" y="4" width="1" height="1" fill="#b8891f"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="1" height="1" fill="#b8891f"/><rect x="4" y="5" width="1" height="1" fill="#3d9868"/><rect x="5" y="5" width="7" height="1" fill="#fffdf5"/><rect x="12" y="5" width="1" height="1" fill="#b8891f"/><rect x="13" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#b8891f"/><rect x="4" y="6" width="8" height="1" fill="#fffdf5"/><rect x="12" y="6" width="1" height="1" fill="#b8891f"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="1" height="1" fill="#b8891f"/><rect x="4" y="7" width="1" height="1" fill="#fffdf5"/><rect x="5" y="7" width="1" height="1" fill="#3d9868"/><rect x="6" y="7" width="2" height="1" fill="#fffdf5"/><rect x="8" y="7" width="3" height="1" fill="#17244f"/><rect x="11" y="7" width="1" height="1" fill="#fffdf5"/><rect x="12" y="7" width="1" height="1" fill="#b8891f"/><rect x="13" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="1" height="1" fill="#b8891f"/><rect x="4" y="8" width="1" height="1" fill="#3d9868"/><rect x="5" y="8" width="7" height="1" fill="#fffdf5"/><rect x="12" y="8" width="1" height="1" fill="#b8891f"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#b8891f"/><rect x="4" y="9" width="8" height="1" fill="#fffdf5"/><rect x="12" y="9" width="1" height="1" fill="#b8891f"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#b8891f"/><rect x="4" y="10" width="1" height="1" fill="#fffdf5"/><rect x="5" y="10" width="1" height="1" fill="#9aa3b8"/><rect x="6" y="10" width="2" height="1" fill="#fffdf5"/><rect x="8" y="10" width="3" height="1" fill="#17244f"/><rect x="11" y="10" width="1" height="1" fill="#fffdf5"/><rect x="12" y="10" width="1" height="1" fill="#b8891f"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#b8891f"/><rect x="4" y="11" width="8" height="1" fill="#fffdf5"/><rect x="12" y="11" width="1" height="1" fill="#b8891f"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="1" height="1" fill="#b8891f"/><rect x="4" y="12" width="8" height="1" fill="#fffdf5"/><rect x="12" y="12" width="1" height="1" fill="#b8891f"/><rect x="13" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="1" height="1" fill="#17244f"/><rect x="3" y="13" width="10" height="1" fill="#b8891f"/><rect x="13" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="14" width="12" height="1" fill="#17244f"/></svg>Vision Zero plan</a>
+  <a href="/traffic-safety/intersection-studies" data-p="studies"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#17244f"/><rect x="7" y="0" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="0" width="1" height="1" fill="#17244f"/><rect x="6" y="1" width="1" height="1" fill="#17244f"/><rect x="7" y="1" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="1" width="1" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#17244f"/><rect x="7" y="3" width="1" height="1" fill="#fffdf5"/><rect x="8" y="3" width="1" height="1" fill="#9aa3b8"/><rect x="9" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="1" height="1" fill="#17244f"/><rect x="7" y="4" width="1" height="1" fill="#9aa3b8"/><rect x="8" y="4" width="1" height="1" fill="#fffdf5"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="7" height="1" fill="#17244f"/><rect x="7" y="5" width="1" height="1" fill="#fffdf5"/><rect x="8" y="5" width="1" height="1" fill="#9aa3b8"/><rect x="9" y="5" width="7" height="1" fill="#17244f"/><rect x="0" y="6" width="3" height="1" fill="#9aa3b8"/><rect x="3" y="6" width="1" height="1" fill="#fffdf5"/><rect x="4" y="6" width="8" height="1" fill="#9aa3b8"/><rect x="12" y="6" width="1" height="1" fill="#fffdf5"/><rect x="13" y="6" width="3" height="1" fill="#9aa3b8"/><rect x="0" y="7" width="4" height="1" fill="#9aa3b8"/><rect x="4" y="7" width="1" height="1" fill="#fffdf5"/><rect x="5" y="7" width="6" height="1" fill="#9aa3b8"/><rect x="11" y="7" width="1" height="1" fill="#fffdf5"/><rect x="12" y="7" width="4" height="1" fill="#9aa3b8"/><rect x="0" y="8" width="3" height="1" fill="#9aa3b8"/><rect x="3" y="8" width="1" height="1" fill="#fffdf5"/><rect x="4" y="8" width="8" height="1" fill="#9aa3b8"/><rect x="12" y="8" width="1" height="1" fill="#fffdf5"/><rect x="13" y="8" width="3" height="1" fill="#9aa3b8"/><rect x="0" y="9" width="4" height="1" fill="#9aa3b8"/><rect x="4" y="9" width="1" height="1" fill="#fffdf5"/><rect x="5" y="9" width="6" height="1" fill="#9aa3b8"/><rect x="11" y="9" width="1" height="1" fill="#fffdf5"/><rect x="12" y="9" width="4" height="1" fill="#9aa3b8"/><rect x="0" y="10" width="7" height="1" fill="#17244f"/><rect x="7" y="10" width="1" height="1" fill="#9aa3b8"/><rect x="8" y="10" width="1" height="1" fill="#fffdf5"/><rect x="9" y="10" width="7" height="1" fill="#17244f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="7" y="11" width="1" height="1" fill="#fffdf5"/><rect x="8" y="11" width="1" height="1" fill="#9aa3b8"/><rect x="9" y="11" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="1" height="1" fill="#17244f"/><rect x="7" y="12" width="1" height="1" fill="#9aa3b8"/><rect x="8" y="12" width="1" height="1" fill="#fffdf5"/><rect x="9" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="13" width="1" height="1" fill="#17244f"/><rect x="7" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="13" width="1" height="1" fill="#17244f"/><rect x="6" y="14" width="1" height="1" fill="#17244f"/><rect x="7" y="14" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="14" width="1" height="1" fill="#17244f"/><rect x="6" y="15" width="1" height="1" fill="#17244f"/><rect x="7" y="15" width="2" height="1" fill="#9aa3b8"/><rect x="9" y="15" width="1" height="1" fill="#17244f"/></svg>Intersection studies</a>
+  <a href="/traffic-safety/interstates" data-p="propel" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="16" height="1" fill="#17244f"/><rect x="0" y="1" width="16" height="1" fill="#9aa3b8"/><rect x="0" y="2" width="16" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#9aa3b8"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="1" height="1" fill="#17244f"/><rect x="2" y="4" width="1" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#9aa3b8"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="5" width="1" height="1" fill="#9aa3b8"/><rect x="7" y="5" width="1" height="1" fill="#e2b43b"/><rect x="13" y="5" width="1" height="1" fill="#9aa3b8"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="6" y="6" width="1" height="1" fill="#9aa3b8"/><rect x="7" y="6" width="1" height="1" fill="#e2b43b"/><rect x="8" y="6" width="1" height="1" fill="#9aa3b8"/><rect x="5" y="7" width="5" height="1" fill="#9aa3b8"/><rect x="5" y="8" width="2" height="1" fill="#9aa3b8"/><rect x="7" y="8" width="1" height="1" fill="#e2b43b"/><rect x="8" y="8" width="2" height="1" fill="#9aa3b8"/><rect x="4" y="9" width="3" height="1" fill="#9aa3b8"/><rect x="7" y="9" width="1" height="1" fill="#e2b43b"/><rect x="8" y="9" width="3" height="1" fill="#9aa3b8"/><rect x="4" y="10" width="7" height="1" fill="#9aa3b8"/><rect x="3" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="7" y="11" width="1" height="1" fill="#e2b43b"/><rect x="8" y="11" width="4" height="1" fill="#9aa3b8"/><rect x="3" y="12" width="4" height="1" fill="#9aa3b8"/><rect x="7" y="12" width="1" height="1" fill="#e2b43b"/><rect x="8" y="12" width="4" height="1" fill="#9aa3b8"/><rect x="2" y="13" width="11" height="1" fill="#9aa3b8"/><rect x="2" y="14" width="5" height="1" fill="#9aa3b8"/><rect x="7" y="14" width="1" height="1" fill="#e2b43b"/><rect x="8" y="14" width="5" height="1" fill="#9aa3b8"/><rect x="1" y="15" width="6" height="1" fill="#9aa3b8"/><rect x="7" y="15" width="1" height="1" fill="#e2b43b"/><rect x="8" y="15" width="6" height="1" fill="#9aa3b8"/></svg>Interstate plans</a>
+  <a href="/traffic-safety/about" data-p="about"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="5" height="1" fill="#17244f"/><rect x="2" y="1" width="2" height="1" fill="#17244f"/><rect x="4" y="1" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="1" width="2" height="1" fill="#17244f"/><rect x="1" y="2" width="1" height="1" fill="#17244f"/><rect x="2" y="2" width="2" height="1" fill="#a9c6f0"/><rect x="4" y="2" width="2" height="1" fill="#fffdf5"/><rect x="6" y="2" width="5" height="1" fill="#a9c6f0"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="1" y="3" width="1" height="1" fill="#17244f"/><rect x="2" y="3" width="1" height="1" fill="#a9c6f0"/><rect x="3" y="3" width="1" height="1" fill="#fffdf5"/><rect x="4" y="3" width="7" height="1" fill="#a9c6f0"/><rect x="11" y="3" width="1" height="1" fill="#17244f"/><rect x="0" y="4" width="1" height="1" fill="#17244f"/><rect x="1" y="4" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="4" width="1" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="11" height="1" fill="#a9c6f0"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="9" height="1" fill="#a9c6f0"/><rect x="11" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="2" height="1" fill="#17244f"/><rect x="4" y="9" width="5" height="1" fill="#a9c6f0"/><rect x="9" y="9" width="3" height="1" fill="#17244f"/><rect x="4" y="10" width="6" height="1" fill="#17244f"/><rect x="10" y="10" width="2" height="1" fill="#9aa3b8"/><rect x="12" y="10" width="1" height="1" fill="#17244f"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="12" width="2" height="1" fill="#9aa3b8"/><rect x="14" y="12" width="1" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="13" width="2" height="1" fill="#9aa3b8"/><rect x="15" y="13" width="1" height="1" fill="#17244f"/><rect x="13" y="14" width="3" height="1" fill="#17244f"/></svg>About the data</a>
+  <a href="/traffic-safety/contribute" data-p="contribute"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="13" y="0" width="2" height="1" fill="#17244f"/><rect x="12" y="1" width="1" height="1" fill="#17244f"/><rect x="13" y="1" width="2" height="1" fill="#c8432b"/><rect x="15" y="1" width="1" height="1" fill="#17244f"/><rect x="11" y="2" width="1" height="1" fill="#17244f"/><rect x="12" y="2" width="3" height="1" fill="#c8432b"/><rect x="15" y="2" width="1" height="1" fill="#17244f"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="11" y="3" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="3" width="1" height="1" fill="#c8432b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="9" y="4" width="1" height="1" fill="#17244f"/><rect x="10" y="4" width="1" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#9aa3b8"/><rect x="13" y="4" width="1" height="1" fill="#17244f"/><rect x="8" y="5" width="1" height="1" fill="#17244f"/><rect x="9" y="5" width="2" height="1" fill="#e2b43b"/><rect x="11" y="5" width="1" height="1" fill="#b8891f"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="7" y="6" width="1" height="1" fill="#17244f"/><rect x="8" y="6" width="2" height="1" fill="#e2b43b"/><rect x="10" y="6" width="1" height="1" fill="#b8891f"/><rect x="11" y="6" width="1" height="1" fill="#17244f"/><rect x="6" y="7" width="1" height="1" fill="#17244f"/><rect x="7" y="7" width="2" height="1" fill="#e2b43b"/><rect x="9" y="7" width="1" height="1" fill="#b8891f"/><rect x="10" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="8" width="1" height="1" fill="#17244f"/><rect x="6" y="8" width="2" height="1" fill="#e2b43b"/><rect x="8" y="8" width="1" height="1" fill="#b8891f"/><rect x="9" y="8" width="1" height="1" fill="#17244f"/><rect x="4" y="9" width="1" height="1" fill="#17244f"/><rect x="5" y="9" width="2" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#b8891f"/><rect x="8" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="10" width="1" height="1" fill="#17244f"/><rect x="4" y="10" width="2" height="1" fill="#e2b43b"/><rect x="6" y="10" width="1" height="1" fill="#b8891f"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="1" height="1" fill="#fffdf5"/><rect x="4" y="11" width="1" height="1" fill="#e2b43b"/><rect x="5" y="11" width="1" height="1" fill="#b8891f"/><rect x="6" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="2" height="1" fill="#fffdf5"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="1" y="13" width="2" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#fffdf5"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="1" y="14" width="3" height="1" fill="#17244f"/></svg>Help improve this</a>
+</nav>
+
+<header data-page="propel">
+  <div class="eyebrow">Indianapolis · Interstates</div>
+  <h1>Plans for the interstates through Indianapolis</h1>
+  <p class="lede">Five plans and projects for I-65, I-70 and I-465 in Marion County: a state study of the downtown interstates, a widening of I-65 on the southeast side now under construction, a proposal to cap the South Split, work on the south side of I-465, and an interchange the state says it will rebuild. What each one seeks to do, who is behind it, where it stands, and which council districts it touches.</p>
+</header>
+
+<section data-page="propel">
+  <h2>Explore the plans</h2>
+  <p>Pick a plan to see where it is and what it would do. The rest of the page changes to match.</p>
+  <div class="dt-panel" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:12px">
+    <div class="dt-chips" id="tiChips" role="group" aria-label="Plan"></div>
+  </div>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="tiMap" role="region" aria-label="Map of five interstate plans and projects in Indianapolis"></div></div>
+    <div class="dt-side" id="tiSide" style="grid-template-columns:minmax(0,1fr)" hidden>
+      <div class="dt-chips" id="tpSegs" role="group" aria-label="ProPEL segment"></div>
+      <div class="dt-panel dt-det" id="tpDetail" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="note" id="tiMapNote"></p>
+</section>
+
+<section data-page="propel" data-view="propel" id="plan-propel">
+  <h2><span class="ti-key" data-k="propel"></span>ProPEL Indy: rebuilding I-65 and I-70 inside I-465</h2>
+  <p>From 2023 to 2025 the Indiana Department of Transportation studied about 26 miles of I-65 and I-70 inside I-465, in a federal planning study called ProPEL Indy. It split the interstates into six segments, weighed options from a plain rebuild to sinking the highway below street level, and kept a shorter list for future projects. The final report came out December 15, 2025. Nothing in it is funded yet.</p>
+  <div class="dt-tiles" id="tpTiles"></div>
+</section>
+
+<section data-page="propel" data-view="propel">
+  <h3 class="ti-sub">What each option would cost</h3>
+  <p id="tpCostLede"></p>
+  <div class="tp-key" aria-hidden="true"><span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="#2f5aa8"/></svg>Kept for future projects</span><span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#fffdf5" stroke="#2f5aa8" stroke-width="1.6"/></svg>Dropped by the study</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="#2f5aa8"/></svg>Bigger dot: recessed or viaduct</span></div>
+  <div id="tpCost"></div>
+  <details class="ts-sec"><summary>About these estimates</summary>
+  <p class="note">Planning-level estimates in 2025 dollars, from Appendix G of the report. They include engineering, right-of-way and a contingency, but not inflation to the year of construction, which isn't known. For the recessed and viaduct options the cost keeps today's street connections; new connections would be paid for by others. Hover over or tab to a dot for the option's name and cost.</p>
+  </details>
+</section>
+
+<section data-page="propel" data-view="propel">
+  <h3 class="ti-sub">ProPEL segments by council district</h3>
+  <p id="tpDistLede"></p>
+  <div class="tp-dtiles" id="tpDist"></div>
+  <p class="note" id="tpDistNote"></p>
+</section>
+
+<section data-page="propel" data-view="propel">
+  <h3 class="ti-sub">What people told the study</h3>
+  <p id="tpHeardLede"></p>
+  <h4 style="margin:12px 0 8px">Comments by phase</h4><div class="ts-hbar" id="tpPhases"></div>
+  <details class="ts-sec" style="margin-top:14px"><summary>What came up about every segment <span class="area" id="tpAllN"></span></summary><ul class="ts-list" id="tpAll"></ul></details>
+  <p class="note">From sections 5.8 and 6.3 of the report. Counts are the report's own, rounded as printed. Comments about one segment are in its panel above.</p>
+</section>
+
+<section data-page="propel" data-view="propel">
+  <h3 class="ti-sub">Who would pay for the bigger options</h3>
+  <p id="tpPay"></p>
+  <p class="note">From the study's "Illustrative Revenue Capacity Analysis" (Policy Analytics, October 28, 2025). The report says it is "not a forecast" and implies no commitment of state or local money.</p>
+</section>
+
+<section data-page="propel" data-view="propel">
+  <h3 class="ti-sub">What happens next with ProPEL</h3>
+  <ul>
+    <li><b>No project is funded.</b> Options carried forward compete in INDOT's yearly call for projects, where cities, towns and planning agencies propose work. A project that is picked typically takes at least five years to develop.</li>
+    <li><b>Each project gets its own environmental review</b> under the National Environmental Policy Act, with more public comment, before anything is built. That review settles the final design, the land needed and the effects on neighbors.</li>
+    <li><b>Options costing more than INDOT's usual funds</b> would go ahead only if other money is found. The study's funding analysis looked at outside money for the recessed and viaduct options (above).</li>
+    <li><b>Any option has to fit the regional plan.</b> The Indianapolis Metropolitan Planning Organization must add a project to its long-range plan before it can be built.</li>
+  </ul>
+</section>
+
+<section data-page="propel" data-view="all">
+  <h2>Five plans at a glance</h2>
+  <div class="ti-cards" id="tiCards"></div>
+  <p class="note">Districts are listed when at least 2 percent of a plan's length is inside them.</p>
+</section>
+
+<section data-page="propel" data-view="plan" id="tiPlan"></section>
+
+<section data-page="propel">
+  <details class="ts-sec" style="border-top:0"><summary><h2>About this page</h2></summary>
+  <ul>
+    <li><b>ProPEL Indy.</b> The <a id="tpRep" target="_blank" rel="noopener">PEL Study Report</a> (57 pages, December 15, 2025), its <a id="tpAppG" target="_blank" rel="noopener">Appendix G, the alternatives screening report</a> (248 pages, costs on pages 87, 124, 150, 181, 210 and 239), and the <a id="tpRev" target="_blank" rel="noopener">revenue capacity analysis</a>. Every appendix is on the study's <a id="tpSite" target="_blank" rel="noopener">resources page</a>. Which options were kept comes from Table 14 (page 37), where each is shaded green (carried forward) or orange (eliminated); option names are shortened by this site. What people said is this site's summary of the report's key stakeholder concerns (section 6.3); the full comments and INDOT's replies are in Appendices H to K.</li>
+    <li><b>The other plans.</b> Each section lists its own documents. Summaries are this site's, written from those documents; quoted words are exact.</li>
+    <li><b>The lines on the map</b> are the city's street centerline for I-65, I-70 and I-465, cut by this site where each document says a plan starts and ends. The ends are placed by hand from the documents' descriptions and maps, so they can be off by a block or so. District shares are by length.</li>
+    <li><b>Not covered:</b> the North Split, which INDOT rebuilt just before ProPEL began, and plans outside Marion County.</li>
+  </ul>
+  </details>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>Crashes: City of Indianapolis Department of Public Works, <a href="https://gis.indy.gov/server/rest/services/DPW/DPW_VisionZero/MapServer/0" target="_blank" rel="noopener">Vision Zero crash layer</a> (every IMPD-reported crash since January 1, 2016; downloaded <span class="ts-upd"></span>). <a href="/traffic-safety/data.json">Download the totals this page uses</a>.</li>
+    <li>Most dangerous streets: Indianapolis Metropolitan Planning Organization, <a href="https://data-indympo.hub.arcgis.com/" target="_blank" rel="noopener">High Injury Network 2026</a>, from its <a href="https://storymaps.arcgis.com/stories/64667736c7ba4618b489b4ae7cd9da1f" target="_blank" rel="noopener">2026 Safety Action Plan update</a>. The IMPO notes it isn't liable for the data's completeness or accuracy.</li>
+    <li>Goal: City-County Council Resolution 57, 2024 (Proposal 224), adopted August 12, 2024, 22 to 3, from the Council's minutes and the city's proposal database (see <a href="/council-votes">Council votes</a>); City of Indianapolis <a href="https://www.indy.gov/activity/vision-zero" target="_blank" rel="noopener">Vision Zero</a>.</li>
+    <li>Walking and biking: the city's <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Transportation/MapServer" target="_blank" rel="noopener">transportation open data</a> (Pedestrian Network sidewalk map, IndyGo bus stops, bikeways). Safety projects and 2026 intersection studies: Indianapolis MPO (<a href="https://data-indympo.hub.arcgis.com/" target="_blank" rel="noopener">open data hub</a>). Council votes: <a href="/council-votes">Council votes</a>. DPW budget: <a href="/budget/vs-actual">Budget vs. actual</a>. Project status: DPW's capital project tracker on the <a href="https://xmaps.indy.gov/arcgis/rest/services/InforPS/InforPS/MapServer" target="_blank" rel="noopener">city's map server</a>.</li>
+    <li>Vision Zero plan: City of Indianapolis Vision Zero Taskforce, <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmovmxip4081e08lfjnxhhffu" target="_blank" rel="noopener">2025 Annual Report</a> (May 2026) and <a href="https://e.issuu.com/embed.html?d=indianapolis_vision_zero_action_plan&amp;u=storyboard" target="_blank" rel="noopener">Vision Zero Action Plan</a>; adoption date from <a href="https://mirrorindy.org/vision-zero-indianapolis-action-plan-adopted/" target="_blank" rel="noopener">Mirror Indy</a>, December 3, 2025. Intersection studies: Indianapolis MPO, 2026 Roadway Safety Audits Study (<a href="https://s3-us-east-2.amazonaws.com/mpo-website-2025/wp-media-folder-impo/wp-content/uploads/2026/07/2026-IMPO-Safety-Study_Executive-Summary_Appendix-A_B.pdf" target="_blank" rel="noopener">Indianapolis sites</a>, <a href="https://s3-us-east-2.amazonaws.com/mpo-website-2025/wp-media-folder-impo/wp-content/uploads/2026/07/2026-IMPO-Safety-Study_final.Appendix-C_D_E_F.pdf" target="_blank" rel="noopener">Lawrence, Hamilton County, Fishers and Noblesville</a>, <a href="https://s3-us-east-2.amazonaws.com/mpo-website-2025/wp-media-folder-impo/wp-content/uploads/2026/07/2026-IMPO-Safety-Study_final.Appendix-G_H_I_J.pdf" target="_blank" rel="noopener">McCordsville, Greenwood, Johnson County and Plainfield</a>). Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> historical weather (ERA5 reanalysis).</li>
+    <li>Council districts and councilors: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 2, 2026.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<div class="ts-tip" id="tsTip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const plural = (n, a, b) => n0(n) + " " + (n === 1 ? a : (b || a + "s"));
+  const BASE = "/traffic-safety/";
+  const PAGE = (document.querySelector(".subnav [aria-current]") || {}).dataset ? document.querySelector(".subnav [aria-current]").dataset.p : "overview";
+  const NAVY = "#17244f", CREAM = "#fdf7e2";
+  const GREEN = ["#e9e4cf", "#d9ecd9", "#a9d6b8", "#6fb78f", "#2f9465", "#0b6a44"];
+  // Who was killed: validated categorical palette (in a vehicle, walking, biking) on the cream surface
+  const COL = { V: "#2f5aa8", P: "#d4622a", B: "#0b6a44", O: "#2f5aa8" };
+  const WHO = { V: "In a vehicle or other", P: "Walking", B: "Biking", O: "In a vehicle or other" };
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyAddresses/GeocodeServer";
+  const ll = (c) => [c[1], c[0]];
+  const polysLL = (polys) => polys.map((poly) => poly.map((r) => r.map(ll)));
+  let D;
+  { const nav = document.querySelector(".subnav"), cur = nav && nav.querySelector("[aria-current]"); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 16; } // on phones, show the current tab
+
+  // ---------- tooltip ----------
+  const tip = $("#tsTip");
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+  function moveTip(e) { const x = e.clientX, y = e.clientY, w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(x + 14, window.innerWidth - w - 8) + "px"; tip.style.top = (y - h - 12 < 8 ? y + 16 : y - h - 12) + "px"; }
+  function hideTip() { tip.hidden = true; }
+  function hover(elm, html) {
+    elm.addEventListener("mouseenter", (e) => showTip(e, html())); elm.addEventListener("mousemove", moveTip); elm.addEventListener("mouseleave", hideTip);
+    elm.addEventListener("focus", () => { const r = elm.getBoundingClientRect(); showTip({ clientX: r.left + r.width / 2, clientY: r.top }, html()); }); elm.addEventListener("blur", hideTip);
+  }
+
+  const dayDate = (days) => { const d = new Date(D.first + "T12:00:00"); d.setDate(d.getDate() + days); return d; };
+  const fmtDate = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const svg = (w, h, inner, label) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(label) + '">' + inner + "</svg>";
+  const YRS = () => D.years.map(String);
+  const LASTY = () => YRS()[YRS().length - 1];
+  const FULL = () => YRS().slice(0, -1);
+  const dist = (n) => D.districts.find((x) => x.n === n);
+
+  // ================= OVERVIEW =================
+  function overview() {
+    const C = D.city, Y = YRS(), ly = LASTY(), py = String(+ly - 1);
+    const peak = FULL().reduce((a, y) => C[y].deaths > C[a].deaths ? y : a, Y[0]);
+    const path = (y) => Math.max(0, C["2024"].deaths * (2035 - y) / 11);
+    $("#tsTiles").innerHTML = [
+      [n0(C[ly].deaths), "people killed in " + ly + " through " + D.ytdThrough + " (" + n0(C[py].ytdDeaths) + " by the same date in " + py + ")"],
+      [n0(C[py].deaths), "people killed in " + py + ", the fewest since " + (FULL().filter((y) => +y < +py && C[y].deaths <= C[py].deaths).pop() || "2016")],
+      [n0(C[peak].deaths), "killed in " + peak + ", the most in any year since 2016"],
+      [Math.round(path(+ly)).toString(), "deaths in " + ly + " if the city were on a straight path from 2024 to zero in 2035"]
+    ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+
+    // deaths per year, with the straight-line path to zero
+    const W = Math.max(320, Math.min(960, $("#tsDeaths").clientWidth - 24)), narrow = W < 600, H = narrow ? 260 : 330, L0 = 34, R0 = 8, T0 = 16, B0 = 30, yrs = []; for (let y = 2016; y <= 2035; y++) yrs.push(y);
+    const max = 120, bw = (W - L0 - R0) / yrs.length, X = (y) => L0 + (y - 2016) * bw, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / max);
+    let s = "";
+    [0, 20, 40, 60, 80, 100, 120].forEach((v) => { s += '<g class="tick"><line x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 6) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + v + "</text></g>"; });
+    yrs.forEach((y) => { if (narrow ? (y % 5 === 1 || y === 2035) && y !== 2031 : (y % 2 === 0 || y === 2035)) s += '<text x="' + (X(y) + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + y + "</text>"; });
+    Y.forEach((y) => {
+      const v = C[y].deaths, x = X(+y) + 2, w = bw - 4, ytd = y === ly, top = Yp(v), h = Yp(0) - top;
+      s += '<path d="M' + x + "," + Yp(0) + "V" + (top + 4) + "q0,-4 4,-4h" + (w - 8) + "q4,0 4,4V" + Yp(0) + 'Z" fill="' + (ytd ? "#9fb3dc" : "#2f5aa8") + '"/>';
+      if (!narrow || y === ly || y === "2020" || y === "2016") s += '<text x="' + (x + w / 2) + '" y="' + (top - 5) + '" text-anchor="middle" style="fill:var(--ink)">' + v + "</text>";
+      s += '<rect class="hit" tabindex="0" data-y="' + y + '" x="' + (X(+y)) + '" y="' + T0 + '" width="' + bw + '" height="' + (Yp(0) - T0) + '"/>';
+    });
+    s += '<line class="base" x1="' + L0 + '" x2="' + (W - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+    s += '<line x1="' + (X(2024) + bw / 2) + '" y1="' + Yp(C["2024"].deaths) + '" x2="' + (X(2035) + bw / 2) + '" y2="' + Yp(0) + '" stroke="' + NAVY + '" stroke-width="2" stroke-dasharray="6 5"/>';
+    s += '<text x="' + (X(narrow ? 2029 : 2030)) + '" y="' + (Yp(path(2030)) - 12) + '" style="fill:var(--ink)">' + (narrow ? "To zero by 2035" : "Straight line to zero by 2035") + "</text>";
+    $("#tsDeaths").innerHTML = svg(W, H, s, "Bar chart of traffic deaths in Indianapolis by year, 2016 to " + ly + ", with a dashed line from 2024 to zero in 2035");
+    $("#tsDeaths").querySelectorAll(".hit").forEach((r) => { const y = r.dataset.y, c = C[y];
+      hover(r, () => "<b>" + y + (y === ly ? " through " + D.ytdThrough : "") + "</b><br>" + plural(c.deaths, "person", "people") + " killed in " + plural(c.fatal, "crash", "crashes") + (y !== ly ? "<br>" + n0(c.ytdDeaths) + " by " + D.ytdThrough : "") + "<br>Straight-line path: " + Math.round(path(+y) || 0) + (+y < 2024 ? " (starts 2024)" : "")); });
+    $("#tsDeathsLegend").innerHTML = '<span><i style="background:#2f5aa8"></i>People killed</span><span><i style="background:#9fb3dc"></i>' + ly + ", through " + D.ytdThrough + '</span><span><i class="dash"></i>Straight line from 2024 to zero in 2035</span>';
+    $("#tsDeathsNote").textContent = "Each bar is the number of people killed in crashes IMPD reported that year. " + ly + " runs through " + D.ytdThrough + ", the newest crash in the city's data. Hover over or tab to a bar for details.";
+
+    // who was killed: stacked bars, walking / biking / everyone else
+    const W2 = Math.max(320, Math.min(960, $("#tsWho").clientWidth - 24)), H2 = narrow ? 240 : 280, Yq = (v) => T0 + (H2 - T0 - B0) * (1 - v / max), bw2 = (W2 - L0 - R0) / Y.length, X2 = (i) => L0 + i * bw2;
+    let t = "";
+    [0, 20, 40, 60, 80, 100, 120].forEach((v) => { t += '<g class="tick"><line x1="' + L0 + '" x2="' + (W2 - R0) + '" y1="' + Yq(v) + '" y2="' + Yq(v) + '"/><text x="' + (L0 - 6) + '" y="' + (Yq(v) + 4) + '" text-anchor="end">' + v + "</text></g>"; });
+    Y.forEach((y, i) => {
+      const c = C[y], parts = [["P", c.pedDeaths], ["B", c.bikeDeaths], ["V", c.deaths - c.pedDeaths - c.bikeDeaths]];
+      let base = 0; const x = X2(i) + (narrow ? 2 : 6), w = bw2 - (narrow ? 4 : 12);
+      parts.forEach(([k, v], j) => { if (!v) return; const y0 = Yq(base), y1 = Yq(base + v); const last = j === parts.length - 1 || !parts.slice(j + 1).some((p) => p[1]);
+        t += last ? '<path d="M' + x + "," + (y0 - 1) + "V" + (y1 + 4) + "q0,-4 4,-4h" + (w - 8) + "q4,0 4,4V" + (y0 - 1) + 'Z" fill="' + COL[k] + '"/>' : '<rect x="' + x + '" y="' + y1 + '" width="' + w + '" height="' + Math.max(0, y0 - y1 - 2) + '" fill="' + COL[k] + '"/>';
+        base += v; });
+      t += '<text x="' + (X2(i) + bw2 / 2) + '" y="' + (H2 - 10) + '" text-anchor="middle">' + (narrow ? "\u2019" + y.slice(2) : y) + (y === ly ? "*" : "") + "</text>";
+      t += '<rect class="hit" tabindex="0" data-y="' + y + '" x="' + X2(i) + '" y="' + T0 + '" width="' + bw2 + '" height="' + (Yq(0) - T0) + '"/>';
+    });
+    t += '<line class="base" x1="' + L0 + '" x2="' + (W2 - R0) + '" y1="' + Yq(0) + '" y2="' + Yq(0) + '"/>';
+    $("#tsWho").innerHTML = svg(W2, H2, t, "Stacked bar chart of people killed each year: walking, biking, and everyone else");
+    $("#tsWho").querySelectorAll(".hit").forEach((r) => { const y = r.dataset.y, c = C[y];
+      hover(r, () => "<b>" + y + (y === ly ? " through " + D.ytdThrough : "") + "</b><br>Walking: " + c.pedDeaths + "<br>Biking: " + c.bikeDeaths + "<br>Everyone else: " + (c.deaths - c.pedDeaths - c.bikeDeaths) + "<br>Total: " + c.deaths + " (" + Math.round(100 * c.pedDeaths / c.deaths) + "% walking)"); });
+    $("#tsWhoLegend").innerHTML = '<span><i style="background:' + COL.P + '"></i>Walking</span><span><i style="background:' + COL.B + '"></i>Biking</span><span><i style="background:' + COL.V + '"></i>Everyone else</span><span>* through ' + D.ytdThrough + "</span>";
+
+    // the reporting breaks, stated with the numbers
+    const b = (y, k) => n0(C[y][k]);
+    $("#tsBreaks").innerHTML = "<b>Injury crashes</b> run between " + b("2024", "injuryCrashes") + " and " + b("2016", "injuryCrashes") + " a year through 2024, then drop to " + b("2025", "injuryCrashes") + " in 2025. <b>Pedestrian crashes</b> fall from " + b("2023", "ped") + " in 2023 to " + b("2024", "ped") + " in 2024, while pedestrian deaths barely change (" + C["2023"].pedDeaths + " and " + C["2024"].pedDeaths + "). <b>Bicycle crashes</b> are missing entirely for 2024 and 2025. <b>Hit-and-run</b> is marked on " + b("2022", "hitRun") + " crashes in 2022, " + b("2023", "hitRun") + " in 2023 and none after. All four look like changes in the records rather than on the street, so they aren't charted here. These are questions to put to DPW and IMPD.";
+    document.querySelectorAll(".ts-last").forEach((e) => { e.textContent = fmtDate(new Date(D.last + "T12:00:00")); });
+
+    // districts: SVG map + table, deaths 2021-2025
+    const five = ["2021", "2022", "2023", "2024", "2025"];
+    const rows = D.districts.map((x) => ({ n: x.n, member: x.member, deaths: five.reduce((a, y) => a + x.years[y].deaths, 0), ped: five.reduce((a, y) => a + x.years[y].pedDeaths, 0), fatal: five.reduce((a, y) => a + x.years[y].fatal, 0), now: x.years[ly].deaths, x }));
+    const vals = rows.map((r) => r.deaths), lo = Math.min(...vals), hi = Math.max(...vals), br = [0, 1, 2, 3, 4, 5].map((i) => lo + (hi - lo) * i / 5);
+    const shadeOf = (v) => { let k = 1; while (k < 5 && v > br[k]) k++; return GREEN[k]; };
+    let x0 = 180, x1 = -180, y0 = 90, y1 = -90; D.districts.forEach((d) => d.polys.forEach((p) => p[0].forEach(([a, c]) => { x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, c); y1 = Math.max(y1, c); })));
+    const kx = Math.cos((y0 + y1) / 2 * Math.PI / 180), MW = 600, MH = MW * (y1 - y0) / ((x1 - x0) * kx), px = (a) => (a - x0) / (x1 - x0) * MW, py2 = (c) => (y1 - c) / (y1 - y0) * MH;
+    let m = "";
+    rows.forEach((r) => { const dd = r.x.polys.map((p) => p.map((ring) => "M" + ring.map(([a, c]) => px(a).toFixed(1) + "," + py2(c).toFixed(1)).join("L") + "Z").join("")).join("");
+      m += '<path tabindex="0" data-n="' + r.n + '" d="' + dd + '" fill="' + shadeOf(r.deaths) + '"/>'; });
+    rows.forEach((r) => { let best = null, ba = 0; r.x.polys.forEach((p) => { const ring = p[0]; let a = 0, cx = 0, cy = 0; for (let i = 0; i < ring.length - 1; i++) { const f = ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]; a += f; cx += (ring[i][0] + ring[i + 1][0]) * f; cy += (ring[i][1] + ring[i + 1][1]) * f; } if (Math.abs(a) > ba) { ba = Math.abs(a); best = [cx / (3 * a), cy / (3 * a)]; } });
+      if (best) m += '<text class="dlab" x="' + px(best[0]) + '" y="' + (py2(best[1]) + 5) + '" text-anchor="middle">' + r.n + "</text>"; });
+    $("#tsDistMap").innerHTML = '<svg viewBox="0 0 ' + MW + " " + MH.toFixed(0) + '">' + m + "</svg>";
+    $("#tsDistMap").querySelectorAll("path").forEach((p) => { const r = rows.find((q) => q.n === +p.dataset.n);
+      hover(p, () => "<b>District " + r.n + "</b> · " + esc(r.member || "") + "<br>" + r.deaths + " killed, 2021–2025 (" + r.ped + " walking)<br>" + r.now + " so far in " + ly);
+      const go = () => { location.href = BASE + "map?district=" + r.n; };
+      p.addEventListener("click", go); p.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+    $("#tsDistLegend").innerHTML = '<span style="color:var(--ink-2)">People killed, 2021–2025:</span>' + [1, 2, 3, 4, 5].map((k) => '<span><i style="background:' + GREEN[k] + '"></i>' + Math.round(br[k - 1]) + "–" + Math.round(br[k]) + "</span>").join("");
+    const cols = [["n", "District", (r) => "District " + r.n, "l"], ["member", "Councilor", (r) => esc(r.member || "–"), "l"], ["deaths", "Killed 2021–25", (r) => r.deaths], ["ped", "Walking", (r) => r.ped], ["now", ly + "*", (r) => r.now]];
+    let sk = "deaths", sd = -1;
+    function distTable() {
+      $("#tsDistTable thead tr").innerHTML = cols.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#tsDistTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } distTable(); });
+      const rs = rows.slice().sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#tsDistTable tbody").innerHTML = rs.map((r) => '<tr tabindex="0" data-n="' + r.n + '">' + cols.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(r) + "</td>").join("") + "</tr>").join("");
+      $("#tsDistTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { location.href = BASE + "map?district=" + tr.dataset.n; }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+      $("#tsDistTable tfoot").innerHTML = '<tr><td class="l">Marion County*</td><td class="l"></td><td>' + rows.reduce((a, r) => a + r.deaths, 0) + "</td><td>" + rows.reduce((a, r) => a + r.ped, 0) + "</td><td>" + rows.reduce((a, r) => a + r.now, 0) + '</td></tr><tr><td class="l" colspan="5" style="font-weight:400;font-size:12.5px;white-space:normal">* IMPD-reported crashes only. ' + ly + " runs through " + D.ytdThrough + ".</td></tr>";
+    }
+    distTable();
+  }
+
+  // ================= SHARED MAP PIECES =================
+  function baseMap(id, opts) {
+    const map = L.map(id, Object.assign({ zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 19, preferCanvas: true }, opts || {}));
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    map.setView([39.78, -86.15], 10); // a view before any vector layer is added
+    map.getContainer().addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 0.5 : -0.5)); } }, { passive: false });
+    return map;
+  }
+  // Severity color ramp for the High Injury Network: score per mile, light to dark
+  const MOVE = { "Multiple Common Movements": "No single kind stands out", "Right Angle": "Right angle (T-bone)", "Ran Off Road": "Ran off the road", "Head On Between Two Motor Vehicles": "Head-on", "Left Turn": "Left turn", "Other": "Other", "Rear End": "Rear end", "Single Vehicle Crashes": "Single vehicle" };
+  const SEGC = ["#f2c9a6", "#e39a68", "#d4622a", "#a8401a", "#6e2810"];
+  const segBreaks = () => { const v = D.hin.map((s) => s.perMi).sort((a, b) => a - b); return [0.2, 0.4, 0.6, 0.8].map((q) => v[Math.floor(q * (v.length - 1))]); };
+  const segColor = (s, br) => SEGC[br.filter((b) => s.perMi > b).length];
+  const distNames = (ds) => ds.map((n) => "District " + n + (dist(n) && dist(n).member ? " (" + dist(n).member + ")" : "")).join(", ");
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  const inPolys = (pt, polys) => polys.some((poly) => inRing(pt, poly[0]) && !poly.slice(1).some((h) => inRing(pt, h)));
+  const mi = (a, b) => Math.hypot((b[1] - a[1]) * 69.172 * Math.cos(a[0] * Math.PI / 180), (b[0] - a[0]) * 69.0); // [lat,lon]
+  function segDist(pt, s) { let m = Infinity; s.paths.forEach((p) => p.forEach((c) => { m = Math.min(m, mi(pt, [c[1], c[0]])); })); return m; }
+
+  // ================= CRASH MAP =================
+  function crashMap() {
+    const cache = {};
+    let map, state = { d: null, yr: "all", ty: "all" }, fatalLayer, allLayer, hinLayer, pin = null, near = null, distLayers = {};
+    const YR = { all: ["Since 2016", () => true], five: ["2021–2025", (y) => y >= 2021 && y <= 2025], last: [LASTY(), (y) => y === +LASTY()] };
+    const TY = { all: ["Everyone", () => true], P: ["Walking", (t) => t === "P"], B: ["Biking", (t) => t === "B"], V: ["Everyone else", (t) => t === "V" || t === "O"] };
+    const SEVC = ["#a8a395", "#4f566b", "#b2182b"]; // crashes without deaths stay neutral so the colored deaths stand out
+    async function load(n) { if (cache[n]) return cache[n]; $("#dtLoading").hidden = false; try { cache[n] = await (await fetch(BASE + "d/" + n + ".json")).json(); } finally { $("#dtLoading").hidden = true; } return cache[n]; }
+    const fatalShown = () => D.fatal.filter((f) => YR[state.yr][1](dayDate(f[2]).getFullYear()) && TY[state.ty][1](f[4]) && (!state.d || f[8] === state.d));
+
+    function draw() {
+      if (fatalLayer) map.removeLayer(fatalLayer);
+      fatalLayer = L.layerGroup(fatalShown().map((f) => { const d = dayDate(f[2]);
+        const m = L.circleMarker([f[0], f[1]], { radius: 6 + Math.min(f[3] - 1, 3) * 2, color: "#fffdf5", weight: 1.5, fillColor: COL[f[4]], fillOpacity: 0.95 });
+        m.bindTooltip("<b>" + fmtDate(d) + "</b><br>" + plural(f[3], "person", "people") + " killed · " + WHO[f[4]] + "<br>" + esc(D.manners[f[5]]) + " · " + esc(D.roads[f[6]]) + "<br>District " + f[8], { className: "dt-tt", direction: "top", offset: [0, -6] });
+        return m; })).addTo(map);
+      if (allLayer) { map.removeLayer(allLayer); allLayer = null; }
+      if (state.d && $("#tsAll").checked && cache[state.d]) {
+        allLayer = L.layerGroup(cache[state.d].pts.filter((p) => p[3] < 2).map((p) => L.circleMarker([p[0], p[1]], { radius: p[3] ? 3.5 : 2.5, stroke: false, fillColor: SEVC[p[3]], fillOpacity: p[3] ? 0.85 : 0.55 })
+          .bindTooltip(fmtDate(dayDate(p[2])) + "<br>" + (p[3] ? plural(p[8], "person", "people") + " hurt" : "No injuries") + " · " + esc(D.manners[p[5]]), { className: "dt-tt", direction: "top" }))).addTo(map);
+        fatalLayer.eachLayer((l) => l.bringToFront());
+      }
+      if (hinLayer) { map.removeLayer(hinLayer); hinLayer = null; }
+      if ($("#tsHin").checked) { const br = segBreaks();
+        hinLayer = L.layerGroup(D.hin.map((s) => L.polyline(s.paths.map((p) => p.map(ll)), { color: segColor(s, br), weight: 5, opacity: 0.9 })
+          .bindTooltip("<b>" + esc(s.name) + "</b> · no. " + s.rank + " of " + D.hin.length + "<br>" + s.fatal + " fatal and " + s.serious + " serious-injury crashes, 2020–2025", { className: "dt-tt", sticky: true }))).addTo(map);
+        hinLayer.eachLayer((l) => l.bringToBack()); }
+      Object.values(distLayers).forEach((l) => l.setStyle(styleD(l._n)));
+      legend(); detail(); chips(); crumbs();
+    }
+    const styleD = (n) => state.d ? (n === state.d ? { color: NAVY, weight: 2.6, fill: false } : { color: "#8d9bc6", weight: 1, fill: true, fillColor: "#efeadb", fillOpacity: 0.5 }) : { color: NAVY, weight: 1.2, fill: true, fillColor: "#ffffff", fillOpacity: 0.05 };
+    function legend() {
+      let h = Object.keys(TY).filter((k) => k !== "all").map((k) => '<div><span class="ts-dot" style="width:12px;height:12px;background:' + COL[k] + '"></span>Death: ' + TY[k][0].toLowerCase() + "</div>").join("");
+      if (state.d && $("#tsAll").checked) h += '<div><span class="ts-dot" style="width:8px;height:8px;background:' + SEVC[1] + '"></span>Crash with injuries, since 2023</div><div><span class="ts-dot" style="width:7px;height:7px;background:' + SEVC[0] + '"></span>Crash without injuries, since 2023</div>';
+      if ($("#tsHin").checked) h += '<div><span class="ts-line" style="background:' + SEGC[3] + '"></span>Most dangerous streets (darker = worse)</div>';
+      if (pin) h += '<div><span class="sw pin">' + PIN_SVG + "</span>Your search (circle: a quarter mile)</div>";
+      $("#tsLegend").innerHTML = h + '<span class="cap">Bigger dots: more than one person killed.</span>';
+    }
+    function chips() {
+      $("#tsYears").innerHTML = Object.keys(YR).map((k) => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="' + (k === state.yr) + '">' + YR[k][0] + "</button>").join("");
+      $("#tsYears").querySelectorAll("button").forEach((b) => b.onclick = () => { state.yr = b.dataset.k; draw(); writeUrl(); });
+      $("#tsTypes").innerHTML = Object.keys(TY).map((k) => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="' + (k === state.ty) + '">' + TY[k][0] + "</button>").join("");
+      $("#tsTypes").querySelectorAll("button").forEach((b) => b.onclick = () => { state.ty = b.dataset.k; draw(); writeUrl(); });
+    }
+    function crumbs() {
+      $("#tsCrumbs").innerHTML = state.d ? '<button type="button" data-go="city">Marion County</button><span class="sep" aria-hidden="true">›</span><b>District ' + state.d + "</b>" : "<b>Marion County</b>";
+      const b = $("#tsCrumbs").querySelector("button"); if (b) b.onclick = () => go(null);
+    }
+    function detail() {
+      const f = fatalShown(), people = f.reduce((a, x) => a + x[3], 0), d = $("#tsDetail");
+      let h = "";
+      if (near) {
+        h += '<h3>Within a quarter mile</h3><p class="area" style="margin:0">' + esc(near.label) + "</p>";
+        h += '<div class="tbl-wrap"><table><tbody><tr><td class="l">Crashes since 2023</td><td>' + n0(near.all) + '</td></tr><tr><td class="l">… with injuries</td><td>' + n0(near.inj) + '</td></tr><tr><td class="l">People killed since 2016</td><td>' + n0(near.killed) + "</td></tr></tbody></table></div>";
+        if (near.seg) h += '<p style="margin:0;font-size:14px">' + esc(near.seg.name) + ' is on the list of <a href="/traffic-safety/streets?segment=' + near.seg.id + '">most dangerous streets</a> (no. ' + near.seg.rank + " of " + D.hin.length + "), " + (near.segMi < 0.05 ? "right here." : "about " + near.segMi.toFixed(1) + " mile away.") + "</p>";
+        h += '<p class="note" style="margin:0">Counts crashes whose police-report location is within a quarter mile, in any district.</p>';
+      }
+      if (state.d) { const x = dist(state.d), Y = YRS();
+        h += '<div><span class="code">District ' + x.n + '</span> <span class="area">' + (x.member ? "Councilor " + esc(x.member) : "") + "</span></div>";
+        h += '<div class="tbl-wrap"><table><thead><tr><th class="l">Year</th><th>Crashes</th><th>With injuries</th><th>Killed</th><th>Walking</th></tr></thead><tbody>' + Y.slice().reverse().map((y) => { const c = x.years[y];
+          return '<tr><td class="l">' + y + (y === LASTY() ? "*" : "") + "</td><td>" + n0(c.crashes) + "</td><td>" + n0(c.injuryCrashes) + (+y >= 2025 ? "†" : "") + "</td><td>" + c.deaths + "</td><td>" + c.pedDeaths + "</td></tr>"; }).join("") + "</tbody></table></div>";
+        h += '<p class="note" style="margin:0">* Through ' + D.ytdThrough + '. † Injury crashes drop sharply in the city\'s data from 2025 on; see <a href="/traffic-safety#tsBreaks">About these numbers</a>.</p>';
+      } else if (!near) {
+        h += '<h3>Marion County</h3><p class="empty">' + plural(people, "person", "people") + " killed in " + plural(f.length, "crash", "crashes") + " shown (" + YR[state.yr][0].toLowerCase() + ", " + TY[state.ty][0].toLowerCase() + "). Click a district to see every crash in it since 2023.</p>";
+      }
+      d.innerHTML = h;
+    }
+    async function go(n, keepView) {
+      state.d = n;
+      if (n) { await load(n); if (!keepView) map.fitBounds(distLayers[n].getBounds(), { padding: [14, 14] }); }
+      else if (!keepView) map.fitBounds(homeB, { padding: [10, 10] });
+      writeUrl(); draw();
+    }
+    function writeUrl() { const q = new URLSearchParams(); if (state.d) q.set("district", state.d); if (state.yr !== "all") q.set("years", state.yr); if (state.ty !== "all") q.set("who", state.ty);
+      if ($("#tsHin").checked) q.set("streets", "1"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); }
+
+    map = baseMap("tsMap");
+    let homeB;
+    L.layerGroup(D.freeways.map((r) => L.polyline(r.l.map((l) => l.map(ll)), { color: "#7f8fbf", weight: 2, interactive: false }))).addTo(map);
+    D.districts.forEach((x) => { const l = L.polygon(polysLL(x.polys), { bubblingMouseEvents: false }); l._n = x.n; l.setStyle(styleD(x.n)); l.addTo(map);
+      l.on("click", () => go(x.n)); l.bindTooltip(() => "<b>District " + x.n + "</b>" + (x.member ? " · " + esc(x.member) : ""), { sticky: true, className: "dt-tt" }); distLayers[x.n] = l; });
+    homeB = L.featureGroup(Object.values(distLayers)).getBounds();
+    const q = new URLSearchParams(location.search);
+    state.yr = YR[q.get("years")] ? q.get("years") : "all"; state.ty = TY[q.get("who")] ? q.get("who") : "all"; $("#tsHin").checked = q.get("streets") === "1";
+    $("#tsAll").onchange = () => draw(); $("#tsHin").onchange = () => { draw(); writeUrl(); };
+    const n = +q.get("district");
+    map.fitBounds(homeB, { padding: [10, 10] });
+    go(n >= 1 && n <= 25 ? n : null);
+
+    // ---------- address search (same city locator as the election map) ----------
+    let sugg = [], active = -1, timer = null, seq = 0, ring = null;
+    const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+    function showSugg() { const ul = $("#dtSugg"); ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join("");
+      ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+      ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); })); }
+    function closeSugg() { clearTimeout(timer); seq++; sugg = []; active = -1; showSugg(); } // seq++ drops any suggestion request still in flight
+    async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg(); } catch (e) { } }
+    async function geocode(text, magicKey) {
+      found("Looking up the address…");
+      try {
+        let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
+        if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
+        const r = await (await fetch(u)).json(), good = (r.candidates || []).filter((x) => x.score >= 80);
+        if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
+        const c = good[0]; await place(c.location.y, c.location.x, c.address);
+      } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); }
+    }
+    async function place(lat, lon, label) {
+      const pt = [lat, lon], R = 0.25;
+      const home = D.districts.find((x) => inPolys([lon, lat], x.polys));
+      // crashes since 2023 in every district with any part within a quarter mile
+      const cand = D.districts.filter((x) => x.polys.some((p) => p[0].some((c) => mi(pt, [c[1], c[0]]) < 3)));
+      for (const x of cand) await load(x.n);
+      let all = 0, inj = 0; cand.forEach((x) => cache[x.n].pts.forEach((p) => { if (mi(pt, p) <= R) { all++; if (p[3] >= 1) inj++; } }));
+      const killed = D.fatal.filter((f) => mi(pt, f) <= R).reduce((a, f) => a + f[3], 0);
+      let seg = null, segMi = Infinity; D.hin.forEach((s) => { const m = segDist(pt, s); if (m < segMi) { segMi = m; seg = s; } });
+      near = { label, all, inj, killed, seg: segMi <= R ? seg : null, segMi };
+      if (pin) { map.removeLayer(pin); map.removeLayer(ring); }
+      pin = L.marker([lat, lon], { icon: PIN(), keyboard: false, title: label, zIndexOffset: 1000 }).addTo(map);
+      ring = L.circle([lat, lon], { radius: 402, color: NAVY, weight: 1.5, dashArray: "4 4", fill: false, interactive: false }).addTo(map);
+      $("#dtClear").hidden = false;
+      found(home ? label + " is in District " + home.n + (home.member ? ", represented by " + home.member : "") + ". Since 2023, " + plural(all, "crash", "crashes") + " were reported within a quarter mile; " + plural(killed, "person has", "people have") + " been killed within a quarter mile since 2016." : label + " isn't inside a council district on this map.", !home);
+      if (home) await go(home.n, true);
+      map.setView([lat, lon], 15.5);
+    }
+    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => { if (!sugg.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "Escape") closeSugg(); else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); } });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    $("#dtClear").addEventListener("click", () => { if (pin) { map.removeLayer(pin); map.removeLayer(ring); } pin = null; near = null; inp.value = ""; found(""); $("#dtClear").hidden = true; draw(); });
+  }
+  const PIN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c-4.1 0-7.5 3.2-7.5 7.3 0 5.4 7.5 13.7 7.5 13.7s7.5-8.3 7.5-13.7c0-4.1-3.4-7.3-7.5-7.3z" fill="#f2c200" stroke="#17244f" stroke-width="1.6"/><circle cx="12" cy="9" r="2.8" fill="#17244f"/></svg>';
+  const PIN = () => L.divIcon({ className: "", html: '<span style="display:block;width:34px;height:34px;transform:translate(-50%,-100%)">' + PIN_SVG.replace('width="18" height="18"', 'width="34" height="34"') + "</span>", iconSize: [0, 0] });
+
+  // ================= MOST DANGEROUS STREETS =================
+  function streets() {
+    const br = segBreaks(), lines = {};
+    let sel = null, sk = "rank", sd = 1;
+    const map = baseMap("tsSegMap");
+    L.layerGroup(D.districts.map((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }))).addTo(map);
+    D.hin.forEach((s) => { lines[s.id] = L.polyline(s.paths.map((p) => p.map(ll)), { color: segColor(s, br), weight: 5, opacity: 0.95 })
+      .on("click", () => pick(s.id, false)).bindTooltip(() => "<b>" + esc(s.name) + "</b> · no. " + s.rank + "<br>" + s.fatal + " fatal, " + s.serious + " serious-injury crashes", { className: "dt-tt", sticky: true }).addTo(map); });
+    const all = L.featureGroup(Object.values(lines)).getBounds();
+    $("#tsSegDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + (x.member ? " · " + esc(x.member) : "") + "</option>").join("");
+    const labels = ["lowest", "low", "middle", "high", "highest"];
+    $("#tsSegLegend").innerHTML = SEGC.map((c, i) => '<div><span class="ts-line" style="background:' + c + '"></span>' + (i === 0 ? "Under " + br[0].toFixed(1) : i === 4 ? br[3].toFixed(1) + " and up" : br[i - 1].toFixed(1) + " – " + br[i].toFixed(1)) + "</div>").join("") + '<span class="cap">Severity score per mile, in fifths of the list: each fatal crash counts 3, each serious-injury crash 1, 2020–2025. Even the lightest stretches are among the worst tenth of the region\'s streets.</span>';
+    const shown = () => { const n = +$("#tsSegDist").value, v = $("#tsSegVru").checked; return D.hin.filter((s) => (!n || s.districts.includes(n)) && (!v || /Higher/.test(s.vruNote))); };
+    const COLS = [["rank", "Rank", (s) => s.rank], ["name", "Street", (s) => esc(s.name), "l"], ["where", "Council district", (s) => s.districts.length ? s.districts.join(", ") : esc(s.community), "l"], ["mi", "Miles", (s) => s.mi.toFixed(1)],
+      ["fatal", "Fatal crashes", (s) => s.fatal], ["serious", "Serious-injury crashes", (s) => s.serious], ["perMi", "Score per mile", (s) => s.perMi.toFixed(1)], ["trendN", "Change", (s) => esc(s.trend)]];
+    const val = (s, k) => k === "trendN" ? parseFloat(s.trend) : k === "where" ? (s.districts[0] || 99) : s[k];
+    function table() {
+      const rs = shown().slice().sort((a, b) => { const x = val(a, sk), y = val(b, sk); return (x > y ? 1 : x < y ? -1 : 0) * sd; });
+      $("#tsSegTitle").textContent = (+$("#tsSegDist").value ? "Streets on the list in District " + $("#tsSegDist").value : "Every street on the list") + " (" + rs.length + ")";
+      $("#tsSegTable thead tr").innerHTML = COLS.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#tsSegTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "rank" || k === "name" || k === "where" ? 1 : -1; } table(); });
+      $("#tsSegTable tbody").innerHTML = rs.map((s) => '<tr tabindex="0" data-id="' + s.id + '"' + (s.id === sel ? ' class="sel"' : "") + ">" + COLS.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(s) + "</td>").join("") + "</tr>").join("") || '<tr><td class="l" colspan="8">No stretches on the list here.</td></tr>';
+      $("#tsSegTable tbody").querySelectorAll("tr[data-id]").forEach((tr) => { const a = () => pick(+tr.dataset.id, true); tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    function filter() {
+      const ids = new Set(shown().map((s) => s.id));
+      D.hin.forEach((s) => { const on = ids.has(s.id); lines[s.id].setStyle({ opacity: on ? 0.95 : 0.12, weight: s.id === sel ? 9 : on ? 5 : 3 }); });
+      const n = +$("#tsSegDist").value;
+      const b = ids.size ? L.featureGroup([...ids].map((i) => lines[i])).getBounds() : all;
+      map.fitBounds(n ? b : all, { padding: [16, 16], maxZoom: 15 });
+      table(); detail();
+    }
+    function detail() {
+      const s = D.hin.find((x) => x.id === sel), d = $("#tsSegDetail");
+      if (!s) { const sh = shown(); d.innerHTML = '<h3>' + (+$("#tsSegDist").value ? "District " + $("#tsSegDist").value : "Marion County") + '</h3><p class="empty">' + plural(sh.length, "stretch", "stretches") + " on the list, " + sh.reduce((a, x) => a + x.mi, 0).toFixed(0) + " miles, with " + sh.reduce((a, x) => a + x.fatal, 0) + " fatal and " + sh.reduce((a, x) => a + x.serious, 0) + " serious-injury crashes from 2020 to 2025. Click a street on the map or in the table.</p>"; return; }
+      const p = s.people, r = (k, v) => '<tr><td class="l">' + k + "</td><td>" + v + "</td></tr>";
+      d.innerHTML = '<div><span class="code">' + esc(s.name) + '</span> <span class="area">No. ' + s.rank + " of " + D.hin.length + " in Marion County</span></div>"
+        + '<p class="area" style="margin:0">' + (s.districts.length ? esc(distNames(s.districts)) : esc(s.community)) + (s.community !== "Indianapolis" ? " · " + esc(s.community) : "") + " · " + s.mi.toFixed(2) + " miles</p>"
+        + '<div class="tbl-wrap"><table><tbody>' + r("Fatal crashes, 2020–2025", s.fatal) + r("Serious-injury crashes", s.serious) + r("Score per mile", s.perMi.toFixed(1)) + r("Change over the past four years", (s.trendWord === "Increase" ? '<span class="ts-up">' : "<span>") + esc(s.trend) + " (" + esc(s.trendWord.toLowerCase()) + ")</span>") + r("Most common kind of severe crash", esc(MOVE[s.movement] || s.movement)) + r("On the 2022 list", s.was2022 ? "Yes" : "No") + "</tbody></table></div>"
+        + "<h4>By travel mode</h4>" + '<div class="tbl-wrap"><table><thead><tr><th class="l"></th><th>Fatal</th><th>Serious injury</th></tr></thead><tbody>' + '<tr><td class="l">Walking</td><td>' + p.pedK + "</td><td>" + p.pedS + '</td></tr><tr><td class="l">Biking</td><td>' + p.bikeK + "</td><td>" + p.bikeS + '</td></tr><tr><td class="l">In a vehicle</td><td>' + p.vehK + "</td><td>" + p.vehS + "</td></tr></tbody></table></div>"
+        + '<p class="note" style="margin:0">' + (/Higher/.test(s.vruNote) ? "People walking or biking make up a higher share of the severe crashes here than average." : "People walking or biking make up a lower share of the severe crashes here than average.") + " " + (s.districts.length ? '<a href="/traffic-safety/map?district=' + s.districts[0] + '">See every crash in District ' + s.districts[0] + "</a>" : "") + "</p>";
+    }
+    function pick(id, zoom) {
+      sel = sel === id && !zoom ? null : id;
+      const q = new URLSearchParams(location.search); if (sel) q.set("segment", sel); else q.delete("segment"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      const ids = new Set(shown().map((s) => s.id));
+      D.hin.forEach((s) => lines[s.id].setStyle({ weight: s.id === sel ? 9 : ids.has(s.id) ? 5 : 3, color: s.id === sel ? NAVY : segColor(s, br) }));
+      if (sel) { lines[sel].bringToFront(); if (zoom) { map.fitBounds(lines[sel].getBounds(), { padding: [40, 40], maxZoom: 15 }); $("#tsSegMap").scrollIntoView({ behavior: "smooth", block: "center" }); } }
+      table(); detail();
+    }
+    $("#tsSegDist").onchange = () => { sel = null; const q = new URLSearchParams(location.search); q.delete("segment"); if ($("#tsSegDist").value) q.set("district", $("#tsSegDist").value); else q.delete("district"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); filter(); };
+    $("#tsSegVru").onchange = filter;
+    const q = new URLSearchParams(location.search), qd = +q.get("district");
+    if (qd >= 1 && qd <= 25) $("#tsSegDist").value = qd;
+    filter();
+    const sid = +q.get("segment"); if (D.hin.some((s) => s.id === sid)) pick(sid, true);
+  }
+
+  // ================= WALKING AND BIKING =================
+  function walkPage(W) {
+    const ped = W.deaths.filter((d) => d[4] === "P"), bike = W.deaths.filter((d) => d[4] === "B");
+    const people = (a) => a.reduce((s, d) => s + d[3], 0);
+    const pct = (n, of) => Math.round(100 * n / of) + "%";
+    const night = ped.filter((d) => d[15] === 2), hin = ped.filter((d) => d[12]), stop = ped.filter((d) => d[11] <= 500), sw = ped.filter((d) => d[10]);
+    const all = Object.values(D.city).reduce((s, c) => s + c.deaths, 0);
+    $("#twTiles").innerHTML = [
+      [n0(people(ped)), "people killed while walking since 2016, " + pct(people(ped), all) + " of everyone killed"],
+      [pct(night.length, ped.length), "of those crashes happened in the dark, after twilight and before dawn"],
+      [pct(hin.length, ped.length), "were on or next to one of the most dangerous streets (within 150 feet)"],
+      [pct(stop.length, ped.length), "were within 500 feet of an IndyGo bus stop"]
+    ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+
+    // hour of day, split by daylight / twilight / dark at the crash
+    const LIGHTC = ["#f2c9a6", "#d4622a", "#6e2810"], LIGHTN = ["Daylight", "Twilight", "Dark"];
+    const hrs = Array.from({ length: 24 }, () => [0, 0, 0]); ped.forEach((d) => { hrs[d[9]][d[15]] += 1; });
+    const lab = (h) => h === 0 ? "12a" : h < 12 ? h + "a" : h === 12 ? "12p" : (h - 12) + "p";
+    function hourChart(el, counts, opts) {
+      const Wd = Math.max(280, Math.min(960, el.clientWidth - 24)), narrow = Wd < 600, H = opts.h || 240, L0 = 28, R0 = 6, T0 = 14, B0 = 28;
+      const tot = counts.map((c) => c[0] + c[1] + c[2]), step = opts.step || 10, max = Math.max(step, Math.ceil(Math.max(...tot) / step) * step);
+      const bw = (Wd - L0 - R0) / 24, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / max), X = (hr) => L0 + hr * bw;
+      let s = "";
+      if (opts.rush) s += '<rect x="' + X(16) + '" y="' + T0 + '" width="' + (3 * bw) + '" height="' + (Yp(0) - T0) + '" fill="#a9c6f0" opacity=".35"/>';
+      for (let v = 0; v <= max; v += step) s += '<g class="tick"><line x1="' + L0 + '" x2="' + (Wd - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 5) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + v + "</text></g>";
+      counts.forEach((c, h) => { const x = X(h) + 1.5, w = bw - 3; let base = 0;
+        const segs = [2, 1, 0].filter((k) => c[k]); // dark at the bottom
+        segs.forEach((k, j) => { const y0 = Yp(base), y1 = Yp(base + c[k]), top = j === segs.length - 1;
+          s += top ? '<path d="M' + x + "," + (y0 - (j ? 1 : 0)) + "V" + (y1 + 3) + "q0,-3 3,-3h" + (w - 6) + "q3,0 3,3V" + (y0 - (j ? 1 : 0)) + 'Z" fill="' + LIGHTC[k] + '"/>' : '<rect x="' + x + '" y="' + y1 + '" width="' + w + '" height="' + Math.max(0, y0 - y1 - (j ? 1 : 0) - 1) + '" fill="' + LIGHTC[k] + '"/>';
+          base += c[k]; });
+        if ((!narrow && !opts.every) || h % (opts.every || 3) === 0) s += '<text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + lab(h) + "</text>";
+        s += '<rect class="hit" tabindex="0" data-h="' + h + '" x="' + X(h) + '" y="' + T0 + '" width="' + bw + '" height="' + (Yp(0) - T0) + '"/>'; });
+      if (opts.sunset != null) { const sx = X(opts.sunset / 60); s += '<line x1="' + sx + '" x2="' + sx + '" y1="' + (T0 - 4) + '" y2="' + Yp(0) + '" stroke="' + NAVY + '" stroke-width="2" stroke-dasharray="5 4"/><text x="' + (sx + (opts.sunset > 1200 ? -6 : 6)) + '" y="' + (T0 + 8) + '" text-anchor="' + (opts.sunset > 1200 ? "end" : "start") + '" style="fill:var(--ink)">Sunset ' + Math.floor(opts.sunset / 60 - 12) + ":" + String(Math.round(opts.sunset % 60)).padStart(2, "0") + "</text>"; }
+      s += '<line class="base" x1="' + L0 + '" x2="' + (Wd - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+      el.innerHTML = svg(Wd, H, s, opts.label);
+      el.querySelectorAll(".hit").forEach((r) => { const h = +r.dataset.h, c = counts[h], t = c[0] + c[1] + c[2];
+        hover(r, () => "<b>" + lab(h) + "–" + lab((h + 1) % 24) + "</b><br>" + plural(t, "fatal crash", "fatal crashes") + " involving someone walking" + (t ? "<br>Dark: " + c[2] + " · Twilight: " + c[1] + " · Daylight: " + c[0] : "")); });
+    }
+    hourChart($("#twHours"), hrs, { label: "Bar chart of pedestrian deaths by hour of day since 2016, split by daylight, twilight and dark; most happened in the dark" });
+    $("#twHoursLegend").innerHTML = [2, 1, 0].map((k) => '<span><i style="background:' + LIGHTC[k] + '"></i>' + LIGHTN[k] + "</span>").join("");
+
+    // winter vs summer: does the evening peak follow the clock (rush hour) or the sunset?
+    const season = (ms) => { const sel = ped.filter((d) => ms.includes(dayDate(d[2]).getMonth() + 1)), c = Array.from({ length: 24 }, () => [0, 0, 0]);
+      sel.forEach((d) => { c[d[9]][d[15]] += 1; }); return { c, n: sel.length, ss: sel.reduce((a, d) => a + d[18], 0) / (sel.length || 1), sel }; };
+    const win = season([11, 12, 1, 2]), sum = season([5, 6, 7, 8]);
+    const peak = (c) => c.reduce((bi, x, i, arr) => (x[0] + x[1] + x[2]) > (arr[bi][0] + arr[bi][1] + arr[bi][2]) ? i : bi, 0);
+    const pw = peak(win.c), ps = peak(sum.c), fmtT = (m) => { const h = Math.floor(m / 60), mm = Math.round(m % 60); return (h > 12 ? h - 12 : h) + ":" + String(mm).padStart(2, "0") + (h >= 12 ? " p.m." : " a.m."); };
+    const hourWord = (h) => (h % 12 || 12) + (h < 12 ? " a.m." : " p.m.");
+    const rushW = win.sel.filter((d) => d[9] >= 16 && d[9] < 19).length, rushS = sum.sel.filter((d) => d[9] >= 16 && d[9] < 19).length;
+    const after3 = (arr) => arr.filter((d) => { const m = d[14] - d[18]; return m >= 0 && m < 180; }).length;
+    $("#twSeasonLede").textContent = "The evening peak moves with the sunset, not with rush hour. From November to February the sun sets around " + fmtT(win.ss) + ", during the evening rush, and the most deaths happen in the " + hourWord(pw) + " hour. From May to August it sets around " + fmtT(sum.ss) + " and the peak moves to the " + hourWord(ps) + " hour, well after rush hour. " + Math.round(100 * rushW / win.n) + "% of winter pedestrian deaths happen between 4 and 7 p.m., against " + Math.round(100 * rushS / sum.n) + "% in summer. Across the year, " + Math.round(100 * after3(ped) / ped.length) + "% happen in the first three hours after sunset.";
+    hourChart($("#twWinter"), win.c, { h: 200, step: 5, sunset: win.ss, rush: true, every: 3, label: "Pedestrian deaths by hour, November to February, with average sunset" });
+    hourChart($("#twSummer"), sum.c, { h: 200, step: 5, sunset: sum.ss, rush: true, every: 3, label: "Pedestrian deaths by hour, May to August, with average sunset" });
+
+    // light and weather against what's normal
+    const B = W.base, share = (a, i) => Math.round(100 * a[i] / a.reduce((x, y) => x + y, 0)) + "%";
+    $("#twLight tbody").innerHTML = [2, 1, 0].map((i) => '<tr><td class="l">' + LIGHTN[i] + "</td><td>" + share(B.lightAll, i) + "</td><td><b>" + share(B.lightPed, i) + "</b></td><td>" + share(B.lightOther, i) + "</td></tr>").join("");
+    $("#twWx tbody").innerHTML = [["Dry", 0], ["Rain", 1], ["Snow", 2]].map(([l, i]) => '<tr><td class="l">' + l + "</td><td>" + share(B.wxHours, i) + "</td><td>" + share(B.wxAll, i) + "</td><td><b>" + share(B.wxPed, i) + "</b></td></tr>").join("");
+    const cold = ped.filter((d) => d[17] <= 32).length;
+    $("#twWxNote").textContent = "Darkness stands out; weather doesn't. " + share(B.lightPed, 2) + " of fatal pedestrian crashes happened in the dark, against " + share(B.lightAll, 2) + " of all crashes. Rain fell during " + share(B.wxHours, 1) + " of all hours since 2016 and during " + share(B.wxPed, 1) + " of fatal pedestrian crashes, about what chance would give. " + cold + " pedestrian deaths happened at or below freezing. Counts of crashes, not rates: the records don't say how many people were walking.";
+
+    // map
+    const map = baseMap("twMap"), br = segBreaks();
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    // blue, magenta and olive pass the palette checks on the cream map; multi-use paths are also dashed, so color isn't the only cue
+    const LANEC = { BIKELANE: "#1f5fbf", GREENWAY: "#c2378f", MULTIUSE: "#8c6d00" }, LANED = { MULTIUSE: "7 5" };
+    const lanes = L.layerGroup(W.lanes.map((l) => L.polyline(l.l.map((p) => p.map(ll)), { color: LANEC[l.t] || "#1f5fbf", weight: l.t === "GREENWAY" ? 4 : 3.5, opacity: 0.95, dashArray: LANED[l.t] || null })
+      .bindTooltip(esc(l.n || "Bikeway") + " · " + ({ BIKELANE: "bike lane", GREENWAY: "greenway", MULTIUSE: "multi-use path" }[l.t] || l.t.toLowerCase()), { className: "dt-tt", sticky: true })));
+    const hinL = L.layerGroup(D.hin.map((s) => L.polyline(s.paths.map((p) => p.map(ll)), { color: segColor(s, br), weight: 5, opacity: 0.55 })
+      .bindTooltip("<b>" + esc(s.name) + "</b> · most dangerous streets no. " + s.rank, { className: "dt-tt", sticky: true })));
+    const stops = L.layerGroup(W.stops.map((p) => L.circleMarker(p, { radius: 2.2, stroke: false, fillColor: NAVY, fillOpacity: 0.6, interactive: false })));
+    const deaths = L.layerGroup(W.deaths.map((d) => { const dd = dayDate(d[2]);
+      return L.circleMarker([d[0], d[1]], { radius: 4.5, color: "#fffdf5", weight: 1.2, fillColor: COL[d[4]], fillOpacity: 0.95 })
+        .bindTooltip("<b>" + fmtDate(dd) + ", " + fmtT(d[14]) + "</b><br>" + plural(d[3], "person", "people") + " killed · " + WHO[d[4]].toLowerCase() + "<br>" + LIGHTN[d[15]] + (d[15] ? " (sunset " + fmtT(d[18]) + ")" : "") + " · " + ["dry", "rain", "snow"][d[16]] + ", " + d[17] + "°F<br>" + (d[10] ? "Mapped sidewalk within 100 ft" : "No mapped sidewalk within 100 ft") + "<br>Nearest bus stop: " + (d[11] < 1000 ? d[11] + " ft" : (d[11] / 5280).toFixed(1) + " mi") + "<br>District " + d[8], { className: "dt-tt", direction: "top" }); }));
+    function layers() {
+      [lanes, hinL, stops].forEach((l) => map.removeLayer(l));
+      if ($("#twHin").checked) hinL.addTo(map);
+      if ($("#twLanes").checked) lanes.addTo(map);
+      if ($("#twStops").checked) stops.addTo(map);
+      deaths.addTo(map); deaths.eachLayer((l) => l.bringToFront());
+      let h = '<div><span class="ts-dot" style="width:12px;height:12px;background:' + COL.P + '"></span>Person walking killed</div><div><span class="ts-dot" style="width:12px;height:12px;background:' + COL.B + '"></span>Person biking killed</div>';
+      if ($("#twLanes").checked) h += '<div><span class="ts-line" style="background:' + LANEC.BIKELANE + '"></span>Bike lane</div><div><span class="ts-line" style="background:' + LANEC.GREENWAY + ';height:5px"></span>Greenway</div><div><span class="ts-line" style="background:repeating-linear-gradient(90deg,' + LANEC.MULTIUSE + ' 0 7px,transparent 7px 11px)"></span>Multi-use path (dashed)</div>';
+      if ($("#twHin").checked) h += '<div><span class="ts-line" style="background:' + SEGC[3] + ';opacity:.6"></span>Most dangerous streets</div>';
+      if ($("#twStops").checked) h += '<div><span class="ts-dot" style="width:6px;height:6px;background:' + NAVY + '"></span>IndyGo bus stop</div>';
+      $("#twLegend").innerHTML = h;
+    }
+    ["twStops", "twLanes", "twHin"].forEach((id) => { $("#" + id).onchange = layers; });
+    layers();
+    map.fitBounds(L.featureGroup(deaths.getLayers()).getBounds(), { padding: [10, 10] });
+    const swNo = ped.length - sw.length, bikeLane = bike.filter((d) => d[13] <= 100).length;
+    $("#twDetail").innerHTML = "<h3>Since 2016</h3>" + '<div class="tbl-wrap"><table><tbody>'
+      + '<tr><td class="l">Fatal crashes, someone walking</td><td>' + ped.length + "</td></tr>"
+      + '<tr><td class="l">… in the dark</td><td>' + night.length + "</td></tr>"
+      + '<tr><td class="l">… no mapped sidewalk within 100 ft</td><td>' + swNo + "</td></tr>"
+      + '<tr><td class="l">… within 500 ft of a bus stop</td><td>' + stop.length + "</td></tr>"
+      + '<tr><td class="l">… on a most dangerous street</td><td>' + hin.length + "</td></tr>"
+      + '<tr><td class="l">Fatal crashes, someone biking</td><td>' + bike.length + "</td></tr>"
+      + '<tr><td class="l">… within 100 ft of a bike facility</td><td>' + bikeLane + "</td></tr></tbody></table></div>"
+      + '<p class="note" style="margin:0">Hover over a dot for the crash. A crash can count in more than one row.</p>';
+  }
+
+  // ================= DECISIONS AND MONEY =================
+  const LASTSPEED = (X) => "The " + X.through.slice(0, 4) + " bar runs through the latest Council meeting in this site's records, " + new Date(X.through + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ".";
+  function decisionsPage(X) {
+    const dlong = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const kw = { "339-2021": "bus-and-turn lanes", "175-2022": "Complete Street", "106-2023": "Safe Streets for All", "162-2023": "greenway crossing", "224-2024": "Vision Zero", "370-2025": "World Day of Remembrance" };
+    $("#tdPolicy tbody").innerHTML = X.policy.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((p) => '<tr><td class="l">' + dlong(p.date) + '</td><td class="l" style="white-space:normal;min-width:240px"><b>' + esc(p.label) + '</b><br><span style="font-size:13px;color:var(--ink-2)">Proposal ' + p.k.replace("-", ", ") + ". "
+      + '<a href="/council-votes?q=' + encodeURIComponent(kw[p.k] || p.k) + '">How each councilor voted</a>' + (p.url ? ' · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">Full text</a>' : "") + "</span></td><td>" + p.yes + "</td><td>" + p.no + "</td></tr>").join("");
+
+    // speed-limit ordinances by year
+    const byY = {}; X.speed.forEach((s) => { const y = s.date.slice(0, 4); byY[y] = (byY[y] || 0) + 1; });
+    const ys = Object.keys(byY).sort();
+    $("#tdSpeedLede").textContent = "Since 2021 the Council has passed " + X.speed.length + " ordinances lowering speed limits, each for a specific street or neighborhood, most of them to 25 mph. Every one passed. " + LASTSPEED(X);
+    const Wd = Math.max(320, Math.min(960, $("#tdSpeedChart").clientWidth - 24)), H = 200, L0 = 30, R0 = 6, T0 = 14, B0 = 28, max = Math.ceil(Math.max(...Object.values(byY)) / 10) * 10;
+    const bw = (Wd - L0 - R0) / ys.length, Yp = (v) => T0 + (H - T0 - B0) * (1 - v / max);
+    let s = "";
+    for (let v = 0; v <= max; v += 10) s += '<g class="tick"><line x1="' + L0 + '" x2="' + (Wd - R0) + '" y1="' + Yp(v) + '" y2="' + Yp(v) + '"/><text x="' + (L0 - 5) + '" y="' + (Yp(v) + 4) + '" text-anchor="end">' + v + "</text></g>";
+    ys.forEach((y, i) => { const v = byY[y], x = L0 + i * bw + bw * 0.2, w = bw * 0.6, top = Yp(v);
+      s += '<path d="M' + x + "," + Yp(0) + "V" + (top + 4) + "q0,-4 4,-4h" + (w - 8) + "q4,0 4,4V" + Yp(0) + 'Z" fill="#2f5aa8"/><text x="' + (x + w / 2) + '" y="' + (top - 5) + '" text-anchor="middle" style="fill:var(--ink)">' + v + '</text><text x="' + (x + w / 2) + '" y="' + (H - 9) + '" text-anchor="middle">' + y + "</text>"; });
+    s += '<line class="base" x1="' + L0 + '" x2="' + (Wd - R0) + '" y1="' + Yp(0) + '" y2="' + Yp(0) + '"/>';
+    $("#tdSpeedChart").innerHTML = svg(Wd, H, s, "Bar chart of speed-limit reduction ordinances passed each year");
+    const byD = {}; X.speed.forEach((s) => s.districts.forEach((n) => { byD[n] = (byD[n] || 0) + 1; }));
+    $("#tdSpeedDist tbody").innerHTML = D.districts.map((x) => ({ n: x.n, m: x.member, c: byD[x.n] || 0 })).sort((a, b) => b.c - a.c || a.n - b.n)
+      .map((r) => '<tr><td class="l">District ' + r.n + '</td><td class="l">' + esc(r.m || "") + "</td><td>" + r.c + "</td></tr>").join("");
+    $("#tdSpeedAll tbody").innerHTML = X.speed.slice().reverse().map((s) => '<tr><td class="l">' + dlong(s.date) + '</td><td class="l" style="white-space:normal">' + esc(s.title.replace(/^A Proposal for a General Ordinance which /, "").replace(/^./, (c) => c.toUpperCase())) + "</td></tr>").join("");
+
+    // federally funded projects and what the city's tracker says about them
+    const STC = { "Completed": "#0b6a44", "In-Progress": "#2f5aa8", "Posted": "#6b7390", "Suspended": "#a8401a", "Inactive": "#6b7390", "Terminated": "#a8401a", "Combined": "#6b7390" };
+    const STN = { "Completed": "Completed", "In-Progress": "In progress", "Posted": "Planned (posted)", "Suspended": "Suspended", "Inactive": "Inactive", "Terminated": "Terminated", "Combined": "Combined with another" };
+    const stBadge = (s) => '<span class="ts-st" style="color:' + (STC[s] || "#6b7390") + ";border-color:" + (STC[s] || "#6b7390") + '">' + esc(STN[s] || s) + "</span>";
+    const fin = (p) => p.finished ? dlong(p.finished) : p.planFinish ? '<span style="color:var(--ink-2)">Planned ' + dlong(p.planFinish) + "</span>" : "";
+    $("#tdProjects tbody").innerHTML = X.projects.map((p) => '<tr><td class="l">' + p.year + '</td><td class="l" style="white-space:normal;min-width:200px">' + esc(p.title) + '<br><span style="font-size:12.5px;color:var(--ink-2)">' + esc(p.agency.replace("Indianapolis ", "")) + " · " + esc(p.type) + (p.cost ? " · $" + n0(p.cost) + " in the plan" : "") + '</span></td><td class="l">' + esc(p.funding) + '</td><td class="l">'
+      + (p.tracker ? stBadge(p.tracker.status) + ' <span style="font-size:12.5px;color:var(--ink-2)">' + esc(p.tracker.no) + "</span>" : '<span style="color:var(--ink-2)">' + (p.agency === "IndyGo" ? "IndyGo project, not in DPW's tracker" : "Not found in the tracker") + "</span>") + "</td><td>" + (p.tracker && p.tracker.finished ? dlong(p.tracker.finished) : "") + "</td></tr>").join("");
+    const F = X.federal, hs = F.filter((p) => p.programs.includes("HSIP"));
+    const planDone = X.projects.filter((p) => p.tracker && p.tracker.status === "Completed").length;
+    $("#tdFedTiles").innerHTML = [
+      [planDone + " of " + X.projects.length, "safety projects in the 2021–2023 regional plan are marked completed in the city's tracker"],
+      [n0(hs.filter((p) => p.status === "Completed").length) + " of " + hs.length, "federal safety (HSIP) projects in the tracker are marked completed; the latest actual finish date it records is " + dlong(hs.filter((p) => p.status === "Completed" && p.finished).map((p) => p.finished).sort().pop())],
+      [n0(hs.filter((p) => p.status === "In-Progress" || p.status === "Posted").length), "HSIP projects in progress or planned"],
+      [n0(F.filter((p) => p.status === "Completed").length), "federally funded DPW projects of any kind completed, of " + F.length]
+    ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    const PROGS = ["HSIP", "STBG", "TAP", "CMAQ", "SS4A", "Let by INDOT"], STS = ["Completed", "In-Progress", "Posted", "Suspended", "Inactive", "Terminated", "Combined"];
+    $("#tdFedProg").innerHTML = '<option value="">All programs</option>' + PROGS.filter((g) => F.some((p) => p.programs.includes(g))).map((g) => '<option value="' + g + '"' + (g === "HSIP" ? " selected" : "") + ">" + (g === "HSIP" ? "HSIP (safety)" : g) + " (" + F.filter((p) => p.programs.includes(g)).length + ")</option>").join("");
+    $("#tdFedStatus").innerHTML = '<option value="">Any status</option>' + STS.filter((s) => F.some((p) => p.status === s)).map((s) => '<option value="' + s + '"' + (s === "Completed" ? " selected" : "") + ">" + STN[s] + "</option>").join("");
+    function fed() {
+      const g = $("#tdFedProg").value, st = $("#tdFedStatus").value;
+      const rs = F.filter((p) => (!g || p.programs.includes(g)) && (!st || p.status === st)).sort((a, b) => { const k = (p) => (p.finished ? "3" + p.finished : p.status === "Completed" ? "2" + (p.planFinish || "") : "1" + (p.planFinish || "")); return k(b) > k(a) ? 1 : -1; });
+      $("#tdFed tbody").innerHTML = rs.map((p) => '<tr><td class="l" style="white-space:normal;min-width:220px">' + esc(p.short) + ' <span style="font-size:12.5px;color:var(--ink-2)">' + esc(p.no) + (p.fy ? " · FY" + p.fy : "") + '</span></td><td class="l">' + esc(p.programs.join(", ")) + '</td><td class="l">' + stBadge(p.status) + "</td><td>" + fin(p) + "</td></tr>").join("") || '<tr><td class="l" colspan="4">No projects match.</td></tr>';
+    }
+    $("#tdFedProg").onchange = fed; $("#tdFedStatus").onchange = fed; fed();
+
+    // DPW adopted vs actual: paired bars
+    const yrs = Object.keys(X.dpw), Wb = Math.max(320, Math.min(960, $("#tdDpw").clientWidth - 24)), Hb = 240, narrow = Wb < 600, mx = 350e6, bwb = (Wb - 44 - 6) / yrs.length, Yb = (v) => 14 + (Hb - 14 - 28) * (1 - v / mx);
+    let t = "";
+    [0, 100e6, 200e6, 300e6].forEach((v) => { t += '<g class="tick"><line x1="44" x2="' + (Wb - 6) + '" y1="' + Yb(v) + '" y2="' + Yb(v) + '"/><text x="39" y="' + (Yb(v) + 4) + '" text-anchor="end">$' + v / 1e6 + "M</text></g>"; });
+    yrs.forEach((y, i) => { const a = X.dpw[y].adopted, b = X.dpw[y].actual, x0 = 44 + i * bwb, w = bwb * 0.36;
+      t += '<rect x="' + (x0 + bwb * 0.12) + '" y="' + Yb(a) + '" width="' + w + '" height="' + (Yb(0) - Yb(a)) + '" rx="2" fill="#9fb3dc"/>';
+      if (b) t += '<rect x="' + (x0 + bwb * 0.12 + w + 2) + '" y="' + Yb(b) + '" width="' + w + '" height="' + (Yb(0) - Yb(b)) + '" rx="2" fill="#2f5aa8"/>';
+      t += '<text x="' + (x0 + bwb / 2) + '" y="' + (Hb - 9) + '" text-anchor="middle">' + (narrow ? "’" + y.slice(2) : y) + "</text>";
+      t += '<rect class="hit" tabindex="0" data-y="' + y + '" x="' + x0 + '" y="14" width="' + bwb + '" height="' + (Yb(0) - 14) + '"/>'; });
+    t += '<line class="base" x1="44" x2="' + (Wb - 6) + '" y1="' + Yb(0) + '" y2="' + Yb(0) + '"/>';
+    $("#tdDpw").innerHTML = '<div class="ts-legend"><span><i style="background:#9fb3dc"></i>Adopted budget</span><span><i style="background:#2f5aa8"></i>Actually spent</span></div>' + svg(Wb, Hb, t, "Bar chart of the Department of Public Works adopted budget and actual spending by year");
+    $("#tdDpw").querySelectorAll(".hit").forEach((r) => { const y = r.dataset.y, v = X.dpw[y]; hover(r, () => "<b>" + y + "</b><br>Adopted: $" + (v.adopted / 1e6).toFixed(1) + "M" + (v.actual ? "<br>Spent: $" + (v.actual / 1e6).toFixed(1) + "M" : "<br>Not yet spent")); });
+
+    const K = [["BIKELANE", "Bike lanes"], ["GREENWAY", "Greenways"], ["MULTIUSE", "Multi-use paths"], ["NEIGHBORWAY", "Neighborways (quiet streets)"]];
+    $("#tdBike tbody").innerHTML = K.map(([k, l]) => '<tr><td class="l">' + l + "</td><td>" + (X.miles[k + "|existing"] || 0).toFixed(0) + "</td><td>" + (X.miles[k + "|planned"] || 0).toFixed(0) + "</td></tr>").join("");
+  }
+
+  // ================= VISION ZERO PLAN =================
+  const ST_ORDER = ["Implemented", "Ongoing", "In progress", "In development", "Initiated", "Not started", "On hold"];
+  const ST_COL = { "Implemented": "#0b6a44", "Ongoing": "#2f9465", "In progress": "#6fb78f", "In development": "#a9d6b8", "Initiated": "#d9ecd9", "Not started": "#c9c2ab", "On hold": "#a8401a" };
+  const ST_DEF = { "Implemented": "fully carried out, or the policy is in place", "Ongoing": "now part of routine work", "In progress": "work is under way", "In development": "being planned", "Initiated": "preliminary internal discussions have begun", "Not started": "nothing substantive yet", "On hold": "paused or delayed" };
+  function planPage(P) {
+    const items = P.items, counted = items.filter((i) => !i.duplicateCode), cnt = (arr, s) => arr.filter((i) => i.status === s).length;
+    const done = cnt(counted, "Implemented") + cnt(counted, "Ongoing");
+    $("#tpTiles").innerHTML = [
+      [counted.length, "action items in " + Object.keys(P.strategies).length + " strategies"],
+      [done, "implemented or part of routine work (" + Math.round(100 * done / counted.length) + "%)"],
+      [cnt(counted, "Initiated"), "only at the stage of preliminary discussions"],
+      [cnt(counted, "Not started") + cnt(counted, "On hold"), "not started or on hold"]
+    ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    $("#tpLegend").innerHTML = ST_ORDER.map((s) => '<span><i style="background:' + ST_COL[s] + '"></i>' + s + "</span>").join("");
+    const pillars = ["Safe Roads", "Safe Speeds", "Safe People", "Post-Crash Care", "Safe Vehicles", "General"];
+    const bar = (arr) => '<div class="bar">' + ST_ORDER.filter((s) => cnt(arr, s)).map((s) => '<span tabindex="0" data-s="' + s + '" style="flex:' + cnt(arr, s) + ";background:" + ST_COL[s] + '"></span>').join("") + "</div>";
+    $("#tpBars").innerHTML = [["All items", counted]].concat(pillars.map((g) => [g, counted.filter((i) => i.pillar === g)])).map(([g, arr]) => '<span class="lab">' + (g === "All items" ? "<b>All items</b>" : esc(g)) + ' <span class="n">(' + arr.length + ")</span></span>" + bar(arr).replace(/data-s="([^"]+)"/g, (m, s) => m + ' data-g="' + g + '"')).join("");
+    $("#tpBars").querySelectorAll("[data-s]").forEach((el) => { const g = el.dataset.g, s = el.dataset.s, arr = g === "All items" ? counted : counted.filter((i) => i.pillar === g);
+      hover(el, () => "<b>" + esc(g) + ": " + s + "</b><br>" + plural(cnt(arr, s), "item") + " of " + arr.length + "<br>" + ST_DEF[s]); });
+    $("#tpKey").innerHTML = "The report's status definitions: " + ST_ORDER.map((s) => "<b>" + s.toLowerCase() + "</b>, " + ST_DEF[s]).join("; ") + ". Hover over a segment for counts.";
+    // leads: split "DPW, IMPD, VZA" and "Schools and DPW" into each agency
+    const NAMES = { VZA: "Vision Zero administrator", VZTF: "Vision Zero Task Force", MCPO: "Marion County Prosecutor", IFD: "Indianapolis Fire Department", DMD: "Metropolitan Development (DMD)", BNS: "Business and Neighborhood Services", OFM: "Fleet Management", FCRT: "Fatal Crash Review Team", "Sch.": "Schools", School: "Schools", "Health Prof.": "Health professionals", Schools: "Schools", Council: "City-County Council", "City Council": "City-County Council", "Health by Design": "Health by Design (nonprofit)" };
+    const leadsOf = (i) => [...new Set(i.lead.split(/,| and /).map((x) => x.trim()).filter(Boolean).map((x) => NAMES[x] || NAMES[x.replace(/^./, (c) => c.toUpperCase())] || x.replace(/^./, (c) => c.toUpperCase())))];
+    const byLead = {}; counted.forEach((i) => leadsOf(i).forEach((l) => { (byLead[l] = byLead[l] || []).push(i); }));
+    $("#tpLeads tbody").innerHTML = Object.entries(byLead).sort((a, b) => b[1].length - a[1].length).map(([l, arr]) => '<tr><td class="l">' + esc(l) + '</td><td class="l" style="min-width:180px">' + bar(arr) + "</td><td>" + arr.length + "</td></tr>").join("");
+    $("#tpLeadNote").textContent = "Abbreviations in the report are spelled out. DPW is the Department of Public Works; IMPD, the police department; IndyGo, the transit agency.";
+    const sel = (id, opts, all) => { $(id).innerHTML = '<option value="">' + all + "</option>" + opts.map((o) => '<option value="' + esc(o) + '">' + esc(o) + "</option>").join(""); };
+    sel("#tpPillar", pillars, "All parts"); sel("#tpStatus", ST_ORDER, "Any status"); sel("#tpLead", Object.keys(byLead).sort(), "Any lead");
+    const q = new URLSearchParams(location.search); ["pillar", "status", "lead"].forEach((k) => { const v = q.get(k), el = $("#tp" + k[0].toUpperCase() + k.slice(1)); if (v && [...el.options].some((o) => o.value === v)) el.value = v; });
+    function table() {
+      const g = $("#tpPillar").value, s = $("#tpStatus").value, l = $("#tpLead").value;
+      const rs = items.filter((i) => (!g || i.pillar === g) && (!s || i.status === s) && (!l || leadsOf(i).includes(l)));
+      let last = null;
+      $("#tpTable tbody").innerHTML = rs.map((i) => { const head = i.strategy !== last ? (last = i.strategy, '<tr class="grp"><td class="l" colspan="5" style="background:var(--accent-soft);white-space:normal;font-size:13.5px"><b>' + esc(i.pillar) + " " + esc(i.strategy.replace(/\D+/, "")) + ".</b> " + esc(P.strategies[i.strategy] || "") + "</td></tr>") : "";
+        return head + '<tr><td class="l">' + esc(i.id) + '</td><td class="l" style="white-space:normal;min-width:220px">' + esc(i.text) + '</td><td class="l" style="white-space:normal">' + esc(leadsOf(i).join(", ")) + '</td><td class="l"><span class="ts-st" style="background:' + ST_COL[i.status] + ";color:" + (["Implemented", "Ongoing", "On hold"].includes(i.status) ? "#fff" : "var(--ink)") + ';border-color:transparent">' + i.status + '</span></td><td class="l" style="white-space:normal;min-width:240px;font-size:13.5px">' + esc(i.notes) + ' <span style="color:var(--ink-2)">(p. ' + i.page + ")</span></td></tr>"; }).join("") || '<tr><td class="l" colspan="5">No items match.</td></tr>';
+      const w = new URLSearchParams(); if (g) w.set("pillar", g); if (s) w.set("status", s); if (l) w.set("lead", l); history.replaceState(null, "", location.pathname + (w.toString() ? "?" + w : ""));
+    }
+    ["#tpPillar", "#tpStatus", "#tpLead"].forEach((id) => { $(id).onchange = table; }); table();
+    const c25 = D.city["2025"];
+    $("#tpDeaths").innerHTML = "<b>Deaths:</b> the report counts 85 lives lost in 2025 and 101 in 2024, from the state's ARIES crash records, and calls the drop of nearly 16% a return to pre-pandemic levels (pages 4 and 7). The city's own crash layer, which this site uses, shows " + c25.deaths + " people killed in " + c25.fatal + " fatal crashes in 2025, and " + D.city["2024"].deaths + " killed in 2024. The two sources count differently; the report says its figures cover IMPD's jurisdiction and city-owned roads.";
+  }
+
+  // ================= INTERSECTION STUDIES =================
+  function studiesPage(S) {
+    const sites = S.sites, money = (v) => v == null ? "–" : v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + Math.round(v / 1000) + "K";
+    let scope = new URLSearchParams(location.search).get("all") === "1" ? "all" : "marion", sel = null;
+    const hbOpen = {};
+    const shown = () => sites.filter((s) => scope === "all" || s.marion);
+    const severe = (s) => s.fatal + s.incap;
+    const map = baseMap("tsStudyMap"), marks = {};
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    const style = (s) => ({ radius: 6 + Math.sqrt(severe(s)) * 2.4, color: s.fid === sel ? "#f2c200" : "#fffdf5", weight: s.fid === sel ? 3.5 : 1.5, fillColor: s.pedBike ? COL.P : NAVY, fillOpacity: shown().includes(s) ? 0.92 : 0.18 });
+    sites.forEach((s) => { marks[s.fid] = L.circleMarker([s.lat, s.lon], style(s)).addTo(map).on("click", () => pick(s.fid, false))
+      .bindTooltip(() => "<b>" + esc(s.name) + "</b><br>" + esc(s.lpa) + "<br>" + s.crashes + " crashes, " + severe(s) + " fatal or incapacitating, 2022–2024", { className: "dt-tt", direction: "top" }); });
+    function tiles() { const sh = shown(), sum = (k) => sh.reduce((a, s) => a + (s[k] || 0), 0);
+      $("#tyTiles").innerHTML = [[sh.length, scope === "all" ? "intersections audited across the region" : "intersections audited in Marion County (25 across the region)"], [n0(sum("crashes")), "crashes at them in 2022–2024, " + (sum("fatal")) + " fatal and " + sum("incap") + " with incapacitating injuries"],
+        [money(sum("nearCost")), "for all the quick fixes recommended (signs, paint, signal timing)"], [money(sum("longCost")), "for the bigger rebuilds, where one was recommended"]].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+      const tally = (key, names) => Object.keys(names).map((k) => [names[k], sh.filter((s) => s[key].includes(k)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
+      // top 6 bars, with a button for the rest
+      const hb = (id, rows) => { const mx = Math.max(...rows.map((r) => r[1])), open = hbOpen[id], b = $("#" + id + "More");
+        $("#" + id).innerHTML = rows.map(([l, n], i) => { const h = !open && i >= 6 ? ' class="hb-hide"' : ""; return "<span" + h + ">" + esc(l) + "</span><i" + h + ' style="width:' + (100 * n / mx) + '%"></i><span class="n' + (h ? " hb-hide" : "") + '">' + n + "</span>"; }).join("");
+        b.hidden = rows.length <= 7; b.setAttribute("aria-expanded", !!open); b.textContent = open ? "Show fewer ▴" : "Show all " + rows.length + " ▾"; b.onclick = () => { hbOpen[id] = !open; hb(id, rows); }; };
+      const pt = tally("patterns", S.patterns), fx = tally("fixes", S.fixes);
+      hb("tyPatterns", pt); hb("tyFixes", fx);
+      const n = (k, key) => sh.filter((s) => s[key || "fixes"].includes(k)).length, inM = sh.filter((s) => s.marion);
+      const ks = sh.filter((s) => /^Keystone/.test(s.name));
+      $("#tySynth").textContent = "The most common problem was " + pt[0][0].toLowerCase() + ", found at " + pt[0][1] + " of the " + sh.length + " intersections, often drivers turning left across oncoming traffic on a green ball, without an arrow. The most common fixes are cheap: " + fx.slice(0, 3).map((f) => f[0].toLowerCase() + " (" + f[1] + ")").join(", ") + ". "
+        + (ks.length ? "On Keystone Avenue the audits found people crossing four lanes with no marked crossing between signals, and recommended " + n("hybrid-beacon") + " pedestrian hybrid beacons; the planning agency plans a corridor study of Keystone from I-70 to Fall Creek Parkway. " : "")
+        + (n("roundabout") ? "Roundabouts were recommended as the long-term fix at " + n("roundabout") + (scope === "all" ? " intersections, almost all of them suburban or rural two-way stops" : "") + ". " : "")
+        + "The reports are planning documents meant to support applications for money; this page doesn't track which recommendations get funded.";
+    }
+    const COLS = [["name", "Intersection", (s) => esc(s.name) + (s.pedBike ? ' <span class="ts-st" style="color:#a8401a;border-color:#a8401a">walking & biking</span>' : ""), "l"], ["lpa", "Agency", (s) => esc(s.lpa), "l"], ["crashes", "Crashes", (s) => s.crashes], ["sev", "Fatal or incapacitating", (s) => severe(s)], ["nearCost", "Quick fixes", (s) => money(s.nearCost)], ["longCost", "Rebuild", (s) => money(s.longCost)]];
+    let sk = "sev", sd = -1;
+    const val = (s, k) => k === "sev" ? severe(s) * 1000 + s.crashes : s[k] == null ? -1 : s[k];
+    function table() {
+      const rs = shown().slice().sort((a, b) => { const x = val(a, sk), y = val(b, sk); return (x > y ? 1 : x < y ? -1 : 0) * sd; });
+      $("#tsStudyTable thead tr").innerHTML = COLS.map(([k, t, , c]) => '<th scope="col"' + (c ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#tsStudyTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "name" || k === "lpa" ? 1 : -1; } table(); });
+      $("#tsStudyTable tbody").innerHTML = rs.map((s) => '<tr tabindex="0" data-f="' + s.fid + '"' + (s.fid === sel ? ' class="sel"' : "") + ">" + COLS.map(([, , f, c]) => "<td" + (c ? ' class="l"' : "") + ">" + f(s) + "</td>").join("") + "</tr>").join("");
+      $("#tsStudyTable tbody").querySelectorAll("tr").forEach((tr) => { const a = () => pick(+tr.dataset.f, true); tr.onclick = a; tr.onkeydown = (e) => { if (e.key === "Enter") a(); }; });
+    }
+    function detail() {
+      const s = sites.find((x) => x.fid === sel), d = $("#tyDetail");
+      if (!s) { d.innerHTML = '<h3>Pick an intersection</h3><p class="empty">Click a dot on the map or a row in the table for what the audit found and recommended. Bigger dots had more fatal and incapacitating crashes; orange dots had a walking and biking focus.</p>'; return; }
+      const list = (a) => a.length ? '<ul class="ts-list">' + a.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : '<p class="empty" style="margin:4px 0 0">None recommended.</p>';
+      const sec = (h, x, open) => '<details class="ts-sec"' + (open ? " open" : "") + "><summary>" + h + '</summary><div>' + x + "</div></details>";
+      d.innerHTML = '<div><span class="code">' + esc(s.name) + '</span> <span class="area">' + esc(s.lpa) + (s.pedBike ? " · walking and biking focus" : "") + "</span></div>"
+        + '<div class="tbl-wrap"><table><tbody><tr><td class="l">Crashes, 2022–2024</td><td>' + s.crashes + '</td></tr><tr><td class="l">… fatal</td><td>' + s.fatal + '</td></tr><tr><td class="l">… incapacitating injuries</td><td>' + s.incap + '</td></tr><tr><td class="l">… other injuries</td><td>' + s.nonincap + "</td></tr>"
+        + (s.marion ? '<tr><td class="l">People killed within 250 ft since 2016, city IMPD records</td><td>' + s.cityKilled + (/Lawrence/.test(s.lpa) ? "*" : "") + "</td></tr>" : "") + "</tbody></table></div>"
+        + sec("What the audit found", '<p style="margin:4px 0 0">' + esc(s.found) + "</p>", true)
+        + sec("Quick fixes" + (s.nearCost ? ' <span class="area">' + money(s.nearCost) + "</span>" : "") + ' <span class="area">· ' + s.near.length + (s.near.length === 1 ? " item" : " items") + "</span>", list(s.near))
+        + sec("Bigger rebuild" + (s.longCost ? ' <span class="area">' + money(s.longCost) + "</span>" : "") + ' <span class="area">· ' + s.long.length + (s.long.length === 1 ? " item" : " items") + "</span>", list(s.long))
+        + (s.also ? '<p class="note" style="margin:0">' + esc(s.also) + "</p>" : "")
+        + (s.marion ? '<p class="note" style="margin:0">The two counts can differ: the audit checked each police report and moved crashes to where the report said they happened, while the city\'s layer places them at the coordinates it publishes, and covers 2016 on.</p>' : "")
+        + (/Lawrence/.test(s.lpa) && s.marion ? '<p class="note" style="margin:0">* Lawrence has its own police, so the city\'s IMPD records miss most crashes there.</p>' : "")
+        + '<p style="margin:0"><a href="' + esc(s.link) + '" target="_blank" rel="noopener">Read the full audit</a> (PDF, opens at this intersection)</p>';
+    }
+    function pick(f, zoom) {
+      sel = sel === f && !zoom ? null : f;
+      const q = new URLSearchParams(location.search); if (sel) q.set("site", sel); else q.delete("site"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+      sites.forEach((s) => marks[s.fid].setStyle(style(s))); if (sel) { marks[sel].bringToFront(); if (zoom) { map.setView(marks[sel].getLatLng(), Math.max(map.getZoom(), 13)); } }
+      table(); detail();
+    }
+    function chips() {
+      $("#tyScope").innerHTML = [["marion", "Marion County (" + sites.filter((s) => s.marion).length + ")"], ["all", "Whole region (" + sites.length + ")"]].map(([k, l]) => '<button type="button" class="chip" data-k="' + k + '" aria-pressed="' + (k === scope) + '">' + l + "</button>").join("");
+      $("#tyScope").querySelectorAll("button").forEach((b) => b.onclick = () => { scope = b.dataset.k; const q = new URLSearchParams(location.search); if (scope === "all") q.set("all", "1"); else q.delete("all"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); draw(true); });
+    }
+    function draw(fit) { chips(); tiles(); sites.forEach((s) => marks[s.fid].setStyle(style(s))); if (fit) map.fitBounds(L.featureGroup(shown().map((s) => marks[s.fid])).getBounds(), { padding: [30, 30], maxZoom: 13 }); table(); detail(); }
+    draw(true);
+    const f0 = +new URLSearchParams(location.search).get("site"); if (sites.some((s) => s.fid === f0)) pick(f0, true);
+  }
+
+  // ================= INTERSTATES =================
+  // One map and a row of plan chips. "All plans" shows a card for each plan; picking ProPEL shows its six segments and
+  // the study's sections; picking one of the other four shows that plan's details. ?plan= and ?segment= keep the choice.
+  function propelPage(P) {
+    const PC = { propel: "#2f5aa8", i65se: "#d4622a", gateway: "#0b6a44", i465: "#8a3ea8", raymond: "#b8891f" };
+    const S = P.spokes, SEGC = ["#2f5aa8", "#d4622a", "#0b6a44", "#8a3ea8", "#b8891f", "#c8432b"];
+    const bn = (v) => "$" + (v < 1 ? Math.round(v * 1000) + " million" : v.toFixed(2) + " billion");
+    const bs = (v) => "$" + (v < 1 ? Math.round(v * 1000) + "M" : v.toFixed(2) + "B");
+    const sum = (f) => S.reduce((a, s) => a + f(s), 0);
+    const kept = (s) => s.alts.filter((a) => a.kept && a.cost != null);
+    const short = (n) => n.replace(" east of downtown and the South Split", " / South Split");
+    const list = (a) => '<ul class="ts-list">' + a.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+    const dset = new Set(); S.forEach((s) => s.districts.forEach((d) => dset.add(d.n)));
+    const propel = { k: "propel", name: "ProPEL Indy", kind: "Study, finished December 2025; nothing funded", by: "INDOT", cost: "$0.38 billion to $4.09 billion per segment, by option",
+      goal: "Decide how to rebuild about 26 miles of aging I-65 and I-70 inside I-465, from a plain rebuild to sinking the highway below street level, and keep a short list of options for future projects." };
+    const all = [propel].concat(P.plans), byK = {}; all.forEach((p) => (byK[p.k] = p));
+    const dists = (p) => p.k === "propel" ? [...dset].sort((a, b) => a - b) : p.districts.map((d) => d.n).sort((a, b) => a - b);
+    const q0 = new URLSearchParams(location.search);
+    let sel = S.some((s) => s.k === q0.get("segment")) ? q0.get("segment") : null;
+    let plan = sel ? "propel" : (byK[q0.get("plan")] ? q0.get("plan") : null); // null = all plans
+    ["tpRep:report", "tpAppG:appxG", "tpRev:revenue", "tpSite:site"].forEach((x) => { const [id, k] = x.split(":"); $("#" + id).href = P.src[k]; });
+    document.querySelectorAll(".ti-key[data-k]").forEach((e) => { e.style.background = PC[e.dataset.k]; });
+    const setURL = () => { const q = new URLSearchParams(location.search); q.delete("plan"); q.delete("segment"); if (plan) q.set("plan", plan); if (plan === "propel" && sel) q.set("segment", sel); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); };
+
+    // ---- the map ----
+    const map = baseMap("tiMap"), layers = {}, lines = {};
+    D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(map));
+    const ctx = L.featureGroup(Object.values(P.context).map((c) => L.polyline(c.lines.map((l) => l.map(ll)), { color: "#7d8597", weight: 4, dashArray: "6 6", interactive: false })));
+    S.forEach((s) => { lines[s.k] = L.polyline(s.lines.map((l) => l.map(ll)), {}).on("click", () => plan === "propel" ? pick(s.k) : choose("propel"))
+      .bindTooltip(() => plan === "propel" ? "<b>" + esc(s.name) + "</b><br>" + kept(s).length + " options carried forward" : "<b>ProPEL Indy</b><br>" + esc(propel.kind), { className: "dt-tt", sticky: true }); });
+    layers.propel = L.featureGroup(Object.values(lines)).addTo(map);
+    P.plans.forEach((p) => { layers[p.k] = L.featureGroup(p.point ? [L.circleMarker(ll(p.point), { radius: 9, color: "#fffdf5", weight: 2, fillColor: PC[p.k], fillOpacity: 1 })]
+      : [L.polyline(p.lines.map((l) => l.map(ll)), { color: PC[p.k], weight: 7 })]).addTo(map).bindTooltip("<b>" + esc(p.name) + "</b><br>" + esc(p.kind), { className: "dt-tt", sticky: true }).on("click", () => choose(p.k)); });
+    const allBounds = L.featureGroup(Object.values(layers)).getBounds();
+    function styleMap() {
+      const dim = (k) => plan && plan !== k;
+      S.forEach((s, i) => lines[s.k].setStyle(plan === "propel" ? { color: SEGC[i], weight: s.k === sel ? 10 : 6, opacity: sel && s.k !== sel ? 0.45 : 0.95 } : { color: PC.propel, weight: 6, opacity: dim("propel") ? 0.25 : 1 }));
+      P.plans.forEach((p) => { if (plan === "propel") map.removeLayer(layers[p.k]); else { layers[p.k].addTo(map); layers[p.k].eachLayer((l) => l.setStyle({ opacity: dim(p.k) ? 0.25 : 1, fillOpacity: dim(p.k) ? 0.25 : 1 })); } });
+      if (plan === "propel") ctx.addTo(map); else map.removeLayer(ctx);
+      if (sel && plan === "propel") lines[sel].bringToFront(); if (layers.raymond && plan !== "propel") layers.raymond.bringToFront();
+      $("#tiMapNote").textContent = plan === "propel" ? "Colored lines are the six ProPEL segments; dashed gray lines are the North Split, rebuilt recently and left out of the study, and I-65 to the southeast, the separate I-65 Safety and Efficiency project. Click a segment for its options, costs and what people said about it."
+        : "Click a line or a chip to pick a plan. Thin outlines are City-County Council districts.";
+    }
+    const fit = () => map.fitBounds(!plan ? allBounds : plan === "propel" && sel ? lines[sel].getBounds() : layers[plan].getBounds(), { padding: [30, 30], maxZoom: plan === "raymond" ? 15 : 14 });
+
+    // ---- chips and views ----
+    function chips() {
+      $("#tiChips").innerHTML = '<button type="button" class="chip" data-k="" aria-pressed="' + !plan + '">All plans</button>' + all.map((r) => '<button type="button" class="chip" data-k="' + r.k + '" aria-pressed="' + (plan === r.k) + '"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:' + PC[r.k] + '"></span>' + esc(r.name) + "</button>").join("");
+      $("#tiChips").querySelectorAll("button").forEach((b) => b.onclick = () => choose(b.dataset.k || null));
+    }
+    function choose(k, scroll) {
+      plan = k; if (k !== "propel") sel = null;
+      setURL(); chips(); styleMap(); fit(); views();
+      if (scroll) $("#tiChips").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function views() {
+      document.querySelectorAll("[data-view]").forEach((e) => { e.hidden = e.dataset.view !== (!plan ? "all" : plan === "propel" ? "propel" : "plan"); });
+      $("#tiSide").hidden = plan !== "propel";
+      if (plan === "propel") { segChips(); detail(); cost(); }
+      else if (plan) planView(byK[plan]);
+      else thumbs.forEach((f) => f());
+    }
+
+    // ---- all plans: a card for each, ProPEL first and full width ----
+    $("#tiCards").innerHTML = all.map((p) => '<article class="ti-card' + (p.k === "propel" ? " wide" : "") + '" data-k="' + p.k + '"><div class="ti-thumb" id="thumb-' + p.k + '" aria-hidden="true"></div>'
+      + '<div class="ti-head"><h3><span class="ti-key" style="background:' + PC[p.k] + '"></span><button type="button" class="ti-toggle">' + esc(p.name) + "</button></h3>"
+      + '<span class="area">' + esc(p.kind) + " · " + esc(p.cost) + '</span><span class="ti-goal">' + esc(p.goal) + '</span><span class="area" style="display:block;margin-top:6px">Council districts ' + dists(p).join(", ") + '</span><span class="ti-more">See this plan ▸</span></div></article>').join("");
+    document.querySelectorAll("#tiCards .ti-card").forEach((c) => c.onclick = () => choose(c.dataset.k, true));
+    const thumbs = [];
+    all.forEach((p) => {
+      const m = baseMap("thumb-" + p.k, { zoomControl: false, dragging: false, touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false });
+      D.districts.forEach((x) => L.polygon(polysLL(x.polys), { color: "#8d9bc6", weight: 1, fill: false, interactive: false }).addTo(m));
+      const g = L.featureGroup(p.k === "propel" ? S.map((s) => L.polyline(s.lines.map((l) => l.map(ll)), { color: PC.propel, weight: 6, interactive: false }))
+        : p.point ? [L.circleMarker(ll(p.point), { radius: 9, color: "#fffdf5", weight: 2, fillColor: PC[p.k], fillOpacity: 1, interactive: false })]
+        : [L.polyline(p.lines.map((l) => l.map(ll)), { color: PC[p.k], weight: 7, interactive: false })]).addTo(m);
+      const f = () => p.point ? m.setView(ll(p.point), 14) : m.fitBounds(g.getBounds(), { padding: [20, 20], maxZoom: 14 });
+      thumbs.push(() => { m.invalidateSize(); f(); }); f();
+    });
+
+    // ---- one of the other four plans ----
+    function planView(p) {
+      $("#tiPlan").innerHTML = '<h2><span class="ti-key" style="background:' + PC[p.k] + '"></span>' + esc(p.name) + "</h2>"
+        + '<p class="lede" style="font-size:17px">' + esc(p.goal) + "</p>"
+        + '<dl class="ti-meta"><dt>What it is</dt><dd>' + esc(p.kind) + "</dd><dt>Who</dt><dd>" + esc(p.by) + "</dd><dt>When</dt><dd>" + esc(p.when) + "</dd><dt>Cost</dt><dd>" + esc(p.cost) + (p.costNote ? '<br><span class="area">' + esc(p.costNote) + "</span>" : "") + "</dd>"
+        + "<dt>Council districts</dt><dd>" + p.districts.map((d) => "District " + d.n + ((dist(d.n) || {}).member ? " (" + esc(dist(d.n).member) + (p.districts.length > 1 ? ", " + Math.round(d.share * 100) + "%" : "") + ")" : "")).join("; ") + "</dd></dl>"
+        + '<div class="ti-cols"><div><h3 class="ti-sub">' + (/Study/.test(p.kind) ? "What it proposes" : "What it includes") + "</h3>" + list(p.what) + "</div>"
+        + (p.why.length ? '<div><h3 class="ti-sub">Why</h3>' + list(p.why) + "</div>" : "")
+        + (p.heard.length ? '<div><h3 class="ti-sub">What people said</h3>' + list(p.heard) + "</div>" : "")
+        + (p.rel ? '<div><h3 class="ti-sub">How it fits with ProPEL</h3><p>' + esc(p.rel) + "</p></div>" : "") + "</div>"
+        + '<p class="note">Sources: ' + p.docs.map(([tx, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(tx) + "</a>").join("; ") + ".</p>"
+        + '<p><button type="button" class="fold-more" style="margin:8px 0 0" id="tiBack">◂ Back to all plans</button></p>';
+      $("#tiBack").onclick = () => choose(null, true);
+    }
+
+    // ---- ProPEL ----
+    const asIs = sum((s) => s.alts[1].cost), cut = S.reduce((a, s) => a + s.alts.filter((x) => !x.kept).length, 0);
+    const big = S.flatMap((s) => s.alts.filter((a) => a.transf)).map((a) => a.cost);
+    $("#tpTiles").innerHTML = [["6", "segments of I-65 and I-70 inside I-465, about 26 miles"], [bs(asIs), "to rebuild all six as they are, the yardstick the study measured other options against (2025 dollars)"],
+      ["$" + Math.min(...big).toFixed(1) + "–" + Math.max(...big).toFixed(1) + "B", "to recess one segment below the street or raise it on a viaduct"], [n0(P.commentsTotal), "public comments during the study"]]
+      .map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");
+    function segChips() {
+      $("#tpSegs").innerHTML = '<button type="button" class="chip" data-k="" aria-pressed="' + !sel + '">All six segments</button>' + S.map((s, i) => '<button type="button" class="chip" data-k="' + s.k + '" aria-pressed="' + (s.k === sel) + '"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:' + SEGC[i] + '"></span>' + esc(short(s.name)) + "</button>").join("");
+      $("#tpSegs").querySelectorAll("button").forEach((b) => b.onclick = () => pick(b.dataset.k || null, true));
+    }
+    const dlist = (ds) => ds.map((d) => "District " + d.n + (ds.length > 1 ? " (" + Math.round(d.share * 100) + "%)" : "")).join(", ");
+    function detail() {
+      const s = S.find((x) => x.k === sel), d = $("#tpDetail");
+      if (!s) { d.innerHTML = '<h3>Pick a segment</h3><p class="empty">Click a line on the map, or a segment above, for its options and their costs, the ideas the study looked at, and what people said about it.</p>'
+        + '<p class="empty" style="margin-top:8px">Across all six, the study eliminated ' + cut + " options, including rebuilding any segment exactly as it is. Every segment kept a no-build option as the baseline to compare against.</p>"; return; }
+      const row = (a) => '<tr><td class="l" style="white-space:normal">' + esc(a.name) + (a.transf ? " *" : "") + "</td><td>" + (a.cost == null ? "–" : bs(a.cost)) + '</td><td class="l"><span class="ts-st" style="' + (a.kept ? "color:#0b6a44;border-color:#0b6a44" : "color:#a8401a;border-color:#a8401a") + '">' + (a.kept ? "kept" : "eliminated") + "</span></td></tr>";
+      d.innerHTML = '<div><span class="code">' + esc(s.name) + '</span> <span class="area">' + esc(dlist(s.districts)) + "</span></div>"
+        + '<p style="margin:0">' + esc(s.limits) + ".</p>"
+        + '<div class="tbl-wrap"><table><thead><tr><th class="l">Option</th><th>Cost</th><th class="l">Study</th></tr></thead><tbody>' + s.alts.map(row).join("") + "</tbody></table></div>"
+        + (s.alts.some((a) => a.transf) ? '<p class="note" style="margin:0">* The report says one of these "transformative" options will be required to meet the mobility and safety needs at this location.</p>' : "")
+        + '<details class="ts-sec"><summary>Other ideas looked at <span class="area">· ' + s.concepts.length + "</span></summary>" + '<ul class="ts-list">' + s.concepts.map((c) => "<li>" + esc(c.name) + " — " + (c.kept ? "kept for future study" : "eliminated") + "</li>").join("") + "</ul></details>"
+        + '<details class="ts-sec"><summary>What people said <span class="area">· ' + s.heard.length + "</span></summary>" + list(s.heard) + "</details>"
+        + '<p style="margin:0"><a href="' + esc(P.src.appxG) + "#page=" + s.costPage + '" target="_blank" rel="noopener">Read the costs in Appendix G</a> (PDF, page ' + s.costPage + ")</p>";
+    }
+    function pick(k, zoom) {
+      sel = sel === k && !zoom ? null : k;
+      setURL(); styleMap(); if (zoom) fit(); segChips(); detail(); cost();
+    }
+    // cost dot chart: one row per segment, one dot per option
+    function cost() {
+      const W = 720, rowH = 46, left = 190, right = 20, top = 26, H = top + S.length * rowH + 10, mx = 4.5, x = (v) => left + (W - left - right) * v / mx;
+      let g = "";
+      for (let v = 0; v <= mx; v += 0.5) g += '<line x1="' + x(v) + '" x2="' + x(v) + '" y1="' + (top - 6) + '" y2="' + (H - 6) + '" stroke="#e3dcc4"/>' + (v % 1 === 0 ? '<text x="' + x(v) + '" y="' + (top - 10) + '" text-anchor="middle" font-size="12" fill="#5a6385">$' + v + "B</text>" : "");
+      S.forEach((s, i) => {
+        const y = top + i * rowH + rowH / 2, on = !sel || s.k === sel;
+        g += '<text x="' + (left - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="13" fill="' + (on ? "#17244f" : "#9aa3b8") + '">' + esc(short(s.name)) + "</text>";
+        const cs = s.alts.filter((a) => a.cost != null);
+        g += '<line x1="' + x(Math.min(...cs.map((a) => a.cost))) + '" x2="' + x(Math.max(...cs.map((a) => a.cost))) + '" y1="' + y + '" y2="' + y + '" stroke="' + SEGC[i] + '" stroke-width="2" opacity="' + (on ? 0.5 : 0.2) + '"/>';
+        cs.forEach((a) => { const same = cs.filter((b) => b.cost === a.cost), j = same.indexOf(a), dy = same.length > 1 ? (j - (same.length - 1) / 2) * 12 : 0; g += '<circle cx="' + x(a.cost) + '" cy="' + (y + dy) + '" r="' + (a.transf ? 7 : 5.5) + '" fill="' + (a.kept ? SEGC[i] : "#fffdf5") + '" stroke="' + SEGC[i] + '" stroke-width="2" opacity="' + (on ? 1 : 0.3) + '" data-t="' + esc(s.name + ": " + a.name + ", " + bn(a.cost) + (a.kept ? " (kept)" : " (eliminated)")) + '"/>'; });
+      });
+      $("#tpCost").innerHTML = '<div class="tbl-wrap" style="overflow-x:auto">' + svg(W, H, g, "Estimated cost of each option, by segment") + "</div>";
+      $("#tpCost").querySelectorAll("circle").forEach((c) => { c.setAttribute("tabindex", "0"); hover(c, () => esc(c.dataset.t)); });
+    }
+    const s0 = S.find((s) => s.k === "65"), rec = s0.alts.find((a) => /Recessed/.test(a.name));
+    const pct = (f) => S.flatMap((s) => s.alts.filter(f).map((a) => a.cost / s.alts[1].cost)), atl = pct((a) => /^Add a travel lane/.test(a.name)), tf = pct((a) => a.transf);
+    $("#tpCostLede").textContent = "Within a segment, adding a travel lane each way costs " + Math.round((Math.min(...atl) - 1) * 100) + " to " + Math.round((Math.max(...atl) - 1) * 100) + " percent more than rebuilding as is. Recessing the interstate or raising it on a viaduct costs " + Math.min(...tf).toFixed(1) + " to " + Math.max(...tf).toFixed(1) + " times as much: on I-65 northwest, a recessed highway would cost " + bn(rec.cost) + " against " + bn(s0.alts[1].cost) + " for a plain rebuild.";
+    // districts: a tile per district, with a colored pill for each segment in it; a pill shows that segment on the map
+    const byD = {};
+    S.forEach((s) => s.districts.forEach((d) => (byD[d.n] = byD[d.n] || []).push(s.name)));
+    const dk = Object.keys(byD).map(Number).sort((a, b) => a - b);
+    $("#tpDist").innerHTML = dk.map((n) => '<div class="tp-dtile"><b>District ' + n + '</b><span class="area">' + esc((dist(n) || {}).member || "") + "</span><div>"
+      + S.filter((x) => byD[n].includes(x.name)).map((x) => '<button type="button" class="tp-pill" data-k="' + x.k + '" style="background:' + SEGC[S.indexOf(x)] + ([1, 4].includes(S.indexOf(x)) ? ";color:#17244f" : "") + '">' + esc(short(x.name)) + "</button>").join("") + "</div></div>").join("");
+    $("#tpDist").querySelectorAll(".tp-pill").forEach((b) => b.onclick = () => { if (sel !== b.dataset.k) pick(b.dataset.k, true); $("#tiMap").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    $("#tpDistLede").textContent = "The six segments run through " + dk.length + " of the 25 council districts: " + dk.slice(0, -1).join(", ") + " and " + dk[dk.length - 1] + ".";
+    $("#tpDistNote").textContent = "A district is listed when at least 2 percent of a segment's length is inside it. I-65 southeast of downtown, from Morris Street to I-465, isn't part of this study; it is the separate I-65 Safety and Efficiency project.";
+    // comments
+    $("#tpHeardLede").textContent = "The study held 17 in-person public meetings, 6 community office hours and stops at 17 community events such as fairs and festivals, and received about " + n0(P.commentsTotal) + " comments. INDOT's replies to every comment are in the report's appendices.";
+    const mxC = Math.max(...P.comments.map((c) => c[2]));
+    $("#tpPhases").innerHTML = P.comments.map(([t, w, n]) => "<span>" + esc(t) + ' <span class="area">' + esc(w) + '</span></span><i style="width:' + (100 * n / mxC) + '%"></i><span class="n">' + n0(n) + "</span>").join("");
+    $("#tpPhases").style.gridTemplateColumns = "minmax(150px,max-content) minmax(0,1fr) 6ch";
+    $("#tpAll").innerHTML = P.allHeard.map((h) => "<li>" + esc(h) + "</li>").join("");
+    $("#tpAllN").textContent = "· " + P.allHeard.length + " points";
+    // paying
+    const R = P.revenue, tr = S.flatMap((s) => s.alts.filter((a) => a.transf).map((a) => a.cost - s.alts[1].cost));
+    $("#tpPay").textContent = "The recessed and viaduct options cost " + bn(Math.min(...tr)) + " to " + bn(Math.max(...tr)) + " more than a plain rebuild of the same segment. The study asked consultants how much new development on land freed up next to a redesigned interstate might raise through land leases and by capturing growth in property and local income taxes. Their estimate, in today's dollars over 25 years: $"
+      + R.recessed[0] + " million to $" + R.recessed[1] + " million for a recessed design and $" + R.viaduct[0] + " million to $" + R.viaduct[1] + " million for a viaduct, depending on how dense the development is. That money would arrive only as development happens, after construction, so paying for construction with it would mean borrowing against it, and the consultants note that capturing it for longer than 25 years would likely need a change in state law.";
+
+    choose(plan);
+  }
+
+  // ---------- long tables: show the first rows, with a button for the rest (same as /tif) ----------
+  document.querySelectorAll(".fold").forEach((f) => {
+    const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+    const rows = () => [...f.querySelectorAll("tbody tr:not(.grp)")];
+    const label = () => { const n = rows().length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n + " " + f.dataset.unit + " ▾"; };
+    const mark = () => { let i = 0; f.querySelectorAll("tbody tr").forEach((r) => { const grp = r.classList.contains("grp"); if (!grp) i++; r.classList.toggle("fold-hide", !r.classList.contains("sel") && (grp ? i >= keep : i > keep)); }); label(); };
+    let busy = false; new MutationObserver(() => { if (busy) return; busy = true; mark(); busy = false; }).observe(body, { childList: true, subtree: true });
+    mark();
+    btn.onclick = () => { const open = !f.classList.contains("open"); f.classList.toggle("open", open); label(); if (!open && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start" }); };
+  });
+
+  // ================= ABOUT THE DATA =================
+  function aboutPage() {
+    const C = D.city, Y = YRS();
+    const rows = [["crashes", "Crashes"], ["deaths", "People killed"], ["fatal", "Fatal crashes"], ["injuryCrashes", "Crashes with injuries"], ["injuries", "People injured"],
+      ["ped", "Pedestrian crashes"], ["pedDeaths", "Pedestrians killed"], ["bike", "Bicycle crashes"], ["bikeDeaths", "Cyclists killed"], ["hitRun", "Hit-and-run crashes"]];
+    const BREAK = { injuryCrashes: ["2025", "2026"], injuries: ["2025", "2026"], ped: ["2024", "2025", "2026"], bike: ["2024", "2025"], bikeDeaths: ["2024", "2025"], hitRun: ["2023", "2024", "2025", "2026"] };
+    $("#taYears thead tr").innerHTML = '<th class="l">Measure</th>' + Y.map((y) => "<th>" + y + (y === LASTY() ? "*" : "") + "</th>").join("");
+    $("#taYears tbody").innerHTML = rows.map(([k, l]) => '<tr><td class="l">' + l + "</td>" + Y.map((y) => "<td" + ((BREAK[k] || []).includes(y) ? ' style="background:#f7dfc9"' : "") + ">" + n0(C[y][k]) + "</td>").join("") + "</tr>").join("");
+  }
+
+  fetch(BASE + "data.json").then((r) => r.json()).then((d) => {
+    D = d;
+    document.querySelectorAll(".ts-upd").forEach((e) => { e.textContent = fmtDate(new Date(D.updated + "T12:00:00")); });
+    document.querySelectorAll(".ts-last").forEach((e) => { e.textContent = fmtDate(new Date(D.last + "T12:00:00")); });
+    if (PAGE === "overview") { overview(); let w0 = window.innerWidth, t0; window.addEventListener("resize", () => { clearTimeout(t0); t0 = setTimeout(() => { if (window.innerWidth !== w0) { w0 = window.innerWidth; overview(); } }, 200); }); }
+    else if (!window.L && ["map", "streets", "walk", "studies", "propel"].includes(PAGE)) { const m = $("#tsMap") || $("#tsSegMap") || $("#twMap") || $("#tsStudyMap") || $("#tiMap"); m.innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>'; }
+    else if (PAGE === "map") crashMap();
+    else if (PAGE === "streets") streets();
+    else if (PAGE === "walk") fetch(BASE + "walk.json").then((r) => r.json()).then(walkPage);
+    else if (PAGE === "decisions") fetch(BASE + "decisions.json").then((r) => r.json()).then(decisionsPage);
+    else if (PAGE === "plan") fetch(BASE + "plan.json").then((r) => r.json()).then(planPage);
+    else if (PAGE === "studies") fetch(BASE + "studies.json").then((r) => r.json()).then(studiesPage);
+    else if (PAGE === "propel") fetch(BASE + "propel.json").then((r) => r.json()).then(propelPage);
+    if (PAGE === "about") aboutPage();
+  }).catch((e) => { console.error(e); const t = document.querySelector("main"); t.insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
+
+</body>
+</html>

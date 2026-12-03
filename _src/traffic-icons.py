@@ -106,6 +106,25 @@ ICONS = {
         "......KSSK......",
         "......KSSK......",
     ],
+    # Interstates (ProPEL Indy): a highway running under an overpass
+    "highway": [
+        "KKKKKKKKKKKKKKKK",
+        "SSSSSSSSSSSSSSSS",
+        "KKKKKKKKKKKKKKKK",
+        ".KS..........SK.",
+        ".KS..........SK.",
+        ".KS....Y.....SK.",
+        "......SYS.......",
+        ".....SSSSS......",
+        ".....SSYSS......",
+        "....SSSYSSS.....",
+        "....SSSSSSS.....",
+        "...SSSSYSSSS....",
+        "...SSSSYSSSS....",
+        "..SSSSSSSSSSS...",
+        "..SSSSSYSSSSS...",
+        ".SSSSSSYSSSSSS..",
+    ],
 }
 
 REUSE ={"map": "overview", "decisions": "ballot", "about": "research", "contribute": "contribute"}
