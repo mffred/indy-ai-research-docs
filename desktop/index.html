@@ -197,6 +197,28 @@ body.dragging .shield{display:block}
 .camlab .pbtn.def{color:var(--cream)}
 .camlab hr{width:100%;margin:0;border:0;border-top:1px dotted var(--plat-lo)}
 
+/* Music Lab: the hidden tuning window, opened from the ∿ in the music window's title bar */
+.music .tb .wave{border:0;background:none;padding:0 6px;color:inherit;font:inherit;cursor:default}
+.music .tb .wave:focus-visible{outline:2px solid var(--sel)}
+.muslab .body{padding:10px 12px;font:500 12.5px/1.3 var(--ui);display:flex;flex-direction:column;gap:9px;overflow:auto}
+.muslab .body>*{flex:none}
+.muslab .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.muslab .pbtn{padding:2px 10px;color:var(--ink)}
+.muslab .pbtn[aria-pressed="true"]{background:var(--green-ink);color:var(--sel-ink)}
+.muslab label{display:grid;grid-template-columns:104px 1fr 44px;gap:8px;align-items:center;margin:4px 0}
+.muslab input[type=range]{width:100%;min-width:0;accent-color:var(--green-ink)}
+.muslab output{text-align:right;color:var(--muted)}
+.muslab select{min-width:0;font:500 12.5px var(--ui);background:var(--cream);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:2px 4px}
+.muslab label select{grid-column:2/4}
+.muslab summary{font-weight:600;border-top:1px dotted var(--plat-lo);padding-top:7px}
+.muslab h4{margin:8px 0 2px;font:600 12px var(--ui);color:var(--muted)}
+.muslab .note{margin:0;color:var(--muted)}
+.muslab .steps{display:grid;grid-template-columns:52px repeat(16,minmax(0,1fr));gap:2px;align-items:center}
+.muslab .steps button{height:20px;min-width:0;padding:0;border:1px solid var(--plat-lo);background:var(--cream);color:var(--ink);font:600 10px/1 var(--ui);cursor:default}
+.muslab .steps button.beat{border-left:2px solid var(--ink)}
+.muslab .steps button.on{background:var(--sky);border-color:var(--ink)}
+.muslab .chord{display:grid;grid-template-columns:70px 70px 1fr;gap:6px;align-items:center}
+
 /* Retro mouse cursors, filled in by the build from _src/make-cursors.py */
 html,html *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html a,html a *,html summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html textarea,html input:not([type]),html input[type=text],html input[type=search],html input[type=email],html input[type=url],html input[type=number],html .body.text p,html .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html .grip{cursor:nwse-resize !important}@media (forced-colors:active){html,html *{cursor:auto !important}}
 
@@ -638,6 +660,117 @@ function musicWin(){
   }
   A.onChord(c => { if (c.prog === S.prog) drawBeats(c.index); });
 
+  // Music Lab: a hidden window for tuning what the vibe, drum and progression buttons play. Changes are
+  // kept in this browser as {"table|id|path|…": value} and replayed over the defaults on the next visit.
+  let edits = {}; try { edits = JSON.parse(store.get("music.lab") || "{}") || {}; } catch(e) {}
+  Object.entries(edits).forEach(([k, v]) => { const [table, id, ...path] = k.split("|"); if (!A.lab.tune(table, id, path, v)) delete edits[k]; });
+  A.set({vibe: S.vibe});   // re-applies the effects with any saved changes
+  let labTab = "vibes", drawLab = () => {};
+  const labOpen = new Set();   // which sections are unfolded
+  function labWin(){
+    if (wins.has("muslab")) { const w = wins.get("muslab"); w.classList.remove("shaded"); return activate(w); }
+    const c0 = cascade, lab = makeWin("muslab", "Music Lab", null, "muslab", 430, 540); cascade = c0; wins.set("muslab", lab);
+    lab.style.left = Math.max(8, Math.min(desk.clientWidth - lab.offsetWidth - 8, win.offsetLeft + win.offsetWidth + 10)) + "px";
+    lab.style.top = Math.max(6, desk.clientHeight - lab.offsetHeight - 8) + "px";
+    const box = $(".body", lab), T = A.lab.tables;
+    const NAMES = {reverb: "Reverb", echo: "Echo send", echoTime: "Echo time (beats)", feedback: "Echo repeats", drumTone: "Drum tone (Hz)", crackle: "Vinyl crackle",
+      peak: "Loudness", a: "Attack (s)", d: "Decay (s)", s: "Sustain", r: "Release (s)", lp: "Filter (Hz)", lpEnv: "Filter pluck", sweep: "Filter sweep", vib: "Vibrato", wow: "Tape wobble",
+      density: "How often", ratio: "FM ratio", index: "FM amount", decay: "FM fade (s)", cents: "Detune (cents)", level: "Level"};
+    const PARTS = {pad: "Pad (held chords)", ep: "Electric piano (chords)", arp: "Arpeggio", bass: "Bass", lead: "Lead (improvised)"};
+    const at = path => path.reduce((o, k) => o[k], T);
+    const current = () => labTab === "vibes" ? S.vibe : labTab === "drums" ? String(S.pattern) : String(S.prog);
+    const options = (list, v) => list.map(o => `<option${String(o) === String(v) ? " selected" : ""}>${o}</option>`).join("");
+    const slider = (path, label, range) => { const [min, max, step] = A.lab.RANGE[range], v = at(path);
+      return `<label>${label}<input type="range" data-path="${path.join("|")}" min="${min}" max="${max}" step="${step}" value="${v}"><output>${v}</output></label>`; };
+    const choice = (path, label, list) => `<label>${label}<select data-path="${path.join("|")}">${options(list, at(path))}</select></label>`;
+    const section = (key, title, html) => `<details data-sec="${key}"${labOpen.has(key) ? " open" : ""}><summary>${title}</summary>${html}</details>`;
+
+    function vibeHtml(){
+      const v = T.vibes[S.vibe], base = ["vibes", S.vibe];
+      let html = section("fx", "Effects and drum sound", ["reverb", "echo", "echoTime", "feedback", "drumTone", "crackle"].map(k => slider([...base, k], NAMES[k], k)).join(""));
+      Object.keys(PARTS).filter(n => v[n]).forEach(n => {
+        const P = [...base, n];
+        let h = "";
+        if (n === "bass") h += choice([...P, "pattern"], "Bass pattern", A.lab.BASS);
+        if (n === "arp") h += choice([...P, "every"], "Note every (16ths)", A.lab.EVERY);
+        if (n === "lead") h += slider([...P, "density"], NAMES.density, "density") + slider([...P, "len", 0], "Shortest (16ths)", "len") + slider([...P, "len", 1], "Longest (16ths)", "len");
+        h += ["peak", "a", "d", "s", "r", "lp", "lpEnv", "sweep", "vib", "wow"].map(k => slider([...P, k], NAMES[k], k)).join("");
+        h += v[n].waves.map((w, i) => `<h4>Oscillator ${i + 1}</h4>` + choice([...P, "waves", i, 0], "Wave", A.lab.WAVES) + slider([...P, "waves", i, 1], NAMES.cents, "cents") + slider([...P, "waves", i, 2], NAMES.level, "level")).join("");
+        h += `<h4>FM (bell and electric piano tone)</h4>` + ["ratio", "index", "decay"].map(k => slider([...P, "fm", k], NAMES[k], k)).join("");
+        html += section(n, PARTS[n], h);
+      });
+      return html;
+    }
+    function drumHtml(){
+      const parts = T.drums[S.pattern].parts;
+      return `<p class="note">One bar, 16 steps. Click a step to cycle: off, soft (3), medium (6), loud (9).</p><div class="steps">` +
+        A.lab.DRUMS.map(inst => `<span>${inst}</span>` + Array.from({length: 16}, (_, i) => { const c = (parts[inst] || "................")[i];
+          return `<button type="button" data-inst="${inst}" data-step="${i}" class="${i % 4 ? "" : "beat"}${c === "." ? "" : " on"}" aria-label="${inst} step ${i + 1}, loudness ${c === "." ? 0 : c}">${c === "." ? "" : c}</button>`; }).join("")).join("") +
+        `</div>`;
+    }
+    function progHtml(){
+      const chords = T.progs[S.prog].chords, names = A.chordNames(S.key, S.prog), base = ["progs", S.prog, "chords"];
+      const pick = (path, list, label) => `<select data-path="${path.join("|")}" aria-label="${label}">${options(list, at(path))}</select>`;
+      return chords.map((c, i) => `<div class="chord">${pick([...base, i, 0], A.lab.DEGREES, `Chord ${i + 1} step of the scale`)}${pick([...base, i, 1], A.lab.QUALITIES, `Chord ${i + 1} type`)}<span>${names[i]} · ${c[2]} beats</span></div>`).join("") +
+        `<p class="note">Names are shown in the selected key. In a minor key each step takes its natural minor type, so only the type “7” changes what you hear.</p>`;
+    }
+    drawLab = () => {
+      if (!wins.has("muslab")) return;
+      const top = box.scrollTop, id = current();
+      const tabs = [["vibes", "Sound"], ["drums", "Drums"], ["progs", "Chords"]];
+      const items = labTab === "vibes" ? A.VIBES.map(v => [v, `${VIBE_SYM[v][0]} ${VIBE_SYM[v][1]}`]) : labTab === "drums" ? A.PATTERNS.map((p, i) => [String(i), `${DRUM_SYM[i]} ${p.name}`]) : A.PROGS.map((p, i) => [String(i), String(i + 1)]);
+      const btn = (attr, v, text, on) => `<button type="button" class="pbtn" data-${attr}="${v}" aria-pressed="${on}">${text}</button>`;
+      box.innerHTML = `<div class="row">${tabs.map(([k, t]) => btn("tab", k, t, k === labTab)).join("")}</div>` +
+        `<div class="row">${items.map(([k, t]) => btn("item", k, t, k === id)).join("")}</div>` +
+        (labTab === "vibes" ? vibeHtml() : labTab === "drums" ? drumHtml() : progHtml()) +
+        `<div class="row"><button type="button" class="pbtn" data-reset="one">Reset this one</button><button type="button" class="pbtn" data-reset="all">Reset everything</button></div>`;
+      box.scrollTop = top;
+    };
+    const keep = () => store.set("music.lab", JSON.stringify(edits));
+    function change(path, value){
+      const [table, id, ...rest] = path;
+      if (!A.lab.tune(table, id, rest, value)) return;
+      edits[path.join("|")] = at(path); keep();
+    }
+    function restore(table, id){
+      A.lab.reset(table, id);
+      Object.keys(edits).forEach(k => { if (k.startsWith(`${table}|${id}|`)) delete edits[k]; });
+    }
+    box.addEventListener("input", e => {
+      const el = e.target; if (!el.dataset.path) return;
+      change(el.dataset.path.split("|"), el.value);
+      if (el.type === "range") el.nextElementSibling.value = el.value;
+      else if (labTab === "progs") drawLab();
+    });
+    box.addEventListener("toggle", e => { const k = e.target.dataset.sec; if (k) e.target.open ? labOpen.add(k) : labOpen.delete(k); }, true);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const d = b.dataset;
+      if (d.tab) labTab = d.tab;
+      // Picking something in the lab switches the music to it, so you hear what you are changing
+      if (d.item !== undefined) {
+        if (labTab === "vibes") { S.vibe = d.item; A.set({vibe: S.vibe}); }
+        if (labTab === "drums") { S.pattern = +d.item; S.drums = true; A.set({pattern: S.pattern, drums: true}); }
+        if (labTab === "progs") { S.prog = +d.item; A.set({prog: S.prog}); drawBeats(-1); }
+        save(); sync();
+      }
+      if (d.inst) {
+        if (!S.drums) { S.drums = true; A.set({drums: true}); save(); sync(); }   // so you hear the edit
+        const row = T.drums[S.pattern].parts[d.inst] || "................", i = +d.step, v = +row[i] || 0;
+        change(["drums", String(S.pattern), "parts", d.inst], row.slice(0, i) + (v < 3 ? "3" : v < 6 ? "6" : v < 9 ? "9" : ".") + row.slice(i + 1));
+      }
+      if (d.reset === "one") restore(labTab, current());
+      if (d.reset === "all") { Object.entries(T).forEach(([table, t]) => Object.keys(t).forEach(id => restore(table, id))); }
+      if (d.reset) keep();
+      drawLab();
+      if (d.inst) $(`[data-inst="${d.inst}"][data-step="${d.step}"]`, box).focus();
+    });
+    drawLab();
+  }
+  const title = $(".tb .tt", win), wave = Object.assign(document.createElement("button"), {type: "button", className: "wave", textContent: title.textContent});
+  wave.setAttribute("aria-label", "Music settings");
+  title.replaceChildren(wave); wave.onclick = labWin;
+
   body.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.key) { S.key = b.dataset.key; A.set({key: S.key}); }
@@ -646,7 +779,7 @@ function musicWin(){
     // Drums: a rhythm button turns that rhythm on; pressing the lit one again turns the drums off
     if (b.dataset.pat2) { const i = +b.dataset.pat2; S.drums = !(S.drums && S.pattern === i); S.pattern = i; A.set({pattern: i, drums: S.drums}); }
     if (b.dataset.act === "play") { if (A.isPlaying()) { A.stop(); S.on = false; } else { A.start(); S.on = true; } }
-    save(); sync();
+    save(); sync(); drawLab();
   });
   body.addEventListener("input", e => { if (e.target.dataset.tempo) { S.bpm = +e.target.value; A.set({bpm: S.bpm}); save(); return; } const k = e.target.dataset.vol; if (!k) return; S.vol[k] = +e.target.value; A.set({vol: {[k]: S.vol[k]}}); save(); });
 
