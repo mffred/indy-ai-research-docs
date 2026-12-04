@@ -1,0 +1,252 @@
+<h1>How road funding works in Indiana</h1>
+<p>Where road money comes from, how state law splits it, and what reaches Indianapolis and Beech Grove. Figures are the latest published as of December 3, 2026. Each section names its records; <a href="#documents">the documents are listed under <a href="#documents">Documents</a></a>.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>Most state road money comes from fuel taxes and vehicle fees. The state collects it and splits it by formulas written into law.</li>
+<li>Two accounts pass money down to local governments every month: the <b>Motor Vehicle Highway (MVH) account</b> and the <b>Local Road and Street (LRS) account</b>.</li>
+<li>Of a gallon's 37¢ state gasoline tax, about <b>23¢ goes to state highways and 14¢ to counties, cities and towns</b>. About 1.5¢ reaches Indianapolis (computed under <a href="#fill-up">The basics</a>).</li>
+<li>Indianapolis reported <b>__INDY_STATE25__</b> in MVH and LRS money and <b>__INDY_WHEEL25__</b> in county vehicle taxes for 2025.</li>
+<li>Both Indianapolis and Beech Grove have adopted higher or new vehicle taxes that apply starting in 2027.</li>
+</ul>
+<p class="note"><b>Fuel tax suspension.</b> The state's gasoline tax and gasoline use tax were suspended by executive order for much of 2026. The Department of Revenue says no gasoline use tax was to be collected from April 8 through December 4, and the latest order suspends both through December 4. Diesel (special fuel) tax continued. The state has been repaying local MVH and LRS amounts, using the same formulas. The rates and shares on this page are the ones in law, not what was collected during the suspension.</p>
+<p class="src">Records: <a href="https://www.in.gov/dor/i-am-a/business-corp/gasoline-use-tax">Department of Revenue, Gasoline Use Tax</a>; <a href="https://www.in.gov/comptroller/departments/local-government-resources/guidance-memos-and-reports/">State Comptroller, gas tax holiday reimbursement reports</a>.</p>
+
+<nav class="tabs" aria-label="Sections of this page"><a href="#fill-up">The basics</a><a href="#formulas">The formulas</a><a href="#indianapolis">Indianapolis</a><a href="#beech-grove">Beech Grove</a><a href="#grants">Grants</a><a href="#documents">Documents</a></nav>
+<div class="panel">
+<h2 id="fill-up">Follow your fill-up</h2>
+<p>Move the slider to see how the state gasoline tax on one purchase is divided, at the 37¢ rate in law (the tax was suspended for much of 2026).</p>
+<div class="fill">
+  <label for="gal">Gallons bought: <b id="galN">12</b></label>
+  <input type="range" id="gal" min="1" max="35" value="12">
+  <p class="big">State gas tax on this purchase: <b id="galTax"></b></p>
+  <div class="stack" id="galBar" aria-hidden="true"><i class="c-state"></i><i class="c-local"></i><i class="c-indy"></i></div>
+  <ul class="key" aria-live="polite">
+    <li><i class="c-state"></i>State highways <b></b></li>
+    <li><i class="c-local"></i>Other counties, cities and towns <b></b></li>
+    <li><i class="c-indy"></i>Indianapolis and Marion County government <b></b></li>
+  </ul>
+</div>
+<p>Calculated from the shares set in law and the Comptroller's September 2026 worksheet. It leaves out the first $70 million of each year, all of which stays with the state, so over a full year the state share is somewhat larger. Amounts are rounded.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Who gets it</th><th class="n">Of the 37¢</th></tr></thead>
+<tbody>__GALLON__</tbody></table></div>
+<p>The gasoline use tax is separate. At December's 25.5¢ rate it would be about 16.4¢ to the State Highway Fund, 5.5¢ to the local matching grant fund and 3.6¢ to MVH, which then splits 62/38.</p>
+<p class="src">Records: IC 8-14-1-3 and 8-14-2-3, -4; <a href="https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/miscellaneous-tax-rates">Department of Revenue tax rates</a>; Comptroller <a href="https://www.in.gov/comptroller/files/Step%203%20-%20LRS%20and%20MVH%20GTH%20Reimbursement%20Report%20(2026-11-10).xlsx">September 2026 worksheet</a>; Comptroller graphics for the <a href="https://www.in.gov/dA/b244744704/GET.pdf?language_id=1">gasoline tax</a> and <a href="https://www.in.gov/dA/d09ac5a84b/GUT.pdf?language_id=1">gasoline use tax</a>.</p>
+<script>
+(function(){
+  var cents=__CENTS__, g=document.getElementById("gal"), bar=document.querySelectorAll("#galBar i"), out=document.querySelectorAll(".fill .key b");
+  function money(c){return "$"+(c/100).toFixed(2)}
+  function draw(){
+    var n=+g.value; document.getElementById("galN").textContent=n; document.getElementById("galTax").textContent=money(37*n);
+    cents.forEach(function(c,i){bar[i].style.flexGrow=c; out[i].textContent=money(c*n)});
+  }
+  g.addEventListener("input",draw); draw();
+})();
+</script>
+
+<h2 id="sources-in">Where the money comes from</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Source</th><th>Rate now</th><th>Where it goes first</th></tr></thead>
+<tbody>
+<tr><td>Gasoline tax</td><td>37¢ a gallon (July 2026 to June 2027)</td><td>The first $70 million each state fiscal year goes to a state highway construction fund. After that, 75% to MVH and 25% to the Highway, Road and Street fund.</td></tr>
+<tr><td>Special fuel tax (diesel and other)</td><td>63¢ a gallon</td><td>1.5% to motor carrier regulation, then 75% MVH, 25% Highway, Road and Street.</td></tr>
+<tr><td>Gasoline use tax (a sales tax on gasoline)</td><td>7% of the average price; 25.5¢ a gallon for December 2026</td><td>64.285% State Highway Fund, 21.429% local matching grant fund, 14.286% MVH.</td></tr>
+<tr><td>Motor carrier fuel use tax</td><td>Fuel burned in Indiana by trucks but bought elsewhere</td><td>State Highway Fund.</td></tr>
+<tr><td>Registration, title, license and truck registration fees</td><td>$36.35 a year to register a passenger car</td><td>Divided among MVH, Highway, Road and Street, the matching grant fund and a state highway bonding fund.</td></tr>
+<tr><td>Transportation infrastructure improvement fee</td><td>$15 a year per vehicle</td><td>Local matching grant fund.</td></tr>
+<tr><td>Electric and hybrid vehicle fees</td><td>$242 electric, $81 hybrid (2026); adjusted yearly</td><td>Local matching grant fund.</td></tr>
+<tr><td>County or city wheel tax and excise surtax</td><td>Set locally within state limits</td><td>Local roads only.</td></tr>
+<tr><td>Federal highway aid</td><td>Set by Congress</td><td>Passes through INDOT; a quarter is made available to local governments.</td></tr>
+</tbody></table></div>
+<p>The gasoline tax was 18¢ before July 2017. The 2017 law raised it to 28¢ and then indexes it every July through July 2027, by no more than 1¢ a year (2¢ for special fuel).</p>
+<p class="src">Records: IC <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-6-1.1">6-6-1.1-201, -801.5, -802</a>; <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-6-2.5">6-6-2.5-28, -68</a>; <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-2.5-10">6-2.5-10-1</a>; IC <a href="https://iga.in.gov/laws/2026/ic/titles/9">9-18.1-5-12 and 9-18.1-15</a>; <a href="https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/miscellaneous-tax-rates">Department of Revenue tax rates</a>; <a href="https://www.in.gov/dA/4303779d38/dn02.pdf?language_id=1">Departmental Notice #2</a> (December 2026); <a href="__HB__">Handbook of Taxes, Revenues, and Appropriations, FY 2026</a> (registration fee, electric and hybrid fees, motor carrier tax).</p>
+
+<h2 id="split">How it is split</h2>
+<p>Follow $100 of gasoline and special fuel tax, after the amounts taken off the top (the first $70 million of gasoline tax a year, and 1.5% of special fuel tax). Line width shows the amount.</p>
+<div id="flow" role="img" aria-label="Of 100 dollars of fuel tax, 75 dollars goes to the Motor Vehicle Highway account and 25 to the Highway, Road and Street fund. In the end 62.25 dollars goes to state highways, 19.40 to counties, 9.10 to cities and towns, and 9.25 to the Local Road and Street account."></div>
+<ul class="key"><li><i class="c-state"></i>Stays with the state</li><li><i class="c-local"></i>Goes to local governments</li></ul>
+<p>The Motor Vehicle Highway account splits 62% to the state, 25.87% to the 92 counties and 12.13% to cities and towns. The Highway, Road and Street fund splits 63% to the state and 37% to the Local Road and Street account, which counties, cities and towns share. Registration and other fees are not in this picture; see the table above.</p>
+<p class="src">Records: IC 6-6-1.1-801.5, -802; 6-6-2.5-68; 8-14-1-3; 8-14-2-3, -4. Dollar amounts are calculated from those percentages.</p>
+<script>
+(function(){
+  var box=document.getElementById("flow"), NS="http://www.w3.org/2000/svg";
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+  function draw(){
+    var W=Math.max(300,box.clientWidth), H=380, k=3, narrow=W<520, nw=10;
+    var lab=narrow?132:220, x=[0,Math.round((W-lab)*.46),W-lab-nw];
+    var svg=el("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",height:H});
+    var STATE="#257de0", LOCAL="#f47230";
+    var n={tax:{c:0,y:40,v:100},mvh:{c:1,y:14,v:75},hrs:{c:1,y:279,v:25},
+      st:{c:2,y:2,v:62.25},co:{c:2,y:212,v:19.4},ci:{c:2,y:279,v:9.1},lrs:{c:2,y:337,v:9.25}};
+    var links=[["tax","mvh",75,"#8a93ad"],["tax","hrs",25,"#8a93ad"],["mvh","st",46.5,STATE],["mvh","co",19.4,LOCAL],["mvh","ci",9.1,LOCAL],["hrs","st",15.75,STATE],["hrs","lrs",9.25,LOCAL]];
+    var out={},inn={};
+    links.forEach(function(l){
+      var a=n[l[0]],b=n[l[1]],h=l[2]*k,y0=a.y+(out[l[0]]||0),y1=b.y+(inn[l[1]]||0);
+      out[l[0]]=(out[l[0]]||0)+h; inn[l[1]]=(inn[l[1]]||0)+h;
+      var s=x[a.c]+nw,t=x[b.c],m=(s+t)/2;
+      var path=el("path",{d:"M"+s+" "+y0+"C"+m+" "+y0+" "+m+" "+y1+" "+t+" "+y1+"V"+(y1+h)+"C"+m+" "+(y1+h)+" "+m+" "+(y0+h)+" "+s+" "+(y0+h)+"Z",fill:l[3],"fill-opacity":.5,stroke:"#fff","stroke-width":1});
+      path.appendChild(el("title",{},"$"+l[2].toFixed(2)+" of every $100"));
+      svg.appendChild(path);
+    });
+    Object.keys(n).forEach(function(id){var o=n[id];svg.appendChild(el("rect",{x:x[o.c],y:o.y,width:nw,height:o.v*k,rx:2,fill:id==="st"?STATE:(o.c===2?LOCAL:"#1f2a52")}))});
+    function text(id,big,small){
+      var o=n[id],tx=x[o.c]+nw+6,cy=o.y+o.v*k/2;
+      var t=el("text",{x:tx,y:cy-4,class:"flab"}); t.appendChild(el("tspan",{x:tx,class:"v"},big)); t.appendChild(el("tspan",{x:tx,dy:16},small)); svg.appendChild(t);
+    }
+    text("tax","$100",narrow?"fuel tax":"in fuel tax");
+    text("mvh","$75",narrow?"MVH":"Motor Vehicle Highway");
+    text("hrs","$25",narrow?"Road & Street":"Highway, Road and Street");
+    text("st","$62.25",narrow?"State highways":"State highways (INDOT)");
+    text("co","$19.40","Counties");
+    text("ci","$9.10","Cities and towns");
+    text("lrs","$9.25",narrow?"Local Road & St.":"Local Road and Street");
+    box.textContent=""; box.appendChild(svg);
+  }
+  draw(); var last=box.clientWidth;
+  addEventListener("resize",function(){if(box.clientWidth!==last){last=box.clientWidth;draw()}});
+})();
+</script>
+
+<h2 id="state">The statewide totals, fiscal year 2026</h2>
+<p>July 2025 to June 2026.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Fund</th><th class="n">Money in</th><th>Main sources</th></tr></thead>
+<tbody>
+<tr><td>State Highway Fund (INDOT)</td><td class="n">$1,668.8M</td><td>Its shares of MVH and the Highway, Road and Street fund, gasoline use tax, motor carrier tax</td></tr>
+<tr><td>Motor Vehicle Highway account</td><td class="n">$1,639.9M</td><td>Fuel taxes, registration fees, gasoline use tax</td></tr>
+<tr><td>Highway, Road and Street fund</td><td class="n">$454.3M</td><td>Fuel taxes and some vehicle fees; $168M of it to local governments</td></tr>
+<tr><td>Local Road and Bridge Matching Grant Fund</td><td class="n">$213.8M</td><td>$98.8M infrastructure fee, $87.9M gasoline use tax, $27.1M electric and hybrid fees</td></tr>
+</tbody></table></div>
+<p>These funds pass money to each other, so the column should not be added up. The MVH account's own distribution table:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>MVH distributions, FY 2026</th><th class="n">Amount</th><th class="n">Share</th></tr></thead>
+<tbody>__MVH__</tbody></table></div>
+<p class="note">The handbook's flowchart shows more money in the MVH account ($1,639.9M) than its MVH table does (gross receipts of $1,496.9M). This page could not reconcile the two, and gives each as printed.</p>
+<p class="src">Records: <a href="__HB__">FY 2026 Handbook</a>, flowchart "Indiana Transportation Funding" (PDF page __FLOWPAGE__) and "Distribution of Motor Vehicle Highway Fund" (PDF page __MVHPAGE__).</p>
+</div>
+<div class="panel">
+<h2 id="formulas">How each local government's share is worked out</h2>
+<h3>Motor Vehicle Highway account</h3>
+<ul>
+<li><b>Counties</b> split their 25.87% this way: 5% equally among all 92, 65% by miles of county road, 30% by registered vehicles.</li>
+<li><b>Cities and towns</b> split their 12.13% by population alone.</li>
+</ul>
+<h3>Local Road and Street account</h3>
+<ul>
+<li>First, each county's total is set by its share of the state's registered <b>passenger cars</b>.</li>
+<li>Then it is divided inside the county. In counties over 50,000 people: <b>60% by population, 40% by road and street miles</b>. In smaller counties: 20% population, 80% miles.</li>
+</ul>
+<h3>Marion County and Indianapolis</h3>
+<p>Because Indianapolis and Marion County are one consolidated government, it receives two payments from each account: the county's and the city's. State law sends the county's LRS money to the consolidated city's transportation department.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Input in the Comptroller's worksheet</th><th class="n">Value</th></tr></thead>
+<tbody>__FACTORS__</tbody></table></div>
+<p class="note">The worksheet counts Indianapolis as __POP_MVH__ people for the MVH city share and __POP_LRS__ for the LRS split, while the Comptroller's factor sheet lists a unit population of __POP_CENSUS__. This page did not find the code section that sets which figure applies. The factor sheet also says its road mileage is as of December 31, 2013.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Share of all money paid to local governments</th><th class="n">MVH</th><th class="n">LRS</th></tr></thead>
+<tbody>__SHARES__</tbody></table></div>
+<p class="src">Records: IC 8-14-1-3 and 8-14-2-4; Comptroller, <a href="https://www.in.gov/dA/1d4be759c1/Motor-Vehicle-Highway-MVH-Distributions-07-07-2026.pdf?language_id=1">MVH distributions</a> and <a href="https://www.in.gov/dA/841b6958bb/Local-Road-and-Street-LRS-Distribution-07-07-2026.pdf?language_id=1">LRS distribution</a> explainers; <a href="https://www.in.gov/dA/6083691fac/Distribution-Factors-2026.xlsx?language_id=1">Distribution Factors 2026</a>; <a href="https://www.in.gov/comptroller/files/Step%203%20-%20LRS%20and%20MVH%20GTH%20Reimbursement%20Report%20(2026-11-10).xlsx">September 2026 reimbursement worksheet</a> (sheets "Support - MVH" and "Support - LRS"). The shares are computed from it; the page build recalculates both formulas and checks them against the worksheet's amounts.</p>
+</div>
+<div class="panel">
+<h2 id="indianapolis">Indianapolis</h2>
+<p>What the city-county government reported receiving, by calendar year:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Received</th>__YEARS__</tr></thead>
+<tbody>__INDY__</tbody></table></div>
+<p>This is only the money shared by formula and the county vehicle taxes. It leaves out federal aid, grants, borrowing, local income tax, stormwater fees and other money that also pays for road work. See the <a href="/budget">city budget</a> and <a href="/public-works">public works</a> pages.</p>
+<h3>Rules on spending it</h3>
+<ul>
+<li>At least <b>65%</b> of MVH money must go to construction, reconstruction and preservation. Most places have a 50% floor.</li>
+<li>LRS money may pay for engineering, land, construction, resurfacing, maintenance, equipment, or debt on road bonds.</li>
+<li>Wheel tax and surtax money must be spent on the road purposes the statute allows.</li>
+</ul>
+<h3>Vehicle taxes starting in 2027</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Marion County</th><th>Through 2026</th><th>From 2027</th></tr></thead>
+<tbody>
+<tr><td>Surtax: cars, motorcycles, light trucks</td><td>10% of the vehicle excise tax, at least $7.50</td><td>$100 flat</td></tr>
+<tr><td>Wheel tax: buses, large trucks, trailers, RVs</td><td>$10 to $40</td><td>$240</td></tr>
+</tbody></table></div>
+<p>General Ordinance 44 of 2026 passed the Council 14 to 10 on July 6. Mayor Joe Hogsett vetoed it on July 16, writing that his administration would meet the state match without the increase. The Council overrode the veto 17 to 7 on August 10. State law had raised the most Marion County may charge to $150 (surtax) and $240 (wheel tax).</p>
+<h3>The $50 million state match</h3>
+<p>Starting June 30, 2027, state law moves $50 million a year from the matching grant fund to Indianapolis for local streets, if the city puts up its own match.</p>
+__MATCH__
+<ul class="key"><li><i class="c-state"></i>State sends</li><li><i class="c-indy"></i>City must match</li><li>Millions of dollars</li></ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Transfer on June 30 of</th><th class="n">State sends</th><th class="n">City must match</th><th>New-money requirement</th></tr></thead>
+<tbody>
+<tr><td>2027</td><td class="n">$50M</td><td class="n">$50M</td><td>All $50M must be new revenue</td></tr>
+<tr><td>2028</td><td class="n">$50M</td><td class="n">$70M</td><td>$20M new revenue</td></tr>
+<tr><td>2029</td><td class="n">$50M</td><td class="n">$80M</td><td>$10M new revenue</td></tr>
+<tr><td>2030</td><td class="n">$50M</td><td class="n">$90M</td><td>$10M new revenue</td></tr>
+<tr><td>2031 and after</td><td class="n">$50M</td><td class="n">$100M</td><td>$10M new revenue</td></tr>
+</tbody></table></div>
+<ul>
+<li>The money may only be used to build, rebuild and preserve local streets. It may not be used to reduce road capacity, or for greenways, bike lanes, bike trails or sidewalks.</li>
+<li>The city must tell the Comptroller by December 31 of the year before that it can make the match. If it ever cannot, the transfers stop for good.</li>
+</ul>
+<p class="src">Records: Gateway annual financial reports, funds 15151, 15152, 15153 and 15156 (<a href="#documents">how to find</a>); IC <a href="https://iga.in.gov/laws/2026/ic/titles/8#8-14-1">8-14-1-4, -5</a>, <a href="https://iga.in.gov/laws/2026/ic/titles/8#8-14-2">8-14-2-4, -5</a>, <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-3.5-4">6-3.5-4-2, -12</a>, <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-3.5-5">6-3.5-5-2, -14</a>, <a href="https://iga.in.gov/laws/2026/ic/titles/8#8-23-30">8-23-30-2(j)</a>; Proposal 192, 2026 (ordinance text, veto letter and roll calls) and the August 10 Council minutes. Reporting on the vote and the mayor's alternative: <a href="https://www.wfyi.org/wfyi-news/2026-08-11/indianapolis-drivers-will-pay-more-after-council-overrides-mayors-veto-on-vehicle-taxes">WFYI</a>, <a href="https://mirrorindy.org/indianapolis-city-county-council-vehicle-tax-vote/">Mirror Indy</a>.</p>
+</div>
+<div class="panel">
+<h2 id="beech-grove">Beech Grove</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Reported by the city</th>__YEARS__</tr></thead>
+<tbody>__BEECH__</tbody></table></div>
+<p class="note">The city's lines do not separate state MVH money from its share of the county wheel tax the same way each year: the two upper lines swing against each other. Read the MVH total, not the individual lines. At least half of MVH money must go to construction, reconstruction and preservation; since July 2026 the floor can be 40% if the city's pavement ratings meet a statutory test.</p>
+<h3>Its own vehicle taxes from 2027</h3>
+<ul>
+<li>The Beech Grove Common Council approved General Ordinance 3, 2026 by 4 to 1 (August 3): a <b>$25</b> surtax on cars, motorcycles and light trucks and a <b>$40</b> wheel tax on larger vehicles, effective January 1, 2027.</li>
+<li>The city says its residents will pay the Beech Grove tax, not the Indianapolis one.</li>
+<li>The city's 2027 budget estimate shows $225,000 in its new surtax fund and nothing from the county wheel tax and surtax line.</li>
+<li>The taxes also affect grants: the <a href="#grants">lane-mile payment</a> goes only to places that have both.</li>
+</ul>
+<p class="src">Records: Gateway annual financial reports, funds 2201, 2202, 2203 and 4600; <a href="https://irp.cdn-website.com/e16b7284/files/uploaded/General+Ordinance+3-+2026.pdf">General Ordinance 3, 2026</a> (the posted copy is unsigned); <a href="https://www.beechgrove.com/bg-wheel-tax">City of Beech Grove, wheel tax page</a> (vote and approval); Beech Grove 2027 budget Form 2, fund 9512; IC <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-3.5-10">6-3.5-10</a> and <a href="https://iga.in.gov/laws/2026/ic/titles/6#6-3.5-11">6-3.5-11</a>; IC 8-14-1-5, -5.1.</p>
+</div>
+<div class="panel">
+<h2 id="grants">Grants and federal money</h2>
+<h3>Community Crossings matching grants</h3>
+<ul>
+<li>Local governments apply to INDOT and must have an approved pavement or asset management plan. A wheel tax is not required to apply.</li>
+<li>State law sets aside $100 million a year for these grants from June 30, 2026. INDOT's 2027 FAQ puts the limit at $1.0 million per government per year (the handbook says $1.5 million).</li>
+<li>Indianapolis and Beech Grove must each pay half of a project's cost.</li>
+<li>At least half of the grant money is reserved for counties under 50,000 people and the cities and towns in them.</li>
+</ul>
+<h3>Lane-mile payments</h3>
+<p>Money left in the fund is divided by lane miles among governments that have both vehicle taxes and a current asset plan. No application is needed. The first round, June 2026, paid __LM_TOTAL__ to __LM_UNITS__ governments:</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Government</th><th class="n">Lane miles</th><th class="n">Paid</th></tr></thead>
+<tbody>__LANE__</tbody></table></div>
+<p>From 2027, Indianapolis's $50 million comes out of the fund before this division.</p>
+<h3>Federal aid</h3>
+<p>INDOT makes 25% of the state's federal highway apportionment available to local governments. In central Indiana the Indianapolis Metropolitan Planning Organization (IMPO) awards its portion, which its draft 2026 to 2029 program puts at about $60 million to $70 million a year across the planning area, for roads, bridges, trails, transit and other projects. Road projects funded this way are typically 80% federal and 20% local.</p>
+<p class="src">Records: IC <a href="https://iga.in.gov/laws/2026/ic/titles/8#8-23-30">8-23-30</a>; <a href="https://www.in.gov/indot/doing-business-with-indot/files/2027-FAQ-CCMG-8-10-2026.docx">INDOT 2027 Community Crossings FAQ</a>; <a href="https://www.in.gov/dA/47d339d95b/Lane-Miles-Direct-Distribution-Senate-Enrolled-Act-179-June-222026.pdf?language_id=1">Comptroller lane-mile memo</a> and <a href="https://www.in.gov/comptroller/files/Lane-Mile-Direct-Distribution-Senate-Enrolled-Act-179-Model-June-26,-2026.xlsx">amounts</a>; <a href="https://secure.in.gov/indot/files/LPA_Programs_Brochureweb.pdf">INDOT Local Public Agency programs</a>; <a href="https://secure.in.gov/indot/files/STIP_FY26-30_IMPO_TIP.pdf">IMPO draft 2026-2029 Transportation Improvement Program</a>.</p>
+</div>
+<div class="panel">
+<h2 id="documents">The documents, and how to find the numbers</h2>
+<ol>
+<li><b><a href="__HB__">Handbook of Taxes, Revenues, and Appropriations, FY 2026</a></b>, Legislative Services Agency. An overview of each tax and fund, with a one-page flowchart. On iga.in.gov: Publications, Handbooks, Taxes, Revenues, and Appropriations.</li>
+<li><b><a href="https://www.in.gov/comptroller/departments/local-government-resources/guidance-memos-and-reports/">State Comptroller, Guidance, Memos &amp; Reports</a></b>. Short explainers of the MVH and LRS formulas, tax-split graphics, the factors for every local government, monthly distribution files, receipts reports, and the wheel tax and lane-mile memos.</li>
+<li><b><a href="https://iga.in.gov/laws/2026/ic/titles/8">Indiana Code</a></b>, the law itself: 8-14-1 (MVH), 8-14-2 (LRS), 8-23-30 (matching grants); 6-6-1.1 and 6-6-2.5 (fuel taxes); 6-2.5-10-1 (gasoline use tax); 6-3.5-4, -5, -10 and -11 (county and city vehicle taxes).</li>
+<li><b>INDOT</b>: the <a href="https://www.in.gov/indot/doing-business-with-indot/files/2027-FAQ-CCMG-8-10-2026.docx">Community Crossings FAQ</a> and the <a href="https://secure.in.gov/indot/files/LPA_Programs_Brochureweb.pdf">Local Public Agency programs brochure</a>.</li>
+<li><b>IMPO</b>: the <a href="https://secure.in.gov/indot/files/STIP_FY26-30_IMPO_TIP.pdf">draft Transportation Improvement Program</a>, for federal money and projects in central Indiana.</li>
+<li><b>What a city or county actually received</b>: <a href="https://gateway.ifionline.org/public/download.aspx">Indiana Gateway downloads</a>. Choose Annual Financial Reports, then Detailed Receipts, the unit type (Special for Indianapolis, City/Town for Beech Grove) and the year. Filter on the unit name and the fund numbers named above. Indianapolis's MVH and LRS lines are those labelled "gasoline tax"; its wheel tax line is receipt code R137.</li>
+</ol>
+<p>The calculations and the data behind the tables: <a href="/road-funding/data.json">data.json</a>.</p>
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll(".tabs a")), panels=[].slice.call(document.querySelectorAll(".panel"));
+  function show(jump){
+    var el=document.getElementById(location.hash.slice(1)), i=panels.findIndex(function(p){return el&&p.contains(el)}), found=i>=0;
+    if(!found)i=0;
+    panels.forEach(function(p,k){p.classList.toggle("off",k!==i)});
+    tabs.forEach(function(a,k){if(k===i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+    dispatchEvent(new Event("resize"));
+    if(found&&jump)document.querySelector(".tabs").scrollIntoView();
+    if(found&&jump&&el!==panels[i].querySelector("h2"))el.scrollIntoView();
+  }
+  addEventListener("hashchange",function(){show(true)});
+  show(true);
+})();
+</script>

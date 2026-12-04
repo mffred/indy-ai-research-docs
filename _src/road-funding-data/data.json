@@ -1,0 +1,115 @@
+{
+ "formula": {
+  "mvhPool": 34909215.72,
+  "lrsPool": 10178597.78,
+  "indyMvh": 3575947.08,
+  "indyLrs": 1380250.03,
+  "bgMvh": 35962.18,
+  "bgLrs": 19249.059999999998,
+  "marion": {
+   "miles": 2081.83,
+   "milesState": 65357.54999999998,
+   "vehicles": 912690,
+   "vehiclesState": 7214659,
+   "cars": 684596,
+   "carsState": 4655117,
+   "lrs": 1496896.2811883953,
+   "countyPop": 1347131,
+   "countyMiles": 3707.83
+  },
+  "indy": {
+   "mvhPop": 887642,
+   "lrsPop": 691032,
+   "censusPop": 324565,
+   "miles": 1287.14
+  },
+  "countyUnit": {
+   "pop": 563077,
+   "miles": 2081.83
+  },
+  "bg": {
+   "pop": 14717,
+   "miles": 58.44,
+   "cityPopState": 4560270
+  }
+ },
+ "lane": {
+  "total": 32616117.599999998,
+  "units": 104,
+  "marion": {
+   "miles": 4406.058999999983,
+   "eligible": true,
+   "amount": 1281971.07
+  },
+  "bg": {
+   "miles": 117.82640000000002,
+   "eligible": false,
+   "amount": 0
+  },
+  "lawrence": {
+   "miles": 341.97239999999977,
+   "eligible": true,
+   "amount": 99499.06
+  }
+ },
+ "state": {
+  "mvh": {
+   "indot": 923978950.0,
+   "counties": 385537668.0,
+   "cities": 180772011.0,
+   "total": 1490288628.0,
+   "gross": 1496903464.0,
+   "page": 293
+  },
+  "flowPage": 295
+ },
+ "indy": [
+  {
+   "year": 2023,
+   "mvhOpen": 26248696.88,
+   "mvhRestricted": 26248696.82,
+   "lrs": 21051318.31,
+   "wheel": 15831128.74
+  },
+  {
+   "year": 2024,
+   "mvhOpen": 21081311.56,
+   "mvhRestricted": 39151007.14,
+   "lrs": 21486058.95,
+   "wheel": 15411559.79
+  },
+  {
+   "year": 2025,
+   "mvhOpen": 21856042.46,
+   "mvhRestricted": 40589793.14,
+   "lrs": 22420159.0,
+   "wheel": 16296812.89
+  }
+ ],
+ "beech": [
+  {
+   "year": 2023,
+   "mvhState": 873050.42,
+   "mvhWheel": 268833.96,
+   "mvhRestricted": 316907.39,
+   "lrs": 460838.97,
+   "grant": 569792.0
+  },
+  {
+   "year": 2024,
+   "mvhState": 918294.93,
+   "mvhWheel": 901656.34,
+   "mvhRestricted": 307784.16,
+   "lrs": 306456.18,
+   "grant": 136541.13
+  },
+  {
+   "year": 2025,
+   "mvhState": 388008.36,
+   "mvhWheel": 956085.27,
+   "mvhRestricted": 316584.8,
+   "lrs": 315033.97,
+   "grant": 617116.06
+  }
+ ]
+}

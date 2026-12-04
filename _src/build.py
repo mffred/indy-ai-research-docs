@@ -39,7 +39,7 @@ NAV_GROUPS = [
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
     ("Streets", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies"), ("/traffic-safety/interstates", "Interstate plans", "ts-propel")]),
     ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
-    ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads")]),
+    ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads"), ("/road-funding", "How roads are funded", "road-funding")]),
     ("Neighborhoods", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
@@ -161,6 +161,102 @@ document.querySelectorAll('.doc pre').forEach(function(pre){
 flock = (head("Indianapolis Flock and License Plate Reader Timeline", "Dated record of IMPD's license plate reader contracts from 2021 to 2026, with sources, open questions and template public records requests.")
          + flock_css + "</head>\n<body>\n" + bar("flock") + notice("/flock", FLOCK_UPDATED) + '<main class="doc">' + body + "</main>" + foot(FLOCK_UPDATED) + copy_js + "\n</body>\n</html>\n")
 (ROOT / "flock" / "index.html").write_text(theme(flock, '<main class="doc"', "Flock Timeline"))
+
+# ---------- Road funding (/road-funding) ----------
+# Data: _src/road-funding-data/data.json (from its build.py, which ties the formulas and totals to the state records).
+RF_UPDATED = "December 3, 2026"
+rf = json.loads((SRC / "road-funding-data" / "data.json").read_text())
+f, usd = rf["formula"], lambda v: f"${v:,.0f}"
+def rows(lines):
+    return "".join("<tr>" + f"<td>{l[0]}</td>" + "".join(f'<td class="n">{c}</td>' for c in l[1:]) + "</tr>" for l in lines)
+def share(a, pool):
+    return f"{100 * a / pool:.2f}%"
+indy_mvh, indy_lrs = f["indyMvh"] / f["mvhPool"], f["indyLrs"] / f["lrsPool"]
+bg_mvh, bg_lrs = f["bgMvh"] / f["mvhPool"], f["bgLrs"] / f["lrsPool"]
+mvh_local, lrs_local = 37 * 0.75 * 0.38, 37 * 0.25 * 0.37   # cents of the 37-cent gallon that reach local governments
+gallon = [("State Highway Fund", f"{37 - mvh_local - lrs_local:.1f}¢"), ("All counties, cities and towns", f"{mvh_local + lrs_local:.1f}¢"),
+          ("of which Indianapolis and Marion County government", f"{mvh_local * indy_mvh + lrs_local * indy_lrs:.1f}¢"),
+          ("of which Beech Grove", f"{mvh_local * bg_mvh + lrs_local * bg_lrs:.2f}¢")]
+m = rf["state"]["mvh"]
+mvh_rows = [(n, usd(m[k]), f"{100 * m[k] / m['total']:.2f}%") for n, k in (("INDOT", "indot"), ("Counties", "counties"), ("Cities and towns", "cities"), ("Total", "total"))]
+factors = [("Marion County: miles of county road / all counties", f"{f['marion']['miles']:,.0f} of {f['marion']['milesState']:,.0f}"),
+           ("Marion County: registered vehicles / all counties", f"{f['marion']['vehicles']:,} of {f['marion']['vehiclesState']:,}"),
+           ("Marion County: passenger cars / statewide (sets its LRS total)", f"{f['marion']['cars']:,} of {f['marion']['carsState']:,}"),
+           ("Indianapolis: population for the MVH city share / all cities and towns", f"{f['indy']['mvhPop']:,} of {f['bg']['cityPopState']:,}"),
+           ("Indianapolis: population and road miles in the LRS split", f"{f['indy']['lrsPop']:,}; {f['indy']['miles']:,.0f} miles"),
+           ("Marion County unit: population and road miles in the LRS split", f"{f['countyUnit']['pop']:,}; {f['countyUnit']['miles']:,.0f} miles"),
+           ("Beech Grove: population and street miles", f"{f['bg']['pop']:,}; {f['bg']['miles']:.1f} miles")]
+shares = [("Indianapolis (county and city payments together)", share(f["indyMvh"], f["mvhPool"]), share(f["indyLrs"], f["lrsPool"])),
+          ("Beech Grove", share(f["bgMvh"], f["mvhPool"]), share(f["bgLrs"], f["lrsPool"]))]
+iy, by = rf["indy"], rf["beech"]
+def line(label, data, fn, bold=False):
+    cells = [label] + [usd(fn(r)) for r in data]
+    return [f"<b>{c}</b>" for c in cells] if bold else cells
+indy_rows = [line("Motor Vehicle Highway", iy, lambda r: r["mvhOpen"] + r["mvhRestricted"]),
+             line("&nbsp;&nbsp;of which held for construction and preservation", iy, lambda r: r["mvhRestricted"]),
+             line("Local Road and Street", iy, lambda r: r["lrs"]),
+             line("County wheel tax and surtax", iy, lambda r: r["wheel"]),
+             line("Total of these", iy, lambda r: r["mvhOpen"] + r["mvhRestricted"] + r["lrs"] + r["wheel"], True)]
+beech_rows = [line('MVH fund: "Motor Vehicle Highway Distribution"', by, lambda r: r["mvhState"]),
+              line('MVH fund: "MVH/Wheel Tax"', by, lambda r: r["mvhWheel"]),
+              line("MVH restricted subfund", by, lambda r: r["mvhRestricted"]),
+              line("MVH, all three", by, lambda r: r["mvhState"] + r["mvhWheel"] + r["mvhRestricted"], True),
+              line("Local Road and Street", by, lambda r: r["lrs"]),
+              line("Local Road and Bridge Matching Grant fund", by, lambda r: r["grant"])]
+lane = rf["lane"]
+lane_rows = [(n, f"{lane[k]['miles']:,.0f}", usd(lane[k]["amount"]) if lane[k]["eligible"] else "not eligible")
+             for n, k in (("Marion County (consolidated government)", "marion"), ("Lawrence", "lawrence"), ("Beech Grove", "bg"))]
+last = iy[-1]
+indy_cents = mvh_local * indy_mvh + lrs_local * indy_lrs
+fill_cents = [round(v, 4) for v in (37 - mvh_local - lrs_local, mvh_local + lrs_local - indy_cents, indy_cents)]  # state, other local, Indianapolis
+match = '<div class="match" role="img" aria-label="Each year the state sends 50 million dollars. The city must match with 50 million in 2027, 70 in 2028, 80 in 2029, 90 in 2030 and 100 from 2031.">' + "".join(
+    f'<div class="yr"><div class="bars">' + "".join(f'<div class="bar {c}" style="height:{v * 1.6:.0f}px" title="{who}: ${v} million"><span>${v}</span></div>'
+        for c, v, who in (("c-state", 50, "State sends"), ("c-indy", city, "City must match"))) + f"</div><div>{year}</div></div>"
+    for year, city in (("2027", 50), ("2028", 70), ("2029", 80), ("2030", 90), ("2031+", 100))) + "</div>"
+body = (SRC / "road-funding.html").read_text()
+for k, v in {
+    "__HB__": "https://iga.in.gov/publications/handbook/Handbook2026_12.1.pdf",
+    "__INDY_STATE25__": f"${(last['mvhOpen'] + last['mvhRestricted'] + last['lrs']) / 1e6:.1f} million",
+    "__INDY_WHEEL25__": f"${last['wheel'] / 1e6:.1f} million",
+    "__CENTS__": json.dumps(fill_cents), "__MATCH__": match,
+    "__GALLON__": rows(gallon), "__MVH__": rows(mvh_rows), "__FLOWPAGE__": str(rf["state"]["flowPage"]), "__MVHPAGE__": str(m["page"]),
+    "__FACTORS__": rows(factors), "__SHARES__": rows(shares), "__POP_MVH__": f"{f['indy']['mvhPop']:,}",
+    "__POP_LRS__": f"{f['indy']['lrsPop']:,}", "__POP_CENSUS__": f"{f['indy']['censusPop']:,}",
+    "__YEARS__": "".join(f'<th class="n">{r["year"]}</th>' for r in iy), "__INDY__": rows(indy_rows), "__BEECH__": rows(beech_rows),
+    "__LM_TOTAL__": f"${lane['total'] / 1e6:.1f} million", "__LM_UNITS__": str(lane["units"]), "__LANE__": rows(lane_rows),
+}.items():
+    body = body.replace(k, v)
+assert "__" not in body
+body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
+rf_css = flock_css + """<style>
+.doc td:first-child{white-space:normal;font-weight:500}
+.doc .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.doc .src{font-size:13.5px;color:var(--ink-2)}
+.doc .note{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.doc .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:28px 0 0;border-bottom:2px solid var(--ink);scroll-margin-top:8px}
+.doc .tabs a{padding:8px 12px;border:1px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.doc .tabs a[aria-current]{background:var(--ink);color:#fff}
+@media screen{.panel.off{display:none}}
+@media print{.doc .tabs{display:none}}
+.c-state{background:#257de0}.c-local{background:#f47230}.c-indy{background:#00b894}
+.fill{border:1px solid var(--axis);background:var(--surface);border-radius:8px;padding:14px 16px;margin:14px 0}
+.fill label{display:block}.fill input{width:100%;margin:8px 0}.fill .big{margin:4px 0 10px;font-size:18px}
+.stack{display:flex;gap:2px;height:34px}.stack i{flex-basis:0;min-width:3px;border-radius:3px}
+.doc ul.key{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.doc ul.key li{margin:0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#flow{margin:14px 0;min-height:380px}#flow svg{display:block;overflow:visible}
+.flab{font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.flab .v{font-weight:700;font-size:14px}
+.match{display:flex;gap:10px;align-items:flex-end;margin:22px 0 0}
+.match .yr{flex:1;text-align:center;font-size:14px}
+.match .bars{display:flex;gap:2px;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--axis);margin-bottom:4px}
+.match .bar{position:relative;width:min(34px,48%);border-radius:4px 4px 0 0}
+.match .bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+</style>"""
+page = (head("How Road Funding Works in Indiana", "Where Indiana road money comes from, how state law splits it, and what Indianapolis and Beech Grove receive.")
+        + rf_css + "</head>\n<body>\n" + bar("road-funding") + notice("/road-funding", RF_UPDATED) + '<main class="doc">' + body + "</main>" + foot(RF_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "road-funding").mkdir(exist_ok=True)
+(ROOT / "road-funding" / "index.html").write_text(theme(page, '<main class="doc"', "Road Funding"))
+(ROOT / "road-funding" / "data.json").write_text((SRC / "road-funding-data" / "data.json").read_text())
 
 # ---------- Budget pages: one sub-menu across /budget, /budget/vs-actual, /budget/annual-report, /budget/contribute ----------
 BUDGET_PAGES = [("budget", "/budget", "Budget explorer", "money"), ("budget-vs", "/budget/vs-actual", "Budget vs. actual", "ledger"),
@@ -614,7 +710,8 @@ HOME_GROUPS = [
       ("/public-works/my-street", "My street", "When nearby streets were repaved, open requests, and road work coming"),
       ("/public-works/repairs", "Potholes and repairs", "Requests and close times for all 25 council districts"),
       ("/public-works/paving", "Paving by district", "Every street on a map, colored by the year it was last paved"),
-      ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly")]),
+      ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly"),
+      ("/road-funding", "How roads are funded", "Gas tax to pothole: the state formulas, and what Indianapolis and Beech Grove get")]),
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide")]),
