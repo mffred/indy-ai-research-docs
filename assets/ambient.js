@@ -3,7 +3,7 @@
    Four parts (bass, rhythm, lead, drums), each on its own volume bus, plus shared reverb and echo.
    The lead improvises: it picks notes from the current chord as it goes, so it never repeats exactly.
    Usage: Ambient.start() (must follow a click or key press), Ambient.stop(), Ambient.set({...}),
-   Ambient.onChord(fn) to hear about chord changes. */
+   Ambient.onChord(fn) to hear about chord changes. Ambient.lab changes the sound tables (the hidden Music Lab). */
 window.Ambient = (function () {
   "use strict";
 
@@ -76,6 +76,24 @@ window.Ambient = (function () {
     { name: "House", parts: { kick: "8...8...8...8...", ohat: "..5...5...5...5.", clap: "....7.......7...", shaker: "3232323232323232" } },
   ];
 
+  // ---------- Tuning (the hidden Music Lab) ----------
+  // The tables above are the defaults. The lab changes them in place and the scheduler reads them as it plays.
+  const WAVES = ["sine", "triangle", "sawtooth", "square"], BASS = ["long", "pulse", "lofi", "eighths"], EVERY = [1, 2, 4, 8];
+  const RANGE = { // [lowest, highest, step]
+    reverb: [0, 1.5, 0.05], echo: [0, 1, 0.05], echoTime: [0.25, 1.5, 0.25], feedback: [0, 0.8, 0.02], drumTone: [500, 12000, 100], crackle: [0, 0.5, 0.01],
+    peak: [0, 0.5, 0.005], a: [0.001, 5, 0.001], d: [0.05, 5, 0.05], s: [0, 1, 0.05], r: [0.05, 6, 0.05], lp: [100, 8000, 50],
+    sweep: [0, 4000, 50], lpEnv: [0, 6000, 50], vib: [0, 30, 1], wow: [0, 30, 1], density: [0, 0.4, 0.005], len: [1, 16, 1],
+    ratio: [0.25, 8, 0.01], index: [0, 8, 0.1], decay: [0.05, 4, 0.05], cents: [-1200, 1200, 1], level: [0, 1, 0.05],
+  };
+  // Give every vibe and part the same set of settings, at values that change nothing, so the lab can turn them up
+  Object.values(VIBES).forEach(v => {
+    v.echoTime = 0.75; v.feedback = 0.38;
+    ["pad", "arp", "ep", "bass", "lead"].forEach(n => { const p = v[n]; if (p) v[n] = { sweep: 0, lpEnv: 0, vib: 0, wow: 0, ...p, fm: p.fm || { ratio: 1, index: 0, decay: 0.5 } }; });
+  });
+  const copy = o => JSON.parse(JSON.stringify(o));
+  const TABLES = { vibes: VIBES, drums: PATTERNS, progs: PROGS };
+  const DEFAULTS = copy(TABLES);
+
   // ---------- State ----------
   const st = { key: "C", prog: 0, vibe: "ambient", drums: false, pattern: 0, bpm: 60, vol: { bass: 0.7, rhythm: 0.7, lead: 0.55, drums: 0.6 } };
   let ctx = null, buses = null, noise = null, crackleSrc = null, timer = null, playing = false;
@@ -101,7 +119,7 @@ window.Ambient = (function () {
 
     // Echo: a dotted-eighth delay with darkening feedback
     const delay = ctx.createDelay(3), fb = ctx.createGain(), dlp = ctx.createBiquadFilter(), echoIn = ctx.createGain();
-    dlp.type = "lowpass"; dlp.frequency.value = 2800; fb.gain.value = 0.38;
+    dlp.type = "lowpass"; dlp.frequency.value = 2800;
     echoIn.connect(delay); delay.connect(dlp).connect(fb).connect(delay); dlp.connect(master); dlp.connect(revIn);
 
     noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -113,7 +131,7 @@ window.Ambient = (function () {
       g.connect(master); g.connect(sr).connect(revIn); g.connect(se).connect(echoIn);
       return { in: g, rev: sr, echo: se };
     };
-    buses = { master, revOut, delay, bass: bus("bass", 0.15, 0), rhythm: bus("rhythm", 0.6, 0.15), lead: bus("lead", 0.6, 0.6), drums: bus("drums", 0.15, 0) };
+    buses = { master, revOut, delay, fb, bass: bus("bass", 0.15, 0), rhythm: bus("rhythm", 0.6, 0.15), lead: bus("lead", 0.6, 0.6), drums: bus("drums", 0.15, 0) };
 
     // Drums pass through a tone filter (dusty for lo-fi, open for house) and fade in and out when toggled
     const dTone = ctx.createBiquadFilter(), dGate = ctx.createGain();
@@ -137,7 +155,8 @@ window.Ambient = (function () {
     buses.lead.rev.gain.setTargetAtTime(v.reverb, t, k);
     buses.lead.echo.gain.setTargetAtTime(v.echo, t, k);
     buses.rhythm.echo.gain.setTargetAtTime(v.echo * 0.35, t, k);
-    buses.delay.delayTime.setTargetAtTime(0.75 * 60 / bpm(), t, k);
+    buses.delay.delayTime.setTargetAtTime(v.echoTime * 60 / bpm(), t, k);
+    buses.fb.gain.setTargetAtTime(v.feedback, t, k);
     buses.dTone.frequency.setTargetAtTime(v.drumTone, t, k);
     buses.crackle.gain.setTargetAtTime(v.crackle, t, k);
   }
@@ -157,7 +176,7 @@ window.Ambient = (function () {
     g.gain.setTargetAtTime(0, Math.max(end, t + p.a), Math.max(0.02, p.r / 4));
     const wow = p.wow ? rnd(-p.wow, p.wow) : 0;
     let fmGain = null;
-    if (p.fm) { // a sine modulator whose depth fades: bells and electric piano
+    if (p.fm && p.fm.index) { // a sine modulator whose depth fades: bells and electric piano
       const mod = ctx.createOscillator(); fmGain = ctx.createGain();
       mod.frequency.value = f0 * p.fm.ratio;
       fmGain.gain.setValueAtTime(f0 * p.fm.index, t); fmGain.gain.setTargetAtTime(0, t, p.fm.decay / 3);
@@ -327,6 +346,39 @@ window.Ambient = (function () {
     });
   }
 
+  // Change one setting, e.g. tune("vibes", "lofi", ["bass", "lp"], 700). Anything unknown or malformed is
+  // ignored, and numbers are held inside RANGE, so a bad saved value can't break the music.
+  function tune(table, id, path, value) {
+    let obj = Object.hasOwn(TABLES, table) && Object.hasOwn(TABLES[table], id) ? TABLES[table][id] : null;
+    for (const k of path.slice(0, -1)) obj = obj && Object.hasOwn(obj, k) ? obj[k] : null;
+    const key = String(path[path.length - 1]);
+    if (!obj) return false;
+    if (table === "drums") {
+      if (path.length !== 2 || path[0] !== "parts" || !Object.hasOwn(DRUM, key) || !/^[.1-9]{16}$/.test(value)) return false;
+    } else {
+      if (!Object.hasOwn(obj, key)) return false;
+      const group = String(path[path.length - 2]);
+      if (table === "progs") {
+        if (path[0] !== "chords" || path.length !== 3 || !(key === "0" ? Object.hasOwn(DEG, value) : key === "1" && Object.hasOwn(QUAL, value))) return false;
+      } else if (path[path.length - 3] === "waves" && key === "0") { if (!WAVES.includes(value)) return false; }
+      else if (key === "pattern") { if (!BASS.includes(value)) return false; }
+      else if (key === "every") { value = +value; if (!EVERY.includes(value)) return false; }
+      else {
+        const name = path[path.length - 3] === "waves" ? (key === "1" ? "cents" : "level") : group === "len" ? "len" : key;
+        if (!Object.hasOwn(RANGE, name) || typeof obj[key] !== "number" || !Number.isFinite(+value)) return false;
+        value = Math.max(RANGE[name][0], Math.min(RANGE[name][1], +value));
+      }
+    }
+    obj[key] = value;
+    if (table === "vibes") applyVibe(false);
+    return true;
+  }
+  // Put one vibe, drum pattern or progression back to how it shipped
+  function reset(table, id) {
+    TABLES[table][id] = copy(DEFAULTS[table][id]);
+    if (table === "vibes") applyVibe(false);
+  }
+
   // ---------- Public API ----------
   function start() {
     if (!ctx) build();
@@ -359,6 +411,7 @@ window.Ambient = (function () {
   return {
     KEYS, MINOR_KEYS, PROGS, PATTERNS, chordNames: (key, prog) => { const k = st.key; st.key = key; const out = PROGS[prog].chords.map(chordName); st.key = k; return out; }, VIBES: Object.keys(VIBES), state: st,
     start, stop, set,
+    lab: { tables: TABLES, tune, reset, RANGE, WAVES, BASS, EVERY, DRUMS: Object.keys(DRUM), DEGREES: Object.keys(DEG), QUALITIES: Object.keys(QUAL) },
     isPlaying: () => playing,
     onChord(fn) { chordCb = fn; },
   };
