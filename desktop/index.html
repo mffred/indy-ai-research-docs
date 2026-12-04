@@ -51,6 +51,7 @@ button{font:inherit;color:inherit}
 :root[data-pattern="sky"] #sticker span{color:var(--navy);text-shadow:none}
 .logo-img{display:block;width:96px;height:96px;margin:0 auto 10px;border:2px solid var(--navy);box-shadow:3px 3px 0 rgba(23,36,79,.45)}
 @media (max-height:620px){#sticker{display:none}}
+#paid{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;font:600 12px var(--ui);color:var(--navy);background:var(--cream);border:1px solid var(--ink);padding:2px 8px;pointer-events:none}
 /* Menu bar */
 #menubar{position:fixed;inset:0 0 auto 0;height:22px;background:var(--sky);box-shadow:inset 1px 1px 0 var(--cream),inset -1px -1px 0 var(--peri);border-bottom:1px solid var(--ink);display:flex;align-items:stretch;z-index:100000;font:600 13px/22px var(--ui);padding:0 6px}
 .mb{position:relative}
@@ -278,12 +279,13 @@ html,html *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:
   <span id="appname"><span id="appIcon"></span><span id="appText">Desktop</span></span>
   <button type="button" id="themeBtn" aria-pressed="false" aria-label="Dark mode">☾</button>
 </div>
-<main id="desk" aria-label="Desktop"><div id="sticker" aria-hidden="true"><span>District 19 · Beech Grove &amp; Garfield Park</span></div></main>
+<main id="desk" aria-label="Desktop"><div id="sticker" aria-hidden="true"><span>District 19 · Beech Grove &amp; Garfield Park</span></div><div id="paid">Paid for by My Friend Fred for Indy.</div></main>
 <div id="phone" hidden>
   <div class="panel">
     <img class="logo-img" src="/assets/apple-touch-icon.png" alt="" width="96" height="96">
     <h1>Best on a bigger screen</h1>
     <p>The retro desktop needs room for its windows, so it's turned off on phones. Everything here is on the regular site.</p>
+    <p><b>Paid for by My Friend Fred for Indy.</b></p>
     <a class="pbtn def" href="/">Go to the regular site</a>
   </div>
 </div>

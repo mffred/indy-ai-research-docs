@@ -107,7 +107,7 @@ def notice(path, updated=UPDATED):
     return f'''<aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. {fix} Last updated {updated}.</div></aside>'''
 
 def foot(updated=UPDATED):
-    return f'''<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.<br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>'''
+    return f'''<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated {updated}.<br><b>Paid for by My Friend Fred for Indy.</b><br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>'''
 
 FOOT = foot()
 
@@ -766,7 +766,7 @@ crew_body = '''<main class="crew" id="top">
 
 (ROOT / "crew").mkdir(exist_ok=True)
 crew_page = (head("Join the Production", "Crew call for a tiny desk style video series and podcast: camera, sound and editing roles. Takes about 3 minutes.")
-             + crew_css + "</head>\n<body>\n" + bar("") + crew_body + "\n</body>\n</html>\n")
+             + crew_css + "</head>\n<body>\n" + bar("") + crew_body + '\n<footer class="site-foot"><b>Paid for by My Friend Fred for Indy.</b></footer>\n</body>\n</html>\n')
 # theme() loads the Pinstripe window styles and turns <main class="crew"> into a titled window, as on /flock.
 (ROOT / "crew" / "index.html").write_text(theme(crew_page, '<main class="crew"', "Join the Production"))
 
