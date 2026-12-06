@@ -41,6 +41,7 @@ NAV_GROUPS = [
     ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
     ("Public Works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads"), ("/road-funding", "How roads are funded", "road-funding")]),
     ("Neighborhoods", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
+    ("Social", [("https://www.instagram.com/mffred/", "Instagram @mffred", "ig"), ("https://www.youtube.com/@mffred", "YouTube @mffred", "yt"), ("https://www.tiktok.com/@mffred3", "TikTok @mffred3", "tt"), ("/year-in-review", "My year on Instagram", "yir")]),
 ]
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
 NAV_CSS = (
@@ -82,7 +83,7 @@ def bar(current):
         # Every TIF page (research, findings, contribute too) lights up the Finance menu
         here = (any(k == current for _, _, k in links) or (name == "Finance" and current.startswith("tif"))
                 or (name == "Budgets" and current.startswith("budget")))
-        items = "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for h, t, k in links)
+        items = "".join(f'<a href="{h}"{cur if k == current else ""}{" target=_blank rel=noopener" if h.startswith("http") else ""}>{t}</a>' for h, t, k in links)
         groups.append(f'<details class="nav-group{" has-current" if here else ""}"><summary>{name}</summary><div class="menu">{items}</div></details>')
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
     # "Retro mode" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
@@ -767,6 +768,18 @@ home_body = f'''<main class="home">
 home = (head("My Friend Fred Research Docs", "Research by Fred Miller, candidate for City-County Council in District 19, on how Indianapolis and Marion County government spends money and makes decisions: budgets, Council votes, traffic safety and public records.")
         + home_css + "</head>\n<body>\n" + bar("home") + notice("/") + home_body + FOOT + "\n</body>\n</html>\n")
 (ROOT / "index.html").write_text(theme(home, '<main class="home"', "My Friend Fred Research Docs"))
+# ---------- My year on Instagram (/year-in-review) ----------
+# A swipeable slide deck about Fred's own account, not research: no AI notice. Source _src/year-in-review.html (self-contained
+# page; its photos are _src/year-in-review-data/thumbs/*.jpg, copied to /year-in-review/thumbs/). The site bar sits above the deck.
+YIR_PAGE = (SRC / "year-in-review.html").read_text()
+YIR_PAGE = YIR_PAGE.replace("<head>", "<head>\n" + '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n<link rel="stylesheet" href="/assets/site.css">', 1)
+YIR_PAGE = YIR_PAGE.replace("<body>\n", "<body>\n" + bar("yir") + "\n", 1)
+YIR_PAGE = YIR_PAGE.replace('<nav class="pips"', '<div class="paid">Paid for by My Friend Fred for Indy.</div>\n<nav class="pips"', 1)
+YIR_PAGE = YIR_PAGE.replace("</style>", ".paid{flex:none;text-align:center;font-size:11px;color:var(--ymuted);background:var(--sky);padding:3px 8px 0}\nbody{padding:0}\n.site-bar{flex:none;width:100%;max-width:none;margin:0;padding:2px 12px;gap:0 12px;background:var(--sky);border-bottom:1px solid var(--navy);line-height:1.3}\n.site-bar .brand{font:400 14px/26px var(--title);color:var(--navy)}\n.site-bar nav{gap:0 4px;font-size:13px}\n.site-bar nav a,.site-bar summary{color:var(--navy)}\n.site-bar .nav-group summary{padding:1px 7px;margin:0}\n.site-bar nav a.retro-link{margin:2px 4px 2px 8px;padding:4px 7px !important;font-size:10.5px}\n</style>", 1)
+(ROOT / "year-in-review").mkdir(exist_ok=True)
+(ROOT / "year-in-review" / "index.html").write_text(YIR_PAGE)
+shutil.copytree(SRC / "year-in-review-data" / "thumbs", ROOT / "year-in-review" / "thumbs", dirs_exist_ok=True)
+
 # ---------- Crew interest form ----------
 # Questions, options and labels come from lib/crew-options.json, the same file api/crew.js validates
 # against, so the form and the server can't drift. The page has no AI notice on purpose: it isn't research.
