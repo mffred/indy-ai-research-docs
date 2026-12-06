@@ -61,15 +61,33 @@ NAV_CSS = (
     "background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}"
     ".site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}"
     ".site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}"
+    ".site-bar .nav-toggle{display:none}"
     "@media (max-width:700px){.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}"
-    ".site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}}"
+    ".site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}"
+    # Hamburger: the menu is folded away on phones until the button is pressed
+    ".site-bar .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:42px;height:34px;padding:0 10px;margin:3px 0 3px auto;flex:none;"
+    "background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);border-radius:0;cursor:pointer;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 var(--ps-peri,#768dc6)}"
+    ".site-bar .nav-toggle span{display:block;height:3px;background:var(--ps-navy,#17244f);transition:transform .15s,opacity .15s}"
+    ".site-bar.menu-open .nav-toggle{background:var(--ps-navy,#17244f)}.site-bar.menu-open .nav-toggle span{background:var(--ps-cream,#fdf7e2)}"
+    ".site-bar.menu-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}"
+    ".site-bar.menu-open .nav-toggle span:nth-child(2){opacity:0}"
+    ".site-bar.menu-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}"
+    "header.site-bar nav{display:none}"
+    "header.site-bar.menu-open nav{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:2px 0 8px;max-height:calc(100dvh - 60px);overflow-y:auto}"
+    ".site-bar.menu-open nav>a,.site-bar.menu-open .nav-group summary{padding:10px 8px !important;margin:0 !important;font-size:15px !important}"
+    ".site-bar.menu-open .nav-group .menu a{padding:9px 20px !important;white-space:normal}}"
     "</style>"
 )
 NAV_JS = (
     "<script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');"
     "g.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)g.forEach(function(o){if(o!==d)o.open=false})})});"
     "document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});"
-    "document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})})})()</script>"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});"
+    "var h=document.querySelector('header.site-bar'),t=h&&h.querySelector('.nav-toggle');if(t){"
+    "function set(o){h.classList.toggle('menu-open',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu')}"
+    "t.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);t.focus()}});"
+    "matchMedia('(min-width:701px)').addEventListener('change',function(m){if(m.matches)set(false)})}})()</script>"
 )
 
 # Retro mouse cursors (original pixel art, _src/make-cursors.py): the desktop and the pages inside its windows
@@ -88,7 +106,7 @@ def bar(current):
     nav = f'<a href="/"{cur if current == "home" else ""}>All docs</a>' + "".join(groups)
     # "Retro mode" opens /desktop, which shows these same pages inside windows; there the bar is hidden (in-desktop).
     inframe = '<style>' + _cur.stylesheet("html.in-desktop") + 'html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script>'
-    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><nav aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header>{NAV_JS}'
+    return f'{inframe}{NAV_CSS}<header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav id="site-nav" aria-label="Site">{nav}<a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header>{NAV_JS}'
 
 def theme(page, container, title):
     """Load the Pinstripe theme last, and turn the page's main container into a titled window."""
