@@ -5,7 +5,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 UPDATED = "September 28, 2026"  # default "last updated" date; pages updated since carry their own below
 VOTES_UPDATED = "November 23, 2026"
-FLOCK_UPDATED = "November 23, 2026"
+FLOCK_UPDATED = "December 7, 2026"
+CANCEL_UPDATED = "November 23, 2026"
 BUDGET_UPDATED = "November 23, 2026"
 SITE = "https://airesearch.myfriendfred.org"
 ISSUES = "https://github.com/mffred/indy-ai-research-docs/issues/new"
@@ -33,7 +34,7 @@ def head(title, desc):
 
 # Site menu: grouped dropdowns, in the order Fred chose. Each entry is (href, label, key); key matches bar(current).
 NAV_GROUPS = [
-    ("Flock", [("/flock", "Flock timeline", "flock"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
+    ("Flock", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
     ("City Council", [("/council-votes", "Council votes", "votes"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")]),
     ("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
     ("Finance", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")]),
@@ -177,9 +178,122 @@ document.querySelectorAll('.doc pre').forEach(function(pre){
   pre.parentNode.insertBefore(b,pre);
 });
 </script>'''
-flock = (head("Indianapolis Flock and License Plate Reader Timeline", "Dated record of IMPD's license plate reader contracts from 2021 to 2026, with sources, open questions and template public records requests.")
-         + flock_css + "</head>\n<body>\n" + bar("flock") + notice("/flock", FLOCK_UPDATED) + '<main class="doc">' + body + "</main>" + foot(FLOCK_UPDATED) + copy_js + "\n</body>\n</html>\n")
-(ROOT / "flock" / "index.html").write_text(theme(flock, '<main class="doc"', "Flock Timeline"))
+body = body.replace("<h2>Records requests</h2>", '<h2 id="records-requests">Records requests</h2>')
+FLOCK_TABS = [("flock", "/flock", "Start here"), ("flock-395", "/flock/proposal-395", "Proposal 395"), ("flock-options", "/flock/options", "Options"), ("flock-experts", "/flock/experts", "Experts"), ("flock-involved", "/flock/get-involved", "Get involved"),
+              ("flock-prices", "/flock/prices", "Price list"), ("flock-record", "/flock/record", "Full record"), ("cancel", "/flock-cancellations", "Other cities")]
+def flock_tabs(current):
+    cur = ' aria-current="page"'
+    return ('<style>.fl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.fl-tabs a{font-size:14px;font-weight:600;padding:7px 13px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);text-decoration:none}'
+            '.fl-tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}</style>'
+            '<nav class="fl-tabs" aria-label="Flock pages">' + "".join(f'<a href="{h}"{cur if k == current else ""}>{t}</a>' for k, h, t in FLOCK_TABS) + "</nav>")
+FLOCK_LINKS = {
+    "__C__": "https://www.indy.gov/api/v1/indy_contract_document/928C3093-9448-4F2B-BDB8-932D30F641A9",
+    "__P395__": "https://www.indy.gov/api/v1/indy_proposal_document?id=19751&amp;name=PROP26-395&amp;type=1&amp;content_type=application%2Fpdf",
+    "__SEARCH__": "https://www.indy.gov/workflow/view-and-search-public-contracts",
+    "__IT1__": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/DnDhoGsSRrOmqEw3GpRP",
+    "__IT2__": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/YwSO0jFcRBf73RZsFyrv",
+    "__MIRROR__": "https://mirrorindy.org/indianapolis-impd-license-plate-readers-gunshot-detection-technology-flock-sensors-contract/",
+    "__HEARING__": "https://mirrorindy.org/impd-budget-hearing-dalys-jett-indianapolis-chief-tanya-terry-city-county-council/",
+    "__WVXU__": "https://www.wvxu.org/2026-09-24/five-indianapolis-police-officers-charged-for-misusing-flock-cameras",
+    "__YPOLICY__": "https://www.yahoo.com/news/us/articles/board-adjusts-impd-flock-policy-085936356.html",
+    "__YMEET__": "https://www.yahoo.com/news/politics/articles/indy-councilors-seek-public-input-104640469.html",
+    "__YCHIEF__": "https://www.yahoo.com/news/us/articles/impd-chief-says-more-flock-210518769.html",
+    "__HART__": "https://www.michaelpaulhart.com/post/the-sunday-post-december-6-2026-301-cameras-and-a-new-ordinance-30-million-walks-away-and-whe",
+    "__WTHR__": "https://www.wthr.com/article/news/local/indianapolis-city-county-councilor-proposes-new-restrictions-flock-license-plate-cameras/531-372a8167-a1ef-432e-979e-a04990421e87",
+}
+fd = json.loads((SRC / "flock-data" / "data.json").read_text())
+def hbars(items):
+    top = max(v for _, v, _, _ in items)
+    return "".join(f'<div class="hb" role="row"><span role="cell">{label}</span><div role="cell" title="{label}: {shown}"><i style="width:{80 * v / top:.1f}%"></i><b>{shown}</b></div></div>' for label, v, shown, _ in items) \
+        + '<p class="src">Sources: ' + "; ".join(src for *_, src in items) + ".</p>"
+ceilings = [("2021 · Vigilant Solutions", 500, "$500,000", '<a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/6NQoubBQUm6f8ylz3zGC">2021 board packet</a>'),
+            ("2022 · Flock", 1500, "$1,500,000", '<a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/bDxwClxHRf4ezbF7DGZg">2022 board packet</a>'),
+            ("2024 · Flock", 6000, "$6,000,000", '<a href="__IT1__">2024 board packet</a>')]
+retention = [("Older IMPD policy, Aug 2023 (per Councilor Brown)", 180, "up to 180", '180 days as reported by <a href="https://www.jesseforindy.com/emailarchives/08302026flock">Councilor Brown</a>'),
+             ("City contract, 2025", 30, "30", '<a href="__C__#page=2">contract p. 2</a>'),
+             ("Draft police order, Oct 2026", 30, "30", '<a href="__YPOLICY__">draft General Order 9.9</a>'),
+             ("Flock's own advice, Aug 2026", 7, "7", "Flock's recommendation in the same report"),
+             ("Eyes Off Indiana (advocacy group)", 7, "7", '<a href="https://eyesoffindiana.org/">its platform</a>')]
+LOOKUP = ('<form class="fl-search" id="flSearch" autocomplete="off"><label for="flAddr">Your address</label><div><input id="flAddr" list="flSugg" placeholder="200 E Washington St">'
+          '<datalist id="flSugg"></datalist><button type="submit">Find my district</button></div></form><p class="found" id="flFound" role="status"></p>'
+          '<p class="src">Addresses are looked up with the City of Indianapolis address locator. This site does not store them.</p>')
+lookup_js = (SRC / "flock-lookup.js").read_text().replace("__DATA__", json.dumps(fd, separators=(",", ":")).replace("</", "<\\/"))
+leaflet_css = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">'
+leaflet_js = '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>'
+fl_css = flock_css + """<style>
+.doc .lead{font-size:18px}.doc .src{font-size:13.5px;color:var(--ink-2)}
+.doc td:first-child{white-space:normal}
+.now,.card,.tiles li,.cal li,.era{background:var(--surface);border:1px solid var(--line)}
+.now{border-left:6px solid var(--accent);padding:2px 18px 6px;margin:18px 0}.doc .now h2{margin:12px 0 6px;font-size:21px}
+.doc ul.tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.tiles li{padding:12px 14px;margin:0;font-size:14px}.tiles b{display:block;font-family:var(--ps-title,Georgia,serif);font-size:32px;line-height:1.15}.tiles span{display:block}.tiles a{font-size:12.5px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.card{padding:2px 16px 6px}.doc .card h3{margin:12px 0 6px}
+.fl-search label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}.fl-search div{display:flex;flex-wrap:wrap;gap:8px}
+.fl-search input{flex:1 1 220px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--axis);background:#fff;color:var(--ink)}
+.fl-search button{font:inherit;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.found:empty{display:none}.found{background:var(--accent-soft);border:1px solid var(--accent);padding:10px 14px}.found.bad{background:var(--surface);border-color:var(--line)}
+.fl-map{height:520px;border:1px solid var(--line);background:var(--surface);z-index:0;margin:10px 0}
+table.bars td{padding:3px 12px;vertical-align:middle}table.bars td:first-child{width:42%;font-weight:400}table.bars tr{cursor:pointer}table.bars tr.on,table.bars tr:hover{background:var(--accent-soft)}
+table.bars button{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-decoration:underline}
+table.bars div,.hb div{display:flex;align-items:center;gap:8px}table.bars i,.hb i{display:block;height:12px;background:var(--accent);border-radius:0 4px 4px 0 !important}
+table.bars i{max-width:calc(100% - 34px)}table.bars b,.hb b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hbars{background:var(--surface);border:1px solid var(--line);padding:10px 14px}.hb{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:10px;align-items:center;font-size:14px;padding:5px 0}.doc .hbars p{margin:8px 0 2px;max-width:none}
+.era{padding:2px 16px 4px;margin:0 0 0 14px;border-left:6px solid var(--accent)}.era+.era{margin-top:10px}.doc .era h3{margin:12px 0 4px}.era h3 span{font-family:var(--ps-mono,monospace);font-size:14px;margin-right:10px;color:var(--accent)}
+.doc ol.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.steps li{margin:0;background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--grid);padding:8px 10px;font-size:13px}.steps li.on{border-top-color:var(--accent);background:var(--accent-soft)}.steps b{display:block;font-size:14.5px}
+.doc ul.nots{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.nots li{margin:0;background:var(--surface);border:1px dashed var(--axis);padding:8px 12px;font-weight:600;font-size:14px}.nots li::before{content:"✕ ";color:var(--down)}
+.doc ul.cal{list-style:none;padding:0}.cal li{display:flex;gap:16px;padding:4px 16px 4px 0;margin:0 0 10px;max-width:none}.cal .date{background:var(--ink);color:#fdf7e2;text-align:center;padding:12px 16px;align-self:flex-start;margin:-4px 0}.cal .date span{display:block;font-size:13px}.cal .date b{font-size:30px;font-family:var(--ps-title,Georgia,serif)}.doc .cal h3{margin:8px 0 2px}.cal p{margin:4px 0}
+.doc .note{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+table.price td:first-child{width:100%}table.price td div{font-weight:400;font-size:13.5px;color:var(--ink-2)}.doc table.price .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.doc ul.tiles{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.fl-map{height:380px}.hb{grid-template-columns:1fr;gap:2px}table.bars td:first-child span{display:block;font-size:12.5px}}
+</style>"""
+prices = json.loads((SRC / "flock-data" / "prices.json").read_text())["groups"]
+assert sorted(i[0] for g in prices for i in g["items"]) == list(range(1, 26))  # every line of the contract's list
+price = {i[0]: i for g in prices for i in g["items"]}
+def price_tables():
+    out = []
+    for g in prices:
+        link = f' <a href="{g["url"]}">{g["link"]} ↗</a>' if g["url"] else ""
+        rows_ = "".join(f'<tr><td>{n}<div>{d}{". " if d and d[-1] != "." else " " if d else ""}Line {line}.</div></td><td class="n">${v:,}</td></tr>' for line, n, d, v in g["items"])
+        out.append(f'<h3>{g["name"]}</h3><p class="src">{g["note"]}{link}</p><div class="tbl-wrap"><table class="price"><thead><tr><th>Item</th><th class="n">List price</th></tr></thead><tbody>{rows_}</tbody></table></div>')
+    return "".join(out)
+def compare():
+    picks = [(24, "Fixed-wing drone"), (25, "Rotorcraft drone"), (22, "FlockOS Elite software"), (12, "Gunshot detection, 1 sq. mile"), (5, "Long-range plate reader"), (1, "Fixed plate reader")]
+    return "".join(f'<div class="hb" role="row"><span role="cell">{label}</span><div role="cell" title="{label}: ${price[i][3]:,}"><i style="width:{max(80 * price[i][3] / 466000, .6):.1f}%"></i><b>${price[i][3]:,}</b></div></div>' for i, label in picks)
+contract_quotes = json.loads((SRC / "flock-data" / "contract-quotes.json").read_text(encoding="utf-8"))
+def quote_popups(body):
+    """Contract page links open a pop-up with that page's wording; Proposal 395 cards bring their own templates."""
+    url = FLOCK_LINKS["__C__"]
+    body = re.sub(r'<a href="%s#page=(\d+)"' % re.escape(url), lambda m: f'<a href="{url}#page={m[1]}" data-q="c{m[1]}"', body)
+    for n in sorted(set(re.findall(r'data-q="c(\d+)"', body)), key=int):
+        title, quotes = contract_quotes[n]  # a newly cited page needs its wording added to contract-quotes.json
+        body += (f'<template id="q-c{n}"><h3>{title}</h3>' + "".join(f"<blockquote>“{html.escape(t, quote=False)}”</blockquote>" for t in quotes)
+                 + f'<p class="src">The contract calls Flock “Contractor.” <a href="{url}#page={n}" target="_blank" rel="noopener">Open page {n} of the contract ↗</a></p></template>')
+    return body + (SRC / "flock-quotes.html").read_text() if "data-q=" in body else body
+def flock_page(path, key, title, desc, win, body, extra_head="", scripts=""):
+    for k, v in {"__LOOKUP__": LOOKUP, "__CEILINGS__": hbars(ceilings), "__RETENTION__": hbars(retention), "__TOTAL__": f"{fd['total']:,}", "__FLOCK__": f"{fd['flock']:,}",
+                 "__ASOF__": "December 7, 2026", "__PRICES__": price_tables(), "__COMPARE__": compare(), **FLOCK_LINKS}.items():
+        body = body.replace(k, v)
+    assert not re.search(r"__[A-Z0-9]+__", body), path
+    body = quote_popups(body)
+    body = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', body)
+    pg = (head(title, desc) + extra_head + fl_css + "</head>\n<body>\n" + bar(key) + notice(path, FLOCK_UPDATED) + '<main class="doc">' + flock_tabs(key) + body + "</main>" + foot(FLOCK_UPDATED) + scripts + "\n</body>\n</html>\n")
+    out = ROOT / path.strip("/"); out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(theme(pg, '<main class="doc"', win))
+flock_page("/flock", "flock", "Flock Cameras in Indianapolis", "A local guide to Flock license plate readers: mapped cameras by council district, how the city got here, what could change and how to take part.",
+           "Flock in Indianapolis", (SRC / "flock-home.html").read_text(), leaflet_css, leaflet_js + "<script>" + lookup_js + "</script>")
+flock_page("/flock/proposal-395", "flock-395", "Proposal 395: Indianapolis Plate Reader Ordinance", "What City-County Council Proposal 395 would require for license plate readers, what it leaves out and where it stands.",
+           "Proposal 395", (SRC / "flock-395.html").read_text(), scripts="<script>" + lookup_js + "</script>")
+flock_page("/flock/options", "flock-options", "Options for Indianapolis License Plate Reader Rules", "Safeguards that could be written into ordinance, police policy or state law, with what exists today and the questions each raises.",
+           "Options", (SRC / "flock-options.html").read_text())
+flock_page("/flock/experts", "flock-experts", "What Security and Privacy Experts Recommend on License Plate Readers", "Recommendations from the ACLU, EFF and security researchers Benn Jordan and Jon Gaines, with Flock's response.",
+           "Experts", (SRC / "flock-experts.html").read_text())
+flock_page("/flock/get-involved", "flock-involved", "Get Involved: Flock Cameras in Indianapolis", "Meetings, contacts, state legislators and records requests for residents who want a say on license plate readers.",
+           "Get Involved", (SRC / "flock-involved.html").read_text(), scripts="<script>" + lookup_js + "</script>")
+flock_page("/flock/prices", "flock-prices", "Flock Price List in the Indianapolis Contract", "The 25 items and prices in the city's Flock contract, from plate readers to gunshot sensors and drones, with links to Flock's product pages.",
+           "Price List", (SRC / "flock-prices.html").read_text())
+flock_page("/flock/record", "flock-record", "Indianapolis Flock and License Plate Reader Timeline", "Dated record of IMPD's license plate reader contracts from 2020 to 2026, with sources, open questions and template public records requests.",
+           "Full Record", body, scripts=copy_js)
 
 # ---------- Road funding (/road-funding) ----------
 # Data: _src/road-funding-data/data.json (from its build.py, which ties the formulas and totals to the state records).
@@ -528,7 +642,7 @@ c = c.replace("padding-block:28px 64px", "padding-block:0 64px", 1)
 # Match the page's 1040px column.
 c = c.replace("</style>\n</head>", '.site-bar{max-width:1040px}\n.ai-notice{max-width:1040px}\n</style>\n</head>', 1)
 c = re.sub(r'\s*<div class="ai-warn" role="note">.*?</div>', "", c, count=1)
-c = c.replace('<div class="wrap">', bar("cancel") + notice("/flock-cancellations", FLOCK_UPDATED) + '\n<div class="wrap" style="padding-top:28px">', 1)
+c = c.replace('<div class="wrap">', bar("cancel") + notice("/flock-cancellations", CANCEL_UPDATED) + '\n<div class="wrap" style="padding-top:28px">' + flock_tabs("cancel"), 1)
 (ROOT / "flock-cancellations").mkdir(exist_ok=True)
 (ROOT / "flock-cancellations" / "index.html").write_text(theme(c, '<div class="wrap"', "How Cities Dropped Flock"))
 
@@ -738,8 +852,14 @@ HOME_GROUPS = [
      [("/tif", "TIF explorer", "Every district in the county, rated and mapped"),
       ("/tif/money", "TIF money in and out", "Ten years of what each district took in and spent"),
       ("/tif/debt", "TIF borrowing and debt", "Every bond, and how much TIF money goes to paying it off")]),
-    ("Flock", "camera", FLOCK_UPDATED, "License plate readers in Indianapolis: every approval since 2021, and how other cities ended their contracts.",
-     [("/flock", "Flock timeline", "Every IMPD plate reader approval, the money and the open questions"),
+    ("Flock", "camera", FLOCK_UPDATED, "A local guide to Flock license plate readers: where things stand, what could change and how to take part.",
+     [("/flock", "Flock in Indianapolis", "Camera map by council district, key numbers and how we got here"),
+      ("/flock/proposal-395", "Proposal 395", "What the new council ordinance would and would not do"),
+      ("/flock/options", "Options for rules", "Possible safeguards and the questions each raises"),
+      ("/flock/experts", "What experts recommend", "ACLU, EFF and security researchers, and Flock's response"),
+      ("/flock/get-involved", "Get involved", "Meetings, contacts and records requests"),
+      ("/flock/prices", "Price list", "What each Flock item costs under the city contract"),
+      ("/flock/record", "Full record", "Every plate reader approval, the money and the open questions"),
       ("/flock-cancellations", "How cities dropped Flock", "Campaigns that ended contracts, and what they didn't win")]),
 ]
 home_groups = '<section class="groups" aria-label="Research by topic">' + "".join(

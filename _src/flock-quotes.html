@@ -1,0 +1,20 @@
+<dialog id="qBox" class="qbox" aria-label="Wording from the source document"><div id="qBody"></div><form method="dialog"><button>Close</button></form></dialog>
+<style>
+.qbox{width:min(560px,calc(100vw - 32px));max-height:85dvh;padding:4px 20px 16px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);box-shadow:var(--ps-drop-window,4px 4px 0 rgba(23,36,79,.45))}
+.qbox::backdrop{background:rgba(23,36,79,.5)}
+.qbox blockquote{margin:14px 0 4px;padding:2px 0 2px 14px;border-left:4px solid var(--accent);line-height:1.55}
+.qbox .src{margin:0 0 6px;padding-left:18px}.qbox form{text-align:right}
+.qbox button{font:inherit;font-weight:600;font-size:14px;padding:6px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+</style>
+<script>
+(function () {
+  const box = document.getElementById("qBox");
+  document.querySelectorAll("a[data-q]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !box.showModal) return;  // let "open in new tab" work
+    e.preventDefault();
+    document.getElementById("qBody").replaceChildren(document.getElementById("q-" + a.dataset.q).content.cloneNode(true));
+    box.showModal();
+  }));
+  box.addEventListener("click", (e) => { const r = box.getBoundingClientRect(); if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close(); });
+})();
+</script>
