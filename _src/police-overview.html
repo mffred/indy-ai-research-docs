@@ -1,0 +1,102 @@
+<!--PNAV:overview-->
+<h1>Indianapolis police, from the city's records</h1>
+<p class="lede">How fast officers arrive, what gets reported, what gets cleared and what it costs. Pick your district, then open any box for the full figures.</p>
+
+<p class="pick"><label for="pick">Your council district</label>
+<select id="pick"><option value="">Choose…</option>__OPTIONS__</select>
+<a href="/census">Not sure? Look up your address</a></p>
+<div id="mine" class="mine" hidden aria-live="polite"></div>
+
+<div class="cards">
+<section class="card wide">
+<div class="ch">__I_response__<h2 id="response">How fast do police arrive?</h2></div>
+<p class="big">__U_MED__ <span>minutes</span></p>
+<p class="sub">Half of urgent calls in __RT_YEAR__ got an officer within this. One in ten waited over __U_P90__.</p>
+<p class="ct">Middle wait on urgent calls, by district (minutes)</p>
+__CHART_response__
+<p class="limit">"Urgent" is this site's own list, and __U_NOARR__ of those calls have no usable arrival time. No bar means too few timed calls to show (District __NOBAR__).</p>
+<p class="go"><a href="/police/response-times">Response times →</a></p>
+</section>
+
+<section class="card">
+<div class="ch">__I_crime__<h2 id="crime">Is reported crime falling?</h2></div>
+<p class="big">__V_CHG_NUM__ <span>violent crime reports, __FIRST__ to __LAST__</span></p>
+<div class="pair">
+<div><p class="ct">Violent</p>__CHART_violent__</div>
+<div><p class="ct">Property</p>__CHART_property__</div>
+</div>
+<p class="limit">Reports are not all crime, rape is not in the public table, and three years is not a long trend.</p>
+<p class="go"><a href="/police/crime">Crime by district →</a></p>
+</section>
+
+<section class="card">
+<div class="ch">__I_cleared__<h2 id="cleared">How often is a case cleared?</h2></div>
+<p class="ct">Share of __LAST__ reports marked cleared</p>
+__CHART_cleared__
+<p class="limit">Cleared means arrest or exceptional means, not conviction. The city's table may not match IMPD's own figures.</p>
+<p class="go"><a href="/police/clearance">Cases cleared →</a></p>
+</section>
+
+<section class="card">
+<div class="ch">__I_force__<h2 id="force">What kind of force is used?</h2></div>
+<p class="big">__PEOPLE__ <span>people, __FIRST__ to __LAST__</span></p>
+<p class="ct">Most common kinds recorded (people; one person can have several)</p>
+__CHART_force__
+<p class="limit">The records do not say whether force was justified. Shootings are listed separately.</p>
+<p class="go"><a href="/police/records#force">Type, reason and race →</a> <a href="/police/force-by-district">Force by district →</a></p>
+</section>
+
+<section class="card">
+<div class="ch">__I_funding__<h2 id="cost">What does it cost?</h2></div>
+<p class="big">__B27__ <span>2027 budget as introduced, __SHARE__ of city and county spending plans</span></p>
+<p class="ct">Full-time police employees</p>
+__CHART_staff__
+<p class="limit">The Council has since passed the budget. A budget is a plan, not what was spent.</p>
+<p class="go"><a href="/police/funding">Funding →</a></p>
+</section>
+
+<section class="card wide">
+<div class="ch">__I_records__<h2 id="accountability">Shootings, complaints and discipline</h2></div>
+<div class="tiles"><p><b>__SHOOT__</b>police shooting incidents</p><p><b>__COMP__</b>citizen complaints</p><p><b>__DISC__</b>discipline cases</p></div>
+<p class="ct">Most serious action in each discipline case</p>
+__CHART_discipline__
+<p class="limit">Each table covers different years and has sharp breaks in what was recorded, so these are not trends. The totals include records from before 2015.</p>
+<p class="go"><a href="/police/records">Accountability records →</a></p>
+</section>
+</div>
+
+<h2 id="about">Reading these together</h2>
+<ul>
+<li>Each page states its own dates, sources and how to check its figures.</li>
+<li>Where a district includes Beech Grove, Lawrence, Speedway or Southport, IMPD's figures mostly do not describe that city's part of it. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</li>
+<li>The jail and courts are the <a href="/police/sheriff">Marion County Sheriff's</a> job, not IMPD's.</li>
+<li>Police license plate readers are covered on <a href="/flock/record">the full Flock record</a>.</li>
+</ul>
+<script>
+(function () {
+  var D = __DATA__, pick = document.getElementById("pick"), box = document.getElementById("mine");
+  function tile(value, label) { return "<p><b>" + value + "</b>" + label + "</p>"; }
+  function show(n) {
+    document.querySelectorAll("[data-d]").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-d") === n); });
+    var d = D.d[n];
+    box.hidden = !d;
+    if (!d) return;
+    box.innerHTML = '<p class="mh">District ' + n + '</p><div class="tiles">' +
+      tile(d.urgent ? d.urgent + " min" : "too few", "middle wait, urgent calls (all IMPD: " + D.all.urgent + ")") +
+      tile(d.violent, "violent crime reports, " + D.year + (d.vrate ? " (" + d.vrate + " per 1,000 residents)" : "")) +
+      tile(d.property, "property crime reports, " + D.year + (d.prate ? " (" + d.prate + " per 1,000)" : "")) +
+      tile(d.clv, "of violent reports cleared (all IMPD: " + D.all.clv + ")") +
+      tile(d.force, "use of force cases, " + D.year) + "</div>" +
+      (d.cities ? '<p class="limit">This district includes part of ' + d.cities + ", which has its own police. These are IMPD's records only. <a href='/police/other-cities'>See the other cities' police</a>.</p>" : "") +
+      '<p class="limit">Districts differ in people, visitors and kinds of calls, so a difference does not by itself show why.</p>';
+  }
+  pick.addEventListener("change", function () {
+    var url = new URL(location.href);
+    pick.value ? url.searchParams.set("district", pick.value) : url.searchParams.delete("district");
+    history.replaceState(null, "", url);
+    show(pick.value);
+  });
+  var start = new URLSearchParams(location.search).get("district");
+  if (D.d[start]) { pick.value = start; show(start); }
+})();
+</script>

@@ -1,0 +1,162 @@
+{
+ "years": [
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "actual": [
+  120361467,
+  111771582,
+  115119955,
+  118454431,
+  121278601,
+  110884951,
+  123027786,
+  135041032,
+  146351458
+ ],
+ "adopted2025": 141392282,
+ "revised2025": 148166782,
+ "budget2027": 154876189,
+ "funds2027": [
+  [
+   "County General",
+   74717576
+  ],
+  [
+   "Cnty Public Safety Income Tax",
+   54816845
+  ],
+  [
+   "Sheriff's Med Care for Inmates",
+   20941328
+  ],
+  [
+   "Federal Grants - County",
+   1878107
+  ],
+  [
+   "State of Indiana Grants - County",
+   1378261
+  ],
+  [
+   "Cumulative Capital Improvement",
+   554055
+  ],
+  [
+   "Sheriff's Civil Division Fees",
+   260000
+  ],
+  [
+   "County (Corr) Misdemeanant",
+   256698
+  ],
+  [
+   "Sex & Violent Offender Admin",
+   27000
+  ],
+  [
+   "County State Law Enforcement",
+   20000
+  ],
+  [
+   "County Extradition",
+   15000
+  ],
+  [
+   "County Federal Law Enforcement",
+   11320
+  ],
+  [
+   "Drug Free Community - County",
+   0
+  ],
+  [
+   "Sheriff's Continuing Education",
+   0
+  ]
+ ],
+ "spend2027": [
+  [
+   "Personal Services",
+   101684536
+  ],
+  [
+   "Materials and Supplies",
+   2339117
+  ],
+  [
+   "Other Services and Charges",
+   50036981
+  ],
+  [
+   "Capital",
+   815555
+  ]
+ ],
+ "sources": {
+  "actual": {
+   "2017": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2020%20Adopted%20Budget.pdf",
+    "page": 54,
+    "book": "2020-adopted"
+   },
+   "2018": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2021%20Adopted%20Budget.pdf",
+    "page": 56,
+    "book": "2021-adopted"
+   },
+   "2019": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2022%20Adopted%20Budget.pdf",
+    "page": 68,
+    "book": "2022-adopted"
+   },
+   "2020": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2023%20Adopted%20Budget.pdf",
+    "page": 64,
+    "book": "2023-adopted"
+   },
+   "2021": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2024%20Adopted%20Budget.pdf",
+    "page": 70,
+    "book": "2024-adopted"
+   },
+   "2022": {
+    "url": "https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2024%20Adopted%20Budget.pdf",
+    "page": 70,
+    "book": "2024-adopted"
+   },
+   "2023": {
+    "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmlbepoky0d9d07iqv9rd0eb4",
+    "page": 69,
+    "book": "2026-adopted"
+   },
+   "2024": {
+    "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmt965kw511q707lc532lb3zf",
+    "page": 56,
+    "book": "2027-proposed"
+   },
+   "2025": {
+    "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmt965kw511q707lc532lb3zf",
+    "page": 56,
+    "book": "2027-proposed"
+   }
+  },
+  "adopted2025": {
+   "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmlbepoky0d9d07iqv9rd0eb4",
+   "page": 69,
+   "book": "2026-adopted"
+  },
+  "book2027": {
+   "url": "https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmt965kw511q707lc532lb3zf",
+   "page": 56,
+   "book": "2027-proposed"
+  }
+ }
+}

@@ -1,0 +1,1957 @@
+{
+ "year": 2025,
+ "fetched": "2026-12-06",
+ "total": 688896,
+ "left": [
+  [
+   "Started by an officer",
+   253242
+  ],
+  [
+   "Logged by another police agency",
+   266
+  ],
+  [
+   "Patrols, traffic stops and off-duty jobs",
+   12068
+  ],
+  [
+   "Cancelled, duplicate or handed to another agency",
+   28510
+  ]
+ ],
+ "officerZero": [
+  249596,
+  253242
+ ],
+ "quality": {
+  "kept": 394810,
+  "noArrival": 133714,
+  "notPositive": 7,
+  "overDay": 1,
+  "underMinute": 2698
+ },
+ "unplaced": {
+  "all": 15066,
+  "urgent": 2519
+ },
+ "districtFieldMismatch": [
+  47778,
+  378672
+ ],
+ "urgent": {
+  "calls": 71495,
+  "timed": 60611,
+  "median": 6.3,
+  "p90": 13.5
+ },
+ "all": {
+  "calls": 394810,
+  "timed": 261088,
+  "median": 8.8,
+  "p90": 43.1
+ },
+ "narrow": {
+  "calls": 36495,
+  "timed": 30549,
+  "median": 5.7,
+  "p90": 13.0
+ },
+ "stages": {
+  "urgent": {
+   "wait": {
+    "median": 1.0,
+    "p90": 2.5
+   },
+   "travel": {
+    "median": 5.0,
+    "p90": 11.3
+   }
+  },
+  "all": {
+   "wait": {
+    "median": 1.3,
+    "p90": 26.1
+   },
+   "travel": {
+    "median": 6.2,
+    "p90": 18.1
+   }
+  }
+ },
+ "types": [
+  {
+   "group": "Shots fired",
+   "codes": [
+    "Shots - Shots Fired"
+   ],
+   "calls": 7593,
+   "timed": 6215,
+   "median": 5.8,
+   "p90": 13.0
+  },
+  {
+   "group": "Person shot or stabbed",
+   "codes": [
+    "Persht - Person Shot",
+    "Perstb - Person Stabbed"
+   ],
+   "calls": 1035,
+   "timed": 1015,
+   "median": 3.9,
+   "p90": 9.2
+  },
+  {
+   "group": "Weapon involved",
+   "codes": [
+    "Perarm - Person Armed W/Weapon",
+    "Disturweap - Disturbance W Weapon",
+    "Fightweap - Fight W Weapon"
+   ],
+   "calls": 5709,
+   "timed": 4912,
+   "median": 5.7,
+   "p90": 11.8
+  },
+  {
+   "group": "Fight",
+   "codes": [
+    "Fight - Fight"
+   ],
+   "calls": 1645,
+   "timed": 1338,
+   "median": 5.5,
+   "p90": 11.3
+  },
+  {
+   "group": "Disturbance",
+   "codes": [
+    "Distur - Disturbance"
+   ],
+   "calls": 30275,
+   "timed": 26279,
+   "median": 7.0,
+   "p90": 13.8
+  },
+  {
+   "group": "Robbery or carjacking",
+   "codes": [
+    "Robbinper-Robbery Of A Person / In-Progress",
+    "Robbinbus-Robbery Of A Business / In-Progress",
+    "Vehjack - Vehicle / Carjacking"
+   ],
+   "calls": 539,
+   "timed": 494,
+   "median": 5.0,
+   "p90": 13.2
+  },
+  {
+   "group": "Burglary in progress",
+   "codes": [
+    "Burglary To Resd / In-Progress",
+    "Burglary To Business / In-Progress",
+    "Burgin - Burglary / In-Progress"
+   ],
+   "calls": 2142,
+   "timed": 1985,
+   "median": 4.8,
+   "p90": 9.4
+  },
+  {
+   "group": "Theft or vehicle theft in progress",
+   "codes": [
+    "Thefin - Theft / In-Prog",
+    "Vehinstl-Vehicle Stolen / In-Progress"
+   ],
+   "calls": 4725,
+   "timed": 3783,
+   "median": 6.0,
+   "p90": 15.2
+  },
+  {
+   "group": "Holdup or panic alarm",
+   "codes": [
+    "Alarmhol - Alarm / Holdup",
+    "Alarmpan - Alarm / Panic"
+   ],
+   "calls": 4430,
+   "timed": 3448,
+   "median": 5.8,
+   "p90": 12.2
+  },
+  {
+   "group": "Call for help",
+   "codes": [
+    "Callfh - Call For Help"
+   ],
+   "calls": 2231,
+   "timed": 1946,
+   "median": 6.0,
+   "p90": 11.2
+  },
+  {
+   "group": "Crash with injury",
+   "codes": [
+    "Accpi - Accident / Pi",
+    "Accpihr - Accident / Pi Hit/Run",
+    "Accsbi - Accident / Sbi/Poss Fatal",
+    "Accfatal - Accident / Fatal"
+   ],
+   "calls": 5978,
+   "timed": 5022,
+   "median": 6.3,
+   "p90": 22.7
+  },
+  {
+   "group": "Overdose, person down or injured",
+   "codes": [
+    "Ovrdos - Overdose",
+    "Perdwn - Person Down",
+    "Perinj - Person Injured"
+   ],
+   "calls": 3581,
+   "timed": 2701,
+   "median": 4.9,
+   "p90": 10.3
+  },
+  {
+   "group": "Suicide threat or attempt",
+   "codes": [
+    "Suicidal- Suicidal Person",
+    "Suiatt - Suicide / Attempt"
+   ],
+   "calls": 1612,
+   "timed": 1473,
+   "median": 7.1,
+   "p90": 16.0
+  }
+ ],
+ "districts": [
+  {
+   "n": 1,
+   "cities": [],
+   "urgent": {
+    "calls": 1633,
+    "timed": 1374,
+    "median": 6.6,
+    "p90": 14.1
+   },
+   "all": {
+    "calls": 11419,
+    "timed": 6720,
+    "median": 9.7,
+    "p90": 45.7
+   }
+  },
+  {
+   "n": 2,
+   "cities": [],
+   "urgent": {
+    "calls": 1671,
+    "timed": 1445,
+    "median": 8.1,
+    "p90": 16.9
+   },
+   "all": {
+    "calls": 10872,
+    "timed": 7192,
+    "median": 11.7,
+    "p90": 48.0
+   }
+  },
+  {
+   "n": 3,
+   "cities": [],
+   "urgent": {
+    "calls": 1672,
+    "timed": 1462,
+    "median": 7.2,
+    "p90": 14.6
+   },
+   "all": {
+    "calls": 10702,
+    "timed": 7445,
+    "median": 10.2,
+    "p90": 46.1
+   }
+  },
+  {
+   "n": 4,
+   "cities": [
+    "Lawrence"
+   ],
+   "urgent": {
+    "calls": 1200,
+    "timed": 1034,
+    "median": 7.7,
+    "p90": 16.2
+   },
+   "all": {
+    "calls": 8957,
+    "timed": 6110,
+    "median": 11.4,
+    "p90": 47.8
+   }
+  },
+  {
+   "n": 5,
+   "cities": [],
+   "urgent": {
+    "calls": 2719,
+    "timed": 2275,
+    "median": 6.5,
+    "p90": 13.4
+   },
+   "all": {
+    "calls": 14821,
+    "timed": 8821,
+    "median": 9.2,
+    "p90": 44.8
+   }
+  },
+  {
+   "n": 6,
+   "cities": [],
+   "urgent": {
+    "calls": 1715,
+    "timed": 1334,
+    "median": 6.6,
+    "p90": 13.1
+   },
+   "all": {
+    "calls": 11001,
+    "timed": 5784,
+    "median": 9.3,
+    "p90": 47.2
+   }
+  },
+  {
+   "n": 7,
+   "cities": [],
+   "urgent": {
+    "calls": 1802,
+    "timed": 1580,
+    "median": 5.8,
+    "p90": 12.7
+   },
+   "all": {
+    "calls": 10223,
+    "timed": 7228,
+    "median": 8.7,
+    "p90": 41.0
+   }
+  },
+  {
+   "n": 8,
+   "cities": [],
+   "urgent": {
+    "calls": 7436,
+    "timed": 6489,
+    "median": 5.5,
+    "p90": 11.6
+   },
+   "all": {
+    "calls": 33617,
+    "timed": 23219,
+    "median": 7.3,
+    "p90": 39.6
+   }
+  },
+  {
+   "n": 9,
+   "cities": [
+    "Lawrence"
+   ],
+   "urgent": {
+    "calls": 4019,
+    "timed": 3372,
+    "median": 6.8,
+    "p90": 14.8
+   },
+   "all": {
+    "calls": 20398,
+    "timed": 12491,
+    "median": 9.3,
+    "p90": 44.6
+   }
+  },
+  {
+   "n": 10,
+   "cities": [
+    "Lawrence"
+   ],
+   "urgent": {
+    "calls": 55,
+    "timed": 45,
+    "median": 8.4,
+    "p90": 20.2
+   },
+   "all": {
+    "calls": 449,
+    "timed": 278,
+    "median": 16.3,
+    "p90": 49.1
+   }
+  },
+  {
+   "n": 11,
+   "cities": [
+    "Speedway"
+   ],
+   "urgent": {
+    "calls": 1591,
+    "timed": 1352,
+    "median": 6.4,
+    "p90": 13.9
+   },
+   "all": {
+    "calls": 9587,
+    "timed": 5806,
+    "median": 9.1,
+    "p90": 45.0
+   }
+  },
+  {
+   "n": 12,
+   "cities": [],
+   "urgent": {
+    "calls": 6124,
+    "timed": 4939,
+    "median": 5.7,
+    "p90": 12.2
+   },
+   "all": {
+    "calls": 33433,
+    "timed": 22699,
+    "median": 7.4,
+    "p90": 35.8
+   }
+  },
+  {
+   "n": 13,
+   "cities": [],
+   "urgent": {
+    "calls": 7652,
+    "timed": 6298,
+    "median": 6.0,
+    "p90": 12.6
+   },
+   "all": {
+    "calls": 35884,
+    "timed": 23574,
+    "median": 7.8,
+    "p90": 38.2
+   }
+  },
+  {
+   "n": 14,
+   "cities": [],
+   "urgent": {
+    "calls": 5160,
+    "timed": 4196,
+    "median": 6.2,
+    "p90": 13.0
+   },
+   "all": {
+    "calls": 25890,
+    "timed": 16175,
+    "median": 8.4,
+    "p90": 43.9
+   }
+  },
+  {
+   "n": 15,
+   "cities": [],
+   "urgent": {
+    "calls": 2278,
+    "timed": 1952,
+    "median": 6.8,
+    "p90": 15.7
+   },
+   "all": {
+    "calls": 12557,
+    "timed": 7470,
+    "median": 9.9,
+    "p90": 52.7
+   }
+  },
+  {
+   "n": 16,
+   "cities": [
+    "Speedway"
+   ],
+   "urgent": {
+    "calls": 1682,
+    "timed": 1540,
+    "median": 7.3,
+    "p90": 14.7
+   },
+   "all": {
+    "calls": 10130,
+    "timed": 7196,
+    "median": 10.1,
+    "p90": 43.2
+   }
+  },
+  {
+   "n": 17,
+   "cities": [],
+   "urgent": {
+    "calls": 2798,
+    "timed": 2597,
+    "median": 6.7,
+    "p90": 13.7
+   },
+   "all": {
+    "calls": 16853,
+    "timed": 12784,
+    "median": 9.6,
+    "p90": 42.4
+   }
+  },
+  {
+   "n": 18,
+   "cities": [],
+   "urgent": {
+    "calls": 6268,
+    "timed": 5137,
+    "median": 5.3,
+    "p90": 11.7
+   },
+   "all": {
+    "calls": 34829,
+    "timed": 23306,
+    "median": 7.8,
+    "p90": 43.1
+   }
+  },
+  {
+   "n": 19,
+   "cities": [
+    "Beech Grove"
+   ],
+   "urgent": {
+    "calls": 2869,
+    "timed": 2492,
+    "median": 5.2,
+    "p90": 10.6
+   },
+   "all": {
+    "calls": 14130,
+    "timed": 9208,
+    "median": 6.7,
+    "p90": 35.4
+   }
+  },
+  {
+   "n": 20,
+   "cities": [
+    "Beech Grove"
+   ],
+   "urgent": {
+    "calls": 1619,
+    "timed": 1360,
+    "median": 7.8,
+    "p90": 15.1
+   },
+   "all": {
+    "calls": 10083,
+    "timed": 6471,
+    "median": 11.3,
+    "p90": 51.0
+   }
+  },
+  {
+   "n": 21,
+   "cities": [],
+   "urgent": {
+    "calls": 1514,
+    "timed": 1379,
+    "median": 7.6,
+    "p90": 15.8
+   },
+   "all": {
+    "calls": 9737,
+    "timed": 7192,
+    "median": 10.8,
+    "p90": 44.3
+   }
+  },
+  {
+   "n": 22,
+   "cities": [],
+   "urgent": {
+    "calls": 1337,
+    "timed": 1196,
+    "median": 7.8,
+    "p90": 16.1
+   },
+   "all": {
+    "calls": 8084,
+    "timed": 5873,
+    "median": 10.3,
+    "p90": 46.7
+   }
+  },
+  {
+   "n": 23,
+   "cities": [
+    "Southport"
+   ],
+   "urgent": {
+    "calls": 2099,
+    "timed": 1860,
+    "median": 6.1,
+    "p90": 12.6
+   },
+   "all": {
+    "calls": 12563,
+    "timed": 8736,
+    "median": 8.4,
+    "p90": 42.7
+   }
+  },
+  {
+   "n": 24,
+   "cities": [],
+   "urgent": {
+    "calls": 1335,
+    "timed": 1156,
+    "median": 7.0,
+    "p90": 13.8
+   },
+   "all": {
+    "calls": 8342,
+    "timed": 5870,
+    "median": 9.6,
+    "p90": 47.3
+   }
+  },
+  {
+   "n": 25,
+   "cities": [],
+   "urgent": {
+    "calls": 728,
+    "timed": 641,
+    "median": 9.4,
+    "p90": 18.6
+   },
+   "all": {
+    "calls": 5183,
+    "timed": 3525,
+    "median": 12.7,
+    "p90": 54.8
+   }
+  }
+ ],
+ "years": [
+  {
+   "year": 2020,
+   "fetched": "2026-12-07",
+   "total": 707774,
+   "urgent": {
+    "calls": 95233,
+    "timed": 83591,
+    "median": 5.7,
+    "p90": 11.9
+   },
+   "all": {
+    "calls": 446409,
+    "timed": 307480,
+    "median": 7.4,
+    "p90": 35.7
+   },
+   "narrow": {
+    "calls": 46738,
+    "timed": 40876,
+    "median": 5.0,
+    "p90": 10.9
+   },
+   "groups": {
+    "Shots fired": 11319,
+    "Person shot or stabbed": 1551,
+    "Weapon involved": 6396,
+    "Fight": 2812,
+    "Disturbance": 43238,
+    "Robbery or carjacking": 1227,
+    "Burglary in progress": 2944,
+    "Theft or vehicle theft in progress": 5257,
+    "Holdup or panic alarm": 4950,
+    "Call for help": 2360,
+    "Crash with injury": 6362,
+    "Overdose, person down or injured": 5268,
+    "Suicide threat or attempt": 1549
+   },
+   "left": [
+    [
+     "Started by an officer",
+     214776
+    ],
+    [
+     "Logged by another police agency",
+     585
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     12842
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     33162
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.0,
+     "p90": 2.5
+    },
+    "travel": {
+     "median": 4.4,
+     "p90": 9.9
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 2349,
+     "timed": 2061,
+     "median": 6.8,
+     "p90": 13.8
+    },
+    "2": {
+     "calls": 1816,
+     "timed": 1603,
+     "median": 7.4,
+     "p90": 14.9
+    },
+    "3": {
+     "calls": 1732,
+     "timed": 1582,
+     "median": 6.9,
+     "p90": 13.4
+    },
+    "4": {
+     "calls": 1306,
+     "timed": 1170,
+     "median": 7.0,
+     "p90": 13.7
+    },
+    "5": {
+     "calls": 3458,
+     "timed": 3023,
+     "median": 5.7,
+     "p90": 11.6
+    },
+    "6": {
+     "calls": 2233,
+     "timed": 1838,
+     "median": 5.9,
+     "p90": 11.7
+    },
+    "7": {
+     "calls": 1946,
+     "timed": 1710,
+     "median": 5.9,
+     "p90": 12.2
+    },
+    "8": {
+     "calls": 9719,
+     "timed": 8540,
+     "median": 4.9,
+     "p90": 10.1
+    },
+    "9": {
+     "calls": 6080,
+     "timed": 5401,
+     "median": 6.1,
+     "p90": 12.3
+    },
+    "10": {
+     "calls": 205,
+     "timed": 185,
+     "median": 6.9,
+     "p90": 18.9
+    },
+    "11": {
+     "calls": 2299,
+     "timed": 2027,
+     "median": 5.6,
+     "p90": 11.5
+    },
+    "12": {
+     "calls": 7183,
+     "timed": 6248,
+     "median": 5.0,
+     "p90": 10.5
+    },
+    "13": {
+     "calls": 9528,
+     "timed": 8227,
+     "median": 5.1,
+     "p90": 10.5
+    },
+    "14": {
+     "calls": 5964,
+     "timed": 5038,
+     "median": 5.5,
+     "p90": 11.2
+    },
+    "15": {
+     "calls": 3968,
+     "timed": 3539,
+     "median": 6.1,
+     "p90": 12.2
+    },
+    "16": {
+     "calls": 2617,
+     "timed": 2427,
+     "median": 6.4,
+     "p90": 13.0
+    },
+    "17": {
+     "calls": 4837,
+     "timed": 4425,
+     "median": 6.0,
+     "p90": 12.4
+    },
+    "18": {
+     "calls": 9131,
+     "timed": 7789,
+     "median": 5.1,
+     "p90": 10.7
+    },
+    "19": {
+     "calls": 5230,
+     "timed": 4633,
+     "median": 5.3,
+     "p90": 10.3
+    },
+    "20": {
+     "calls": 2217,
+     "timed": 1882,
+     "median": 7.0,
+     "p90": 14.5
+    },
+    "21": {
+     "calls": 2113,
+     "timed": 1959,
+     "median": 7.0,
+     "p90": 14.5
+    },
+    "22": {
+     "calls": 1779,
+     "timed": 1627,
+     "median": 7.1,
+     "p90": 13.9
+    },
+    "23": {
+     "calls": 3111,
+     "timed": 2845,
+     "median": 5.8,
+     "p90": 11.5
+    },
+    "24": {
+     "calls": 1589,
+     "timed": 1441,
+     "median": 7.0,
+     "p90": 13.2
+    },
+    "25": {
+     "calls": 714,
+     "timed": 602,
+     "median": 8.0,
+     "p90": 15.3
+    }
+   }
+  },
+  {
+   "year": 2021,
+   "fetched": "2026-12-07",
+   "total": 795579,
+   "urgent": {
+    "calls": 89065,
+    "timed": 75643,
+    "median": 6.1,
+    "p90": 12.9
+   },
+   "all": {
+    "calls": 458716,
+    "timed": 303214,
+    "median": 8.1,
+    "p90": 40.2
+   },
+   "narrow": {
+    "calls": 44891,
+    "timed": 37751,
+    "median": 5.4,
+    "p90": 12.1
+   },
+   "groups": {
+    "Shots fired": 10283,
+    "Person shot or stabbed": 1542,
+    "Weapon involved": 6244,
+    "Fight": 2274,
+    "Disturbance": 39801,
+    "Robbery or carjacking": 1019,
+    "Burglary in progress": 2568,
+    "Theft or vehicle theft in progress": 4373,
+    "Holdup or panic alarm": 5046,
+    "Call for help": 1942,
+    "Crash with injury": 7096,
+    "Overdose, person down or injured": 5149,
+    "Suicide threat or attempt": 1728
+   },
+   "left": [
+    [
+     "Started by an officer",
+     288204
+    ],
+    [
+     "Logged by another police agency",
+     792
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     14284
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     33583
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.1,
+     "p90": 2.7
+    },
+    "travel": {
+     "median": 4.7,
+     "p90": 10.7
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 2516,
+     "timed": 2015,
+     "median": 6.8,
+     "p90": 13.7
+    },
+    "2": {
+     "calls": 1948,
+     "timed": 1650,
+     "median": 7.3,
+     "p90": 14.8
+    },
+    "3": {
+     "calls": 1802,
+     "timed": 1643,
+     "median": 7.2,
+     "p90": 14.1
+    },
+    "4": {
+     "calls": 1383,
+     "timed": 1243,
+     "median": 8.0,
+     "p90": 17.0
+    },
+    "5": {
+     "calls": 3372,
+     "timed": 2780,
+     "median": 6.2,
+     "p90": 12.8
+    },
+    "6": {
+     "calls": 2346,
+     "timed": 1885,
+     "median": 6.0,
+     "p90": 11.5
+    },
+    "7": {
+     "calls": 1878,
+     "timed": 1620,
+     "median": 6.1,
+     "p90": 12.4
+    },
+    "8": {
+     "calls": 8319,
+     "timed": 7207,
+     "median": 5.0,
+     "p90": 10.7
+    },
+    "9": {
+     "calls": 5405,
+     "timed": 4584,
+     "median": 6.6,
+     "p90": 13.6
+    },
+    "10": {
+     "calls": 111,
+     "timed": 85,
+     "median": 6.6,
+     "p90": 13.7
+    },
+    "11": {
+     "calls": 2083,
+     "timed": 1794,
+     "median": 6.1,
+     "p90": 12.7
+    },
+    "12": {
+     "calls": 6652,
+     "timed": 5635,
+     "median": 5.4,
+     "p90": 10.9
+    },
+    "13": {
+     "calls": 8603,
+     "timed": 7059,
+     "median": 5.7,
+     "p90": 12.1
+    },
+    "14": {
+     "calls": 5924,
+     "timed": 4860,
+     "median": 6.0,
+     "p90": 12.5
+    },
+    "15": {
+     "calls": 3619,
+     "timed": 3098,
+     "median": 6.3,
+     "p90": 13.2
+    },
+    "16": {
+     "calls": 2510,
+     "timed": 2254,
+     "median": 7.0,
+     "p90": 14.2
+    },
+    "17": {
+     "calls": 4398,
+     "timed": 4014,
+     "median": 6.5,
+     "p90": 13.4
+    },
+    "18": {
+     "calls": 8749,
+     "timed": 7150,
+     "median": 5.5,
+     "p90": 11.6
+    },
+    "19": {
+     "calls": 4162,
+     "timed": 3493,
+     "median": 5.4,
+     "p90": 11.1
+    },
+    "20": {
+     "calls": 2083,
+     "timed": 1748,
+     "median": 7.4,
+     "p90": 15.9
+    },
+    "21": {
+     "calls": 2114,
+     "timed": 1934,
+     "median": 7.5,
+     "p90": 16.2
+    },
+    "22": {
+     "calls": 1978,
+     "timed": 1762,
+     "median": 7.1,
+     "p90": 15.1
+    },
+    "23": {
+     "calls": 3006,
+     "timed": 2651,
+     "median": 6.0,
+     "p90": 12.6
+    },
+    "24": {
+     "calls": 1493,
+     "timed": 1291,
+     "median": 7.1,
+     "p90": 14.6
+    },
+    "25": {
+     "calls": 709,
+     "timed": 623,
+     "median": 8.5,
+     "p90": 16.8
+    }
+   }
+  },
+  {
+   "year": 2022,
+   "fetched": "2026-12-07",
+   "total": 749938,
+   "urgent": {
+    "calls": 79974,
+    "timed": 67739,
+    "median": 6.2,
+    "p90": 13.1
+   },
+   "all": {
+    "calls": 429094,
+    "timed": 285397,
+    "median": 8.2,
+    "p90": 39.7
+   },
+   "narrow": {
+    "calls": 41016,
+    "timed": 34454,
+    "median": 5.7,
+    "p90": 12.6
+   },
+   "groups": {
+    "Shots fired": 9618,
+    "Person shot or stabbed": 1350,
+    "Weapon involved": 6124,
+    "Fight": 1989,
+    "Disturbance": 34747,
+    "Robbery or carjacking": 844,
+    "Burglary in progress": 2238,
+    "Theft or vehicle theft in progress": 4211,
+    "Holdup or panic alarm": 4719,
+    "Call for help": 1842,
+    "Crash with injury": 6306,
+    "Overdose, person down or injured": 3889,
+    "Suicide threat or attempt": 2097
+   },
+   "left": [
+    [
+     "Started by an officer",
+     275919
+    ],
+    [
+     "Logged by another police agency",
+     952
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     11927
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     32046
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.1,
+     "p90": 2.8
+    },
+    "travel": {
+     "median": 4.8,
+     "p90": 10.8
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 2070,
+     "timed": 1768,
+     "median": 6.7,
+     "p90": 13.8
+    },
+    "2": {
+     "calls": 1743,
+     "timed": 1545,
+     "median": 7.5,
+     "p90": 16.4
+    },
+    "3": {
+     "calls": 1749,
+     "timed": 1582,
+     "median": 7.4,
+     "p90": 14.0
+    },
+    "4": {
+     "calls": 1231,
+     "timed": 1074,
+     "median": 8.1,
+     "p90": 16.4
+    },
+    "5": {
+     "calls": 3084,
+     "timed": 2727,
+     "median": 6.3,
+     "p90": 12.3
+    },
+    "6": {
+     "calls": 1973,
+     "timed": 1641,
+     "median": 6.0,
+     "p90": 12.0
+    },
+    "7": {
+     "calls": 1852,
+     "timed": 1540,
+     "median": 5.8,
+     "p90": 12.7
+    },
+    "8": {
+     "calls": 7654,
+     "timed": 6673,
+     "median": 5.3,
+     "p90": 11.1
+    },
+    "9": {
+     "calls": 4636,
+     "timed": 3959,
+     "median": 6.9,
+     "p90": 14.0
+    },
+    "10": {
+     "calls": 48,
+     "timed": 37,
+     "median": 7.3,
+     "p90": 12.4
+    },
+    "11": {
+     "calls": 1746,
+     "timed": 1560,
+     "median": 6.0,
+     "p90": 12.2
+    },
+    "12": {
+     "calls": 6270,
+     "timed": 5354,
+     "median": 5.7,
+     "p90": 11.6
+    },
+    "13": {
+     "calls": 8072,
+     "timed": 6515,
+     "median": 6.0,
+     "p90": 12.8
+    },
+    "14": {
+     "calls": 5372,
+     "timed": 4185,
+     "median": 6.0,
+     "p90": 12.3
+    },
+    "15": {
+     "calls": 3065,
+     "timed": 2589,
+     "median": 6.8,
+     "p90": 14.1
+    },
+    "16": {
+     "calls": 2086,
+     "timed": 1913,
+     "median": 7.2,
+     "p90": 14.7
+    },
+    "17": {
+     "calls": 3698,
+     "timed": 3390,
+     "median": 6.7,
+     "p90": 13.8
+    },
+    "18": {
+     "calls": 7272,
+     "timed": 5888,
+     "median": 5.6,
+     "p90": 11.9
+    },
+    "19": {
+     "calls": 3409,
+     "timed": 2792,
+     "median": 5.2,
+     "p90": 10.7
+    },
+    "20": {
+     "calls": 1995,
+     "timed": 1593,
+     "median": 7.7,
+     "p90": 15.4
+    },
+    "21": {
+     "calls": 1825,
+     "timed": 1625,
+     "median": 7.6,
+     "p90": 16.1
+    },
+    "22": {
+     "calls": 1674,
+     "timed": 1486,
+     "median": 7.8,
+     "p90": 15.0
+    },
+    "23": {
+     "calls": 2497,
+     "timed": 2171,
+     "median": 5.9,
+     "p90": 12.3
+    },
+    "24": {
+     "calls": 1379,
+     "timed": 1176,
+     "median": 7.1,
+     "p90": 13.5
+    },
+    "25": {
+     "calls": 682,
+     "timed": 568,
+     "median": 8.7,
+     "p90": 18.6
+    }
+   }
+  },
+  {
+   "year": 2023,
+   "fetched": "2026-12-07",
+   "total": 748664,
+   "urgent": {
+    "calls": 78357,
+    "timed": 66044,
+    "median": 6.3,
+    "p90": 13.6
+   },
+   "all": {
+    "calls": 424863,
+    "timed": 284657,
+    "median": 8.6,
+    "p90": 42.8
+   },
+   "narrow": {
+    "calls": 40453,
+    "timed": 33726,
+    "median": 5.8,
+    "p90": 13.2
+   },
+   "groups": {
+    "Shots fired": 10303,
+    "Person shot or stabbed": 1247,
+    "Weapon involved": 5889,
+    "Fight": 1969,
+    "Disturbance": 33717,
+    "Robbery or carjacking": 780,
+    "Burglary in progress": 1935,
+    "Theft or vehicle theft in progress": 4187,
+    "Holdup or panic alarm": 4489,
+    "Call for help": 1471,
+    "Crash with injury": 6431,
+    "Overdose, person down or injured": 3669,
+    "Suicide threat or attempt": 2270
+   },
+   "left": [
+    [
+     "Started by an officer",
+     278313
+    ],
+    [
+     "Logged by another police agency",
+     1124
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     13561
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     30803
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.1,
+     "p90": 2.9
+    },
+    "travel": {
+     "median": 4.9,
+     "p90": 11.2
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 1972,
+     "timed": 1638,
+     "median": 6.8,
+     "p90": 14.6
+    },
+    "2": {
+     "calls": 1782,
+     "timed": 1544,
+     "median": 7.9,
+     "p90": 17.5
+    },
+    "3": {
+     "calls": 1831,
+     "timed": 1631,
+     "median": 7.5,
+     "p90": 16.3
+    },
+    "4": {
+     "calls": 1276,
+     "timed": 1103,
+     "median": 8.0,
+     "p90": 17.2
+    },
+    "5": {
+     "calls": 2989,
+     "timed": 2609,
+     "median": 6.4,
+     "p90": 12.8
+    },
+    "6": {
+     "calls": 1906,
+     "timed": 1554,
+     "median": 6.5,
+     "p90": 12.5
+    },
+    "7": {
+     "calls": 1916,
+     "timed": 1638,
+     "median": 6.0,
+     "p90": 13.8
+    },
+    "8": {
+     "calls": 7519,
+     "timed": 6524,
+     "median": 5.5,
+     "p90": 12.0
+    },
+    "9": {
+     "calls": 4437,
+     "timed": 3717,
+     "median": 7.2,
+     "p90": 14.4
+    },
+    "10": {
+     "calls": 66,
+     "timed": 48,
+     "median": 9.4,
+     "p90": 20.2
+    },
+    "11": {
+     "calls": 1870,
+     "timed": 1590,
+     "median": 6.3,
+     "p90": 13.1
+    },
+    "12": {
+     "calls": 6493,
+     "timed": 5357,
+     "median": 5.8,
+     "p90": 11.9
+    },
+    "13": {
+     "calls": 7835,
+     "timed": 6281,
+     "median": 5.8,
+     "p90": 12.5
+    },
+    "14": {
+     "calls": 5228,
+     "timed": 4193,
+     "median": 6.2,
+     "p90": 12.9
+    },
+    "15": {
+     "calls": 2990,
+     "timed": 2473,
+     "median": 7.2,
+     "p90": 15.6
+    },
+    "16": {
+     "calls": 1938,
+     "timed": 1775,
+     "median": 7.2,
+     "p90": 14.4
+    },
+    "17": {
+     "calls": 3474,
+     "timed": 3275,
+     "median": 6.7,
+     "p90": 13.6
+    },
+    "18": {
+     "calls": 6882,
+     "timed": 5497,
+     "median": 5.6,
+     "p90": 11.8
+    },
+    "19": {
+     "calls": 3332,
+     "timed": 2717,
+     "median": 5.2,
+     "p90": 10.5
+    },
+    "20": {
+     "calls": 1942,
+     "timed": 1595,
+     "median": 7.9,
+     "p90": 16.2
+    },
+    "21": {
+     "calls": 1800,
+     "timed": 1654,
+     "median": 7.7,
+     "p90": 16.1
+    },
+    "22": {
+     "calls": 1505,
+     "timed": 1375,
+     "median": 7.9,
+     "p90": 16.2
+    },
+    "23": {
+     "calls": 2399,
+     "timed": 2103,
+     "median": 6.0,
+     "p90": 12.3
+    },
+    "24": {
+     "calls": 1463,
+     "timed": 1259,
+     "median": 7.1,
+     "p90": 14.5
+    },
+    "25": {
+     "calls": 696,
+     "timed": 584,
+     "median": 8.7,
+     "p90": 16.8
+    }
+   }
+  },
+  {
+   "year": 2024,
+   "fetched": "2026-12-07",
+   "total": 742291,
+   "urgent": {
+    "calls": 75716,
+    "timed": 63973,
+    "median": 6.3,
+    "p90": 13.7
+   },
+   "all": {
+    "calls": 423228,
+    "timed": 280812,
+    "median": 8.8,
+    "p90": 44.8
+   },
+   "narrow": {
+    "calls": 39132,
+    "timed": 32670,
+    "median": 5.7,
+    "p90": 13.1
+   },
+   "groups": {
+    "Shots fired": 9083,
+    "Person shot or stabbed": 1172,
+    "Weapon involved": 6106,
+    "Fight": 1835,
+    "Disturbance": 31887,
+    "Robbery or carjacking": 648,
+    "Burglary in progress": 2080,
+    "Theft or vehicle theft in progress": 4697,
+    "Holdup or panic alarm": 4531,
+    "Call for help": 1664,
+    "Crash with injury": 6254,
+    "Overdose, person down or injured": 3746,
+    "Suicide threat or attempt": 2013
+   },
+   "left": [
+    [
+     "Started by an officer",
+     270359
+    ],
+    [
+     "Logged by another police agency",
+     5677
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     13797
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     29230
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.1,
+     "p90": 2.7
+    },
+    "travel": {
+     "median": 4.9,
+     "p90": 11.3
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 1888,
+     "timed": 1551,
+     "median": 6.6,
+     "p90": 14.5
+    },
+    "2": {
+     "calls": 1781,
+     "timed": 1513,
+     "median": 7.7,
+     "p90": 17.3
+    },
+    "3": {
+     "calls": 1754,
+     "timed": 1540,
+     "median": 7.2,
+     "p90": 14.6
+    },
+    "4": {
+     "calls": 1272,
+     "timed": 1135,
+     "median": 7.7,
+     "p90": 16.1
+    },
+    "5": {
+     "calls": 2907,
+     "timed": 2409,
+     "median": 6.3,
+     "p90": 13.2
+    },
+    "6": {
+     "calls": 1779,
+     "timed": 1360,
+     "median": 6.8,
+     "p90": 13.5
+    },
+    "7": {
+     "calls": 1940,
+     "timed": 1657,
+     "median": 6.0,
+     "p90": 13.2
+    },
+    "8": {
+     "calls": 7656,
+     "timed": 6695,
+     "median": 5.3,
+     "p90": 11.2
+    },
+    "9": {
+     "calls": 4267,
+     "timed": 3541,
+     "median": 7.1,
+     "p90": 15.1
+    },
+    "10": {
+     "calls": 54,
+     "timed": 38,
+     "median": 8.4,
+     "p90": 27.3
+    },
+    "11": {
+     "calls": 1823,
+     "timed": 1559,
+     "median": 6.3,
+     "p90": 13.6
+    },
+    "12": {
+     "calls": 6608,
+     "timed": 5399,
+     "median": 5.7,
+     "p90": 12.1
+    },
+    "13": {
+     "calls": 7570,
+     "timed": 6245,
+     "median": 6.1,
+     "p90": 12.7
+    },
+    "14": {
+     "calls": 4948,
+     "timed": 4108,
+     "median": 6.1,
+     "p90": 13.4
+    },
+    "15": {
+     "calls": 2714,
+     "timed": 2228,
+     "median": 7.2,
+     "p90": 16.5
+    },
+    "16": {
+     "calls": 1820,
+     "timed": 1639,
+     "median": 7.3,
+     "p90": 15.0
+    },
+    "17": {
+     "calls": 3162,
+     "timed": 2932,
+     "median": 6.5,
+     "p90": 14.2
+    },
+    "18": {
+     "calls": 6427,
+     "timed": 5263,
+     "median": 5.7,
+     "p90": 11.9
+    },
+    "19": {
+     "calls": 3429,
+     "timed": 2844,
+     "median": 5.4,
+     "p90": 10.9
+    },
+    "20": {
+     "calls": 1774,
+     "timed": 1486,
+     "median": 7.8,
+     "p90": 15.7
+    },
+    "21": {
+     "calls": 1662,
+     "timed": 1534,
+     "median": 7.8,
+     "p90": 16.4
+    },
+    "22": {
+     "calls": 1309,
+     "timed": 1185,
+     "median": 7.8,
+     "p90": 15.8
+    },
+    "23": {
+     "calls": 2373,
+     "timed": 2119,
+     "median": 6.3,
+     "p90": 12.8
+    },
+    "24": {
+     "calls": 1429,
+     "timed": 1260,
+     "median": 7.2,
+     "p90": 14.3
+    },
+    "25": {
+     "calls": 683,
+     "timed": 581,
+     "median": 8.9,
+     "p90": 17.9
+    }
+   }
+  },
+  {
+   "year": 2025,
+   "fetched": "2026-12-06",
+   "total": 688896,
+   "urgent": {
+    "calls": 71495,
+    "timed": 60611,
+    "median": 6.3,
+    "p90": 13.5
+   },
+   "all": {
+    "calls": 394810,
+    "timed": 261088,
+    "median": 8.8,
+    "p90": 43.1
+   },
+   "narrow": {
+    "calls": 36495,
+    "timed": 30549,
+    "median": 5.7,
+    "p90": 13.0
+   },
+   "groups": {
+    "Shots fired": 7593,
+    "Person shot or stabbed": 1035,
+    "Weapon involved": 5709,
+    "Fight": 1645,
+    "Disturbance": 30275,
+    "Robbery or carjacking": 539,
+    "Burglary in progress": 2142,
+    "Theft or vehicle theft in progress": 4725,
+    "Holdup or panic alarm": 4430,
+    "Call for help": 2231,
+    "Crash with injury": 5978,
+    "Overdose, person down or injured": 3581,
+    "Suicide threat or attempt": 1612
+   },
+   "left": [
+    [
+     "Started by an officer",
+     253242
+    ],
+    [
+     "Logged by another police agency",
+     266
+    ],
+    [
+     "Patrols, traffic stops and off-duty jobs",
+     12068
+    ],
+    [
+     "Cancelled, duplicate or handed to another agency",
+     28510
+    ]
+   ],
+   "stages": {
+    "wait": {
+     "median": 1.0,
+     "p90": 2.5
+    },
+    "travel": {
+     "median": 5.0,
+     "p90": 11.3
+    }
+   },
+   "districts": {
+    "1": {
+     "calls": 1633,
+     "timed": 1374,
+     "median": 6.6,
+     "p90": 14.1
+    },
+    "2": {
+     "calls": 1671,
+     "timed": 1445,
+     "median": 8.1,
+     "p90": 16.9
+    },
+    "3": {
+     "calls": 1672,
+     "timed": 1462,
+     "median": 7.2,
+     "p90": 14.6
+    },
+    "4": {
+     "calls": 1200,
+     "timed": 1034,
+     "median": 7.7,
+     "p90": 16.2
+    },
+    "5": {
+     "calls": 2719,
+     "timed": 2275,
+     "median": 6.5,
+     "p90": 13.4
+    },
+    "6": {
+     "calls": 1715,
+     "timed": 1334,
+     "median": 6.6,
+     "p90": 13.1
+    },
+    "7": {
+     "calls": 1802,
+     "timed": 1580,
+     "median": 5.8,
+     "p90": 12.7
+    },
+    "8": {
+     "calls": 7436,
+     "timed": 6489,
+     "median": 5.5,
+     "p90": 11.6
+    },
+    "9": {
+     "calls": 4019,
+     "timed": 3372,
+     "median": 6.8,
+     "p90": 14.8
+    },
+    "10": {
+     "calls": 55,
+     "timed": 45,
+     "median": 8.4,
+     "p90": 20.2
+    },
+    "11": {
+     "calls": 1591,
+     "timed": 1352,
+     "median": 6.4,
+     "p90": 13.9
+    },
+    "12": {
+     "calls": 6124,
+     "timed": 4939,
+     "median": 5.7,
+     "p90": 12.2
+    },
+    "13": {
+     "calls": 7652,
+     "timed": 6298,
+     "median": 6.0,
+     "p90": 12.6
+    },
+    "14": {
+     "calls": 5160,
+     "timed": 4196,
+     "median": 6.2,
+     "p90": 13.0
+    },
+    "15": {
+     "calls": 2278,
+     "timed": 1952,
+     "median": 6.8,
+     "p90": 15.7
+    },
+    "16": {
+     "calls": 1682,
+     "timed": 1540,
+     "median": 7.3,
+     "p90": 14.7
+    },
+    "17": {
+     "calls": 2798,
+     "timed": 2597,
+     "median": 6.7,
+     "p90": 13.7
+    },
+    "18": {
+     "calls": 6268,
+     "timed": 5137,
+     "median": 5.3,
+     "p90": 11.7
+    },
+    "19": {
+     "calls": 2869,
+     "timed": 2492,
+     "median": 5.2,
+     "p90": 10.6
+    },
+    "20": {
+     "calls": 1619,
+     "timed": 1360,
+     "median": 7.8,
+     "p90": 15.1
+    },
+    "21": {
+     "calls": 1514,
+     "timed": 1379,
+     "median": 7.6,
+     "p90": 15.8
+    },
+    "22": {
+     "calls": 1337,
+     "timed": 1196,
+     "median": 7.8,
+     "p90": 16.1
+    },
+    "23": {
+     "calls": 2099,
+     "timed": 1860,
+     "median": 6.1,
+     "p90": 12.6
+    },
+    "24": {
+     "calls": 1335,
+     "timed": 1156,
+     "median": 7.0,
+     "p90": 13.8
+    },
+    "25": {
+     "calls": 728,
+     "timed": 641,
+     "median": 9.4,
+     "p90": 18.6
+    }
+   }
+  }
+ ]
+}

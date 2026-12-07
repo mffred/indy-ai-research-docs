@@ -1,0 +1,34 @@
+<!--PNAV:force-->
+<h1>Use of force by council district</h1>
+<p>Where the Indianapolis Metropolitan Police Department (IMPD) reported using force, by City-County Council district, __FIRST__ to __LAST__. District totals only: no address or person is shown. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>The city's table shows <b>__CASES__ cases</b> with a use of force report from __FIRST__ to __LAST__. In <b>__INJ__</b> of them, a person force was used on is marked as injured.</li>
+<li>Among districts that IMPD covers alone, the yearly average ran from <b>__R_LO__ cases per 1,000 residents</b> (District __R_LO_D__) to <b>__R_HI__</b> (District __R_HI_D__).</li>
+<li>Measured against resident calls to police in __LAST__, among those districts with at least 30 cases that year, it ran from <b>__C_LO__ per 1,000 calls</b> (District __C_LO_D__) to <b>__C_HI__</b> (District __C_HI_D__).</li>
+</ul>
+<p class="note"><b>Read this first.</b> A count of force does not say whether it was justified. Districts differ in how many people pass through, what police are called for and where they patrol. This page cannot say why one district's figure is higher.</p>
+
+<h2 id="districts">By council district</h2>
+<p>Cases by year, then two ways of comparing places of different size.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>* The district includes part of a city with its own police, so no rate per resident is given. A rate per call is not given for fewer than 30 cases in __LAST__, and no injury share for fewer than 30 cases in all. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</p>
+<p><b>Per resident</b> makes places with bars, events, hospitals or many visitors look higher than mostly residential ones. <b>Per call</b> compares with how often residents asked for police, but force can also happen on stops that officers start. In District __TOP_D__, three blocks alone account for __TOP_SHARE__ of its reports.</p>
+<p class="src">Records: <a href="__FEED__">IMPD use of force feed</a>; district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>; residents from Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>; calls from <a href="/police/response-times">the response times page</a>. Rates and shares are computed.</p>
+
+<h2 id="counted">What is counted</h2>
+<ul>
+<li><b>Cases, not people or officers.</b> A case counts once if any of its reports is marked <code>uof</code>. We read that as use of force; the city does not define it. <a href="/police/records-request#ask-force">Ask for the code definitions</a>.</li>
+<li><b>Police shootings are not in these counts.</b> The table files firearm discharges under another code (<code>fd</code>), which covers shots at animals as well as at people. __FD_ONLY__ such reports from __FIRST__ to __LAST__ have no <code>uof</code> mark, as do __K9_ONLY__ police dog reports. See <a href="/police/records#shootings">the shootings records</a>.</li>
+<li><b>Also not counted:</b> reports marked only as show of force (<code>sof</code>) or pursuit.</li>
+<li><b>Placed by block.</b> The table gives an address rounded to the hundred block, which we place with <a href="https://gis.indy.gov/server/rest/services/Locators/IndyStreets/GeocodeServer">the city's street locator</a>. District lines often follow streets, so some cases may land next door. __UNPLACED__ cases (__UNPLACED_PCT__) could not be placed and count only citywide.</li>
+<li><b>No race or type of force here.</b> The table used does not record race. <a href="/police/records#force">The records page</a> gives both citywide, from an older table.</li>
+</ul>
+<p class="src">Records: <a href="__FEED__">IMPD use of force feed</a>. The city's records can change after they are downloaded.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open <a href="__FEED__">the use of force feed</a>, choose <b>Query</b>, set <b>Where</b> to <code>iOccYr=__LAST__ AND uof&gt;0</code>, and tick <b>Return count only</b>. It counts reports, so it is a little higher than the __LAST_CASES__ cases here.</li>
+<li><a href="/police/force-by-district.json">Download the figures on this page</a>.</li>
+</ul>

@@ -1,0 +1,65 @@
+<!--PNAV:response-->
+<h1>How long police take to arrive</h1>
+<p>Time from when a resident's call was logged to when an officer was marked as arrived, by City-County Council district, for calls to the Indianapolis Metropolitan Police Department (IMPD) in __YEAR__. District totals only: no address or person is shown. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>On half of urgent calls, an officer arrived within <b>__U_MED__ minutes</b>. The slowest 10% took longer than <b>__U_P90__ minutes</b>.</li>
+<li>Urgent waits were longer in __YEAR__ than in __Y0__: half within __U_MED__ minutes against __U_MED0__. See <a href="#years">has it changed?</a></li>
+<li>Across districts, the middle wait on urgent calls ran from <b>__LO_MED__ minutes</b> (District __LO_D__) to <b>__HI_MED__ minutes</b> (District __HI_D__).</li>
+<li>Across all resident calls, urgent or not, half arrived within <b>__A_MED__ minutes</b> and the slowest 10% took longer than <b>__A_P90__ minutes</b>.</li>
+<li><b>__U_NOARR__</b> of urgent calls, and <b>__A_NOARR__</b> of all calls counted here, have no usable arrival time. They are not in the times above.</li>
+</ul>
+<p class="note"><b>Read this first.</b> The city's table has no priority field, so "urgent" is this site's own list of call types, shown below. The table also does not say why an arrival time is blank. If the blank calls were faster or slower than the rest, the true times differ from these. A difference between districts does not by itself show why it exists. You can <a href="/police/records-request#ask-arrival">ask for the arrival-time rules</a>.</p>
+
+<h2 id="years">Has it changed?</h2>
+<p>Yes, urgent waits are longer than in __Y0__, though they have not moved much lately. Half of urgent calls had an officer within <b>__U_MED0__ minutes</b> in __Y0__, <b>__U_MED1__</b> in __Y1__ and <b>__U_MED__</b> in each year from __FLAT__ to __YEAR__.</p>
+<div class="pair">
+<div><p><b>Urgent: half within</b></p>__YMED__</div>
+<div><p><b>Urgent: slowest 10% over</b></p>__YP90__</div>
+</div>
+__YTABLE__
+<ul>
+<li>The added time is mostly on the road. The middle time from sending an officer to arrival went from __TRAVEL0__ to __TRAVEL__ minutes; logging to sending was __SENT0__ and is __SENT__.</li>
+<li>Urgent calls fell from __UCALLS0__ to __UCALLS__, so the mix of calls changed too. Without disturbances and thefts in progress, the median still rose, from __N_MED0__ to __N_MED__ minutes.</li>
+<li>The urgent median was higher in __YEAR__ than in __Y0__ in __UP__ of the __OF__ districts with enough timed calls.</li>
+</ul>
+<p class="note"><b>Read this before comparing years.</b> The figures do not say why waits changed: staffing, traffic, call volume and record keeping are all untested here. __Y0__ was the first year of the pandemic and may not be a normal starting point. The share of calls with no arrival time also shifted a little between years. This year is left out because it isn't over, and on December 7, 2026 far fewer of its resident calls lacked an arrival time (about 26%, against 36% for 2025, counted straight from the city's table), so it may not compare.</p>
+<details><summary>Urgent median by district and year (minutes)</summary>
+__YDIST__
+<p>* Includes part of a city with its own police. A dash means too few timed calls. All years use today's council map.</p>
+</details>
+<p class="src">Records: <a href="__LAYER__">IMPD calls for service</a>, counted the same way for each full year.</p>
+
+<h2 id="districts">By council district</h2>
+<p>"Half within" is the median. "Slowest 10% over" means one call in ten waited longer than that. All times are in minutes.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>* The district includes part of Lawrence, Speedway, Beech Grove or Southport. Where a city has its own police, its calls are mostly not in IMPD's table, so the row does not describe the whole district. District 10 has too few urgent IMPD calls (__D10__) to give a time. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</p>
+<p>Calls are placed by the map point in the city's table, using the current council map. __UNPLACED__ calls (__UNPLACED_PCT__) have no point inside a district. They count in the citywide figures but in no district. The table's own district field disagrees with the current map for __MISMATCH__ of calls, so it is not used.</p>
+<p class="src">Records: <a href="__LAYER__">IMPD calls for service</a> (CFS_Public layer); district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>. Times and shares are computed.</p>
+
+<h2 id="urgent">What counts as urgent</h2>
+<p>Calls where the type suggests someone may be hurt or in danger, or a crime or disturbance is going on right now. Other calls can be just as serious.</p>
+<p>There is <a href="https://www.cabq.gov/audit/documents/22-118-apd-emergency-response-time-assessment.pdf/@@download/file/22-118%20APD%20Emergency%20Response%20Time%20Assessment.pdf">no national standard for officer response times</a>, and departments set their own priority levels. We found no published IMPD list (<a href="/police/records-request#ask-priority">how to ask for it</a>). This one is broad: it includes general disturbances, which make up a large share of it. Leaving out disturbances and thefts in progress gives a median of __N_MED__ minutes instead of __U_MED__, with the slowest 10% over __N_P90__ instead of __U_P90__.</p>
+__TYPES__
+<p class="src">Records: the <code>IncidentType</code> field of <a href="__LAYER__">IMPD calls for service</a>. The grouping is this site's own. A call keeps the type the table gives it, which may differ from what the officer found.</p>
+
+<h2 id="stages">Waiting for dispatch and travel</h2>
+<p>The total has two parts: from logging the call to sending an officer, and from sending to arrival. The medians of the parts do not add up to the median of the total.</p>
+__STAGES__
+<p class="src">Records: <code>RecDateTime</code>, <code>DspDateTime</code> and <code>ArrDateTime</code> in <a href="__LAYER__">IMPD calls for service</a>.</p>
+
+<h2 id="counted">What is counted</h2>
+<p>The table holds __TOTAL__ entries for __YEAR__. These are left out, in this order:</p>
+__LEFT__
+<p>Calls started by officers are left out because nobody was waiting: __OFFICER_ZERO__ of them show zero minutes from logging to arrival.</p>
+<p>That leaves <b>__KEPT__ calls</b>. Of these, __NOARR_N__ have no arrival time, __BAD_N__ show an arrival at or before the call or more than a day after it, and __TIMED__ are timed. __UNDER_MIN__ timed calls show under one minute. They are kept, since an officer may already have been there, though some may be recording errors.</p>
+<p><b>Other limits.</b> The clock starts when the call is logged, not when the phone is first answered. Arrival is when it was recorded, which may be later than when the officer got there. Apart from <a href="#years">Has it changed?</a>, the figures are for __YEAR__ only.</p>
+<p class="src">Records: <a href="__LAYER__">IMPD calls for service</a>. The city's table can change after it is downloaded.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open <a href="__LAYER__">the calls for service layer</a>, choose <b>Query</b>, set <b>Where</b> to <code>RecDateTime&gt;=DATE '__YEAR__-01-01' AND RecDateTime&lt;DATE '__NEXT__-01-01'</code>, and tick <b>Return count only</b>. It should be near __TOTAL__.</li>
+<li>Add <code>AND CallSource='Citizen Generated'</code> to count resident calls.</li>
+<li><a href="/police/response-times.json">Download the figures on this page</a>.</li>
+</ul>
