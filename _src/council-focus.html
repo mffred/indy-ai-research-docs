@@ -1,0 +1,91 @@
+<p class="cf-eyebrow">Indianapolis City-County Council · proposals introduced 2020 to __LAST_INTRO__</p>
+<h1>What does the City-County Council act on?</h1>
+<p class="cf-lede">Every proposal in the city's database, sorted by kind. This shows what comes before the Council. It is not a measure of what the city, the mayor or residents care about most.</p>
+
+<div class="cf-tiles">
+<p><b>__TOTAL__</b>proposals introduced</p>
+<p><b>__RECUR_PCT__</b>are rezonings, appointments, street and parking rules or ceremonial recognitions</p>
+<p><b>__SPLIT_PCT__</b>of decided proposals drew at least one No vote (__SPLIT__ of __DECIDED__)</p>
+</div>
+
+<div class="cf-cards">
+<section class="cf-card cf-wide">
+<div class="cf-ch">__I_overview__<h2 id="hundred">Out of every 100 proposals</h2></div>
+<div class="cf-hundred">__WAFFLE__<ul class="cf-key">__KEY__</ul></div>
+<p class="cf-limit">Each proposal counts once, so the whole annual city budget counts the same as one parking rule. The squares do not show time, money or debate.</p>
+</section>
+
+<section class="cf-card cf-self">
+<div class="cf-ch">__I_contract__<h2 id="kinds">What kinds of items come up?</h2></div>
+<p class="cf-ct">Proposals by kind, and share of all __TOTAL__. Click a kind to see what it means and some examples.</p>
+__CHART_kinds__
+<p class="cf-limit">The kinds are this site's own grouping, made from each proposal's type and summary. It was spot-checked, not checked one by one. Examples are the newest ones with a roll-call vote; most rezonings never get one, so those examples are not typical.</p>
+</section>
+
+<section class="cf-card cf-self">
+<div class="cf-ch">__I_ballot__<h2 id="split">Which kinds draw No votes?</h2></div>
+<p class="cf-ct">Share of decided proposals with at least one No</p>
+__CHART_split__
+<p class="cf-limit">A unanimous vote does not mean there was no debate or disagreement in committee. Statements of position are a very small group.</p>
+</section>
+
+<section class="cf-card cf-wide" id="mix">
+<div class="cf-ch">__I_ledger__<h2 id="years">Has the mix changed?</h2></div>
+<div class="cf-seg" role="group" aria-label="Units"><button type="button" data-units="share" aria-pressed="true">Share of total</button><button type="button" data-units="count" aria-pressed="false">Count</button></div>
+<p class="cf-ct">Proposals by year introduced. The number over each column is that year's total.</p>
+__CHART_years__
+<ul class="cf-key cf-row">__KEY_PLAIN__</ul>
+<details><summary>Show the numbers</summary><div class="tablewrap">__TABLE_years__</div></details>
+<p class="cf-limit">__LAST_YEAR__ is not a full year: the latest proposal here was introduced __LAST_INTRO__. A new Council term began in 2024. The figures do not show why a year differs. Slices under 5% are not labelled, and table percentages may not add to 100 because of rounding.</p>
+</section>
+
+<section class="cf-card">
+<div class="cf-ch">__I_civic__<h2 id="committees">Which committees handle the most?</h2></div>
+<p class="cf-ct">Proposals by the committee the city lists</p>
+__CHART_committees__
+<p class="cf-limit">Another __COW__ are listed under the Committee of the Whole, mostly rezonings and recognitions. Committee names and duties have changed over time.</p>
+</section>
+
+<section class="cf-card">
+<div class="cf-ch">__I_research__<h2 id="most">Where were the No votes highest?</h2></div>
+<p class="cf-ct">Final roll-call votes with the most No votes, 2021 on</p>
+<ol class="cf-top">__TOP__</ol>
+<p class="cf-limit">Ranked only by the number of No votes. Short descriptions are cut from the official titles; the year is the year introduced. A high count does not say which side was right, or how important the item was.</p>
+<p class="cf-go"><a href="/council-votes?split=1">All split votes, by councilor →</a></p>
+</section>
+</div>
+
+<h2 id="limits">What these records can't tell you</h2>
+<ul>
+<li>How much time, public testimony or money any item got.</li>
+<li>What residents ask for, or what the mayor and city departments work on. Much of that never becomes a Council proposal.</li>
+<li>A reliable breakdown by subject, such as housing or public safety. Many summaries are too short to sort that way, so this page does not try.</li>
+<li>Why a proposal passed, failed or was never voted on. __UNDECIDED__ proposals have no final result in the database.</li>
+</ul>
+
+<h2 id="sources">Sources and method</h2>
+<ul>
+<li>The city's <a href="https://www.indy.gov/workflow/city-county-council-proposals" target="_blank" rel="noopener">Council proposal search</a> (indy.gov), copied __COPIED__: proposal type, summary, committee, date introduced and result.</li>
+<li>The Council's <a href="https://www.indy.gov/activity/council-meeting-minutes" target="_blank" rel="noopener">meeting minutes</a> and <a href="https://www.indy.gov/activity/full-council-roll-call-votes" target="_blank" rel="noopener">roll-call sheets</a>, 2021 on: fuller titles, and vote counts where a final roll call is on file. Otherwise the database's typed result is used, and a result with no count is treated as no No votes.</li>
+<li>The year is the year a proposal was introduced. The city's database files some late-year proposals under the following year.</li>
+<li><b>Decided</b> means adopted, defeated or otherwise given a final result by the full Council. Rezonings that were denied and upheld count as decided.</li>
+<li><a href="/council-votes/focus.json">Download every proposal with the kind this page gave it</a>, to check or re-sort it yourself.</li>
+</ul>
+<script>
+(function () {
+  // A link to a kind (from the squares or the No-vote chart) opens it
+  function show(id) { var d = document.getElementById(id); if (d && d.tagName === "DETAILS") d.open = true; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#kind-"]');
+    if (a) show(a.getAttribute("href").slice(1));
+  });
+  show(location.hash.slice(1));
+  var mix = document.getElementById("mix"), units = mix.querySelectorAll("[data-units]");
+  units.forEach(function (b) {
+    b.addEventListener("click", function () {
+      mix.classList.toggle("cf-counts", b.getAttribute("data-units") === "count");
+      units.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+})();
+</script>

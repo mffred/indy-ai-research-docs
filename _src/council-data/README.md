@@ -29,5 +29,7 @@ can be searched and re-parsed without downloading the PDFs again. Not deployed (
 Each file marks page breaks with `=== <date> <document>, page N of M ===` so a search hit can be traced to
 a page of the original PDF.
 
+- `focus.py`: sorts every proposal in `city-proposals/` into one kind of item, for `/council-votes/focus`.
+
 Known gaps: the city posts roll-call sheets for only 5 of 2022's meetings (minutes cover the rest), and its
 link for the May 4, 2026 roll call points to an internal CMS page rather than the PDF.

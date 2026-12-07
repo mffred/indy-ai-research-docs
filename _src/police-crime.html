@@ -1,0 +1,40 @@
+<!--PNAV:crime-->
+<h1>Reported crime by council district</h1>
+<p>Violent and property crime reports taken by the Indianapolis Metropolitan Police Department (IMPD), by City-County Council district, __FIRST__ to __LAST__. District totals only: no address or person is shown. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>IMPD's table holds <b>__V_NOW__ violent crime reports</b> for __LAST__, <b>__V_CHG__</b> from __FIRST__. Rape is not among them.</li>
+<li>It holds <b>__P_NOW__ property crime reports</b> for __LAST__, <b>__P_CHG__</b> from __FIRST__.</li>
+<li>Among districts that IMPD covers alone, violent reports per 1,000 residents in __LAST__ ran from <b>__V_LO__</b> (District __V_LO_D__) to <b>__V_HI__</b> (District __V_HI_D__). Property reports ran from <b>__P_LO__</b> (District __P_LO_D__) to <b>__P_HI__</b> (District __P_HI_D__).</li>
+</ul>
+<p class="note"><b>Read this first.</b> These are reports to police, not all crime: some is never reported, and reporting can differ between places and years. Three years is too short to show a lasting trend, and this page cannot say why counts differ or change.</p>
+
+<h2 id="districts">By council district</h2>
+<p>Reports in __LAST__, the rate per 1,000 residents, and the change from __FIRST__.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>* The district includes part of Lawrence, Speedway, Beech Grove or Southport. Where a city has its own police, its reports are mostly not counted here, so no rate is given. A change is not shown when the __FIRST__ count was under 30. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</p>
+<p>Rates divide by the people who live there. A district with many workers, shoppers or visitors will show a higher rate than one that is mostly homes, even if the risk to a resident is the same.</p>
+<p>Reports are placed by the map point in the city's table, using the current council map. In __LAST__, __UNPLACED_V__ violent and __UNPLACED_P__ property reports had no point inside a district. They count in the citywide figures only.</p>
+<p class="src">Records: <a href="__INCIDENTS__">IMPD incidents</a> (Incidents_Public layer); district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>; residents from Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Rates and changes are computed.</p>
+
+<h2 id="kinds">By kind of crime</h2>
+__KINDS__
+<p class="src">Records: the <code>NIBRSClassCode</code> field of <a href="__INCIDENTS__">IMPD incidents</a>. The last column is from <a href="__SUMMARY__">the city's monthly NIBRS summary</a>.</p>
+
+<h2 id="counted">What is counted</h2>
+<ul>
+<li><b>The groups are the FBI's.</b> It counts murder, rape, robbery and aggravated assault as <a href="https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/violent-crime.pdf">violent crime</a>, and burglary, theft, motor vehicle theft and arson as <a href="https://ucr.fbi.gov/crime-in-the-u.s/2019/crime-in-the-u.s.-2019/topic-pages/property-crime.pdf">property crime</a>. These are not official FBI figures.</li>
+<li><b>Rape is missing.</b> The public incident table has no sex offense rows. The city's summary lists __SEX__ forcible sex offenses citywide in __LAST__, a wider group than rape, with no location. <a href="/police/records-request#ask-sex">Ask for counts by district</a>.</li>
+<li><b>Other offenses are not counted</b>, including simple assault, vandalism, fraud, drug and weapon offenses. IMPD's table holds __IMPD_NOW__ incident reports of all kinds for __LAST__, some of them not crimes.</li>
+<li><b>One report, one offense.</b> The table gives each case a single type, so a case with several offenses counts once. Attempts are included. A homicide report is one case, which may have more than one victim.</li>
+<li><b>Only IMPD's reports.</b> Rows filed by the sheriff and other agencies are left out.</li>
+<li><b>A fault in the city's summary.</b> It shows the same figures for November and December 2025, so district counts here come from the incident rows. For each kind above, the two differ by 5% or less in each year. <a href="/police/records-request#ask-nibrs">Ask about the repeated month</a>.</li>
+</ul>
+<p class="src">Records: <a href="__INCIDENTS__">IMPD incidents</a> and <a href="__SUMMARY__">NIBRS summary</a>. The city's records can change after they are downloaded, as cases are reclassified.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open <a href="__INCIDENTS__">the incidents layer</a>, choose <b>Query</b>, set <b>Where</b> to <code>iOccYr=__LAST__ AND Agency='IMPD' AND NIBRSClassCode='N120'</code>, and tick <b>Return count only</b>. It should be near __ROBBERY__, the robbery count above.</li>
+<li><a href="/police/crime.json">Download the figures on this page</a>.</li>
+</ul>

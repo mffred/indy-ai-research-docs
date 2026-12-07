@@ -1,0 +1,11 @@
+{
+ "source": "Lawrence Police Department, Review of 2025",
+ "url": "https://www.cityoflawrence.org/sites/default/files/documents/Updated%202025%20annual%20review_0.pdf",
+ "read": "2026-12-06",
+ "note": "Typed in by hand from pages 3 to 5 of the PDF.",
+ "years": [2023, 2024, 2025],
+ "crime": [["Aggravated assault", "ASS", [104, 104, 94]], ["Homicide", "HOM", [9, 10, 2]], ["Robbery", "ROB", [75, 56, 48]], ["Stolen vehicle (FBI: vehicle theft)", "MVT", [372, 356, 246]]],
+ "calls911": [34056, 31519, 28552],
+ "callsNonEmergency": [47453, 45854, 45540],
+ "year2025": {"reports": 3864, "dispatched": 29333, "trafficStops": 10061, "homicidesSolved": [2, 2]}
+}

@@ -110,6 +110,8 @@ button{font:inherit;color:inherit}
 .body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--peri)}
 .body.folder{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px 6px;padding:12px}
 .body.folder .ico{position:static}
+.body.folder .sec{flex-basis:100%;margin:0;padding:0 2px 3px;font:700 11px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.05em;color:var(--green-ink);border-bottom:1px solid var(--peri)}
+:root[data-theme="dark"] .body.folder .sec{color:var(--green)}
 .body.folder .ico .lab{background:none}
 .body.folder .ico.sel .lab{background:var(--sel)}
 .body.text{padding:14px 16px;font:14px/1.55 var(--txt);user-select:text;-webkit-user-select:text}
@@ -342,6 +344,7 @@ const PAGES = {
   bva:     {t: "Budget vs. Actual", i: "ledger", u: "/budget/vs-actual"},
   votes:   {t: "Council Votes", i: "ballot", u: "/council-votes"},
   quiz:    {t: "Councilor Quiz", i: "quiz", u: "/council-quiz"},
+  focus:   {t: "Council Focus", i: "overview", u: "/council-votes/focus"},
   flock:   {t: "Flock in Indy", i: "camera", u: "/flock"},
   flock395: {t: "Proposal 395", i: "camera", u: "/flock/proposal-395"},
   flockOpt: {t: "Options", i: "camera", u: "/flock/options"},
@@ -374,6 +377,19 @@ const PAGES = {
   pwPave:  {t: "Paving by District", i: "pw_roller", u: "/public-works/paving"},
   pwRoads: {t: "Road Projects", i: "pw_barricade", u: "/public-works/road-projects"},
   roadFund:{t: "How Roads Are Funded", i: "money", u: "/road-funding"},
+  police:  {t: "Police Overview", i: "pl_overview", u: "/police"},
+  policeRec:{t: "Police Accountability", i: "pl_records", u: "/police/records"},
+  policeFund:{t: "Police Funding", i: "pl_funding", u: "/police/funding"},
+  policeResp:{t: "Police Response Times", i: "pl_response", u: "/police/response-times"},
+  policeCrime:{t: "Crime by District", i: "pl_crime", u: "/police/crime"},
+  policeClear:{t: "Cases Cleared", i: "pl_cleared", u: "/police/clearance"},
+  policeForce:{t: "Force by District", i: "pl_force", u: "/police/force-by-district"},
+  policeCities:{t: "All Three Compared", i: "pl_cities", u: "/police/other-cities"},
+  policeBG:{t: "Beech Grove Police", i: "pl_cities", u: "/police/beech-grove"},
+  policeLaw:{t: "Lawrence Police", i: "pl_cities", u: "/police/lawrence"},
+  policeSpeed:{t: "Speedway Police", i: "pl_cities", u: "/police/speedway"},
+  policeSheriff:{t: "Sheriff", i: "pl_sheriff", u: "/police/sheriff"},
+  policeAsk:{t: "Ask for Records", i: "pl_ask", u: "/police/records-request"},
   pwAbout: {t: "About the Street Data", i: "pw_about", u: "/public-works/about"},
   pwHelp:  {t: "Help Improve Public Works", i: "pw_contribute", u: "/public-works/contribute"},
   // City contracts
@@ -402,23 +418,32 @@ const PAGES = {
 };
 // Each folder shows its topic's icon, the same one as on the home page
 const FOLDERS = {
-  hd:      {t: "My Friend Fred HD", i: "disk", items: ["budgets", "council", "flockF", "turnout", "tifF", "streetsF", "worksF", "contractsF", "censusF", "gamesF", "home", "readme", "mff", "mail"]},
-  budgets: {t: "Budgets", i: "ledger", items: ["budget", "bva", "cityfin", "bg"]},
-  council: {t: "Council", i: "ballot", items: ["votes", "quiz"]},
-  flockF:  {t: "Flock Cameras", i: "camera", items: ["flock", "flock395", "flockOpt", "flockExp", "flockGo", "flockPr", "flockRec", "cancel"]},
-  tifF:    {t: "TIF Districts", i: "money", items: ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]},
-  streetsF:{t: "Traffic Safety", i: "ts_light", items: ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsPropel", "tsAbout", "tsHelp"]},
-  contractsF:{t: "City Contracts", i: "ct_contract", items: ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]},
-  censusF: {t: "Neighborhoods", i: "ce_people", items: ["ce", "ceTract", "ceAbout", "ceHelp"]},
-  worksF:  {t: "Public Works", i: "pw_cone", items: ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "roadFund", "pwAbout", "pwHelp"]},
+  hd:      {t: "My Friend Fred HD", i: "disk", items: ["council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "home", "readme", "mff", "mail"]},
+  // The topic folders mirror the site menu, with the same headings inside
+  council: {t: "City Council", i: "ballot", items: ["votes", "quiz", "turnout", "focus"]},
+  moneyF:  {t: "Money", i: "money", sections: [
+    ["Budgets", ["budget", "bva", "cityfin", "bg"]],
+    ["Contracts", ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]],
+    ["TIF", ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]]]},
+  censusF: {t: "Neighborhoods", i: "ce_people", sections: [
+    ["Census", ["ce", "ceTract", "ceAbout", "ceHelp"]]]},
+  flockF:  {t: "Police", i: "camera", sections: [
+    ["Flock cameras", ["flock", "flock395", "flockOpt", "flockExp", "flockGo", "flockPr", "flockRec", "cancel"]],
+    ["IMPD", ["police", "policeAsk", "policeClear", "policeCrime", "policeForce", "policeRec", "policeFund", "policeResp"]],
+    ["Other cities", ["policeCities", "policeBG", "policeLaw", "policeSpeed"]],
+    ["Sheriff", ["policeSheriff"]]]},
+  streetsF:{t: "Streets", i: "ts_light", sections: [
+    ["Public works", ["pw", "pwStreet", "pwRepair", "pwPave", "pwRoads", "roadFund", "pwAbout", "pwHelp"]],
+    ["Traffic safety", ["ts", "tsMap", "tsStreets", "tsWalk", "tsDec", "tsPlan", "tsStudies", "tsPropel", "tsAbout", "tsHelp"]]]},
   gamesF:  {t: "Games", i: "cards", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
+Object.values(FOLDERS).forEach(f => { if (f.sections) f.items = f.sections.flatMap(s => s[1]); });
 const SPECIAL = {readme: {t: "Read Me", i: "readme"}, webcam: {t: "Camera", i: "webcam"}, help: {t: "Desktop Help", i: "readme"}, trash: {t: "Trash", i: "trash"},
   // Links out: someone else's site, opened in a new tab rather than inside a window
   starwars: {t: "Star Wars in ASCII", i: "tv", x: "https://www.asciimation.co.nz/", by: "Simon Jansen's Star Wars Asciimation"},
   mff:     {t: "myfriendfred.org", i: "fred", x: "https://www.myfriendfred.org/", msg: "Fred's campaign site, <b>myfriendfred.org</b>, has more about him and why he's running for City-County Council in District 19. Open it in a new tab?"},
   mail:    {t: "Email Fred", i: "mail", x: "mailto:fred@myfriendfred.org", msg: "Questions, ideas or corrections? Write to Fred at <b>fred@myfriendfred.org</b>. Open your email app?"}};
-const DESK = ["hd", "readme", "mff", "mail", "budgets", "council", "flockF", "tifF", "streetsF", "worksF", "contractsF", "censusF", "turnout", "gamesF", "webcam", "trash"];
+const DESK = ["hd", "readme", "mff", "mail", "council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "webcam", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -550,7 +575,7 @@ function openItem(k, from){
   const it = info(k);
   if (it.x) return dialog(it.t, it.i, it.msg || `${esc(it.by)} lives on its own website, <b>${esc(new URL(it.x).hostname)}</b>. Open it in a new tab?`, [["Cancel", null], ["Open", () => it.x.startsWith("mailto:") ? (location.href = it.x) : open(it.x, "_blank", "noopener")]]);
   const bigW = Math.min(1100, desk.clientWidth - 60), bigH = desk.clientHeight - 40;
-  const size = PAGES[k] ? (it.s || [bigW, bigH]) : FOLDERS[k] ? [Math.min(460, 110 + it.items.length * 90), 80 + Math.ceil(it.items.length / 4) * 80] : [520, 480];
+  const size = PAGES[k] ? (it.s || [bigW, bigH]) : FOLDERS[k] ? [Math.min(460, 110 + it.items.length * 90), 80 + (it.sections ? it.sections.reduce((h, s) => h + 28 + Math.ceil(s[1].length / 4) * 84, 0) : Math.ceil(it.items.length / 4) * 80)] : [520, 480];
   const W = desk.clientWidth, x = Math.max(8, Math.min(W - size[0] - 8, 30 + cascade * 24)), y = 12 + cascade * 22;
   if (from) from.classList.add("open");
   zoomRects(from, small() ? {x: 0, y: 22, w: W, h: desk.clientHeight} : {x, y: y + 22, w: Math.min(size[0], W - 40), h: Math.min(size[1], desk.clientHeight - 30)}, () => {
@@ -568,7 +593,10 @@ function openItem(k, from){
     } else if (FOLDERS[k]) {
       win.insertBefore(Object.assign(document.createElement("div"), {className: "bar2", textContent: `${it.items.length} items · ${it.note || "public records only"}`}), body);
       body.classList.add("folder");
-      it.items.forEach(c => body.appendChild(iconEl(c, true)));
+      (it.sections || [[null, it.items]]).forEach(([head, items]) => {
+        if (head) body.appendChild(Object.assign(document.createElement("h3"), {className: "sec", textContent: head}));
+        items.forEach(c => body.appendChild(iconEl(c, true)));
+      });
     } else if (k === "readme" || k === "help") {
       body.classList.add("text");
       body.innerHTML = k === "readme" ? README : HELP;

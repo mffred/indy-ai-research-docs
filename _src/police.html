@@ -1,0 +1,62 @@
+<!--PNAV:records-->
+<h1>Police accountability records</h1>
+<p>What the city's own tables say about use of force, shootings, complaints and discipline at the Indianapolis Metropolitan Police Department (IMPD). Counts only: no officer or resident is named. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>From 2023 through 2025, IMPD's records show force used on <b>__FORCE_RECENT__ people</b> (a person counts once for each incident). <b>__INJ__</b> of them (__INJ_PCT__) are marked as injured.</li>
+<li><b>__BLACK_PCT__</b> of those people are recorded as Black. Black residents are <b>__BLACK_COUNTY__</b> of Marion County's population.</li>
+<li>The shootings table lists <b>__SHOOT_TOTAL__ incidents</b>, the complaints table <b>__COMP_TOTAL__ complaints</b>, and the discipline table <b>__DISC_TOTAL__ cases</b>. These totals take in every record, including __SHOOT_OLD__ shootings, __COMP_OLD__ complaints and __DISC_OLD__ discipline cases dated before 2015. The yearly figures below start at 2015.</li>
+<li>Some records have sharp breaks that look like changes in what was recorded or posted. Don't read the totals as a trend without checking.</li>
+</ul>
+<p class="note"><b>Read this first.</b> The city's tables come with no description of how they are kept. This page cannot say why counts jump or fall, or whether every event is in them. <a href="/police/records-request#ask-records">What to ask for to find out</a>.</p>
+
+<h2 id="force">Use of force</h2>
+<p>Cases with a use of force report by month, January 2019 to the last full month, from the city's newer use-of-force feed. The feed files firearm discharges and some police dog reports under other codes, so they are not in these counts. Shootings are <a href="#shootings">listed below</a>.</p>
+__MONTHS__
+__FORCE_YEARS__
+<p><b>Why there are two sources.</b> The city also publishes an older table, which this page uses for the details below because it records type of force, reason and race. The two are close for 2019 and for 2023 through 2025. From late 2020 through 2022 the older table runs far higher. The newer feed files a separate kind of report, marked <code>sof</code>, from 2021, which may account for much of that gap. We read it as "show of force", but the city does not define it.</p>
+<h3>What kind of force, 2023–2025</h3>
+<p>Number of people on whom each kind was recorded. One person can have several, so these add to more than __FORCE_RECENT__.</p>
+__TYPES__
+<h3>Reason recorded, 2023–2025</h3>
+__REASONS__
+<h3>Who force was used on, 2023–2025</h3>
+__RACE__
+<p>This comparison has limits. County residents are not the same as the people police meet. Beech Grove, Lawrence, Speedway and Southport have their own police departments but are in the county figure. IMPD records Hispanic as a race; the Census counts it separately. A gap between the two columns does not by itself show why it exists. Population shares are Census estimates for __ACS__. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</p>
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_UseOfForce_Public/MapServer/0">IMPD use of force feed</a>; older table <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/7">IMPD Use Of Force</a>, with records through __FORCE_THROUGH__; population from <a href="/census">the Census pages</a>. Shares are computed.</p>
+
+<h2 id="shootings">Officer-involved shootings</h2>
+<p>The latest record is dated __SHOOT_THROUGH__. The very low counts for 2017 through 2020 may mean records are missing.</p>
+__SHOOT_YEARS__
+<p>"Shot or killed" counts residents whose recorded condition is a gunshot wound or death. Incidents with no resident recorded are not in that column.</p>
+__SHOOT_DISP__
+<p>Most incidents have no disposition. A blank does not mean the review found a problem, or that it found none.</p>
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/6">IMPD Officer Involved Shootings</a>.</p>
+
+<h2 id="complaints">Citizen complaints</h2>
+<p>Complaints by the year of the event. The latest is dated __COMP_THROUGH__.</p>
+__COMP_YEARS__
+<p><b>Break in 2019.</b> The table holds about 200 or more complaints a year through 2018, 108 for 2019, and 30 or fewer for each year since. The table does not say why, so this is not evidence that complaints fell. <a href="/police/records-request#ask-records">Ask for the records that would explain it</a>.</p>
+<h3>How allegations ended</h3>
+<p>One complaint can hold several allegations, each with its own finding.</p>
+__FINDINGS__
+<p>In police internal affairs, "sustained" generally means the allegation was upheld, "not sustained" that it could not be proved either way, "exonerated" that the act happened but was allowed, and "unfounded" that it did not happen. The city's table does not define them.</p>
+<h3>Kinds of allegation, all years</h3>
+__CLASSES__
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/5">IMPD Complaints</a>. Shares are computed.</p>
+
+<h2 id="discipline">Discipline and awards</h2>
+<p>The discipline table holds __DISC_TOTAL__ cases with __DISC_CHARGES__ charges. It does not say whether it is complete, or what happened on appeal.</p>
+__ACTIONS__
+__DISC_ALLEG__
+__DISC_YEARS__
+<p>The year comes from the case's file number. Award entries are dated by when they were received, and one event can produce several entries.</p>
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/11">IMPD Discipline</a>; <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/10">IMPD Awards</a>.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open a table from the links above, choose <b>Query</b>, set <b>Where</b> to <code>1=1</code>, and tick <b>Return count only</b> to see the row count.</li>
+<li>A row is not an event. Count incidents by the <code>INCNUM</code> field and discipline cases by <code>FILENUM</code>.</li>
+<li><a href="/police/data.json">Download the counts on this page</a>. Plate reader contracts are on <a href="/flock/record">the full Flock record</a>.</li>
+</ul>

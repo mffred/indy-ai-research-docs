@@ -1,0 +1,400 @@
+{
+ "fetched": "2026-12-06",
+ "years": [
+  2023,
+  2024,
+  2025
+ ],
+ "otherCodes": {
+  "fd": 113,
+  "k9": 34
+ },
+ "total": {
+  "years": [
+   1430,
+   1533,
+   1536
+  ],
+  "cases": 4499,
+  "injured": 916
+ },
+ "unplaced": {
+  "years": [
+   44,
+   49,
+   68
+  ],
+  "cases": 161,
+  "injured": 31
+ },
+ "districts": [
+  {
+   "n": 1,
+   "cities": [],
+   "pop": 39881,
+   "calls": 11419,
+   "years": [
+    28,
+    45,
+    34
+   ],
+   "cases": 107,
+   "injured": 21,
+   "topThree": 0.093
+  },
+  {
+   "n": 2,
+   "cities": [],
+   "pop": 39871,
+   "calls": 10872,
+   "years": [
+    18,
+    25,
+    26
+   ],
+   "cases": 69,
+   "injured": 17,
+   "topThree": 0.159
+  },
+  {
+   "n": 3,
+   "cities": [],
+   "pop": 37974,
+   "calls": 10702,
+   "years": [
+    38,
+    27,
+    39
+   ],
+   "cases": 104,
+   "injured": 26,
+   "topThree": 0.192
+  },
+  {
+   "n": 4,
+   "cities": [
+    "Lawrence"
+   ],
+   "pop": 36978,
+   "calls": 8957,
+   "years": [
+    17,
+    25,
+    18
+   ],
+   "cases": 60,
+   "injured": 13,
+   "topThree": 0.317
+  },
+  {
+   "n": 5,
+   "cities": [],
+   "pop": 39878,
+   "calls": 14821,
+   "years": [
+    81,
+    55,
+    63
+   ],
+   "cases": 199,
+   "injured": 36,
+   "topThree": 0.206
+  },
+  {
+   "n": 6,
+   "cities": [],
+   "pop": 38998,
+   "calls": 11001,
+   "years": [
+    34,
+    37,
+    41
+   ],
+   "cases": 112,
+   "injured": 18,
+   "topThree": 0.097
+  },
+  {
+   "n": 7,
+   "cities": [],
+   "pop": 38216,
+   "calls": 10223,
+   "years": [
+    52,
+    45,
+    42
+   ],
+   "cases": 139,
+   "injured": 22,
+   "topThree": 0.206
+  },
+  {
+   "n": 8,
+   "cities": [],
+   "pop": 40650,
+   "calls": 33617,
+   "years": [
+    131,
+    144,
+    135
+   ],
+   "cases": 410,
+   "injured": 87,
+   "topThree": 0.073
+  },
+  {
+   "n": 9,
+   "cities": [
+    "Lawrence"
+   ],
+   "pop": 41523,
+   "calls": 20398,
+   "years": [
+    75,
+    83,
+    49
+   ],
+   "cases": 207,
+   "injured": 40,
+   "topThree": 0.101
+  },
+  {
+   "n": 10,
+   "cities": [
+    "Lawrence"
+   ],
+   "pop": 40089,
+   "calls": 449,
+   "years": [
+    2,
+    1,
+    4
+   ],
+   "cases": 7,
+   "injured": 2,
+   "topThree": 0.556
+  },
+  {
+   "n": 11,
+   "cities": [
+    "Speedway"
+   ],
+   "pop": 38096,
+   "calls": 9587,
+   "years": [
+    47,
+    43,
+    24
+   ],
+   "cases": 114,
+   "injured": 24,
+   "topThree": 0.149
+  },
+  {
+   "n": 12,
+   "cities": [],
+   "pop": 38242,
+   "calls": 33433,
+   "years": [
+    165,
+    163,
+    181
+   ],
+   "cases": 509,
+   "injured": 90,
+   "topThree": 0.131
+  },
+  {
+   "n": 13,
+   "cities": [],
+   "pop": 39806,
+   "calls": 35884,
+   "years": [
+    103,
+    116,
+    127
+   ],
+   "cases": 346,
+   "injured": 80,
+   "topThree": 0.078
+  },
+  {
+   "n": 14,
+   "cities": [],
+   "pop": 40365,
+   "calls": 25890,
+   "years": [
+    55,
+    75,
+    63
+   ],
+   "cases": 193,
+   "injured": 57,
+   "topThree": 0.103
+  },
+  {
+   "n": 15,
+   "cities": [],
+   "pop": 38018,
+   "calls": 12557,
+   "years": [
+    40,
+    44,
+    41
+   ],
+   "cases": 125,
+   "injured": 14,
+   "topThree": 0.056
+  },
+  {
+   "n": 16,
+   "cities": [
+    "Speedway"
+   ],
+   "pop": 39892,
+   "calls": 10130,
+   "years": [
+    41,
+    39,
+    40
+   ],
+   "cases": 120,
+   "injured": 24,
+   "topThree": 0.125
+  },
+  {
+   "n": 17,
+   "cities": [],
+   "pop": 38125,
+   "calls": 16853,
+   "years": [
+    90,
+    77,
+    77
+   ],
+   "cases": 244,
+   "injured": 61,
+   "topThree": 0.049
+  },
+  {
+   "n": 18,
+   "cities": [],
+   "pop": 39022,
+   "calls": 34829,
+   "years": [
+    149,
+    229,
+    239
+   ],
+   "cases": 617,
+   "injured": 106,
+   "topThree": 0.256
+  },
+  {
+   "n": 19,
+   "cities": [
+    "Beech Grove"
+   ],
+   "pop": 36446,
+   "calls": 14130,
+   "years": [
+    68,
+    72,
+    62
+   ],
+   "cases": 202,
+   "injured": 45,
+   "topThree": 0.103
+  },
+  {
+   "n": 20,
+   "cities": [
+    "Beech Grove"
+   ],
+   "pop": 38968,
+   "calls": 10083,
+   "years": [
+    35,
+    27,
+    36
+   ],
+   "cases": 98,
+   "injured": 19,
+   "topThree": 0.133
+  },
+  {
+   "n": 21,
+   "cities": [],
+   "pop": 39609,
+   "calls": 9737,
+   "years": [
+    39,
+    32,
+    32
+   ],
+   "cases": 103,
+   "injured": 20,
+   "topThree": 0.087
+  },
+  {
+   "n": 22,
+   "cities": [],
+   "pop": 41690,
+   "calls": 8084,
+   "years": [
+    15,
+    29,
+    28
+   ],
+   "cases": 72,
+   "injured": 25,
+   "topThree": 0.111
+  },
+  {
+   "n": 23,
+   "cities": [
+    "Southport"
+   ],
+   "pop": 37338,
+   "calls": 12563,
+   "years": [
+    37,
+    34,
+    34
+   ],
+   "cases": 105,
+   "injured": 25,
+   "topThree": 0.104
+  },
+  {
+   "n": 24,
+   "cities": [],
+   "pop": 36444,
+   "calls": 8342,
+   "years": [
+    17,
+    7,
+    22
+   ],
+   "cases": 46,
+   "injured": 9,
+   "topThree": 0.213
+  },
+  {
+   "n": 25,
+   "cities": [],
+   "pop": 39690,
+   "calls": 5183,
+   "years": [
+    9,
+    10,
+    11
+   ],
+   "cases": 30,
+   "injured": 4,
+   "topThree": 0.194
+  }
+ ],
+ "calls": 394810,
+ "acs": "2020-2024"
+}

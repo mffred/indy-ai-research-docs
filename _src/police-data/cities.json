@@ -1,0 +1,580 @@
+{
+ "fetched": {
+  "fbi": "2026-12-06",
+  "gateway": "2026-12-06"
+ },
+ "fbiRefreshed": "11/15/2026",
+ "years": [
+  2023,
+  2024,
+  2025
+ ],
+ "agencies": {
+  "IMPD": {
+   "ori": "INIPD0000",
+   "name": "Indianapolis Police Department",
+   "offenses": {
+    "V": {
+     "reports": [
+      9654,
+      8342,
+      6947
+     ],
+     "cleared": [
+      3645,
+      3405,
+      2920
+     ]
+    },
+    "P": {
+     "reports": [
+      31886,
+      29853,
+      25475
+     ],
+     "cleared": [
+      2523,
+      2552,
+      2487
+     ]
+    },
+    "HOM": {
+     "reports": [
+      169,
+      172,
+      139
+     ],
+     "cleared": [
+      90,
+      91,
+      98
+     ]
+    },
+    "RPE": {
+     "reports": [
+      515,
+      538,
+      506
+     ],
+     "cleared": [
+      289,
+      309,
+      277
+     ]
+    },
+    "ROB": {
+     "reports": [
+      1562,
+      1285,
+      1048
+     ],
+     "cleared": [
+      442,
+      388,
+      369
+     ]
+    },
+    "ASS": {
+     "reports": [
+      7408,
+      6347,
+      5254
+     ],
+     "cleared": [
+      2824,
+      2617,
+      2176
+     ]
+    },
+    "BUR": {
+     "reports": [
+      4925,
+      4637,
+      3728
+     ],
+     "cleared": [
+      361,
+      365,
+      334
+     ]
+    },
+    "LAR": {
+     "reports": [
+      19901,
+      18568,
+      16600
+     ],
+     "cleared": [
+      1696,
+      1757,
+      1814
+     ]
+    },
+    "MVT": {
+     "reports": [
+      6750,
+      6439,
+      4962
+     ],
+     "cleared": [
+      429,
+      403,
+      314
+     ]
+    }
+   },
+   "staff": {
+    "Officers": [
+     1890,
+     1845,
+     1822
+    ],
+    "Civilians": [
+     743,
+     783,
+     784
+    ]
+   },
+   "population": [
+    887131,
+    890685,
+    903574
+   ]
+  },
+  "Beech Grove": {
+   "ori": "IN0490100",
+   "name": "Beech Grove Police Department",
+   "offenses": {
+    "V": {
+     "reports": [
+      74,
+      40,
+      34
+     ],
+     "cleared": [
+      14,
+      14,
+      11
+     ]
+    },
+    "P": {
+     "reports": [
+      238,
+      236,
+      202
+     ],
+     "cleared": [
+      34,
+      21,
+      26
+     ]
+    },
+    "HOM": {
+     "reports": [
+      2,
+      1,
+      0
+     ],
+     "cleared": [
+      2,
+      1,
+      0
+     ]
+    },
+    "RPE": {
+     "reports": [
+      13,
+      9,
+      2
+     ],
+     "cleared": [
+      1,
+      0,
+      0
+     ]
+    },
+    "ROB": {
+     "reports": [
+      13,
+      6,
+      11
+     ],
+     "cleared": [
+      0,
+      2,
+      4
+     ]
+    },
+    "ASS": {
+     "reports": [
+      46,
+      24,
+      21
+     ],
+     "cleared": [
+      11,
+      11,
+      7
+     ]
+    },
+    "BUR": {
+     "reports": [
+      25,
+      24,
+      30
+     ],
+     "cleared": [
+      1,
+      2,
+      3
+     ]
+    },
+    "LAR": {
+     "reports": [
+      137,
+      142,
+      116
+     ],
+     "cleared": [
+      21,
+      10,
+      11
+     ]
+    },
+    "MVT": {
+     "reports": [
+      76,
+      70,
+      55
+     ],
+     "cleared": [
+      12,
+      9,
+      12
+     ]
+    }
+   },
+   "staff": {
+    "Officers": [
+     null,
+     null,
+     null
+    ],
+    "Civilians": [
+     null,
+     null,
+     null
+    ]
+   },
+   "population": [
+    14396,
+    14335,
+    14535
+   ]
+  },
+  "Lawrence": {
+   "ori": "IN0490200",
+   "name": "Lawrence Police Department",
+   "offenses": {
+    "V": {
+     "reports": [
+      157,
+      144,
+      126
+     ],
+     "cleared": [
+      41,
+      58,
+      64
+     ]
+    },
+    "P": {
+     "reports": [
+      1115,
+      852,
+      590
+     ],
+     "cleared": [
+      237,
+      154,
+      95
+     ]
+    },
+    "HOM": {
+     "reports": [
+      6,
+      6,
+      1
+     ],
+     "cleared": [
+      4,
+      2,
+      1
+     ]
+    },
+    "RPE": {
+     "reports": [
+      22,
+      23,
+      22
+     ],
+     "cleared": [
+      1,
+      4,
+      6
+     ]
+    },
+    "ROB": {
+     "reports": [
+      54,
+      37,
+      34
+     ],
+     "cleared": [
+      12,
+      12,
+      13
+     ]
+    },
+    "ASS": {
+     "reports": [
+      75,
+      78,
+      69
+     ],
+     "cleared": [
+      24,
+      40,
+      44
+     ]
+    },
+    "BUR": {
+     "reports": [
+      135,
+      70,
+      62
+     ],
+     "cleared": [
+      21,
+      12,
+      10
+     ]
+    },
+    "LAR": {
+     "reports": [
+      712,
+      566,
+      384
+     ],
+     "cleared": [
+      159,
+      89,
+      63
+     ]
+    },
+    "MVT": {
+     "reports": [
+      265,
+      214,
+      142
+     ],
+     "cleared": [
+      56,
+      51,
+      21
+     ]
+    }
+   },
+   "staff": {
+    "Officers": [
+     54,
+     59,
+     64
+    ],
+    "Civilians": [
+     17,
+     16,
+     18
+    ]
+   },
+   "population": [
+    49244,
+    49200,
+    49937
+   ]
+  },
+  "Speedway": {
+   "ori": "IN0490300",
+   "name": "Speedway Police Department",
+   "offenses": {
+    "V": {
+     "reports": [
+      54,
+      23,
+      28
+     ],
+     "cleared": [
+      23,
+      3,
+      9
+     ]
+    },
+    "P": {
+     "reports": [
+      420,
+      374,
+      280
+     ],
+     "cleared": [
+      34,
+      45,
+      42
+     ]
+    },
+    "HOM": {
+     "reports": [
+      1,
+      1,
+      0
+     ],
+     "cleared": [
+      1,
+      0,
+      0
+     ]
+    },
+    "RPE": {
+     "reports": [
+      5,
+      4,
+      3
+     ],
+     "cleared": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ROB": {
+     "reports": [
+      14,
+      6,
+      6
+     ],
+     "cleared": [
+      2,
+      2,
+      3
+     ]
+    },
+    "ASS": {
+     "reports": [
+      34,
+      12,
+      19
+     ],
+     "cleared": [
+      20,
+      1,
+      6
+     ]
+    },
+    "BUR": {
+     "reports": [
+      60,
+      18,
+      16
+     ],
+     "cleared": [
+      0,
+      0,
+      1
+     ]
+    },
+    "LAR": {
+     "reports": [
+      280,
+      265,
+      197
+     ],
+     "cleared": [
+      15,
+      24,
+      23
+     ]
+    },
+    "MVT": {
+     "reports": [
+      78,
+      90,
+      64
+     ],
+     "cleared": [
+      19,
+      21,
+      18
+     ]
+    }
+   },
+   "staff": {
+    "Officers": [
+     null,
+     35,
+     35
+    ],
+    "Civilians": [
+     null,
+     16,
+     15
+    ]
+   },
+   "population": [
+    13570,
+    14229,
+    14350
+   ]
+  }
+ },
+ "spend": {
+  "Beech Grove": [
+   4186097,
+   4485752,
+   4627896
+  ],
+  "Beech Grove salaries and benefits": [
+   3737151,
+   4002066,
+   4117459
+  ],
+  "Lawrence": [
+   7812596,
+   8368674,
+   8398945
+  ],
+  "Lawrence salaries and benefits": [
+   6146655,
+   6808384,
+   7456873
+  ],
+  "Speedway": [
+   5407310,
+   5781307,
+   5620234
+  ],
+  "Speedway salaries and benefits": [
+   5113629,
+   5436367,
+   5297512
+  ],
+  "Southport": [
+   null,
+   null,
+   null
+  ],
+  "Southport salaries and benefits": [
+   null,
+   null,
+   null
+  ]
+ }
+}
