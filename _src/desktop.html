@@ -122,6 +122,17 @@ button{font:inherit;color:inherit}
   background:linear-gradient(135deg,transparent 45%,var(--plat-dk) 45% 52%,transparent 52% 62%,var(--plat-dk) 62% 69%,transparent 69% 79%,var(--plat-dk) 79% 86%,transparent 86%)}
 .shield{position:absolute;inset:0;display:none;z-index:5}
 body.dragging .shield{display:block}
+.webbar{flex:none;display:flex;gap:5px;align-items:center;padding:4px 5px;background:var(--plat);border-bottom:1px solid var(--plat-lo)}
+.webbar .pbtn{padding:2px 9px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.webbar .pbtn:disabled{color:var(--muted)}
+.webbar input{flex:1;min-width:0;font:12.5px var(--ui);padding:3px 6px;border:1px solid var(--plat-dk);border-radius:0;background:var(--cream);color:var(--ink)}
+.webcard{max-width:420px;margin:0 auto;padding:32px 20px;text-align:center;font:14px/1.55 var(--txt);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.webcard h2{font:400 19px/1.2 var(--title);margin:10px 0 8px}
+.webcard p{margin:0 0 12px}
+.webcard .url{font-size:12px;color:var(--muted)}
+.webcard a.pbtn{display:inline-block;text-decoration:none}
+.win.web .body iframe{background:#fff}
+.win.web.shaded .webbar{display:none}
 .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 13px var(--ui);color:var(--muted);background:var(--cream)}
 
 /* Dialog */
@@ -588,6 +599,7 @@ function openItem(k, from){
         $(".loading", body) && $(".loading", body).remove();
         try { const d = f.contentDocument; if (d && d.title) $(".tt", win).textContent = d.title.replace(/\s*[|:–-]\s*My Friend Fred Research Docs$/, ""); } catch(e) {}
         try { f.contentWindow.addEventListener("pointerdown", () => activate(win)); } catch(e) {}
+        try { catchLinks(f.contentDocument); } catch(e) {}
       });
       body.prepend(f);
     } else if (FOLDERS[k]) {
@@ -615,6 +627,7 @@ const README = `<h2>Read Me</h2>
 const HELP = `<h2>Desktop Help</h2>
 <p><b>How to use it.</b> Double-click an icon to open it. Folders hold related pages. Drag windows by their striped title bar, resize them from the bottom-right corner, and use the three buttons at the top left: red closes, yellow collapses the window to its title bar, green zooms it to fill the screen.</p>
 <p>Every page here is the same page as on the regular site, just inside a window. The AI-draft notice at the top of each one still applies: check the linked sources before you rely on anything.</p>
+<p><b>Browser.</b> A link to another website opens in the Browser window. Many sites don't allow that; for those, the window shows a button that opens the page in a new tab. Back and Forward move between the links you've opened, not between pages inside another site.</p>
 <p><b>Camera.</b> The Camera icon shows your webcam in a window. The picture stays on your computer: nothing is recorded or sent. Point at the window to reach <b>Retro</b> (pixelated, fewer colors) and, if you have more than one camera, the camera list. Closing the window turns the camera off.</p>
 <p><b>Games.</b> The Games folder holds open-source games by other people: Mines, Same Game, Net and Flood from Simon Tatham's Portable Puzzle Collection, Gabriele Cirulli's 2048, Michael Cook's Snake, Brent Ely's FreeCell, and Infocom's 1980 text adventure Zork I (released as open source by Microsoft in 2025), played with Parchment. Each game's page credits its authors and links its licence. <b>Star Wars in ASCII</b> links out to Simon Jansen's Asciimation on his own site.</p>
 <p><a href="/" target="_top">Go back to the regular site</a></p>`;
@@ -1000,6 +1013,71 @@ function camWin(){
   start(store.get("cam.id"));
 }
 
+// ---------- Browser window ----------
+// Links to other websites on a page open here instead of in a new tab. Each site decides whether other sites
+// may display it, and this page can't override or detect that, so only the sites listed by
+// _src/check-frames.py load in the window; the rest get a card with an Open in New Tab button.
+const FRAMES = __FRAME_HOSTS__;
+const web = {list: [], at: -1};
+function catchLinks(doc){
+  // capture phase, so map popups that stop click events are still caught
+  doc.addEventListener("click", e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.hasAttribute("download")) return;
+    let u; try { u = new URL(a.getAttribute("href"), a.baseURI); } catch(err) { return; }
+    // left alone: this site, Fred's own site, and the correction form
+    if (!/^https?:$/.test(u.protocol) || u.origin === location.origin || /(^|\.)myfriendfred\.org$/.test(u.hostname) || u.pathname.endsWith("/issues/new")) return;
+    e.preventDefault(); browse(u.href);
+  }, true);
+}
+function youtubeEmbed(u){
+  const id = u.hostname === "youtu.be" ? u.pathname.slice(1) : /(^|\.)youtube\.com$/.test(u.hostname) ? u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/) || [])[1] : null;
+  return id && /^[\w-]{11}$/.test(id) ? "https://www.youtube-nocookie.com/embed/" + id : null;
+}
+function browse(url){
+  if (!wins.has("browser")) { web.list = []; web.at = -1; }
+  if (web.list[web.at] !== url) { web.list = web.list.slice(0, web.at + 1).concat(url); web.at = web.list.length - 1; }
+  showWeb();
+}
+function showWeb(){
+  let win = wins.get("browser");
+  if (!win) {
+    win = makeWin("browser", "Browser", "research", "web", Math.min(1000, desk.clientWidth - 80), desk.clientHeight - 40);
+    wins.set("browser", win);
+    const bar = Object.assign(document.createElement("div"), {className: "webbar"});
+    bar.innerHTML = `<button type="button" class="pbtn back" aria-label="Back">◀</button><button type="button" class="pbtn fwd" aria-label="Forward">▶</button><input readonly aria-label="Address"><a class="pbtn out" target="_blank" rel="noopener">New Tab ↗</a>`;
+    win.insertBefore(bar, $(".body", win));
+    $(".back", bar).onclick = () => { web.at--; showWeb(); };
+    $(".fwd", bar).onclick = () => { web.at++; showWeb(); };
+  }
+  win.classList.remove("shaded"); activate(win);
+  const url = web.list[web.at], u = new URL(url), body = $(".body", win);
+  $("input", win).value = url; $(".out", win).href = url;
+  $(".back", win).disabled = web.at <= 0; $(".fwd", win).disabled = web.at >= web.list.length - 1;
+  $(".tt", win).textContent = u.hostname.replace(/^www\./, "");
+  const video = youtubeEmbed(u);
+  // a whole site, or one section of a mixed site ("host/section/")
+  const listed = list => list.includes(u.hostname) || list.includes(u.hostname + "/" + (u.pathname.split("/")[1] || "") + "/");
+  const pdf = /\.pdf$/i.test(u.pathname) || listed(FRAMES.pdf);
+  // phones and some browsers can't page through a PDF inside a window
+  const shows = video || (u.protocol === "https:" && listed(FRAMES.allow) && !(pdf && (coarse || navigator.pdfViewerEnabled === false)));
+  body.scrollTop = 0;
+  if (!shows) {
+    body.innerHTML = `<div class="webcard">${ICON.research}<h2>This page can't be shown here</h2><p><b>${esc(u.hostname)}</b> can't be displayed in this window. Many websites don't allow it.</p><p class="url">${esc(url)}</p><a class="pbtn def" href="${esc(url)}" target="_blank" rel="noopener">Open in New Tab</a></div>`;
+    return;
+  }
+  body.innerHTML = `<div class="loading">Opening ${esc(u.hostname)}…</div><div class="shield"></div>`;
+  const f = document.createElement("iframe"); f.title = "Page from " + u.hostname;
+  // the sandbox stops an outside page from taking over the whole tab; browsers won't show PDFs inside one
+  if (video) { f.allow = "encrypted-media; fullscreen; picture-in-picture"; f.allowFullscreen = true; }
+  else if (!pdf) f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  f.addEventListener("load", () => $(".loading", body) && $(".loading", body).remove());
+  f.src = video || url;
+  body.prepend(f);
+}
+
 // ---------- Dialogs ----------
 function dialog(title, iconKey, msg, buttons){
   buttons = buttons || [["OK", null]];
@@ -1027,7 +1105,7 @@ function syncMenus(){
   document.querySelector('[data-act="close"]').disabled = !front;
   document.querySelector('[data-act="closeall"]').disabled = !$(".win");
   document.querySelector('[data-act="open"]').disabled = !sel;
-  document.querySelector('[data-act="newtab"]').disabled = !(sel && PAGES[sel.dataset.k]) && !(front && PAGES[front.dataset.k]);
+  document.querySelector('[data-act="newtab"]').disabled = !(sel && PAGES[sel.dataset.k]) && !(front && (PAGES[front.dataset.k] || front.dataset.k === "browser"));
   const pat = document.documentElement.dataset.pattern || "peri";
   document.querySelectorAll("[data-pat]").forEach(b => b.classList.toggle("chk", b.dataset.pat === pat));
 }
@@ -1039,7 +1117,7 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   const front = $(".win.active"), sel = $(".ico.sel");
   if (act === "about") dialog("About This Site", "fred", `<b>My Friend Fred Research Docs</b><br>Plain-language research on Indianapolis and Marion County public records, drafted with AI and linked to every source.<br><br>Researched and built by Fred Miller (MFFRED). More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.<br><br>Retro desktop mode. No real computers were harmed.`);
   if (act === "open" && sel) openItem(sel.dataset.k, sel);
-  if (act === "newtab") { const k = sel && PAGES[sel.dataset.k] ? sel.dataset.k : front && front.dataset.k; if (PAGES[k]) open(PAGES[k].u, "_blank", "noopener"); }
+  if (act === "newtab") { const k = sel && PAGES[sel.dataset.k] ? sel.dataset.k : front && front.dataset.k; if (PAGES[k]) open(PAGES[k].u, "_blank", "noopener"); else if (k === "browser") open(web.list[web.at], "_blank", "noopener"); }
   if (act === "close" && front) closeWin(front);
   if (act === "closeall") document.querySelectorAll(".win").forEach(closeWin);
   if (act === "cleanup") layoutDesk(true);
