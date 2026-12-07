@@ -158,6 +158,7 @@ for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py
     _icons.update({_pref + k: v for k, v in _m.all_icons(32).items()})
 d = (SRC / "desktop.html").read_text()
 d = d.replace("/*__CURSORS__*/", _cur.stylesheet("html"))
+d = d.replace("__FRAME_HOSTS__", (SRC / "frame-hosts.json").read_text().strip())  # from check-frames.py
 d = d.replace("__ICONS__", json.dumps(_icons)).replace("__ICON_star__", _icons["star"]).replace("__ICON_fred__", _icons["fred"])
 (ROOT / "desktop").mkdir(exist_ok=True)
 (ROOT / "desktop" / "index.html").write_text(d)
