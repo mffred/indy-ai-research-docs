@@ -183,7 +183,7 @@ flock = (head("Indianapolis Flock and License Plate Reader Timeline", "Dated rec
 
 # ---------- Road funding (/road-funding) ----------
 # Data: _src/road-funding-data/data.json (from its build.py, which ties the formulas and totals to the state records).
-RF_UPDATED = "December 3, 2026"
+RF_UPDATED = "December 7, 2026"
 rf = json.loads((SRC / "road-funding-data" / "data.json").read_text())
 f, usd = rf["formula"], lambda v: f"${v:,.0f}"
 def rows(lines):
