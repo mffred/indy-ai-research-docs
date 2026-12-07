@@ -1,0 +1,52 @@
+{
+ "groups": [
+  {"name": "License plate readers", "url": "https://www.flocksafety.com/products/lpr-cameras", "link": "Flock's plate reader page",
+   "note": "Flock's page now uses the names Standard, Flex and Long-Range LPR rather than Falcon.",
+   "items": [
+    [1, "Falcon fixed plate reader", "Solar camera with hardware, software, maintenance, hosting, cellular service and training", 3000],
+    [4, "Falcon Flex", "Portable plate reader for tactical use", 3500],
+    [5, "Falcon Long Range, AC powered", "For long distances and high vehicle speeds", 5000],
+    [6, "Falcon Long Range, solar", "The line is labeled solar, but its description says \"AC Power Only\"", 5000],
+    [21, "Wing plate reader software", "Turns an ordinary network camera into a plate reader. No Flock product page found", 1500]
+   ]},
+  {"name": "Live video cameras", "url": "https://www.flocksafety.com/products/video-cameras", "link": "Flock's video camera page",
+   "note": "Flock's page lists fixed and pan-tilt-zoom cameras without the Condor name.",
+   "items": [
+    [7, "Condor fixed camera, solar", "Live streamed video with 30 days of storage on the camera", 3250],
+    [8, "Power boost pack", "For the solar Condor", 500],
+    [9, "Condor pan-tilt-zoom camera", "Live streamed video with 30 days of storage on the camera", 3000]
+   ]},
+  {"name": "Gunshot and audio detection", "url": "https://www.flocksafety.com/products/raven", "link": "Flock's audio detection page",
+   "note": "Licensed by the area covered, not the number of devices.",
+   "items": [
+    [10, "Raven, 1/4 mile of coverage", "Installation and maintenance included", 12000],
+    [11, "Raven, 1/2 mile of coverage", "Installation and maintenance included", 20000],
+    [12, "Raven, 1 square mile of coverage", "Installation and maintenance included", 35000]
+   ]},
+  {"name": "Software and data", "url": "https://www.flocksafety.com/products/flock-os", "link": "Flock's FlockOS page",
+   "note": "The page describes FlockOS; it does not mention an Elite tier.",
+   "items": [
+    [13, "Extended data retention", "Keeps plate reader data for up to 1 year", 300],
+    [22, "FlockOS Elite", "Real-time crime center software that combines data sources in one view", 125000],
+    [23, "Traffic analytics package", "Per camera. No Flock product page found", 500]
+   ]},
+  {"name": "Drones", "url": "https://www.flocksafety.com/products/flock-dfr", "link": "Flock's drone page",
+   "note": "Flock's page shows its Aerodome Alpha aircraft and does not name the two types in the contract.",
+   "items": [
+    [24, "Aerodome fixed-wing drone", "Drone, sensor, dock, six battery sets, software, radar and services", 466000],
+    [25, "Aerodome rotorcraft drone", "Drone, sensor, dock, six battery sets, software, radar and services", 388000]
+   ]},
+  {"name": "Installation, moves and replacements", "url": "", "link": "", "note": "Fees, not products.",
+   "items": [
+    [2, "Install a Falcon on an existing pole", "One-time", 150],
+    [3, "Install a Falcon on a new pole", "One-time", 650],
+    [14, "Move a Falcon, existing pole", "Not AC powered", 350],
+    [15, "Move a Falcon, Flock pole or AC power", "", 750],
+    [16, "Move a Condor, existing pole", "", 750],
+    [17, "Move a Condor, existing pole and AC power", "", 1500],
+    [18, "Replace a pole", "", 500],
+    [19, "Replace a camera", "", 800],
+    [20, "Replace a Falcon Flex battery pack", "", 750]
+   ]}
+ ]
+}
