@@ -645,6 +645,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
+/*__LOCATE__*/
 (function () {
   const $ = (s) => document.querySelector(s);
   const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
@@ -887,16 +888,7 @@
       ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); })); }
     function closeSugg() { clearTimeout(timer); seq++; sugg = []; active = -1; showSugg(); } // seq++ drops any suggestion request still in flight
     async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg(); } catch (e) { } }
-    async function geocode(text, magicKey) {
-      found("Looking up the address…");
-      try {
-        let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
-        if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
-        const r = await (await fetch(u)).json(), good = (r.candidates || []).filter((x) => x.score >= 80);
-        if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
-        const c = good[0]; await place(c.location.y, c.location.x, c.address);
-      } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); }
-    }
+    function geocode(text) { return indyLocate(text, { box: $("#dtFound"), say: found, pick: (c) => place(c.location.y, c.location.x, c.address) }); }
     async function place(lat, lon, label) {
       const pt = [lat, lon], R = 0.25;
       const home = D.districts.find((x) => inPolys([lon, lat], x.polys));
@@ -915,7 +907,7 @@
       if (home) await go(home.n, true);
       map.setView([lat, lon], 15.5);
     }
-    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+    function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text); }
     const inp = $("#dtAddr");
     inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
     inp.addEventListener("keydown", (e) => { if (!sugg.length) return;

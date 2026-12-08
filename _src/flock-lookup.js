@@ -47,19 +47,15 @@
   const inp = $("#flAddr"), out = $("#flFound"), list = $("#flSugg");
   let timer, seq = 0;
   const say = (h, bad) => { out.innerHTML = h; out.className = "found" + (bad ? " bad" : ""); };
-  async function geocode(text) {
-    say("Looking up the address…");
-    try {
-      const r = await (await fetch(LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text))).json();
-      const c = (r.candidates || []).find((x) => x.score >= 80);
-      if (!c) return say("No match for that address in Marion County. Check the spelling, or add the city.", true);
+  function geocode(text) {
+    return indyLocate(text, { box: out, say, pick: (c) => {
       const d = D.districts.find((x) => x.polys.some((p) => inRing([c.location.x, c.location.y], p[0])));
       if (!d) return say(esc(c.address) + " isn't inside a council district.", true);
       say("<b>" + esc(c.address) + "</b> is in <b>District " + d.n + "</b>" + (d.member ? ", represented by <b>" + esc(d.member) + "</b>" : "") + ". " +
         (SPONSORS.includes(d.n) ? "Your councilor is a sponsor of Proposal 395. " : "Your councilor is not listed as a sponsor of Proposal 395. ") +
         "Volunteers have mapped " + d.all + " plate readers in the district.");
       select(d.n, [c.location.y, c.location.x]);
-    } catch (e) { say("The city's address service didn't respond. Try again in a moment.", true); }
+    } });
   }
   inp.addEventListener("input", () => {
     clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) return;

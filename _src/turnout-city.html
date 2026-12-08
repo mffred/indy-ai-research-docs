@@ -190,6 +190,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
+/*__LOCATE__*/
 (function () {
   const $ = (s) => document.querySelector(s);
   const n0 = (n) => n == null ? "–" : Math.round(n).toLocaleString("en-US");
@@ -628,20 +629,7 @@
       sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg();
     } catch (e) { /* suggestions are optional */ }
   }
-  async function geocode(text, magicKey) {
-    found("Looking up the address…");
-    try {
-      let u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
-      if (magicKey) u += "&magicKey=" + encodeURIComponent(magicKey);
-      const r = await (await fetch(u)).json();
-      const good = (r.candidates || []).filter((x) => x.score >= 80);
-      if (!good.length) { found("No match for that address in Marion County. Check the spelling, or add the city.", true); return; }
-      const typed = text.toUpperCase(), top = Math.max(...good.map((x) => x.score)), tied = good.filter((x) => x.score >= top - 2);
-      const named = tied.filter((x) => x.address.toUpperCase().split(",").slice(1).map((s) => s.trim()).some((s) => s && s !== "IN" && typed.includes(s)));
-      const c = (named.length ? named : tied)[0];
-      await place(c.location.y, c.location.x, c.address);
-    } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); }
-  }
+  function geocode(text) { return indyLocate(text, { box: $("#dtFound"), say: found, pick: (c) => place(c.location.y, c.location.x, c.address) }); }
   async function place(lat, lon, label) {
     const pt = [lon, lat];
     // District outlines are simplified, so near a boundary check the nearest few districts' full precinct shapes
@@ -658,7 +646,7 @@
     const x = pRow(hit), e = el();
     found(label + " is in precinct " + hit + " (" + area(hit) + "), " + dName(P.d) + (DN[P.d].member ? ", represented by " + DN[P.d].member : "") + ". " + (e.turnout && x ? p1(M.turn.get(x)) + " of its registered voters cast a ballot in the " + e.t + "." : ""));
   }
-  function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text, s.magicKey); }
+  function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text); }
   function initSearch() {
     const inp = $("#dtAddr");
     inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
