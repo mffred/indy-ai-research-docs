@@ -206,5 +206,25 @@ ICONS["ask"] = [
 ]
 
 
+ICONS["concerns"] = [
+    "................",
+    ".......KK.......",
+    "......KYYK......",
+    "......KYYK......",
+    ".....KYYYYK.....",
+    ".....KYKKYK.....",
+    "....KYYKKYYK....",
+    "....KYYKKYYK....",
+    "...KYYYKKYYYK...",
+    "...KYYYYYYYYK...",
+    "..KYYYYKKYYYYK..",
+    "..KYYYYKKYYYYK..",
+    ".KYYYYYYYYYYYYK.",
+    ".KKKKKKKKKKKKKK.",
+    "................",
+    "................",
+]
+
+
 def all_icons(size=18):
     return {k: _di.svg(v, size) for k, v in ICONS.items()}

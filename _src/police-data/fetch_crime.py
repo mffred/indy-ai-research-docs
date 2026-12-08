@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""Download IMPD incident rows for 2023-2025 and the city's monthly NIBRS summary table to raw/, for
-/police/crime. No addresses, location names or CAD numbers. Fails if a year's row count doesn't match the
-server's own count."""
+"""Download 2023-2025 crime cases to raw/ for /police/crime and /police/clearance:
+  cases      IMPD_NIBRS_Public layer 2 (the fuller NIBRS incident table): offense and status, no location
+  points     IMPD_Public_Data layer 1: the map point and agency for a case number
+  summary    the city's monthly NIBRS summary, as a check
+No addresses, location names or CAD numbers. Fails if a year's row count doesn't match the server's own."""
 import json, gzip, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-BASE = "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer"
+IMPD = "https://gis.indy.gov/server/rest/services/IMPD"
+CASES, POINTS = f"{IMPD}/IMPD_NIBRS_Public/MapServer/2", f"{IMPD}/IMPD_Public_Data/MapServer/1"
+SUMMARY = f"{IMPD}/IMPD_NIBRS_Public/MapServer/0"
 RAW = Path(__file__).parent / "raw"
 YEARS = (2023, 2024, 2025)
-FIELDS = ["OBJECTID", "Agency", "CaseNum", "iOccYr", "iOccMth", "NIBRSClassCode", "NIBRSClassDesc", "NIBRSClassAtt",
-          "CAIU_ClassType", "Disposition", "Longitude", "Latitude"]
-NIBRS = ["OBJECTID", "iOccYr", "NIBRSClassDesc", "NIBRSClassIBRcode", "CAIU_CrimeAgainst", "Total"]
+CASE_FIELDS = ["OBJECTID", "CaseNum", "iOccYr", "iOccMth", "NIBRSClassCode", "Disposition"]
+POINT_FIELDS = ["OBJECTID", "CaseNum", "Agency", "Longitude", "Latitude"]
+NIBRS = ["OBJECTID", "iOccYr", "NIBRSClassDesc", "NIBRSClassIBRcode", "CAIU_CrimeAgainst", "Total", "Nov", "Dec"]
 
 def query(layer, **params):
     data = urllib.parse.urlencode({**params, "f": "json"}).encode()
     for attempt in range(5):
         try:
-            out = json.load(urllib.request.urlopen(f"{BASE}/{layer}/query", data, timeout=180))
+            out = json.load(urllib.request.urlopen(f"{layer}/query", data, timeout=180))
             assert "error" not in out, out["error"]
             return out
         except Exception:
@@ -39,10 +43,12 @@ def pull(layer, where, fields):
     return rows
 
 with ThreadPoolExecutor(3) as pool:
-    parts = list(pool.map(lambda y: pull(1, f"iOccYr={y}", FIELDS), YEARS))
+    cases = list(pool.map(lambda y: pull(CASES, f"iOccYr={y}", CASE_FIELDS), YEARS))
+    points = list(pool.map(lambda y: pull(POINTS, f"iOccYr={y}", POINT_FIELDS), YEARS))
+where = {r[1]: r[2:] for p in points for r in p}                      # case number -> agency, longitude, latitude
+rows = [r + where.get(r[1], [None, None, None]) for p in cases for r in p]
 RAW.mkdir(exist_ok=True)
 with gzip.open(RAW / "crime.json.gz", "wt") as f:
-    json.dump({"fetched": date.today().isoformat(), "years": YEARS, "fields": FIELDS,
-               "rows": [r for p in parts for r in p], "totals": {y: len(p) for y, p in zip(YEARS, parts)},
-               "nibrsFields": NIBRS, "nibrs": pull(4, "1=1", NIBRS)}, f)
-print({y: len(p) for y, p in zip(YEARS, parts)})
+    json.dump({"fetched": date.today().isoformat(), "years": YEARS, "fields": CASE_FIELDS + POINT_FIELDS[2:], "rows": rows,
+               "totals": {y: len(p) for y, p in zip(YEARS, cases)}, "nibrsFields": NIBRS, "nibrs": pull(SUMMARY, "1=1", NIBRS)}, f)
+print({y: len(p) for y, p in zip(YEARS, cases)})

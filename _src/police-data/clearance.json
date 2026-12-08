@@ -1,55 +1,78 @@
 {
- "fetched": "2026-12-06",
+ "fetched": "2026-12-08",
  "years": [
   2023,
   2024,
   2025
  ],
+ "rape": [
+  {
+   "reports": 497,
+   "arrest": 67,
+   "exceptional": 200,
+   "warrant": 8,
+   "open": 222
+  },
+  {
+   "reports": 499,
+   "arrest": 69,
+   "exceptional": 214,
+   "warrant": 5,
+   "open": 211
+  },
+  {
+   "reports": 503,
+   "arrest": 56,
+   "exceptional": 194,
+   "warrant": 5,
+   "open": 248
+  }
+ ],
  "groups": {
   "violent": [
    {
-    "reports": 7276,
-    "arrest": 1771,
-    "exceptional": 1026,
-    "warrant": 141,
-    "open": 4338
+    "reports": 7285,
+    "arrest": 1792,
+    "exceptional": 1045,
+    "warrant": 133,
+    "open": 4315
    },
    {
-    "reports": 6242,
-    "arrest": 1581,
-    "exceptional": 871,
-    "warrant": 134,
-    "open": 3656
+    "reports": 6256,
+    "arrest": 1606,
+    "exceptional": 902,
+    "warrant": 123,
+    "open": 3625
    },
    {
-    "reports": 5623,
-    "arrest": 1500,
-    "exceptional": 851,
-    "warrant": 151,
-    "open": 3121
+    "reports": 5649,
+    "arrest": 1499,
+    "exceptional": 845,
+    "warrant": 150,
+    "open": 3155
    }
   ],
   "property": [
    {
-    "reports": 31077,
-    "arrest": 1632,
-    "exceptional": 753,
-    "warrant": 629,
-    "open": 28063
+    "reports": 31112,
+    "arrest": 1644,
+    "exceptional": 761,
+    "warrant": 627,
+    "open": 28080
    },
    {
-    "reports": 28862,
-    "arrest": 1536,
-    "exceptional": 808,
-    "warrant": 699,
-    "open": 25819
+    "reports": 28959,
+    "arrest": 1557,
+    "exceptional": 821,
+    "warrant": 689,
+    "open": 25892
    },
    {
-    "reports": 24774,
-    "arrest": 1589,
-    "exceptional": 659,
-    "warrant": 856,
-    "open": 21670
+    "reports": 24906,
+    "arrest": 1587,
+    "exceptional": 658,
+    "warrant": 868,
+    "open": 21793
    }
   ]
  },
@@ -59,25 +82,25 @@
    "name": "Homicide",
    "years": [
     {
-     "reports": 160,
-     "arrest": 54,
-     "exceptional": 11,
+     "reports": 162,
+     "arrest": 60,
+     "exceptional": 16,
      "warrant": 0,
-     "open": 95
+     "open": 86
     },
     {
      "reports": 168,
-     "arrest": 65,
-     "exceptional": 7,
+     "arrest": 67,
+     "exceptional": 13,
      "warrant": 2,
-     "open": 94
+     "open": 86
     },
     {
-     "reports": 130,
+     "reports": 131,
      "arrest": 68,
      "exceptional": 11,
      "warrant": 0,
-     "open": 51
+     "open": 52
     }
    ]
   },
@@ -86,25 +109,25 @@
    "name": "Aggravated assault",
    "years": [
     {
-     "reports": 5543,
-     "arrest": 1452,
-     "exceptional": 829,
-     "warrant": 118,
-     "open": 3144
+     "reports": 5550,
+     "arrest": 1461,
+     "exceptional": 842,
+     "warrant": 112,
+     "open": 3135
     },
     {
-     "reports": 4801,
-     "arrest": 1313,
-     "exceptional": 716,
-     "warrant": 118,
-     "open": 2654
+     "reports": 4814,
+     "arrest": 1334,
+     "exceptional": 735,
+     "warrant": 108,
+     "open": 2637
     },
     {
-     "reports": 4440,
+     "reports": 4455,
      "arrest": 1236,
-     "exceptional": 673,
-     "warrant": 140,
-     "open": 2391
+     "exceptional": 669,
+     "warrant": 139,
+     "open": 2411
     }
    ]
   },
@@ -114,24 +137,24 @@
    "years": [
     {
      "reports": 1573,
-     "arrest": 265,
-     "exceptional": 186,
-     "warrant": 23,
-     "open": 1099
+     "arrest": 271,
+     "exceptional": 187,
+     "warrant": 21,
+     "open": 1094
     },
     {
-     "reports": 1273,
-     "arrest": 203,
-     "exceptional": 148,
-     "warrant": 14,
-     "open": 908
+     "reports": 1274,
+     "arrest": 205,
+     "exceptional": 154,
+     "warrant": 13,
+     "open": 902
     },
     {
-     "reports": 1053,
-     "arrest": 196,
-     "exceptional": 167,
+     "reports": 1063,
+     "arrest": 195,
+     "exceptional": 165,
      "warrant": 11,
-     "open": 679
+     "open": 692
     }
    ]
   },
@@ -140,25 +163,25 @@
    "name": "Burglary",
    "years": [
     {
-     "reports": 4469,
-     "arrest": 230,
-     "exceptional": 130,
-     "warrant": 59,
+     "reports": 4473,
+     "arrest": 232,
+     "exceptional": 133,
+     "warrant": 58,
      "open": 4050
     },
     {
-     "reports": 4139,
-     "arrest": 214,
-     "exceptional": 117,
-     "warrant": 47,
-     "open": 3761
+     "reports": 4148,
+     "arrest": 217,
+     "exceptional": 118,
+     "warrant": 45,
+     "open": 3768
     },
     {
-     "reports": 3363,
+     "reports": 3367,
      "arrest": 202,
-     "exceptional": 103,
+     "exceptional": 102,
      "warrant": 45,
-     "open": 3013
+     "open": 3018
     }
    ]
   },
@@ -167,25 +190,25 @@
    "name": "Theft (larceny)",
    "years": [
     {
-     "reports": 19651,
-     "arrest": 1098,
-     "exceptional": 471,
-     "warrant": 553,
-     "open": 17529
+     "reports": 19677,
+     "arrest": 1107,
+     "exceptional": 474,
+     "warrant": 552,
+     "open": 17544
     },
     {
-     "reports": 18238,
-     "arrest": 1108,
-     "exceptional": 527,
-     "warrant": 625,
-     "open": 15978
+     "reports": 18314,
+     "arrest": 1125,
+     "exceptional": 537,
+     "warrant": 615,
+     "open": 16037
     },
     {
-     "reports": 16490,
-     "arrest": 1207,
+     "reports": 16544,
+     "arrest": 1205,
      "exceptional": 447,
-     "warrant": 789,
-     "open": 14047
+     "warrant": 801,
+     "open": 14091
     }
    ]
   },
@@ -194,25 +217,25 @@
    "name": "Motor vehicle theft",
    "years": [
     {
-     "reports": 6677,
-     "arrest": 277,
-     "exceptional": 146,
+     "reports": 6682,
+     "arrest": 278,
+     "exceptional": 148,
      "warrant": 16,
-     "open": 6238
+     "open": 6240
     },
     {
-     "reports": 6292,
+     "reports": 6304,
      "arrest": 195,
-     "exceptional": 161,
-     "warrant": 22,
-     "open": 5914
+     "exceptional": 163,
+     "warrant": 23,
+     "open": 5923
     },
     {
-     "reports": 4748,
+     "reports": 4822,
      "arrest": 163,
      "exceptional": 106,
      "warrant": 20,
-     "open": 4459
+     "open": 4533
     }
    ]
   },
@@ -229,10 +252,10 @@
     },
     {
      "reports": 193,
-     "arrest": 19,
+     "arrest": 20,
      "exceptional": 3,
-     "warrant": 5,
-     "open": 166
+     "warrant": 6,
+     "open": 164
     },
     {
      "reports": 173,
@@ -245,11 +268,11 @@
   }
  ],
  "shoplifting": {
-  "reports": 3738,
-  "arrest": 886,
+  "reports": 3753,
+  "arrest": 885,
   "exceptional": 52,
-  "warrant": 620,
-  "open": 2180
+  "warrant": 632,
+  "open": 2184
  },
  "districts": [
   {
@@ -262,11 +285,11 @@
     "open": 73
    },
    "property": {
-    "reports": 786,
+    "reports": 787,
     "arrest": 37,
     "exceptional": 6,
     "warrant": 9,
-    "open": 734
+    "open": 735
    }
   },
   {
@@ -279,45 +302,45 @@
     "open": 54
    },
    "property": {
-    "reports": 554,
+    "reports": 555,
     "arrest": 53,
     "exceptional": 1,
     "warrant": 39,
-    "open": 461
+    "open": 462
    }
   },
   {
    "n": 3,
    "violent": {
-    "reports": 89,
-    "arrest": 36,
-    "exceptional": 10,
+    "reports": 93,
+    "arrest": 37,
+    "exceptional": 9,
     "warrant": 3,
-    "open": 40
+    "open": 44
    },
    "property": {
-    "reports": 708,
+    "reports": 712,
     "arrest": 22,
     "exceptional": 9,
     "warrant": 30,
-    "open": 647
+    "open": 651
    }
   },
   {
    "n": 4,
    "violent": {
-    "reports": 67,
+    "reports": 68,
     "arrest": 17,
     "exceptional": 13,
     "warrant": 4,
-    "open": 33
+    "open": 34
    },
    "property": {
-    "reports": 797,
+    "reports": 799,
     "arrest": 107,
     "exceptional": 8,
     "warrant": 65,
-    "open": 617
+    "open": 619
    }
   },
   {
@@ -326,49 +349,49 @@
     "reports": 242,
     "arrest": 59,
     "exceptional": 25,
-    "warrant": 7,
-    "open": 151
+    "warrant": 8,
+    "open": 150
    },
    "property": {
-    "reports": 1280,
-    "arrest": 236,
+    "reports": 1287,
+    "arrest": 237,
     "exceptional": 11,
     "warrant": 21,
-    "open": 1012
+    "open": 1018
    }
   },
   {
    "n": 6,
    "violent": {
-    "reports": 128,
+    "reports": 127,
     "arrest": 37,
     "exceptional": 13,
-    "warrant": 2,
+    "warrant": 1,
     "open": 76
    },
    "property": {
-    "reports": 684,
+    "reports": 685,
     "arrest": 15,
     "exceptional": 10,
     "warrant": 3,
-    "open": 656
+    "open": 657
    }
   },
   {
    "n": 7,
    "violent": {
-    "reports": 64,
-    "arrest": 19,
+    "reports": 65,
+    "arrest": 20,
     "exceptional": 3,
     "warrant": 2,
     "open": 40
    },
    "property": {
-    "reports": 1282,
-    "arrest": 206,
+    "reports": 1285,
+    "arrest": 204,
     "exceptional": 3,
-    "warrant": 382,
-    "open": 691
+    "warrant": 384,
+    "open": 694
    }
   },
   {
@@ -376,16 +399,16 @@
    "violent": {
     "reports": 589,
     "arrest": 159,
-    "exceptional": 84,
+    "exceptional": 82,
     "warrant": 18,
-    "open": 328
+    "open": 330
    },
    "property": {
-    "reports": 1617,
+    "reports": 1622,
     "arrest": 81,
     "exceptional": 24,
     "warrant": 31,
-    "open": 1481
+    "open": 1486
    }
   },
   {
@@ -394,15 +417,15 @@
     "reports": 391,
     "arrest": 101,
     "exceptional": 65,
-    "warrant": 8,
-    "open": 217
+    "warrant": 6,
+    "open": 219
    },
    "property": {
-    "reports": 1276,
+    "reports": 1280,
     "arrest": 41,
-    "exceptional": 18,
-    "warrant": 9,
-    "open": 1208
+    "exceptional": 19,
+    "warrant": 8,
+    "open": 1212
    }
   },
   {
@@ -425,69 +448,69 @@
   {
    "n": 11,
    "violent": {
-    "reports": 147,
+    "reports": 148,
     "arrest": 35,
     "exceptional": 20,
     "warrant": 5,
-    "open": 87
+    "open": 88
    },
    "property": {
-    "reports": 611,
+    "reports": 613,
     "arrest": 24,
     "exceptional": 7,
     "warrant": 5,
-    "open": 575
+    "open": 577
    }
   },
   {
    "n": 12,
    "violent": {
-    "reports": 542,
-    "arrest": 141,
+    "reports": 544,
+    "arrest": 140,
     "exceptional": 63,
     "warrant": 16,
-    "open": 322
+    "open": 325
    },
    "property": {
-    "reports": 1868,
+    "reports": 1872,
     "arrest": 134,
-    "exceptional": 62,
+    "exceptional": 61,
     "warrant": 22,
-    "open": 1650
+    "open": 1655
    }
   },
   {
    "n": 13,
    "violent": {
-    "reports": 562,
+    "reports": 565,
     "arrest": 146,
-    "exceptional": 72,
+    "exceptional": 71,
     "warrant": 12,
-    "open": 332
+    "open": 336
    },
    "property": {
-    "reports": 1933,
+    "reports": 1936,
     "arrest": 65,
-    "exceptional": 40,
+    "exceptional": 41,
     "warrant": 33,
-    "open": 1795
+    "open": 1797
    }
   },
   {
    "n": 14,
    "violent": {
-    "reports": 355,
-    "arrest": 77,
+    "reports": 360,
+    "arrest": 76,
     "exceptional": 55,
     "warrant": 10,
-    "open": 213
+    "open": 219
    },
    "property": {
-    "reports": 1502,
+    "reports": 1510,
     "arrest": 57,
     "exceptional": 27,
     "warrant": 32,
-    "open": 1386
+    "open": 1394
    }
   },
   {
@@ -500,11 +523,11 @@
     "open": 166
    },
    "property": {
-    "reports": 733,
+    "reports": 736,
     "arrest": 18,
     "exceptional": 23,
     "warrant": 2,
-    "open": 690
+    "open": 693
    }
   },
   {
@@ -517,11 +540,11 @@
     "open": 87
    },
    "property": {
-    "reports": 614,
-    "arrest": 26,
+    "reports": 616,
+    "arrest": 25,
     "exceptional": 38,
     "warrant": 7,
-    "open": 543
+    "open": 546
    }
   },
   {
@@ -530,32 +553,32 @@
     "reports": 272,
     "arrest": 83,
     "exceptional": 70,
-    "warrant": 9,
-    "open": 110
+    "warrant": 10,
+    "open": 109
    },
    "property": {
-    "reports": 1161,
-    "arrest": 62,
+    "reports": 1169,
+    "arrest": 61,
     "exceptional": 85,
-    "warrant": 19,
-    "open": 995
+    "warrant": 20,
+    "open": 1003
    }
   },
   {
    "n": 18,
    "violent": {
-    "reports": 508,
-    "arrest": 118,
-    "exceptional": 90,
+    "reports": 511,
+    "arrest": 117,
+    "exceptional": 89,
     "warrant": 15,
-    "open": 285
+    "open": 290
    },
    "property": {
-    "reports": 2172,
-    "arrest": 138,
+    "reports": 2179,
+    "arrest": 136,
     "exceptional": 81,
     "warrant": 20,
-    "open": 1933
+    "open": 1942
    }
   },
   {
@@ -568,11 +591,11 @@
     "open": 119
    },
    "property": {
-    "reports": 773,
+    "reports": 776,
     "arrest": 66,
     "exceptional": 22,
     "warrant": 13,
-    "open": 672
+    "open": 675
    }
   },
   {
@@ -580,16 +603,16 @@
    "violent": {
     "reports": 117,
     "arrest": 28,
-    "exceptional": 17,
+    "exceptional": 18,
     "warrant": 4,
-    "open": 68
+    "open": 67
    },
    "property": {
-    "reports": 723,
+    "reports": 725,
     "arrest": 26,
-    "exceptional": 10,
+    "exceptional": 9,
     "warrant": 18,
-    "open": 669
+    "open": 672
    }
   },
   {
@@ -602,62 +625,62 @@
     "open": 46
    },
    "property": {
-    "reports": 627,
-    "arrest": 20,
+    "reports": 629,
+    "arrest": 21,
     "exceptional": 48,
-    "warrant": 9,
-    "open": 550
+    "warrant": 8,
+    "open": 552
    }
   },
   {
    "n": 22,
    "violent": {
-    "reports": 124,
-    "arrest": 41,
+    "reports": 125,
+    "arrest": 40,
     "exceptional": 26,
-    "warrant": 2,
-    "open": 55
+    "warrant": 3,
+    "open": 56
    },
    "property": {
-    "reports": 600,
-    "arrest": 28,
+    "reports": 602,
+    "arrest": 29,
     "exceptional": 42,
     "warrant": 6,
-    "open": 524
+    "open": 525
    }
   },
   {
    "n": 23,
    "violent": {
-    "reports": 152,
+    "reports": 153,
     "arrest": 45,
     "exceptional": 29,
     "warrant": 6,
-    "open": 72
+    "open": 73
    },
    "property": {
-    "reports": 752,
+    "reports": 756,
     "arrest": 32,
     "exceptional": 26,
     "warrant": 19,
-    "open": 675
+    "open": 679
    }
   },
   {
    "n": 24,
    "violent": {
-    "reports": 74,
+    "reports": 75,
     "arrest": 25,
     "exceptional": 16,
     "warrant": 3,
-    "open": 30
+    "open": 31
    },
    "property": {
-    "reports": 536,
+    "reports": 537,
     "arrest": 52,
     "exceptional": 29,
     "warrant": 11,
-    "open": 444
+    "open": 445
    }
   },
   {
@@ -670,11 +693,11 @@
     "open": 24
    },
    "property": {
-    "reports": 296,
+    "reports": 297,
     "arrest": 8,
     "exceptional": 8,
     "warrant": 2,
-    "open": 278
+    "open": 279
    }
   }
  ]
