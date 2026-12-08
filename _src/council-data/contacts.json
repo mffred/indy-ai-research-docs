@@ -1,0 +1,184 @@
+{
+ "checked": "December 8, 2026",
+ "roster": "https://www.indy.gov/activity/city-county-council-members",
+ "_note": "Copied from each councilor's indy.gov profile page. Phone is the councilor's own number where the page lists one, otherwise the Council office, 317.327.4242. Where a page lists an indy.gov and a campaign email, only the indy.gov one is kept.",
+ "councilors": [
+  {
+   "district": 1,
+   "name": "Leroy Robinson",
+   "url": "https://www.indy.gov/activity/councilor-leroy-robinson",
+   "phone": "317.327.4242",
+   "email": "leroy.robinson@indy.gov"
+  },
+  {
+   "district": 2,
+   "name": "Brienne Delaney",
+   "url": "https://www.indy.gov/activity/councilor-brienne-delaney",
+   "phone": "317.327.4242",
+   "email": "brienne.delaney2@indy.gov"
+  },
+  {
+   "district": 3,
+   "name": "Dan Boots",
+   "url": "https://www.indy.gov/activity/councilor-dan-boots",
+   "phone": "317.327.4242",
+   "email": "dan.boots@indy.gov"
+  },
+  {
+   "district": 4,
+   "name": "Nick Roberts",
+   "url": "https://www.indy.gov/activity/councilor-nick-roberts",
+   "phone": "317.476.3025",
+   "email": "nicholas.roberts@indy.gov"
+  },
+  {
+   "district": 5,
+   "name": "Maggie A. Lewis",
+   "url": "https://www.indy.gov/activity/councilor-maggie-a-lewis",
+   "phone": "317.327.4242",
+   "email": "maggie.lewis@indy.gov"
+  },
+  {
+   "district": 6,
+   "name": "Carlos Perkins",
+   "url": "https://www.indy.gov/activity/councilor-carlos-perkins",
+   "phone": "317.797.5170",
+   "email": "carlos.perkins@indy.gov"
+  },
+  {
+   "district": 7,
+   "name": "John Barth",
+   "url": "https://www.indy.gov/activity/councilor-john-barth",
+   "phone": "317.902.1453",
+   "email": "john.barth@indy.gov"
+  },
+  {
+   "district": 8,
+   "name": "Ron Gibson",
+   "url": "https://www.indy.gov/activity/councilor-ron-gibson",
+   "phone": "317.562.1556",
+   "email": "ron.gibson2@indy.gov"
+  },
+  {
+   "district": 9,
+   "name": "Keith L. Graves",
+   "url": "https://www.indy.gov/activity/councilor-keith-l-graves",
+   "phone": "317.560.4554",
+   "email": "keith.graves@indy.gov"
+  },
+  {
+   "district": 10,
+   "name": "Shaila Mulholland",
+   "url": "https://www.indy.gov/activity/councilor-shaila-mulholland",
+   "phone": "317.397.5230",
+   "email": "shaila.mulholland@indy.gov"
+  },
+  {
+   "district": 11,
+   "name": "Jaclyn Fries",
+   "url": "https://www.indy.gov/activity/councilor-jaclyn-fries",
+   "phone": "317.223.9152",
+   "email": "",
+   "note": "Chosen in a Democratic caucus to succeed Crista Lee Wells, who resigned. The city page lists no email.",
+   "noteUrl": "https://mirrorindy.org/jaclyn-fries-wins-indianapolis-council-seat-caucus-vote-crista-wells-carla-simon/"
+  },
+  {
+   "district": 12,
+   "name": "Vop Osili",
+   "url": "https://www.indy.gov/activity/councilor-vop-osili",
+   "phone": "317.327.4242",
+   "email": "vop.osili@indy.gov"
+  },
+  {
+   "district": 13,
+   "name": "Jesse Brown",
+   "url": "https://www.indy.gov/activity/councilor-jesse-brown",
+   "phone": "317.370.7079",
+   "email": "jesse.brown2@indy.gov"
+  },
+  {
+   "district": 14,
+   "name": "Andy Nielsen",
+   "url": "https://www.indy.gov/activity/councilor-andy-nielsen",
+   "phone": "317.283.9680",
+   "email": "andy.nielsen@indy.gov"
+  },
+  {
+   "district": 15,
+   "name": "Rena Allen",
+   "url": "https://www.indy.gov/activity/councilor-rena-allen",
+   "phone": "317.327.4242",
+   "email": "rena.allen@indy.gov"
+  },
+  {
+   "district": 16,
+   "name": "Jessica McCormick",
+   "url": "https://www.indy.gov/activity/councilor-jessica-mccormick",
+   "phone": "317.449.9234",
+   "email": "jessica.mccormick@indy.gov"
+  },
+  {
+   "district": 17,
+   "name": "Jared Evans",
+   "url": "https://www.indy.gov/activity/councilor-jared-evans",
+   "phone": "317.327.4242",
+   "email": "jared.evans@indy.gov"
+  },
+  {
+   "district": 18,
+   "name": "Kristin Jones",
+   "url": "https://www.indy.gov/activity/councilor-kristin-jones",
+   "phone": "317.680.6869",
+   "email": "kristin.jones@indy.gov"
+  },
+  {
+   "district": 19,
+   "name": "Frank Mascari",
+   "url": "https://www.indy.gov/activity/councilor-frank-mascari",
+   "phone": "317.788.0520",
+   "email": "frank.mascari@indy.gov"
+  },
+  {
+   "district": 20,
+   "name": "Michael-Paul Hart",
+   "url": "https://www.indy.gov/activity/councilor-michael-paul-hart",
+   "phone": "317.327.4242",
+   "email": "michael-paul.hart@indy.gov"
+  },
+  {
+   "district": 21,
+   "name": "Josh Masquelier",
+   "url": "https://www.indy.gov/activity/councilor-josh-masquelier",
+   "phone": "317.327.4242",
+   "email": "josh.masquelier@indy.gov"
+  },
+  {
+   "district": 22,
+   "name": "Paul Annee",
+   "url": "https://www.indy.gov/activity/councilor-paul-annee",
+   "phone": "317.327.4242",
+   "email": "paul.annee2@indy.gov"
+  },
+  {
+   "district": 23,
+   "name": "Derek Cahill",
+   "url": "https://www.indy.gov/activity/councilor-derek-cahill",
+   "phone": "317.296.3419",
+   "email": "derek.cahill2@indy.gov"
+  },
+  {
+   "district": 24,
+   "name": "Michael Dilk",
+   "url": "https://www.indy.gov/activity/councilor-michael-dilk",
+   "phone": "317.327.4242",
+   "email": "mike.dilk424@gmail.com"
+  },
+  {
+   "district": 25,
+   "name": "Brian Mowery",
+   "url": "https://www.indy.gov/activity/councilor-brian-mowery",
+   "phone": "317.327.4242",
+   "email": "brian.mowery@indy.gov"
+  }
+ ]
+}
