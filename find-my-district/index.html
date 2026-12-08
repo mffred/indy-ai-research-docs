@@ -289,9 +289,11 @@
     try {
       const u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=10&outFields=Addr_type&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
       const good = ((await (await fetch(u)).json()).candidates || []).filter((x) => x.score >= 80)
+        // a whole street can cross several districts, so only a match with a house number counts
+        .filter((x) => (x.attributes || {}).Addr_type !== "StreetName")
         .map((x) => ({ ...x, address: x.address.replace(/^\d+, (?=\d)/, "") })); // parcel matches lead with a parcel number
       if (my !== seq) return;
-      if (!good.length) { show(null); found("No match for that address in Marion County. Check the spelling, or choose your district on the map.", true); return; }
+      if (!good.length) { show(null); found("No match for that address in Marion County. Include the house number and check the spelling, or choose your district on the map.", true); return; }
       const r = narrow(text, good);
       if (r.sure) await place(r.places[0], my); else choose(r.places);
     } catch (e) { if (my === seq) found("The city's address service didn't respond. Try again in a moment.", true); }
