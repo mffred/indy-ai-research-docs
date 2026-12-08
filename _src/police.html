@@ -6,16 +6,16 @@
 <ul>
 <li>From 2023 through 2025, IMPD's records show force used on <b>__FORCE_RECENT__ people</b> (a person counts once for each incident). <b>__INJ__</b> of them (__INJ_PCT__) are marked as injured.</li>
 <li><b>__BLACK_PCT__</b> of those people are recorded as Black. Black residents are <b>__BLACK_COUNTY__</b> of Marion County's population.</li>
-<li>The shootings table lists <b>__SHOOT_TOTAL__ incidents</b>, the complaints table <b>__COMP_TOTAL__ complaints</b>, and the discipline table <b>__DISC_TOTAL__ cases</b>. These totals take in every record, including __SHOOT_OLD__ shootings, __COMP_OLD__ complaints and __DISC_OLD__ discipline cases dated before 2015. The yearly figures below start at 2015.</li>
+<li>IMPD's yearly files list <b>__SHOOT_FILES__ police shootings</b> since 2015, the complaints table <b>__COMP_TOTAL__ complaints</b>, and the discipline table <b>__DISC_TOTAL__ cases</b>. The last two totals take in every record, including __COMP_OLD__ complaints and __DISC_OLD__ discipline cases dated before 2015. The yearly figures below start at 2015.</li>
 <li>Some records have sharp breaks that look like changes in what was recorded or posted. Don't read the totals as a trend without checking.</li>
 </ul>
-<p class="note"><b>Read this first.</b> The city's tables come with no description of how they are kept. This page cannot say why counts jump or fall, or whether every event is in them. <a href="/police/records-request#ask-records">What to ask for to find out</a>.</p>
+<p class="note"><b>Read this first.</b> The city's tables come with no description of how they are kept. This page cannot say why counts jump or fall, or whether every event is in them. <a href="/police/records-request#ask-records">What to ask for to find out</a>. Known oddities are listed under <a href="/police/data-inconsistencies">data inconsistencies</a>.</p>
 
 <h2 id="force">Use of force</h2>
 <p>Cases with a use of force report by month, January 2019 to the last full month, from the city's newer use-of-force feed. The feed files firearm discharges and some police dog reports under other codes, so they are not in these counts. Shootings are <a href="#shootings">listed below</a>.</p>
 __MONTHS__
 __FORCE_YEARS__
-<p><b>Why there are two sources.</b> The city also publishes an older table, which this page uses for the details below because it records type of force, reason and race. The two are close for 2019 and for 2023 through 2025. From late 2020 through 2022 the older table runs far higher. The newer feed files a separate kind of report, marked <code>sof</code>, from 2021, which may account for much of that gap. We read it as "show of force", but the city does not define it.</p>
+<p><b>Why there are two sources.</b> The city also publishes an older table, which this page uses for the details below because it records type of force, reason and race. The two are close for 2019 and for 2023 through 2025. From late 2020 through 2022 the older table runs far higher. The newer feed files a separate kind of report, marked <code>sof</code>, from 2021, which may account for much of that gap. <a href="https://impdtransparency.indy.gov/pages/professional-standards">IMPD's transparency dashboard</a>, which reads the same feed, labels it "show of force". That dashboard counts reports; this page counts cases, so its figures can be a little higher.</p>
 <h3>What kind of force, 2023–2025</h3>
 <p>Number of people on whom each kind was recorded. One person can have several, so these add to more than __FORCE_RECENT__.</p>
 __TYPES__
@@ -27,12 +27,14 @@ __RACE__
 <p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_UseOfForce_Public/MapServer/0">IMPD use of force feed</a>; older table <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/7">IMPD Use Of Force</a>, with records through __FORCE_THROUGH__; population from <a href="/census">the Census pages</a>. Shares are computed.</p>
 
 <h2 id="shootings">Officer-involved shootings</h2>
-<p>The latest record is dated __SHOOT_THROUGH__. The very low counts for 2017 through 2020 may mean records are missing.</p>
+<p>Three city sources give different counts. IMPD's <a href="https://www.indy.gov/activity/officer-involved-shootings">yearly files</a> list incidents where an officer intentionally fired at another person, and match news reports for the years we checked. Use those. The older open data table is far off in several years. See <a href="/police/data-inconsistencies#shootings">data inconsistencies</a>.</p>
 __SHOOT_YEARS__
-<p>"Shot or killed" counts residents whose recorded condition is a gunshot wound or death. Incidents with no resident recorded are not in that column.</p>
+<p>The latest incident in the yearly files is dated __OIS_THROUGH__.</p>
+<h3>Dispositions in the older table</h3>
+<p>These cover the older table's __SHOOT_TOTAL__ incidents, through __SHOOT_THROUGH__, so they do not describe every shooting.</p>
 __SHOOT_DISP__
 <p>Most incidents have no disposition. A blank does not mean the review found a problem, or that it found none.</p>
-<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/6">IMPD Officer Involved Shootings</a>.</p>
+<p class="src">Records: <a href="https://www.indy.gov/activity/officer-involved-shootings">IMPD yearly shooting files</a>, counted __OIS_FETCHED__; <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_UseOfForce_Public/MapServer/0">newer feed</a> (its shooting flag); <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/6">older table</a>.</p>
 
 <h2 id="complaints">Citizen complaints</h2>
 <p>Complaints by the year of the event. The latest is dated __COMP_THROUGH__.</p>

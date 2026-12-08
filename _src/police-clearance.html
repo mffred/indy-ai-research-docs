@@ -8,28 +8,28 @@
 <li>For __LAST__ cases it was <b>__HOM__</b> of homicides, <b>__ASSAULT__</b> of aggravated assaults, <b>__ROB__</b> of robberies, <b>__BURG__</b> of burglaries and <b>__MVT__</b> of motor vehicle thefts.</li>
 <li>Most property reports, <b>__P_OPEN__</b>, are still marked open.</li>
 </ul>
-<p class="note"><b>Read this first.</b> The city's table may not match IMPD's own figures: it may be behind, or IMPD may count differently. For __FIRST__ homicides it shows __HOM_FIRST__ cleared, while IMPD <a href="https://wibc.com/357545/under-half-of-2024-indy-homicides-still-unsolved-dozens-of-2023-cases-cleared/">was reported in June 2024</a> to give 50% for that year (<a href="https://fox59.com/news/impd-reports-a-69-clearance-rate-for-2024-homicide-cases-so-far-trending-higher-than-2023-rate/amp/">also reported by Fox59</a>). The page cannot say why they differ, or how it affects other crimes. Do not read the changes between years here as police doing better or worse. <a href="/police/records-request#ask-homicide">Ask for the department's method</a>.</p>
+<p class="note"><b>Read this first.</b> The city publishes more than one crime table, and they do not agree on case status. For __FIRST__ homicides this one shows __HOM_FIRST__ cleared, the table this page used before showed 41%, and IMPD <a href="https://wibc.com/357545/under-half-of-2024-indy-homicides-still-unsolved-dozens-of-2023-cases-cleared/">was reported in June 2024</a> to give 50% (<a href="https://fox59.com/news/impd-reports-a-69-clearance-rate-for-2024-homicide-cases-so-far-trending-higher-than-2023-rate/amp/">also reported by Fox59</a>). The page cannot say why. Do not read the changes between years here as police doing better or worse. <a href="/police/records-request#ask-homicide">Ask for the department's method</a>.</p>
 
 <h2 id="kinds">By kind of crime, __LAST__</h2>
 <div class="wait">__KINDS__</div>
 <p><b>Exceptional means</b>, in the <a href="https://ucr.fbi.gov/crime-in-the-u.s/2010/crime-in-the-u.s.-2010/clearancetopic.pdf">FBI's definition</a>, is when police know who did it, have enough evidence and know where the person is, but something outside their control stops an arrest. The city's table does not say which reason applied. A <b>warrant filed</b> with no arrest recorded is not counted as cleared.</p>
-<p class="src">Records: the <code>Disposition</code> and <code>NIBRSClassCode</code> fields of <a href="__INCIDENTS__">IMPD incidents</a>. Shares are computed.</p>
+<p class="src">Records: the <code>Disposition</code> and <code>NIBRSClassCode</code> fields of <a href="__INCIDENTS__">IMPD NIBRS incidents</a>. Shares are computed.</p>
 
 <h2 id="years">By year of the crime</h2>
 <p>Share marked cleared, by the year the crime happened.</p>
 __YEARS__
 <p>Newer cases have had less time to be cleared, so later work can raise these shares. The table also changed its wording for arrests between __FIRST__ and later years, which suggests older records were filed differently.</p>
-<p class="src">Records: <a href="__INCIDENTS__">IMPD incidents</a>. These differ from FBI clearance rates, which count cases cleared during a year whenever the crime happened. Do not compare the two.</p>
+<p class="src">Records: <a href="__INCIDENTS__">IMPD NIBRS incidents</a>. These differ from FBI clearance rates, which count cases cleared during a year whenever the crime happened. Do not compare the two.</p>
 
 <h2 id="districts">By council district, __LAST__</h2>
 <div class="wait">__DISTRICTS__</div>
 <p>A district's share depends heavily on what kinds of crime are reported there. Shoplifting, where a suspect is often stopped at the store, is cleared far more often (__SHOP__ in __LAST__) than most property crime, so districts with many stores can show higher property shares. No share is given for fewer than 30 reports.</p>
 <p>* The district includes part of a city with its own police. Only IMPD's reports are counted. See <a href="/police/other-cities">Beech Grove, Lawrence and Speedway police</a>.</p>
-<p class="src">Records: <a href="__INCIDENTS__">IMPD incidents</a>; district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>. Reports with no map point inside a district count citywide only. Shares are computed.</p>
+<p class="src">Records: <a href="__INCIDENTS__">IMPD NIBRS incidents</a>; map points, matched by case number, from <a href="__POINTS__">IMPD incidents</a>; district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>. Reports with no map point inside a district count citywide only. Shares are computed.</p>
 
 <h2 id="documents">How to check these numbers</h2>
 <ul>
-<li>Open <a href="__INCIDENTS__">the incidents layer</a>, choose <b>Query</b>, set <b>Where</b> to <code>iOccYr=__LAST__ AND Agency='IMPD' AND NIBRSClassCode='N120' AND Disposition='Active- Open'</code>, and tick <b>Return count only</b>. It should be near __ROB_OPEN__, the open robberies above. It will fall as cases are updated.</li>
-<li>What is and isn't counted is the same as on <a href="/police/crime#counted">the crime page</a>. Rape is not in the public table. <a href="/police/records-request#ask-sex">Ask for the counts</a>.</li>
+<li>Open <a href="__INCIDENTS__">the NIBRS incident table</a>, choose <b>Query</b>, set <b>Where</b> to <code>iOccYr=__LAST__ AND NIBRSClassCode='N120' AND Disposition='Active- Open'</code>, and tick <b>Return count only</b>. It should be near __ROB_OPEN__, the open robberies above. It will fall as cases are updated.</li>
+<li>What is and isn't counted is the same as on <a href="/police/crime#counted">the crime page</a>. Rape is shown citywide but not in the violent totals or districts. <a href="/police/records-request#ask-sex">Ask for district counts</a>.</li>
 <li><a href="/police/clearance.json">Download the figures on this page</a>.</li>
 </ul>

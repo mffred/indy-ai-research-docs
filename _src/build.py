@@ -42,7 +42,7 @@ NAV_GROUPS = [
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
     ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
-                ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask")]),
+                ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
                 ("Other cities", [("/police/other-cities", "All three compared", "police-cities"), ("/police/beech-grove", "Beech Grove police", "police-beech-grove"), ("/police/lawrence", "Lawrence police", "police-lawrence"), ("/police/speedway", "Speedway police", "police-speedway")]),
                 ("Sheriff", [("/police/sheriff", "Marion County Sheriff", "police-sheriff")])]),
     ("Streets", [("Public works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads"), ("/road-funding", "How roads are funded", "road-funding")]),
@@ -413,6 +413,8 @@ PD_UPDATED = "December 7, 2026"
 pd = json.loads((SRC / "police-data" / "data.json").read_text())
 _pf, _pk, _ps, _pdis, _pa = (pd[k] for k in ("force", "complaints", "shootings", "discipline", "awards"))
 _n = lambda v: f"{v:,}"
+ois = json.loads((SRC / "police-data" / "ois.json").read_text())   # ois.py: yearly shooting files and the feed's flag
+assert ois["years"] == pd["years"]
 _pct = lambda a, b: f"{100 * a / b:.0f}%"
 _day = lambda d: f"{('January February March April May June July August September October November December'.split())[int(d[5:7]) - 1]} {int(d[8:])}, {d[:4]}"
 def _table(head_cells, body_rows):
@@ -441,9 +443,9 @@ _find = _pk["findings"]
 _fill = {
     "FORCE_RECENT": _n(_rec["people"]), "INJ": _n(_rec["injured"]), "INJ_PCT": _pct(_rec["injured"], _rec["people"]),
     "BLACK_PCT": _pct(_rc["Black"], _rec["people"]), "BLACK_COUNTY": f"{100 * _county['Black']:.0f}%",
-    "SHOOT_TOTAL": _n(_ps["total"]), "COMP_TOTAL": _n(_pk["total"]), "DISC_TOTAL": _n(_pdis["total"]), "DISC_CHARGES": _n(_pdis["charges"]),
+    "SHOOT_FILES": _n(sum(ois["files"])), "SHOOT_TOTAL": _n(_ps["total"]), "COMP_TOTAL": _n(_pk["total"]), "DISC_TOTAL": _n(_pdis["total"]), "DISC_CHARGES": _n(_pdis["charges"]),
     # totals count every record; the yearly series start at pd["years"][0]
-    "SHOOT_OLD": _n(_ps["total"] - sum(_ps["incidents"])), "COMP_OLD": _n(_pk["total"] - sum(_pk["complaints"])), "DISC_OLD": _n(_pdis["total"] - sum(_pdis["cases"])),
+    "OIS_THROUGH": _day(ois["latest"]), "OIS_FETCHED": _day(ois["fetched"]), "COMP_OLD": _n(_pk["total"] - sum(_pk["complaints"])), "DISC_OLD": _n(_pdis["total"] - sum(_pdis["cases"])),
     "FORCE_THROUGH": _day(_pf["through"]),"COMP_THROUGH": _day(_pk["through"]), "SHOOT_THROUGH": _day(_ps["through"]),
     "FETCHED": _day(pd["fetched"]), "ACS": pd["county"]["acs"].replace("-", "–"),
     "MONTHS": _months(pd["feed"]["months"]),
@@ -451,7 +453,7 @@ _fill = {
                           [(f"{y}" if y < 2026 else "2026, partial", _n(u), _n(s) if s else "—", _n(t)) for y, u, s, t in zip(*(pd["feed"][k] for k in ("years", "uof", "sof", "table")))]),
     "TYPES": _bars(_rec["types"]), "REASONS": _bars(_rec["reasons"]),
     "RACE": _table(("Race or ethnicity", "People", "Share of force records", "Share of county residents"), _race_rows),
-    "SHOOT_YEARS": _table(("Year", "Shooting incidents", "Residents recorded as shot or killed"), [(l, _n(a), _n(b)) for (l, a), b in zip(_years(_ps["incidents"], _ps["through"]), _ps["shot"])]),
+    "SHOOT_YEARS": _table(("Year", "City's yearly files", "Newer feed", "Older table"), [(f"{y}" if y < 2026 else "2026, partial", _n(a), "—" if b is None else _n(b), _n(c)) for y, a, b, c in zip(ois["years"], ois["files"], ois["feed"], _ps["incidents"])]),
     "SHOOT_DISP": _table(("Disposition in the city's table", "Incidents"), [(k, _n(v)) for k, v in _ps["dispositions"]]),
     "COMP_YEARS": _bars(_years(_pk["complaints"], _pk["through"]), "yr"),
     "FINDINGS": _table(("Finding", *_find), [(f_, *(f"{_n(_find[p][i][1])} ({_pct(_find[p][i][1], sum(v for _, v in _find[p]))})" for p in _find)) for i, (f_, _) in enumerate(next(iter(_find.values())))]),
@@ -471,7 +473,7 @@ pd_css = rf_css + """<style>
 @media (max-width:560px){.hbars li,.hbars.yr li{grid-template-columns:1fr 3.5em;gap:2px 8px}.hbars .l{grid-column:1/-1}}
 </style>"""
 pd_page = (head("Indianapolis Police Accountability Records", "IMPD use of force, police shootings, citizen complaints and discipline, counted from the city's open data tables, with the gaps in the records stated.")
-           + pd_css + "</head>\n<body>\n" + bar("police-records") + notice("/police/records", PD_UPDATED) + '<main class="doc">' + pd_body + "</main>" + foot(PD_UPDATED) + "\n</body>\n</html>\n")
+           + pd_css + "</head>\n<body>\n" + bar("police-records") + notice("/police/records", "December 8, 2026") + '<main class="doc">' + pd_body + "</main>" + foot("December 8, 2026") + "\n</body>\n</html>\n")
 (ROOT / "police" / "records").mkdir(parents=True, exist_ok=True)
 (ROOT / "police" / "records" / "index.html").write_text(theme(pd_page, '<main class="doc"', "Police Accountability"))
 (ROOT / "police" / "data.json").write_text((SRC / "police-data" / "data.json").read_text())
@@ -605,14 +607,17 @@ def _crow(x):
     return tuple(cells)
 _cf = {
     "FIRST": _first, "LAST": _last, "FETCHED": _day(cr["fetched"]), "ACS": cr["acs"].replace("-", "–"),
-    "INCIDENTS": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/1",
-    "SUMMARY": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/4",
+    "INCIDENTS": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_NIBRS_Public/MapServer/2",
+    "POINTS": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/1",
+    "SUMMARY": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_NIBRS_Public/MapServer/0",
+    "RAPE_NOW": _n(cr["rape"][-1]),
     "DISTRICTS": _table(("District", "Violent reports", "Violent per 1,000", "Violent change", "Property reports", "Property per 1,000", "Property change"),
                         [_crow(x) for x in cr["districts"]]),
     "KINDS": _table(("Kind", *map(str, cr["years"]), f"Change from {_first}", f"City's summary, {_last}"),
-                    [(f'{k["name"]} · {k["group"]}', *map(_n, k["counts"]), _chg(k["counts"][0], k["counts"][-1]), _n(k["summary"][-1])) for k in cr["kinds"]]),
+                    [(f'{k["name"]} · {k["group"]}', *map(_n, k["counts"]), _chg(k["counts"][0], k["counts"][-1]), _n(k["summary"][-1])) for k in cr["kinds"]]
+                    + [("Rape · citywide only, not in totals", *map(_n, cr["rape"]), _chg(cr["rape"][0], cr["rape"][-1]), "—")]),
     "UNPLACED_V": _n(cr["unplaced"]["violent"][-1]), "UNPLACED_P": _n(cr["unplaced"]["property"][-1]),
-    "SEX": _n(cr["sexOffensesInSummary"][-1]), "IMPD_NOW": _n(cr["impd"][-1]),
+    "IMPD_NOW": _n(cr["impd"][-1]),
     "ROBBERY": _n(next(k for k in cr["kinds"] if k["name"] == "Robbery")["counts"][-1]),
 }
 for g, p in (("violent", "V"), ("property", "P")):
@@ -621,7 +626,7 @@ for g, p in (("violent", "V"), ("property", "P")):
                 f"{p}_LO": f"{_rate(lo, g):.1f}", f"{p}_LO_D": str(lo["n"]), f"{p}_HI": f"{_rate(hi, g):.1f}", f"{p}_HI_D": str(hi["n"])})
 cr_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _cf[m.group(1)], (SRC / "police-crime.html").read_text())
 cr_page = (head("Reported Crime by Indianapolis Council District", "IMPD violent and property crime reports by City-County Council district, with rates per resident and the gaps in the records stated.")
-           + pd_css + wait_css + "</head>\n<body>\n" + bar("police-crime") + notice("/police/crime", PD_UPDATED) + '<main class="doc">' + cr_body + "</main>" + foot(PD_UPDATED) + "\n</body>\n</html>\n")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("police-crime") + notice("/police/crime", "December 8, 2026") + '<main class="doc">' + cr_body + "</main>" + foot("December 8, 2026") + "\n</body>\n</html>\n")
 (ROOT / "police" / "crime").mkdir(exist_ok=True)
 (ROOT / "police" / "crime" / "index.html").write_text(theme(cr_page, '<main class="doc"', "Crime by District"))
 (ROOT / "police" / "crime.json").write_text((SRC / "police-data" / "crime.json").read_text())
@@ -641,22 +646,22 @@ def _lrow(x, c):
         cells += [_n(x[g]["reports"]), _done(x[g]) if x[g]["reports"] >= 30 else "—"]
     return tuple(cells)
 _lf = {
-    "FIRST": _first, "LAST": _last, "FETCHED": _day(cl["fetched"]), "INCIDENTS": _cf["INCIDENTS"],
+    "FIRST": _first, "LAST": _last, "FETCHED": _day(cl["fetched"]), "INCIDENTS": _cf["INCIDENTS"], "POINTS": _cf["POINTS"],
     "V_PCT": _done(cl["groups"]["violent"][-1]), "P_PCT": _done(cl["groups"]["property"][-1]),
     "P_OPEN": _pct(cl["groups"]["property"][-1]["open"], cl["groups"]["property"][-1]["reports"]),
     "HOM": _done(_bykind["Homicide"][-1]), "ASSAULT": _done(_bykind["Aggravated assault"][-1]), "ROB": _done(_bykind["Robbery"][-1]),
     "BURG": _done(_bykind["Burglary"][-1]), "MVT": _done(_bykind["Motor vehicle theft"][-1]), "HOM_FIRST": _done(_bykind["Homicide"][0]),
     "KINDS": _table(("Kind", "Reports", "Arrest", "Exceptional means", "Cleared, share", "Warrant filed", "Still open"),
                     [(k["name"], _n(t["reports"]), _n(t["arrest"]), _n(t["exceptional"]), _done(t), _n(t["warrant"]), _n(t["open"]))
-                     for k in cl["kinds"] for t in [k["years"][-1]]]),
-    "YEARS": _table(("Kind", *map(str, cl["years"])), [(k["name"], *map(_done, k["years"])) for k in cl["kinds"]]),
+                     for k in cl["kinds"] + [{"name": "Rape (not in totals)", "years": cl["rape"]}] for t in [k["years"][-1]]]),
+    "YEARS": _table(("Kind", *map(str, cl["years"])), [(k["name"], *map(_done, k["years"])) for k in cl["kinds"] + [{"name": "Rape (not in totals)", "years": cl["rape"]}]]),
     "DISTRICTS": _table(("District", "Violent reports", "Violent cleared", "Property reports", "Property cleared"),
                         [_lrow(x, c) for x, c in zip(cl["districts"], cr["districts"])]),
     "SHOP": _done(cl["shoplifting"]), "ROB_OPEN": _n(_bykind["Robbery"][-1]["open"]),
 }
 cl_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _lf[m.group(1)], (SRC / "police-clearance.html").read_text())
 cl_page = (head("How Many Indianapolis Crime Cases Are Cleared", "Share of IMPD violent and property crime reports marked cleared, by kind, year and council district, with the limits of the records stated.")
-           + pd_css + wait_css + "</head>\n<body>\n" + bar("police-clearance") + notice("/police/clearance", PD_UPDATED) + '<main class="doc">' + cl_body + "</main>" + foot(PD_UPDATED) + "\n</body>\n</html>\n")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("police-clearance") + notice("/police/clearance", "December 8, 2026") + '<main class="doc">' + cl_body + "</main>" + foot("December 8, 2026") + "\n</body>\n</html>\n")
 (ROOT / "police" / "clearance").mkdir(exist_ok=True)
 (ROOT / "police" / "clearance" / "index.html").write_text(theme(cl_page, '<main class="doc"', "Cases Cleared"))
 (ROOT / "police" / "clearance.json").write_text((SRC / "police-data" / "clearance.json").read_text())
@@ -720,7 +725,7 @@ _ov = {
     "OPTIONS": "".join(f'<option value="{n}">District {n}</option>' for n in range(1, 26)),
     "B27": _ff["B27"], "SHARE": _ff["SHARE"], "FIRST": _cf["FIRST"], "LAST": _cf["LAST"], "V_CHG_NUM": _chg(_v0, _v1),
     "RT_YEAR": _rf["YEAR"], "U_MED": _rf["U_MED"], "U_P90": _rf["U_P90"], "U_NOARR": _rf["U_NOARR"], "PEOPLE": _fill["FORCE_RECENT"],
-    "SHOOT": _fill["SHOOT_TOTAL"], "COMP": _fill["COMP_TOTAL"], "DISC": _fill["DISC_TOTAL"],
+    "SHOOT": _fill["SHOOT_FILES"], "COMP": _fill["COMP_TOTAL"], "DISC": _fill["DISC_TOTAL"],
     "NOBAR": ", ".join(k for k, v in _urg if v is None),
     "CHART_response": _cols(_urg, f"Median minutes to arrive on urgent calls by council district, from {min(_seen)} to {max(_seen)}.", tip="District ", fmt=_min,
                             mark={k for k, v in _urg if v in (min(_seen), max(_seen))}),
@@ -763,7 +768,7 @@ main.doc{max-width:1000px}
 .doc .tiles p{margin:4px 0;font-size:13px}.tiles b{display:block;font-family:var(--display);font-size:28px;line-height:1.15}
 </style>"""
 ov_page = (head("Indianapolis Police From the City's Records", "Charts on IMPD response times, crime reports, cases cleared, use of force, budget and discipline, with a lookup by council district.")
-           + pd_css + ov_css + "</head>\n<body>\n" + bar("police") + notice("/police", PD_UPDATED) + '<main class="doc">' + ov_body + "</main>" + foot(PD_UPDATED) + "\n</body>\n</html>\n")
+           + pd_css + ov_css + "</head>\n<body>\n" + bar("police") + notice("/police", "December 8, 2026") + '<main class="doc">' + ov_body + "</main>" + foot("December 8, 2026") + "\n</body>\n</html>\n")
 (ROOT / "police" / "index.html").write_text(theme(ov_page, '<main class="doc"', "Police Overview"))
 
 # ---------- Cities with their own police (/police/other-cities) ----------
@@ -892,6 +897,37 @@ ask_page = (head("How to Ask for Police Records in Indianapolis", "Where to send
 (ROOT / "police" / "records-request").mkdir(exist_ok=True)
 (ROOT / "police" / "records-request" / "index.html").write_text(theme(ask_page, '<main class="doc"', "Ask for records"))
 
+# ---------- Police data inconsistencies (/police/data-inconsistencies) ----------
+# Counts reused from the other police pages' data. News figures are typed here from the two WFYI stories the page cites.
+_yi = pd["years"].index
+_dyr = [(str(y) if y < 2026 else "2026, partial", i) for i, y in enumerate(pd["years"])]
+_news = {2018: 4, 2022: 10, 2023: 18, 2024: 17, 2025: 8}
+_months_t = dict(_pf["months"])
+_disc = _pdis["cases"][:_yi(2025) + 1]
+assert all(_pk["noFinding"][_yi(y)][0] == _pk["noFinding"][_yi(y)][1] for y in (2025, 2026)), "concerns page: a recent complaint now has a finding"
+assert all(ois["files"][_yi(y)] == v for y, v in _news.items()), "concerns page: the yearly files no longer match the news figures"
+_q = rt["quality"]
+_con = {
+    "FETCHED": _day(pd["fetched"]), "C2018": _n(_pk["complaints"][_yi(2018)]), "C2019": _n(_pk["complaints"][_yi(2019)]), "C2020": _n(_pk["complaints"][_yi(2020)]),
+    "COMPLAINTS": _table(("Year of event", "Formal", "Informal", "All complaints"), [(l, _n(_pk["bySource"]["Formal"][i]), _n(_pk["bySource"]["Informal"][i]), _n(_pk["complaints"][i])) for l, i in _dyr]),
+    "NOFINDING": _table(("Year of event", "Allegations", "With no finding"), [(l, _n(_pk["noFinding"][i][1]), f'{_n(_pk["noFinding"][i][0])} ({_pct(*_pk["noFinding"][i])})') for l, i in _dyr]),
+    "SHOOTINGS": _table(("Year", "City's yearly files", "Newer feed", "Older table"), [(l, _n(ois["files"][i]), "—" if ois["feed"][i] is None else _n(ois["feed"][i]), _n(_ps["incidents"][i])) for l, i in _dyr]),
+    "OTHER15": str(ois["otherYear"]["2015"]),
+    "BLANK": _n(dict(_ps["dispositions"])["Blank"]), "SHOOT_TOTAL": _n(_ps["total"]),
+    "FORCE": _table(("Year", "Older table", "Newer feed"), [(f"{y}" if y < 2026 else "2026, partial", _n(t), _n(u)) for y, u, t in zip(*(pd["feed"][k] for k in ("years", "uof", "table")))]),
+    "DEC22": _n(_months_t["2022-12"]), "JAN23": _n(_months_t["2023-01"]), "FORCE_ROWS": _n(pd["rows"]["force"]),
+    "NOARR": _n(_q["noArrival"]), "KEPT": _n(_q["kept"]), "YEAR": str(rt["year"]), "NOARR_PCT": _pct(_q["noArrival"], _q["kept"]),
+    "ZERO": _n(rt["officerZero"][0]), "OFFICER": _n(rt["officerZero"][1]), "MISMATCH": _pct(*rt["districtFieldMismatch"]),
+    "HOM": _lf["HOM_FIRST"], "RAPE": _n(cr["rape"][-1]),
+    "DISC": _n(_pdis["total"]), "DISC_LO": _n(min(_disc)), "DISC_HI": _n(max(_disc)),
+}
+assert _lf["FIRST"] == "2023" and cr["summaryRepeats"] == [2023, 2024, 2025], "concerns page: homicide or repeated-month line is out of date"
+con_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _con[m.group(1)], (SRC / "police-concerns.html").read_text())
+con_page = (head("Inconsistencies in Indianapolis Police Data", "Anomalies, gaps and mismatches in the city's police records, to check before drawing conclusions.")
+            + pd_css + "</head>\n<body>\n" + bar("police-concerns") + notice("/police/data-inconsistencies", "December 8, 2026") + '<main class="doc">' + con_body + "</main>" + foot("December 8, 2026") + "\n</body>\n</html>\n")
+(ROOT / "police" / "data-inconsistencies").mkdir(exist_ok=True)
+(ROOT / "police" / "data-inconsistencies" / "index.html").write_text(theme(con_page, '<main class="doc"', "Data inconsistencies"))
+
 # ---------- Budget pages: one sub-menu across /budget, /budget/vs-actual, /budget/annual-report, /budget/contribute ----------
 BUDGET_PAGES = [("budget", "/budget", "Budget explorer", "money"), ("budget-vs", "/budget/vs-actual", "Budget vs. actual", "ledger"),
                 ("budget-audit", "/budget/annual-report", "Audited finances", "badge"), ("budget-contribute", "/budget/contribute", "Help improve this", "contribute")]
@@ -909,6 +945,7 @@ def budget_subnav(current):
 POLICE_PAGES = [("overview", "/police", "Overview"), ("records", "/police/records", "Records"), ("funding", "/police/funding", "Funding"),
                 ("response", "/police/response-times", "Response times"), ("crime", "/police/crime", "Crime"),
                 ("cleared", "/police/clearance", "Cases cleared"), ("force", "/police/force-by-district", "Force by district"), ("cities", "/police/other-cities", "Other cities"), ("sheriff", "/police/sheriff", "Sheriff"),
+                ("concerns", "/police/data-inconsistencies", "Data inconsistencies"),
                 ("ask", "/police/records-request", "Ask for records")]
 def police_subnav(current):
     cur, ics = ' aria-current="page"', _pol.all_icons(18)
@@ -1617,6 +1654,7 @@ HOME_GROUPS = [
       ("/police/force-by-district", "Force by district", "Where police reported using force, 2023 to 2025"),
       ("/police/other-cities", "Beech Grove, Lawrence, Speedway", "Crime, clearances and police spending in the cities with their own police"),
       ("/police/sheriff", "Marion County Sheriff", "The jail, the courts and what the office costs"),
+      ("/police/data-inconsistencies", "Data inconsistencies", "Gaps and odd figures to check before drawing conclusions"),
       ("/police/records-request", "Ask for police records", "Where to send a request and what to ask for")]),
     ("Flock", "camera", FLOCK_UPDATED, "A local guide to Flock license plate readers: where things stand, what could change and how to take part.",
      [("/flock", "Flock in Indianapolis", "Camera map by council district, key numbers and how we got here"),

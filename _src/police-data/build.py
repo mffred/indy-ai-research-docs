@@ -134,6 +134,11 @@ out["complaints"] = {
     "classes": sorted(([n, sum(c.values()), c["Sustained"]] for n, c in classes.items()), key=lambda x: -x[1])[:10],
 }
 
+# ---- for /police/data-inconsistencies: who took the complaint, and allegations with an empty finding ----
+out["complaints"]["bySource"] = {n: by_year((year(r), r["INCNUM"]) for r in k if r["SOURCE"] == f"CPCO ({n})") for n in ("Formal", "Informal")}
+assert [a + b for a, b in zip(*out["complaints"]["bySource"].values())] == out["complaints"]["complaints"]
+out["complaints"]["noFinding"] = [[sum(1 for r in alleg.values() if year(r) == y and not r["FINDING"]), sum(1 for r in alleg.values() if year(r) == y)] for y in YEARS]
+
 # ---- shootings ----
 s = S["rows"]
 sp = {(r["INCNUM"], r["CITNUM"]): r for r in s if r["CITNUM"] is not None}

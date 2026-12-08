@@ -1,0 +1,70 @@
+<!--PNAV:concerns-->
+<h1>Data inconsistencies</h1>
+<p>Things in the city's police data that look odd, do not match another source, or are missing. Check here before drawing a conclusion from a chart. Tables downloaded __FETCHED__ unless a line gives another date.</p>
+<p class="note"><b>Read this first.</b> An oddity is not proof that anything was done wrong. It can come from a change in how records are kept, a delay in posting, a different definition or an error. Unless a line says otherwise, we do not know which. No records request has been sent and the agencies have not been asked.</p>
+
+<ul>
+<li><a href="#complaints">Citizen complaints fall sharply from 2019</a></li>
+<li><a href="#findings">Recent complaints show no finding</a></li>
+<li><a href="#shootings">Police shootings: three sources, different counts</a></li>
+<li><a href="#force">Two use of force sources disagree</a></li>
+<li><a href="#calls">Many calls have no arrival time</a></li>
+<li><a href="#crime">Crime and clearance figures</a></li>
+<li><a href="#other">Spending, discipline and other cities</a></li>
+</ul>
+
+<h2 id="complaints">Citizen complaints fall sharply from 2019</h2>
+<p>The city's table holds __C2018__ complaints for 2018, __C2019__ for 2019 and __C2020__ for 2020. The fall starts in January 2019, before the 2020 protests. Both kinds in the table fell, and those marked "informal" stop after 2020.</p>
+__COMPLAINTS__
+<p>This does not show that residents complained less. The table does not say whether the way complaints are taken, labelled or posted changed. "CPCO" in the table matches the city's Citizens' Police Complaint Office.</p>
+
+<h2 id="findings">Recent complaints show no finding</h2>
+<p>Each allegation in a complaint can have a finding, such as "sustained" or "exonerated". For 2025 and 2026 none does. Some may still be open, but the table does not say.</p>
+__NOFINDING__
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/5">IMPD Complaints</a>. More on <a href="/police/records#complaints">accountability records</a>. <a href="/police/records-request#ask-records">What to ask for</a>.</p>
+
+<h2 id="shootings">Police shootings: three sources, different counts</h2>
+<p>The city publishes shootings in three places. IMPD's <a href="https://www.indy.gov/activity/officer-involved-shootings">yearly files</a> match WFYI's reported counts for 2018 and 2022 through 2025. The older open data table does not, and for 2016 it has far more.</p>
+__SHOOTINGS__
+<ul>
+<li>The city says the yearly files count incidents where an officer intentionally fires at another person. The older table comes with no definition, which may explain some differences.</li>
+<li>The newer feed, which <a href="https://impdtransparency.indy.gov/pages/professional-standards">IMPD's transparency dashboard</a> reads, also differs from the files in 2021, 2024 and 2026.</li>
+<li>The 2015 file includes __OTHER15__ incidents dated 2018 that carry 2015 case numbers. We count them under 2015.</li>
+<li>__BLANK__ of __SHOOT_TOTAL__ incidents in the older table have no disposition.</li>
+</ul>
+<p class="src">Records: <a href="https://www.indy.gov/activity/officer-involved-shootings">yearly files</a>; <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_UseOfForce_Public/MapServer/0">newer feed</a>; <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/6">older table</a>. News figures: WFYI, <a href="https://wfyi.org/news/articles/number-of-impd-shootings-still-high-in-indianapolis">December 27, 2024</a> and <a href="https://www.wfyi.org/news/articles/police-involved-shooting-incidents-dropped-in-2025-after-spike-in-recent-years">January 3, 2026</a>. <a href="/police/records-request#ask-records">What to ask for</a>.</p>
+
+<h2 id="force">Two use of force sources disagree</h2>
+<p>The city publishes an older table and a newer feed. They are close for 2019 and 2023 through 2025, and far apart from late 2020 through 2022.</p>
+__FORCE__
+<ul>
+<li>The older table drops from __DEC22__ incidents in December 2022 to __JAN23__ in January 2023. Don't read that as a sudden change in police behaviour.</li>
+<li>The feed has a second report type, <code>sof</code>, from 2021, which <a href="https://impdtransparency.indy.gov/pages/professional-standards">IMPD's dashboard</a> labels "show of force". It may explain part of the gap, but not the gap in late 2020.</li>
+<li>A row in either source is not an event: the older table has __FORCE_ROWS__ rows, many for the same incident.</li>
+</ul>
+<p class="src">Records: <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/7">older table</a> and <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_UseOfForce_Public/MapServer/0">newer feed</a>. <a href="/police/records-request#ask-force">What to ask for</a>.</p>
+
+<h2 id="calls">Many calls have no arrival time</h2>
+<ul>
+<li>__NOARR__ of __KEPT__ resident calls in __YEAR__ (__NOARR_PCT__) have no arrival time, so they cannot be timed.</li>
+<li>__ZERO__ of __OFFICER__ calls started by officers show zero minutes. This site leaves them out of response times.</li>
+<li>The council district written on a call differs from where its map point falls for __MISMATCH__ of calls checked. The field appears to use an older district map. This site uses the map point.</li>
+</ul>
+<p class="src">Counted for <a href="/police/response-times">response times</a>. <a href="/police/records-request#ask-arrival">What to ask for</a>.</p>
+
+<h2 id="crime">Crime and clearance figures</h2>
+<ul>
+<li>The city's <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_NIBRS_Public/MapServer/0">monthly crime summary</a> shows the same figures for November and December in 2023, 2024 and 2025, in every category. The <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_NIBRS_Public/MapServer/2">case records</a> do not (5,454 and 5,236 offenses in 2025). <a href="/police/records-request#ask-nibrs">What to ask for</a>.</li>
+<li>The <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_NIBRS_Public/MapServer/1">layer that IMPD's crime dashboards read</a> holds 1,391 offenses for December 2024 and 1,197 for December 2025. The case records hold 5,866 and 5,236. Check a December figure on the <a href="https://impdtransparency.indy.gov/">dashboard</a> before relying on it. Counted December 8, 2026.</li>
+<li>The city's <a href="https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/1">incident table with map points</a> has no sex offense rows, though the case records hold __RAPE__ rape cases for 2025. So rape cannot be shown by district. <a href="/police/records-request#ask-sex">What to ask for</a>.</li>
+<li>For 2023 homicides, the case records show __HOM__ cleared and the incident table showed 41% on December 6, 2026. IMPD <a href="https://wibc.com/357545/under-half-of-2024-indy-homicides-still-unsolved-dozens-of-2023-cases-cleared/">was reported</a> to give 50%. <a href="/police/records-request#ask-homicide">What to ask for</a>.</li>
+</ul>
+<p class="src">More on <a href="/police/crime">crime by district</a> and <a href="/police/clearance">cases cleared</a>.</p>
+
+<h2 id="other">Spending, discipline and other cities</h2>
+<ul>
+<li>Police spending for 2023 is shown far below that year's budget, and we have not found out why. <a href="/police/funding">Police funding</a>.</li>
+<li>The discipline table holds only __DISC__ cases, from __DISC_LO__ to __DISC_HI__ a year for 2015 through 2025. It does not say whether it is complete. <a href="/police/records#discipline">Discipline records</a>.</li>
+<li>Lawrence's own yearly review gives higher crime counts than the FBI's figures for the city. <a href="/police/other-cities">Other cities</a>.</li>
+</ul>
+<p>Spotted something else? Use the correction link on this page.</p>

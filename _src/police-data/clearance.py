@@ -13,6 +13,7 @@ d = json.load(gzip.open(HERE / "raw" / "crime.json.gz", "rt"))
 crime = json.loads((HERE / "crime.json").read_text())
 assert d["fetched"] == crime["fetched"], "run crime.py first"
 rows = [dict(zip(d["fields"], r)) for r in d["rows"]]
+RAPE = ("N11A", "N11B", "N11C")
 YEARS = crime["years"]
 OUTCOME = {"Cleared by Arrest/Summons/UTT/Emergency Detention": "arrest",
            "Cleared by Arrest/Summons/UTT/Immediate Detention": "arrest",
@@ -22,7 +23,11 @@ CODE = {"N09A": "Homicide", "N13A": "Aggravated assault", "N120": "Robbery", "N2
         "N240": "Motor vehicle theft", "N200": "Arson", **{f"N23{c}": "Theft (larceny)" for c in "ABCDEFGH"}}
 GROUP = {k["name"]: k["group"] for k in crime["kinds"]}
 
-kept = [dict(r, kind=CODE[r["NIBRSClassCode"]]) for r in rows if r["Agency"] == "IMPD" and r["NIBRSClassCode"] in CODE]
+one = {}                                                     # same de-duplication as crime.py
+for r in sorted(rows, key=lambda r: r["NIBRSClassCode"] not in CODE and r["NIBRSClassCode"] not in RAPE):
+    one.setdefault(r["CaseNum"], r)
+impd = [r for r in one.values() if r["Agency"] in ("IMPD", None)]
+kept = [dict(r, kind=CODE[r["NIBRSClassCode"]]) for r in impd if r["NIBRSClassCode"] in CODE]
 unknown = {r["Disposition"] for r in kept} - set(OUTCOME)
 assert not unknown, f"new case statuses, decide how to count them: {unknown}"
 
@@ -46,7 +51,10 @@ districts = [{"n": x["n"], **{g: tally([r for r in by_d[x["n"]] if GROUP[r["kind
 for g in groups:
     assert [x[g]["reports"] for x in districts] == [x[g][-1] for x in crime["districts"]], "district counts differ from the crime page"
 
-out = {"fetched": d["fetched"], "years": YEARS, "groups": groups, "kinds": kinds, "shoplifting": shop, "districts": districts}
+rape = [tally([r for r in impd if r["NIBRSClassCode"] in RAPE and r["iOccYr"] == y]) for y in YEARS]
+assert [t["reports"] for t in rape] == crime["rape"]
+
+out = {"fetched": d["fetched"], "years": YEARS, "rape": rape, "groups": groups, "kinds": kinds, "shoplifting": shop, "districts": districts}
 (HERE / "clearance.json").write_text(json.dumps(out, indent=1))
 pc = lambda t: round(100 * (t["arrest"] + t["exceptional"]) / t["reports"], 1) if t["reports"] else None
 for g, v in groups.items():
