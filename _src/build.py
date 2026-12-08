@@ -233,7 +233,8 @@ retention = [("Older IMPD policy, Aug 2023 (per Councilor Brown)", 180, "up to 1
 LOOKUP = ('<form class="fl-search" id="flSearch" autocomplete="off"><label for="flAddr">Your address</label><div><input id="flAddr" list="flSugg" placeholder="200 E Washington St">'
           '<datalist id="flSugg"></datalist><button type="submit">Find my district</button></div></form><p class="found" id="flFound" role="status"></p>'
           '<p class="src">Addresses are looked up with the City of Indianapolis address locator. This site does not store them.</p>')
-lookup_js = (SRC / "flock-lookup.js").read_text().replace("__DATA__", json.dumps(fd, separators=(",", ":")).replace("</", "<\\/"))
+LOCATE_JS = (SRC / "locate.js").read_text()  # shared address lookup, inlined where /*__LOCATE__*/ appears
+lookup_js = LOCATE_JS + (SRC / "flock-lookup.js").read_text().replace("__DATA__", json.dumps(fd, separators=(",", ":")).replace("</", "<\\/"))
 leaflet_css = '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">'
 leaflet_js = '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>'
 fl_css = flock_css + """<style>
@@ -1171,6 +1172,7 @@ for f in (SRC / "traffic-data" / "d").glob("*.json"):
 _tspec = _ilu.spec_from_file_location("traffic_icons", SRC / "traffic-icons.py"); _ti = _ilu.module_from_spec(_tspec); _tspec.loader.exec_module(_ti)
 _tsicons = _ti.all_icons(18)
 tsrc = re.sub(r"<!--I:(\w+)-->", lambda m: _tsicons[m.group(1)], (SRC / "traffic.html").read_text())
+tsrc = tsrc.replace("/*__LOCATE__*/", LOCATE_JS)
 tsrc = tsrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
 # One source, ten pages, as on /tif: each <header>/<section> carries data-page, and a page keeps only its own.
 TS_PAGES = [("overview", "", "ts", "Are Indianapolis Streets Getting Safer?", "Traffic deaths in Indianapolis every year since 2016, who was killed, and every City-County Council district, measured against the Council's goal of zero by 2035."),
@@ -1205,6 +1207,7 @@ for f in (SRC / "public-works-data" / "p").glob("*.json"):
 _pspec = _ilu.spec_from_file_location("public_works_icons", SRC / "public-works-icons.py"); _pi = _ilu.module_from_spec(_pspec); _pspec.loader.exec_module(_pi)
 _pwicons = _pi.all_icons(18)
 psrc = re.sub(r"<!--I:(\w+)-->", lambda m: _pwicons[m.group(1)], (SRC / "public-works.html").read_text())
+psrc = psrc.replace("/*__LOCATE__*/", LOCATE_JS)
 psrc = psrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
 PW_PAGES = [("overview", "", "pw", "Is Indianapolis Keeping Up With Its Streets?", "How much of Indianapolis's pavement gets repaved each year, how fast street repair requests are closed, and benchmarks from the city's own pavement study and other Indiana cities."),
             ("street", "my-street", "pw-street", "My Street: Paving, Potholes and Road Work", "Type an Indianapolis address to see when nearby streets were last repaved, repair requests reported nearby and whether they were closed, and road projects coming up."),
@@ -1259,6 +1262,7 @@ for f in ("data.json", "tracts.json"):
 _cespec = _ilu.spec_from_file_location("census_icons", SRC / "census-icons.py"); _cei = _ilu.module_from_spec(_cespec); _cespec.loader.exec_module(_cei)
 _ceicons = _cei.all_icons(18)
 cesrc = re.sub(r"<!--I:(\w+)-->", lambda m: _ceicons[m.group(1)], (SRC / "census.html").read_text())
+cesrc = cesrc.replace("/*__LOCATE__*/", LOCATE_JS)
 cesrc = cesrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
 CE_PAGES = [("overview", "", "ce", "Who Lives in Each Indianapolis Council District?", "Census estimates for each Indianapolis City-County Council district next to Marion County: population, income, poverty, owners and renters, rent burden, ages, commuting, internet access, race and ethnicity, with margins of error."),
             ("tracts", "tracts", "ce-tracts", "Marion County Census Tract Map", "Census survey estimates for each of Marion County's 253 census tracts on a map: income, poverty, renters, ages, race and ethnicity, commuting and internet access, with margins of error."),
@@ -1549,7 +1553,7 @@ import shutil
 shutil.copyfile(SRC / "turnout-data" / "city" / "data.json", ROOT / "turnout" / "data.json")
 for f in (SRC / "turnout-data" / "city" / "d").glob("*.json"):
     shutil.copyfile(f, ROOT / "turnout" / "d" / f.name)
-cp = (SRC / "turnout-city.html").read_text()
+cp = (SRC / "turnout-city.html").read_text().replace("/*__LOCATE__*/", LOCATE_JS)
 city_page = (head("How Indianapolis Votes", "Turnout, party margins and the 2023 mayor's race for all 621 Marion County precincts across six elections, 2023 to 2026, by City-County Council district.")
              + "</head>\n<body>\n" + bar("citymap") + notice("/turnout", CITYMAP_UPDATED) + cp + foot(CITYMAP_UPDATED) + "\n</body>\n</html>\n")
 (ROOT / "turnout" / "index.html").write_text(theme(city_page, '<main class="dt"', "Election Map"))
