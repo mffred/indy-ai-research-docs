@@ -118,6 +118,18 @@ button{font:inherit;color:inherit}
 .body.text h2{font:400 19px/1.2 var(--title);margin:0 0 8px}
 .body.text p{margin:0 0 10px}
 .body.text a{color:var(--sel)}
+.tourpick{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:10px 12px;font:14px var(--txt);color:#1c2150;background:#fff3a0;border:1px solid #1c2150;box-shadow:2px 2px 0 rgba(0,0,0,.25);cursor:pointer}
+.tourpick span{opacity:.7;white-space:nowrap}
+#tourNote{position:absolute;right:14px;top:14px;width:240px;z-index:99000;padding:0 14px 14px;background:#fff3a0;color:#1c2150;box-shadow:3px 4px 10px rgba(0,0,0,.35);font:14px/1.5 var(--txt)}
+#tourNote .th{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 0 6px;border-bottom:1px solid rgba(28,33,80,.3);cursor:move;touch-action:none}
+#tourNote p{margin:10px 0}
+#tourNote .tn{font-size:12px;opacity:.7;margin-bottom:0}
+#tourNote button{font:13px var(--txt);color:#1c2150;background:#fffbe0;border:1px solid #1c2150;padding:4px 14px;cursor:pointer}
+#tourNote button:disabled{opacity:.4;cursor:default}
+#tourNote .tx{padding:0 6px;line-height:18px}
+#tourNote .tm{width:100%;margin-bottom:10px}
+#tourNote .tb2{display:flex;justify-content:space-between}
+#tourNote .tnx{font-weight:700}
 .grip{position:absolute;right:1px;bottom:1px;width:13px;height:13px;cursor:nwse-resize;touch-action:none;
   background:linear-gradient(135deg,transparent 45%,var(--plat-dk) 45% 52%,transparent 52% 62%,var(--plat-dk) 62% 69%,transparent 69% 79%,var(--plat-dk) 79% 86%,transparent 86%)}
 .shield{position:absolute;inset:0;display:none;z-index:5}
@@ -431,7 +443,7 @@ const PAGES = {
 };
 // Each folder shows its topic's icon, the same one as on the home page
 const FOLDERS = {
-  hd:      {t: "My Friend Fred HD", i: "disk", items: ["council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "home", "readme", "mff", "mail"]},
+  hd:      {t: "My Friend Fred HD", i: "disk", items: ["tours", "council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "home", "readme", "mff", "mail"]},
   // The topic folders mirror the site menu, with the same headings inside
   council: {t: "City Council", i: "ballot", items: ["finder", "votes", "quiz", "turnout", "focus"]},
   moneyF:  {t: "Money", i: "money", sections: [
@@ -451,12 +463,12 @@ const FOLDERS = {
   gamesF:  {t: "Games", i: "cards", items: ["mines", "same", "netG", "floodG", "g2048", "snakeG", "freecell", "zork", "starwars"], note: "open-source games and one link out"},
 };
 Object.values(FOLDERS).forEach(f => { if (f.sections) f.items = f.sections.flatMap(s => s[1]); });
-const SPECIAL = {readme: {t: "Read Me", i: "readme"}, webcam: {t: "Camera", i: "webcam"}, help: {t: "Desktop Help", i: "readme"}, trash: {t: "Trash", i: "trash"},
+const SPECIAL = {tours: {t: "Tours", i: "binoculars"}, readme: {t: "Read Me", i: "readme"}, webcam: {t: "Camera", i: "webcam"}, help: {t: "Desktop Help", i: "readme"}, trash: {t: "Trash", i: "trash"},
   // Links out: someone else's site, opened in a new tab rather than inside a window
   starwars: {t: "Star Wars in ASCII", i: "tv", x: "https://www.asciimation.co.nz/", by: "Simon Jansen's Star Wars Asciimation"},
   mff:     {t: "myfriendfred.org", i: "fred", x: "https://www.myfriendfred.org/", msg: "Fred's campaign site, <b>myfriendfred.org</b>, has more about him and why he's running for City-County Council in District 19. Open it in a new tab?"},
   mail:    {t: "Email Fred", i: "mail", x: "mailto:fred@myfriendfred.org", msg: "Questions, ideas or corrections? Write to Fred at <b>fred@myfriendfred.org</b>. Open your email app?"}};
-const DESK = ["hd", "readme", "mff", "mail", "council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "webcam", "trash"];
+const DESK = ["hd", "tours", "readme", "mff", "mail", "council", "moneyF", "censusF", "flockF", "streetsF", "gamesF", "webcam", "trash"];
 const info = k => PAGES[k] || FOLDERS[k] || SPECIAL[k];
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -611,11 +623,127 @@ function openItem(k, from){
         if (head) body.appendChild(Object.assign(document.createElement("h3"), {className: "sec", textContent: head}));
         items.forEach(c => body.appendChild(iconEl(c, true)));
       });
+    } else if (k === "tours") {
+      body.classList.add("text");
+      body.innerHTML = `<h2>Pick a question</h2><p>Each tour opens the pages that help answer it, with a sticky note saying what to look for.</p>` +
+        Object.entries(TOURS).map(([id, t]) => `<button type="button" class="tourpick" data-tour="${id}">${esc(t.q)}<span>${t.steps.length} stops</span></button>`).join("");
+      body.querySelectorAll(".tourpick").forEach(b => b.onclick = () => { closeWin(win); startTour(b.dataset.tour); });
     } else if (k === "readme" || k === "help") {
       body.classList.add("text");
       body.innerHTML = k === "readme" ? README : HELP;
     }
   });
+}
+// ---------- Tours: a question, a few pages, and a sticky note saying what to look for ----------
+// Each stop: k = page to open (a PAGES key), at = the start of a heading to scroll to (none = top of page), note = the sticky.
+// The last stop has no page: it says what the records can't answer.
+const TOURS = {
+  taxes: {q: "How are my taxes spent?", steps: [
+    {k: "budget", at: "Where the money comes from", note: "Start with what comes in. See how much is local property and income tax, and how much arrives from the state and federal governments."},
+    {k: "budget", at: "Spending by function", note: "Now where it goes. The city groups every agency into five functions. Which are biggest, and which have grown?"},
+    {k: "budget", at: "Every department", note: "Click any department to see where its money comes from, what it pays for and what changed this year."},
+    {k: "bva", at: "Actual spending minus", note: "A budget is a plan. This shows where actual spending ended up above or below it. Above the line isn't necessarily overspending: read the text here."},
+    {k: "ct", at: "The largest vendors", note: "Who gets paid? These are the vendors with the largest contract totals since 2007. A contract's value is not always what was spent."},
+    {k: "tif", at: "Where the districts are", note: "Some property tax stays in special TIF districts. Look at the map for one near you."},
+    {note: "This is the city and county's money. It doesn't show everything on your tax bill, such as schools or libraries, and a budget line can't tell you whether the money was spent well.", more: ["votes", "See how the Council voted"]},
+  ]},
+  roads: {q: "Why do the roads suck?", steps: [
+    {k: "pw", at: "Street miles repaved", note: "Start with repaving. Compare each year with the pace needed to repave every street once in 20 years. The text under the chart explains why older years look smaller."},
+    {k: "pw", at: "Street repair requests", note: "Now the repair requests. Each label is the share still marked open. 2025 stands out: read the note under the chart before deciding what it means."},
+    {k: "pw", at: "Benchmarks", note: "Is this normal? Here are outside yardsticks, including the city's own 2022 study of pavement condition and what it would cost to improve it."},
+    {k: "pwStreet", at: "My street", note: "Make it personal. Type your address to see when nearby streets were last repaved, repair requests close by, and road projects coming up."},
+    {k: "roadFund", at: "Follow your fill-up", note: "Follow the money. Move the slider to see how much of the state gas tax on one fill-up reaches Indianapolis."},
+    {k: "pwRoads", at: "Road projects", note: "What's coming? Pick your council district to see projects under way and starting later."},
+    {note: "These records can't tell you why one particular street hasn't been fixed, and the pavement records only show the last time each stretch was paved. Your councilor is a good person to ask.", more: ["finder", "Find my councilor"]},
+  ]},
+  police: {q: "Do the police keep us safe?", steps: [
+    {k: "police", at: "Indianapolis police", note: "Safety has several measures, and no single one answers this question. Pick your district here, then we'll look at a few."},
+    {k: "policeCrime", at: "By council district", note: "Is reported crime falling? Find your district. These are reports police took, so crime nobody reported isn't counted."},
+    {k: "policeResp", at: "By council district", note: "How long on urgent calls? \"Half within\" is the typical wait. \"Slowest 10% over\" shows the long ones."},
+    {k: "policeClear", at: "By kind of crime", note: "How often is a case cleared? Compare violent crimes with property crimes. \"Cleared\" doesn't always mean an arrest."},
+    {k: "policeFund", at: "The short version", note: "What does it cost? See the police budget, its share of the whole city budget and how it has grown."},
+    {k: "policeCon", at: "Data inconsistencies", note: "Before you decide, look at where the city's own police data disagrees with itself or has gaps."},
+    {note: "These records can't measure how safe people feel, crimes that never get reported, or what would have happened without police. Weigh them with what you see on your block.", more: ["policeRec", "Look at accountability records"]},
+  ]},
+  politicians: {q: "Do politicians do anything?", steps: [
+    {k: "finder", at: "Find your council district", note: "Start with who works for you. Type your address to see your district, your councilor and how to reach them."},
+    {k: "votes", at: "How Your Councilor Voted", note: "Pick your councilor. Every recorded vote of the full Council since 2021 is here. Which ones matter to you?"},
+    {k: "quiz", at: "Which Councilor Votes Like You?", note: "Answer before you look anyone up. Then see who voted the way you would have."},
+    {k: "turnout", at: "Turnout by council district", note: "Who chooses them? Check how many registered voters in your district cast a ballot."},
+    {note: "Votes are only part of the job. These records don't show calls returned, problems solved for neighbors or work done in committee. Ask your councilor about those.", more: ["finder", "Find my councilor"]},
+  ]},
+  community: {q: "Who lives in my community?", steps: [
+    {k: "ce", at: "Who lives in each council district?", note: "Pick your district or type your address. Compare income, poverty and homeownership with Marion County as a whole."},
+    {k: "ce", at: "All 25 districts", note: "See how your district ranks. Click a column to sort."},
+    {k: "ceTract", at: "Census tract map", note: "Zoom in. Tracts are a few thousand people each, so you can see differences inside one district."},
+    {k: "turnout", at: "Turnout by council district", note: "Who shows up? Compare turnout where you live with other districts."},
+    {note: "These are survey estimates pooled over several years, with margins of error. Small differences may not be real, and averages don't describe any one neighbor.", more: ["ceAbout", "About these numbers"]},
+  ]},
+  flock: {q: "What are Flock cameras?", steps: [
+    {k: "flock", at: "Flock cameras in Indianapolis", note: "The short answer: cameras that read license plates, so police can search for vehicles later."},
+    {k: "flock", at: "Cameras near you", note: "Enter an address to see the plate readers volunteers have mapped in your district."},
+    {k: "flock", at: "Two sides of the debate", note: "Read both cases before deciding what you think."},
+    {k: "flockRec", at: "Money", note: "What has been spent? Notice that these figures are ceilings the city authorized, not payments."},
+    {k: "flock395", at: "What it would require", note: "A proposed ordinance, Proposal 395, would set rules. Read what it requires, then what the filed text does not do."},
+    {k: "flockOpt", at: "Options for plate reader rules", note: "Which safeguards matter to you? Each one shows what exists today and whether the proposal addresses it."},
+    {note: "Some records, including actual spending and a full list of cameras, are still not public. Rules may change, so check the dates on each page.", more: ["flockGo", "How to get involved"]},
+  ]},
+};
+let tour = null;   // {id, i, el, k: page window the tour opened, job}
+let tourLeft = null;   // the window the last tour left open; the next tour closes it
+function startTour(id){
+  if (!TOURS[id]) return;
+  endTour();
+  const el = document.createElement("aside");
+  el.id = "tourNote"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Tour: " + TOURS[id].q);
+  el.addEventListener("keydown", e => { if (e.key === "Escape") endTour(); });
+  desk.appendChild(el);
+  tour = {id, i: 0, el, k: tourLeft, job: 0};
+  showStop(0);
+}
+function endTour(){ if (!tour) return; tourLeft = tour.k; tour.job++; tour.el.remove(); tour = null; }
+function showStop(i){
+  const t = TOURS[tour.id], st = t.steps[i], last = i === t.steps.length - 1;
+  tour.i = i; const job = ++tour.job;
+  tour.el.innerHTML = `<div class="th"><b>${esc(t.q)}</b><button type="button" class="tx" aria-label="End tour">×</button></div>
+    <p class="tn">Stop ${i + 1} of ${t.steps.length}</p><p aria-live="polite">${esc(st.note)}</p>
+    ${st.more ? `<button type="button" class="tm">${esc(st.more[1])}</button>` : ""}
+    <div class="tb2"><button type="button" class="tbk"${i ? "" : " disabled"}>Back</button><button type="button" class="tnx">${last ? "Done" : "Next"}</button></div>`;
+  $(".tx", tour.el).onclick = endTour;
+  $(".tbk", tour.el).onclick = () => showStop(tour.i - 1);
+  $(".tnx", tour.el).onclick = () => last ? endTour() : showStop(tour.i + 1);
+  if (st.more) $(".tm", tour.el).onclick = () => { const k = st.more[0]; endTour(); openItem(k, null); };
+  drag($(".th", tour.el), tour.el, (dx, dy, ox, oy) => { tour.el.style.right = "auto"; tour.el.style.left = Math.max(0, Math.min(desk.clientWidth - 80, ox + dx)) + "px"; tour.el.style.top = Math.max(0, Math.min(desk.clientHeight - 40, oy + dy)) + "px"; }, () => [tour.el.offsetLeft, tour.el.offsetTop]);
+  if (st.k) openStop(st, job);
+  $(".tnx", tour.el).focus({preventScroll: true});
+}
+function openStop(st, job){
+  if (tour.k && tour.k !== st.k && wins.has(tour.k)) closeWin(wins.get(tour.k));
+  const mine = tour.k === st.k || !wins.has(st.k);   // leave alone windows the reader already had open
+  openItem(st.k, null);
+  const win = wins.get(st.k); if (!win) return;
+  tour.k = mine ? st.k : null;
+  // the page on the left, the note beside it
+  win.style.cssText += `;left:8px;top:8px;width:${Math.max(420, desk.clientWidth - tour.el.offsetWidth - 36)}px;height:${desk.clientHeight - 16}px`;
+  const f = $("iframe", win);
+  // pages draw their charts after loading, so keep looking for the heading and re-settle once it stops moving
+  let tries = 0, lastTop = null, steady = 0;
+  (function seek(){
+    if (!tour || tour.job !== job || !f.isConnected) return;
+    let d; try { d = f.contentDocument; } catch(e) { return; }
+    if (d && d.readyState === "complete" && d.URL !== "about:blank") {
+      d.querySelectorAll("[data-tour-mark]").forEach(x => { x.style.background = ""; x.style.boxShadow = ""; x.style.color = ""; x.removeAttribute("data-tour-mark"); });
+      const h = st.at ? [...d.querySelectorAll("h1,h2,h3")].find(x => x.textContent.trim().startsWith(st.at)) : null;
+      if (h) {
+        h.setAttribute("data-tour-mark", ""); h.style.background = "#fff3a0"; h.style.color = "#1c2150"; h.style.boxShadow = "0 0 0 5px #fff3a0";
+        const top = Math.round(h.getBoundingClientRect().top + f.contentWindow.scrollY);
+        steady = top === lastTop ? steady + 1 : 0; lastTop = top;
+        f.contentWindow.scrollTo(0, Math.max(0, top - 16));
+        if (steady >= 3) return;
+      } else if (!st.at) { f.contentWindow.scrollTo(0, 0); return; }
+    }
+    if (++tries < 40) setTimeout(seek, 200);
+  })();
 }
 const README = `<h2>Read Me</h2>
 <p>Hi, I'm <b>Fred Miller</b>. I built this site, and this desktop is a fun way to look around it.</p>
@@ -1124,8 +1252,8 @@ document.querySelectorAll(".menu [data-act], .menu [data-pat]").forEach(b => b.a
   if (act === "closeall") document.querySelectorAll(".win").forEach(closeWin);
   if (act === "cleanup") layoutDesk(true);
   if (act === "trash") dialog("Empty Trash", "trash", "Are you sure you want to empty the Trash? It contains 0 items.", [["Cancel", null], ["OK", () => dialog("Trash", "trash", "The Trash is already empty. Public records don't get thrown away here.")]]);
-  if (act === "restart") boot(true);
-  if (act === "shutdown") { document.querySelectorAll(".win").forEach(closeWin); musicWas = musicApi.pauseForShutdown(); $("#off").hidden = false; $("#offOn").focus(); }
+  if (act === "restart") { endTour(); boot(true); }
+  if (act === "shutdown") { endTour(); document.querySelectorAll(".win").forEach(closeWin); musicWas = musicApi.pauseForShutdown(); $("#off").hidden = false; $("#offOn").focus(); }
   if (act === "help") openItem("help", null);
 }));
 function setPattern(p){ if (p === "peri") delete document.documentElement.dataset.pattern; else document.documentElement.dataset.pattern = p; store.set("desk.pattern", p); }
@@ -1184,7 +1312,8 @@ function boot(force){
   $("#bootSkip").onclick = end; B.onclick = e => { if (e.target === B) end(); };
   try { sessionStorage.setItem("desk.booted", "1"); } catch(e) {}
 }
-function finish(){ layoutDesk(); const hd = document.querySelector('#desk > .ico[data-k="hd"]'); if (hd) hd.focus({preventScroll: true}); }
+let linked = new URLSearchParams(location.search).get("tour");   // /desktop?tour=roads starts that tour
+function finish(){ if (linked) { const id = linked; linked = null; setTimeout(() => startTour(id), 0); } layoutDesk(); const hd = document.querySelector('#desk > .ico[data-k="hd"]'); if (hd) hd.focus({preventScroll: true}); }
 // Turned off on phone-width screens: show a note pointing back to the regular site instead.
 if (matchMedia("(max-width:700px)").matches) { $("#phone").hidden = false; $("#menubar").hidden = true; desk.hidden = true; return; }
 layoutDesk();

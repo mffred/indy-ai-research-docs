@@ -191,6 +191,25 @@ ICONS = {
         ".K............K.",
         "................",
     ],
+    # Tours
+    "binoculars": [
+        "................",
+        "................",
+        "...KKK....KKK...",
+        "...KSK....KSK...",
+        "..KKKKK..KKKKK..",
+        "..KGWGK..KGWGK..",
+        "..KGWGKKKKGWGK..",
+        ".KGWGGKSSKGWGGK.",
+        ".KGWGGKKKKGWGGK.",
+        "KKKKKKKKKKKKKKKK",
+        "KSSSSSK..KSSSSSK",
+        "KSWWSSK..KSWWSSK",
+        "KSWSSSK..KSWSSSK",
+        "KSSSSSK..KSSSSSK",
+        ".KKKKK....KKKKK.",
+        "................",
+    ],
     # Games folder: a mine, a block puzzle, a network, a paint spill and a numbered tile
     "mine": [
         "................",
