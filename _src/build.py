@@ -36,7 +36,7 @@ def head(title, desc):
 # bar() puts the groups, headings and pages in A-Z order (Fred's choice), with each section's overview page first
 # and Social apart at the far right, so the order written here doesn't matter.
 NAV_GROUPS = [
-    ("City Council", [(None, [("/council-votes", "Council votes", "votes"), ("/council-votes/focus", "What the Council acts on", "focus"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")])]),
+    ("City Council", [(None, [("/find-my-district", "Find my district", "finder"), ("/council-votes", "Council votes", "votes"), ("/council-votes/focus", "What the Council acts on", "focus"), ("/council-quiz", "Councilor quiz", "quiz"), ("/turnout", "Election map", "citymap")])]),
     ("Money", [("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
                ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
@@ -49,7 +49,7 @@ NAV_GROUPS = [
                  ("Traffic safety", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies"), ("/traffic-safety/interstates", "Interstate plans", "ts-propel")])]),
     ("Social", [(None, [("https://www.instagram.com/mffred/", "Instagram @mffred", "ig"), ("https://www.youtube.com/@mffred", "YouTube @mffred", "yt"), ("https://www.tiktok.com/@mffred3", "TikTok @mffred3", "tt"), ("/year-in-review", "My year on Instagram", "yir")])]),
 ]
-NAV_FIRST = {"/police", "/budget", "/contracts", "/tif", "/public-works", "/traffic-safety", "/census", "/police/other-cities"}
+NAV_FIRST = {"/find-my-district", "/police", "/budget", "/contracts", "/tif", "/public-works", "/traffic-safety", "/census", "/police/other-cities"}
 # Styles and script live inline so a cached site.css can't leave the menu half-styled.
 NAV_CSS = (
     "<style>"
@@ -1555,6 +1555,50 @@ city_page = (head("How Indianapolis Votes", "Turnout, party margins and the 2023
 (ROOT / "turnout" / "index.html").write_text(theme(city_page, '<main class="dt"', "Election Map"))
 
 
+# ---------- Find your council district ----------
+# No data of its own beyond council-data/contacts.json: the rest is read from the other dashboards' data files.
+FD_UPDATED = "December 8, 2026"
+def _fd():
+    load = lambda p: json.loads((ROOT / p).read_text())
+    by_n = lambda d: {int(x["n"]): x for x in d["districts"]}
+    con = json.loads((SRC / "council-data" / "contacts.json").read_text())
+    mem = json.loads((SRC / "council-data" / "members.json").read_text())["members"]
+    outlines, census = by_n(load("turnout/data.json")), load("census/data.json")
+    crime, resp = load("police/crime.json"), load("police/response-times.json")
+    crash, flock = load("traffic-safety/data.json"), json.loads((SRC / "flock-data" / "data.json").read_text())
+    ce, cr, rt, ts, fl = by_n(census), by_n(crime), by_n(resp), by_n(crash), by_n(flock)
+    deaths_years = [str(y) for y in crime["years"]]
+    out = []
+    for c in con["councilors"]:
+        n = c["district"]
+        # Link a voting record only if the person on the city's list is the one in this site's vote data
+        rec = next((m["name"] for m in mem if m.get("district") == n and not m.get("former") and m["name"].split()[-1] == c["name"].split()[-1]), None)
+        cities = cr[n].get("cities")
+        out.append({**{k: v for k, v in c.items() if k != "district"}, "n": n, "polys": outlines[n]["polys"],
+                    "votes": re.sub(r"[^a-z0-9]+", "-", rec.lower()).strip("-") if rec else None,
+                    "cities": ", ".join(cities) if isinstance(cities, list) else cities,
+                    "figures": {"pop": ce[n]["pop"][0], "popMoe": ce[n]["pop"][1], "income": ce[n]["medInc"],
+                                "violent": cr[n]["violent"][-1], "response": rt[n]["urgent"]["median"],
+                                "deaths": sum(ts[n]["years"][y]["deaths"] for y in deaths_years), "cameras": fl[n]["flock"]}})
+    asof = datetime.date.fromisoformat(flock["asOf"])
+    data = {"checked": con["checked"], "districts": out,
+            "office": {"phone": "317.327.4242", "email": "City-County.Council@indy.gov", "address": "City-County Council, 200 E. Washington St., Suite T-441, Indianapolis, IN 46204", "roster": con["roster"]},
+            "years": {"acs": census["acs"], "crime": crime["years"][-1], "response": resp["year"], "deaths": f"{deaths_years[0]} to {deaths_years[-1]}", "cameras": f"{asof:%B} {asof.day}, {asof.year}"},
+            "src": {"census": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/",
+                    "crime": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/1",
+                    "response": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/0",
+                    "crashes": "https://gis.indy.gov/server/rest/services/DPW/DPW_VisionZero/MapServer/0",
+                    "cameras": "https://www.openstreetmap.org/copyright"}}
+    (ROOT / "find-my-district").mkdir(exist_ok=True)
+    (ROOT / "find-my-district" / "data.json").write_text(json.dumps(data, separators=(",", ":")))
+    src = (SRC / "find-district.html").read_text().replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+    top, rest = src.split("<main", 1)
+    page = (head("Find Your Indianapolis City-County Council District", "Look up a Marion County address to find your City-County Council district, your councilor and how to contact them.")
+            + top + "</head>\n<body>\n" + bar("finder") + notice("/find-my-district", FD_UPDATED)
+            + "<main" + rest.replace("</main>", foot(FD_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    (ROOT / "find-my-district" / "index.html").write_text(theme(page, '<main class="dt"', "Find My District"))
+_fd()
+
 # ---------- Home ----------
 home_css = '''<style>
 .home{max-width:980px;margin:0 auto;padding-top:36px;display:flex;flex-direction:column;gap:36px}
@@ -1611,7 +1655,8 @@ HOME_GROUPS = [
       ("/budget/annual-report", "Audited finances", "Ten years of audited results: savings, $2.2B of debt, pensions"),
       ("/beech-grove-budget", "Beech Grove budget", "Every department and fund in the $19.7M 2027 budget")]),
     ("City Council", "ballot", VOTES_UPDATED, "How the Council votes, how your councilor compares to you, and how the city votes.",
-     [("/council-votes", "How your councilor voted", "Every roll-call vote since 2021, by councilor and topic"),
+     [("/find-my-district", "Find your council district", "Look up an address to get your councilor and how to reach them"),
+      ("/council-votes", "How your councilor voted", "Every roll-call vote since 2021, by councilor and topic"),
       ("/council-quiz", "Which councilor votes like you?", "A five-minute quiz built from real contested votes"),
       ("/council-votes/focus", "What the Council acts on", "Every proposal since 2020 by kind, year and committee"),
       ("/turnout", "How Indianapolis votes", "Turnout and margins in 621 precincts across six elections")]),

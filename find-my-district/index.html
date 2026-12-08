@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find Your Indianapolis City-County Council District</title>
+<meta name="description" content="Look up a Marion County address to find your City-County Council district, your councilor and how to contact them.">
+<meta property="og:title" content="Find Your Indianapolis City-County Council District">
+<meta property="og:description" content="Look up a Marion County address to find your City-County Council district, your councilor and how to contact them.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+#fdMap{height:420px;width:100%;border:1px solid var(--line);background:var(--surface)}
+.fd-choice{display:block;font:inherit;font-size:14px;margin-top:6px;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.fd-pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.fd-pick select{font:inherit;padding:6px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.fd-card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.fd-card h2{margin:0}
+.fd-card p{margin:0}
+.fd-contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:16px}
+.fd-contact dt{color:var(--ink-2)}.fd-contact dd{margin:0;overflow-wrap:anywhere}
+.fd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fd-tiles .src{font-size:12px;margin-top:6px}
+.fd-links{display:flex;flex-wrap:wrap;gap:8px}
+.fd-links a{font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.fd-links a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:700px){.fd-tiles{grid-template-columns:minmax(0,1fr)}#fdMap{height:340px}}
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}.site-bar .nav-toggle{display:none}.site-bar .nav-group .menu.nav-cols{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 6px;width:max-content;max-width:calc(100vw - 24px)}.site-bar .nav-group .nav-col{display:flex;flex-direction:column}.site-bar .nav-group .menu b{font:700 11px/1.4 var(--ps-sans,inherit);text-transform:uppercase;letter-spacing:.05em;color:var(--ps-green-ink,#096a44);padding:4px 14px 3px;margin-bottom:2px;border-bottom:1px solid var(--ps-peri,#768dc6)}@media (min-width:701px){header.site-bar nav{flex:1 1 auto}.site-bar .nav-group.nav-social{margin-left:auto}.site-bar .nav-social .menu{left:auto;right:0}}@media (max-width:700px){.site-bar .nav-group .menu.nav-cols{flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:auto;max-width:none}.site-bar.menu-open .nav-group .menu b{padding:10px 20px 4px}.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}.site-bar .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:42px;height:34px;padding:0 10px;margin:3px 0 3px auto;flex:none;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);border-radius:0;cursor:pointer;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 var(--ps-peri,#768dc6)}.site-bar .nav-toggle span{display:block;height:3px;background:var(--ps-navy,#17244f);transition:transform .15s,opacity .15s}.site-bar.menu-open .nav-toggle{background:var(--ps-navy,#17244f)}.site-bar.menu-open .nav-toggle span{background:var(--ps-cream,#fdf7e2)}.site-bar.menu-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}.site-bar.menu-open .nav-toggle span:nth-child(2){opacity:0}.site-bar.menu-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}header.site-bar nav{display:none}header.site-bar.menu-open nav{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:2px 0 8px;max-height:calc(100dvh - 60px);overflow-y:auto}.site-bar.menu-open nav>a,.site-bar.menu-open .nav-group summary{padding:10px 8px !important;margin:0 !important;font-size:15px !important}.site-bar.menu-open .nav-group .menu a{padding:9px 20px !important;white-space:normal}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav id="site-nav" aria-label="Site"><details class="nav-group has-current"><summary>City Council</summary><div class="menu"><a href="/find-my-district" aria-current="page">Find my district</a><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a><a href="/council-votes/focus">What the Council acts on</a></div></details><details class="nav-group"><summary>Money</summary><div class="menu nav-cols"><div class="nav-col"><b>Budgets</b><a href="/budget">City budget</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a><a href="/budget/vs-actual">Budget vs. actual</a></div><div class="nav-col"><b>Contracts</b><a href="/contracts">Who gets city contracts</a><a href="/contracts/departments">Contracts by department</a><a href="/contracts/amendments">Contracts that grew</a><a href="/contracts/vendors">Look up a vendor</a><a href="/contracts/money-in-politics">Money in politics</a></div><div class="nav-col"><b>TIF</b><a href="/tif">TIF districts</a><a href="/tif/debt">TIF borrowing and debt</a><a href="/tif/money">TIF money in and out</a></div></div></details><details class="nav-group"><summary>Neighborhoods</summary><div class="menu"><div class="nav-col"><b>Census</b><a href="/census">Who lives in each district</a><a href="/census/tracts">Census tract map</a></div></div></details><details class="nav-group"><summary>Police</summary><div class="menu nav-cols"><div class="nav-col"><b>Flock cameras</b><a href="/flock">Flock in Indianapolis</a><a href="/flock/record">Full record</a><a href="/flock/get-involved">Get involved</a><a href="/flock-cancellations">How cities dropped Flock</a><a href="/flock/options">Options for rules</a><a href="/flock/prices">Price list</a><a href="/flock/proposal-395">Proposal 395</a><a href="/flock/experts">What experts recommend</a></div><div class="nav-col"><b>IMPD</b><a href="/police">Police overview</a><a href="/police/records-request">Ask for police records</a><a href="/police/clearance">Cases cleared</a><a href="/police/crime">Crime by district</a><a href="/police/data-inconsistencies">Data inconsistencies</a><a href="/police/force-by-district">Force by district</a><a href="/police/records">Police accountability</a><a href="/police/funding">Police funding</a><a href="/police/response-times">Police response times</a></div><div class="nav-col"><b>Other cities</b><a href="/police/other-cities">All three compared</a><a href="/police/beech-grove">Beech Grove police</a><a href="/police/lawrence">Lawrence police</a><a href="/police/speedway">Speedway police</a></div><div class="nav-col"><b>Sheriff</b><a href="/police/sheriff">Marion County Sheriff</a></div></div></details><details class="nav-group"><summary>Streets</summary><div class="menu nav-cols"><div class="nav-col"><b>Public works</b><a href="/public-works">Is the city keeping up?</a><a href="/road-funding">How roads are funded</a><a href="/public-works/my-street">My street</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/repairs">Potholes and repairs</a><a href="/public-works/road-projects">Road projects</a></div><div class="nav-col"><b>Traffic safety</b><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a><a href="/traffic-safety/interstates">Interstate plans</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/walking-biking">Walking and biking</a></div></div></details><details class="nav-group nav-social"><summary>Social</summary><div class="menu"><a href="https://www.instagram.com/mffred/" target=_blank rel=noopener>Instagram @mffred</a><a href="/year-in-review">My year on Instagram</a><a href="https://www.tiktok.com/@mffred3" target=_blank rel=noopener>TikTok @mffred3</a><a href="https://www.youtube.com/@mffred" target=_blank rel=noopener>YouTube @mffred</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;g.forEach(function(o){if(o!==d)o.open=false});var m=d.querySelector('.menu');m.style.transform='';if(matchMedia('(min-width:701px)').matches){var r=m.getBoundingClientRect(),w=document.documentElement.clientWidth,x=Math.max(Math.min(0,w-8-r.right),8-r.left);if(x)m.style.transform='translateX('+x+'px)'}})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});var h=document.querySelector('header.site-bar'),t=h&&h.querySelector('.nav-toggle');if(t){function set(o){h.classList.toggle('menu-open',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu')}t.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);t.focus()}});matchMedia('(min-width:701px)').addEventListener('change',function(m){if(m.matches)set(false)})}})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 8, 2026.</div></aside><main class="dt" data-ps-title="Find My District">
+  <header>
+    <div class="eyebrow">City-County Council</div>
+    <h1>Find your council district</h1>
+    <p class="lede">Type a Marion County address to see which of the 25 districts it is in, who represents it, and how to reach them.</p>
+  </header>
+
+  <section aria-label="Look up an address">
+    <div class="dt-search">
+      <label for="dtAddr">Your address</label>
+      <form id="dtSearch" autocomplete="off" role="search">
+        <div class="dt-field">
+          <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+          <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" class="dt-go">Find my district</button>
+      </form>
+      <p class="dt-found" id="dtFound" role="status" hidden></p>
+      <p class="note" id="dtPriv" style="margin:0">Your address goes to the <a href="https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer" target="_blank" rel="noopener">City of Indianapolis address services</a>, and the matched point is checked against the <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1" target="_blank" rel="noopener">city's council district boundaries</a>. This site doesn't save what you type.</p>
+    </div>
+    <p class="fd-pick"><label for="fdSelect">Or choose a district:</label> <select id="fdSelect"><option value="">District…</option></select></p>
+  </section>
+
+  <section class="fd-card" id="fdCard" aria-label="Your councilor" hidden></section>
+
+  <section aria-label="District map">
+    <div id="fdMap"></div>
+    <p class="note">Click a district to select it. Outlines are simplified, so use the address search near a boundary. <a href="https://www.indy.gov/activity/proposed-2024-council-district-map" target="_blank" rel="noopener">The city's district map</a> was adopted May 2, 2022.</p>
+  </section>
+
+  <section id="fdFigures" aria-label="District figures" hidden></section>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 8, 2026.<br><b>Paid for by My Friend Fred for Indy.</b><br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer";
+  const SUGGEST = LOCATOR.replace("IndyComposite", "IndyAddresses"); // the composite locator has no suggestions
+  const BOUNDS = "https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1/query";
+  const ext = (u, t) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + "</a>";
+  const n0 = (v) => Math.round(v).toLocaleString("en-US");
+  let D, DN = {}, map = null, layers = {}, pin = null, sugg = [], active = -1, timer = null, seq = 0;
+
+  const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+
+  function tile(value, label, page, pageName, source, sourceName) {
+    return '<div class="dt-tile"><span class="v">' + value + '</span><span class="l">' + label + '</span><span class="src"><a href="' + page + '">' + pageName + "</a> · Source: " + ext(source, sourceName) + "</span></div>";
+  }
+
+  function show(n, move) {
+    const x = DN[n];
+    $("#fdCard").hidden = $("#fdFigures").hidden = !x;
+    $("#fdSelect").value = x ? n : "";
+    Object.entries(layers).forEach(([k, l]) => l.setStyle({ fillOpacity: +k === n ? 0.35 : 0.04, weight: +k === n ? 3 : 1 }));
+    history.replaceState(null, "", location.pathname + (x ? "?district=" + n : ""));
+    if (!x) return;
+    if (move && map) map.fitBounds(layers[n].getBounds(), { padding: [20, 20] });
+    const tel = x.phone.replace(/\D/g, "");
+    $("#fdCard").innerHTML = '<div class="eyebrow">District ' + n + "</div><h2>Councilor " + esc(x.name) + "</h2>"
+      + '<dl class="fd-contact">'
+      + "<dt>" + (x.phone === D.office.phone ? "Council office" : "Phone") + '</dt><dd><a href="tel:+1' + tel + '">' + esc(x.phone) + "</a></dd>"
+      + "<dt>Email</dt><dd>" + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + "</a>" : 'None listed. Council office: <a href="mailto:' + D.office.email + '">' + D.office.email + "</a>") + "</dd>"
+      + "<dt>Mail</dt><dd>" + esc(D.office.address) + "</dd></dl>"
+      + (x.note ? '<p class="note">' + esc(x.note) + " " + ext(x.noteUrl, "Mirror Indy") + "</p>" : "")
+      + '<div class="fd-links">' + (x.votes ? '<a href="/council-votes?councilor=' + x.votes + '">How they voted</a><a href="/council-quiz">Compare your views</a>' : "") + '<a href="/turnout?district=' + n + '">Election results</a></div>'
+      + (x.votes ? "" : '<p class="note">This site’s council vote records don’t include them yet.</p>')
+      + '<p class="note">Contact details from the ' + ext(x.url, "city’s page for this councilor") + " and its " + ext(D.office.roster, "council member list") + ", checked " + esc(D.checked) + ".</p>";
+
+    const f = x.figures, y = D.years;
+    $("#fdFigures").innerHTML = "<h2>District " + n + " at a glance</h2>"
+      + (x.cities ? '<p class="note" style="margin:0 0 10px">This district includes part of ' + esc(x.cities) + ", which has its own police. The crime, response time and crash figures are IMPD’s records and mostly don’t describe that part. <a href='/police/other-cities'>See the other cities’ police</a>.</p>" : "")
+      + '<div class="fd-tiles">'
+      + tile(n0(f.pop), "residents, estimated (± " + n0(f.popMoe) + "), " + y.acs, "/census?district=" + n, "Who lives here", D.src.census, "Census ACS")
+      + tile("$" + n0(f.income), "median household income, estimated from survey brackets, " + y.acs, "/census?district=" + n, "Who lives here", D.src.census, "Census ACS")
+      + tile(n0(f.violent), "violent crime reports to IMPD, " + y.crime, "/police/crime", "Crime by district", D.src.crime, "IMPD incidents")
+      + tile(f.response + " min", "median police response to urgent calls, " + y.response, "/police/response-times", "Response times", D.src.response, "IMPD calls")
+      + tile(n0(f.deaths), "people killed in traffic crashes IMPD recorded, " + y.deaths, "/traffic-safety/map?district=" + n, "Crash map", D.src.crashes, "city crash data")
+      + tile(n0(f.cameras), "Flock cameras mapped by volunteers as of " + y.cameras + ". Not an official count.", "/flock", "Flock cameras", D.src.cameras, "OpenStreetMap")
+      + "</div>"
+      + '<div class="fd-links" style="margin-top:12px"><a href="/public-works/repairs?district=' + n + '">Potholes and repairs</a><a href="/public-works/paving?district=' + n + '">Paving</a><a href="/traffic-safety/streets?district=' + n + '">Most dangerous streets</a><a href="/police?district=' + n + '">Police overview</a></div>';
+  }
+
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+
+  // The city's full-resolution boundaries decide; the simplified outlines are only a fallback if that service is down.
+  async function districtAt(lon, lat) {
+    try {
+      const r = await (await fetch(BOUNDS + "?f=json&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=COUNCIL&returnGeometry=false&geometry=" + lon + "," + lat)).json();
+      if (r.features) return { n: r.features.length ? +r.features[0].attributes.COUNCIL : null, exact: true };
+    } catch (e) { }
+    const hit = D.districts.find((x) => x.polys.some((p) => inRing([lon, lat], p[0])));
+    return { n: hit ? hit.n : null, exact: false };
+  }
+
+  // A Marion County street name can repeat in different cities, so never swap in a match from somewhere else:
+  // a typed ZIP or suburb has to match, and two places that fit equally well are offered as a choice.
+  function narrow(text, list) {
+    // A full address picked from the suggestions needs no second question
+    const bare = (a) => a.toUpperCase().replace(/\bIN\b|[^A-Z0-9]/g, ""), same = list.find((x) => bare(x.address) === bare(text));
+    if (same) return { places: [same], sure: true };
+    const typed = text.toUpperCase(), zip = (typed.match(/[ ,](46\d{3})\s*$/) || [])[1];
+    const city = ["BEECH GROVE", "LAWRENCE", "SPEEDWAY", "SOUTHPORT"].find((c) => new RegExp("[, ]" + c + "(,? *IN)?(,? *46\\d{3})?\\s*$").test(typed));
+    const fits = list.filter((x) => (!zip || x.address.includes(zip)) && (!city || x.address.toUpperCase().includes(", " + city)));
+    const pool = fits.length ? fits : list, top = Math.max(...pool.map((x) => x.score)), places = [];
+    pool.filter((x) => x.score >= top - 2).forEach((x) => {
+      if (!places.some((y) => Math.abs(y.location.x - x.location.x) < 0.003 && Math.abs(y.location.y - x.location.y) < 0.003)) places.push(x);
+    });
+    return { places: places.slice(0, 4), sure: fits.length > 0 && places.length === 1 };
+  }
+
+  function choose(places) {
+    const f = $("#dtFound");
+    show(null); found("Which address do you mean? If none of these is yours, check the spelling or choose your district on the map.");
+    places.forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fd-choice"; b.textContent = c.address;
+      b.addEventListener("click", () => { place(c, ++seq); });
+      f.appendChild(b);
+    });
+  }
+
+  async function place(c, my) {
+    const d = await districtAt(c.location.x, c.location.y);
+    if (my !== seq) return;
+    if (map && pin) map.removeLayer(pin);
+    if (!d.n) { show(null); found(c.address + " isn't inside a Marion County council district.", true); return; }
+    show(d.n, false);
+    if (map) { pin = L.circleMarker([c.location.y, c.location.x], { radius: 7, color: "#17244f", weight: 2, fillColor: "#f2c200", fillOpacity: 1 }).addTo(map); map.setView([c.location.y, c.location.x], 14); }
+    const type = (c.attributes || {}).Addr_type || "";
+    found(c.address + " is in District " + d.n + "."
+      + (/^Street/.test(type) ? " The point is estimated from the street's address numbers, so check the map if you're near a boundary." : "")
+      + (d.exact ? "" : " The city's boundary service didn't respond, so this used simplified outlines."));
+  }
+
+  async function geocode(text) {
+    const my = ++seq;
+    found("Looking up the address…");
+    try {
+      const u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=10&outFields=Addr_type&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
+      const good = ((await (await fetch(u)).json()).candidates || []).filter((x) => x.score >= 80)
+        .map((x) => ({ ...x, address: x.address.replace(/^\d+, (?=\d)/, "") })); // parcel matches lead with a parcel number
+      if (my !== seq) return;
+      if (!good.length) { show(null); found("No match for that address in Marion County. Check the spelling, or choose your district on the map.", true); return; }
+      const r = narrow(text, good);
+      if (r.sure) await place(r.places[0], my); else choose(r.places);
+    } catch (e) { if (my === seq) found("The city's address service didn't respond. Try again in a moment.", true); }
+  }
+
+  function showSugg() {
+    const ul = $("#dtSugg");
+    ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join("");
+    ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+    ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); }));
+  }
+  let sseq = 0;
+  function closeSugg() { clearTimeout(timer); sseq++; sugg = []; active = -1; showSugg(); }
+  async function suggest(text) {
+    const my = ++sseq;
+    try {
+      const r = await (await fetch(SUGGEST + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json();
+      if (my !== sseq) return;
+      sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg();
+    } catch (e) { /* suggestions are optional */ }
+  }
+  function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text); }
+
+  function drawMap() {
+    if (!window.L) { $("#fdMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. The address search and district list still work.</p>'; return; }
+    map = L.map("fdMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+    D.districts.forEach((x) => {
+      layers[x.n] = L.polygon(x.polys.map((p) => p.map((r) => r.map(([lon, lat]) => [lat, lon]))), { color: "#17244f", weight: 1, fillColor: "#096a44", fillOpacity: 0.04 })
+        .bindTooltip("District " + x.n + " · " + esc(x.name)).on("click", () => { seq++; if (pin) map.removeLayer(pin); found(""); show(x.n, true); }).addTo(map);
+    });
+    map.fitBounds(L.featureGroup(Object.values(layers)).getBounds(), { padding: [8, 8] });
+  }
+
+  fetch("/find-my-district/data.json").then((r) => r.json()).then((d) => {
+    D = d; D.districts.forEach((x) => { DN[x.n] = x; });
+    $("#fdSelect").insertAdjacentHTML("beforeend", D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + " · " + esc(x.name) + "</option>").join(""));
+    $("#fdSelect").addEventListener("change", (e) => { seq++; if (map && pin) map.removeLayer(pin); found(""); show(+e.target.value || null, true); });
+    drawMap();
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => {
+      if (!sugg.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "Escape") closeSugg();
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); }
+    });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    const q = +new URLSearchParams(location.search).get("district");
+    if (DN[q]) show(q, true);
+  }).catch((e) => { console.error(e); found("The data didn't load. Reload the page to try again.", true); });
+})();
+</script>
+
+</body>
+</html>

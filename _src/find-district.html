@@ -1,0 +1,218 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>/*DT_CSS*/
+#fdMap{height:420px;width:100%;border:1px solid var(--line);background:var(--surface)}
+.fd-choice{display:block;font:inherit;font-size:14px;margin-top:6px;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.fd-pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.fd-pick select{font:inherit;padding:6px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.fd-card{background:var(--surface);border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.fd-card h2{margin:0}
+.fd-card p{margin:0}
+.fd-contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:16px}
+.fd-contact dt{color:var(--ink-2)}.fd-contact dd{margin:0;overflow-wrap:anywhere}
+.fd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fd-tiles .src{font-size:12px;margin-top:6px}
+.fd-links{display:flex;flex-wrap:wrap;gap:8px}
+.fd-links a{font-size:14px;font-weight:600;padding:7px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.fd-links a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:700px){.fd-tiles{grid-template-columns:minmax(0,1fr)}#fdMap{height:340px}}
+</style>
+<main class="dt">
+  <header>
+    <div class="eyebrow">City-County Council</div>
+    <h1>Find your council district</h1>
+    <p class="lede">Type a Marion County address to see which of the 25 districts it is in, who represents it, and how to reach them.</p>
+  </header>
+
+  <section aria-label="Look up an address">
+    <div class="dt-search">
+      <label for="dtAddr">Your address</label>
+      <form id="dtSearch" autocomplete="off" role="search">
+        <div class="dt-field">
+          <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+          <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+        </div>
+        <button type="submit" class="dt-go">Find my district</button>
+      </form>
+      <p class="dt-found" id="dtFound" role="status" hidden></p>
+      <p class="note" id="dtPriv" style="margin:0">Your address goes to the <a href="https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer" target="_blank" rel="noopener">City of Indianapolis address services</a>, and the matched point is checked against the <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1" target="_blank" rel="noopener">city's council district boundaries</a>. This site doesn't save what you type.</p>
+    </div>
+    <p class="fd-pick"><label for="fdSelect">Or choose a district:</label> <select id="fdSelect"><option value="">District…</option></select></p>
+  </section>
+
+  <section class="fd-card" id="fdCard" aria-label="Your councilor" hidden></section>
+
+  <section aria-label="District map">
+    <div id="fdMap"></div>
+    <p class="note">Click a district to select it. Outlines are simplified, so use the address search near a boundary. <a href="https://www.indy.gov/activity/proposed-2024-council-district-map" target="_blank" rel="noopener">The city's district map</a> was adopted May 2, 2022.</p>
+  </section>
+
+  <section id="fdFigures" aria-label="District figures" hidden></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyComposite/GeocodeServer";
+  const SUGGEST = LOCATOR.replace("IndyComposite", "IndyAddresses"); // the composite locator has no suggestions
+  const BOUNDS = "https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1/query";
+  const ext = (u, t) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + "</a>";
+  const n0 = (v) => Math.round(v).toLocaleString("en-US");
+  let D, DN = {}, map = null, layers = {}, pin = null, sugg = [], active = -1, timer = null, seq = 0;
+
+  const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+
+  function tile(value, label, page, pageName, source, sourceName) {
+    return '<div class="dt-tile"><span class="v">' + value + '</span><span class="l">' + label + '</span><span class="src"><a href="' + page + '">' + pageName + "</a> · Source: " + ext(source, sourceName) + "</span></div>";
+  }
+
+  function show(n, move) {
+    const x = DN[n];
+    $("#fdCard").hidden = $("#fdFigures").hidden = !x;
+    $("#fdSelect").value = x ? n : "";
+    Object.entries(layers).forEach(([k, l]) => l.setStyle({ fillOpacity: +k === n ? 0.35 : 0.04, weight: +k === n ? 3 : 1 }));
+    history.replaceState(null, "", location.pathname + (x ? "?district=" + n : ""));
+    if (!x) return;
+    if (move && map) map.fitBounds(layers[n].getBounds(), { padding: [20, 20] });
+    const tel = x.phone.replace(/\D/g, "");
+    $("#fdCard").innerHTML = '<div class="eyebrow">District ' + n + "</div><h2>Councilor " + esc(x.name) + "</h2>"
+      + '<dl class="fd-contact">'
+      + "<dt>" + (x.phone === D.office.phone ? "Council office" : "Phone") + '</dt><dd><a href="tel:+1' + tel + '">' + esc(x.phone) + "</a></dd>"
+      + "<dt>Email</dt><dd>" + (x.email ? '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + "</a>" : 'None listed. Council office: <a href="mailto:' + D.office.email + '">' + D.office.email + "</a>") + "</dd>"
+      + "<dt>Mail</dt><dd>" + esc(D.office.address) + "</dd></dl>"
+      + (x.note ? '<p class="note">' + esc(x.note) + " " + ext(x.noteUrl, "Mirror Indy") + "</p>" : "")
+      + '<div class="fd-links">' + (x.votes ? '<a href="/council-votes?councilor=' + x.votes + '">How they voted</a><a href="/council-quiz">Compare your views</a>' : "") + '<a href="/turnout?district=' + n + '">Election results</a></div>'
+      + (x.votes ? "" : '<p class="note">This site’s council vote records don’t include them yet.</p>')
+      + '<p class="note">Contact details from the ' + ext(x.url, "city’s page for this councilor") + " and its " + ext(D.office.roster, "council member list") + ", checked " + esc(D.checked) + ".</p>";
+
+    const f = x.figures, y = D.years;
+    $("#fdFigures").innerHTML = "<h2>District " + n + " at a glance</h2>"
+      + (x.cities ? '<p class="note" style="margin:0 0 10px">This district includes part of ' + esc(x.cities) + ", which has its own police. The crime, response time and crash figures are IMPD’s records and mostly don’t describe that part. <a href='/police/other-cities'>See the other cities’ police</a>.</p>" : "")
+      + '<div class="fd-tiles">'
+      + tile(n0(f.pop), "residents, estimated (± " + n0(f.popMoe) + "), " + y.acs, "/census?district=" + n, "Who lives here", D.src.census, "Census ACS")
+      + tile("$" + n0(f.income), "median household income, estimated from survey brackets, " + y.acs, "/census?district=" + n, "Who lives here", D.src.census, "Census ACS")
+      + tile(n0(f.violent), "violent crime reports to IMPD, " + y.crime, "/police/crime", "Crime by district", D.src.crime, "IMPD incidents")
+      + tile(f.response + " min", "median police response to urgent calls, " + y.response, "/police/response-times", "Response times", D.src.response, "IMPD calls")
+      + tile(n0(f.deaths), "people killed in traffic crashes IMPD recorded, " + y.deaths, "/traffic-safety/map?district=" + n, "Crash map", D.src.crashes, "city crash data")
+      + tile(n0(f.cameras), "Flock cameras mapped by volunteers as of " + y.cameras + ". Not an official count.", "/flock", "Flock cameras", D.src.cameras, "OpenStreetMap")
+      + "</div>"
+      + '<div class="fd-links" style="margin-top:12px"><a href="/public-works/repairs?district=' + n + '">Potholes and repairs</a><a href="/public-works/paving?district=' + n + '">Paving</a><a href="/traffic-safety/streets?district=' + n + '">Most dangerous streets</a><a href="/police?district=' + n + '">Police overview</a></div>';
+  }
+
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+
+  // The city's full-resolution boundaries decide; the simplified outlines are only a fallback if that service is down.
+  async function districtAt(lon, lat) {
+    try {
+      const r = await (await fetch(BOUNDS + "?f=json&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=COUNCIL&returnGeometry=false&geometry=" + lon + "," + lat)).json();
+      if (r.features) return { n: r.features.length ? +r.features[0].attributes.COUNCIL : null, exact: true };
+    } catch (e) { }
+    const hit = D.districts.find((x) => x.polys.some((p) => inRing([lon, lat], p[0])));
+    return { n: hit ? hit.n : null, exact: false };
+  }
+
+  // A Marion County street name can repeat in different cities, so never swap in a match from somewhere else:
+  // a typed ZIP or suburb has to match, and two places that fit equally well are offered as a choice.
+  function narrow(text, list) {
+    // A full address picked from the suggestions needs no second question
+    const bare = (a) => a.toUpperCase().replace(/\bIN\b|[^A-Z0-9]/g, ""), same = list.find((x) => bare(x.address) === bare(text));
+    if (same) return { places: [same], sure: true };
+    const typed = text.toUpperCase(), zip = (typed.match(/[ ,](46\d{3})\s*$/) || [])[1];
+    const city = ["BEECH GROVE", "LAWRENCE", "SPEEDWAY", "SOUTHPORT"].find((c) => new RegExp("[, ]" + c + "(,? *IN)?(,? *46\\d{3})?\\s*$").test(typed));
+    const fits = list.filter((x) => (!zip || x.address.includes(zip)) && (!city || x.address.toUpperCase().includes(", " + city)));
+    const pool = fits.length ? fits : list, top = Math.max(...pool.map((x) => x.score)), places = [];
+    pool.filter((x) => x.score >= top - 2).forEach((x) => {
+      if (!places.some((y) => Math.abs(y.location.x - x.location.x) < 0.003 && Math.abs(y.location.y - x.location.y) < 0.003)) places.push(x);
+    });
+    return { places: places.slice(0, 4), sure: fits.length > 0 && places.length === 1 };
+  }
+
+  function choose(places) {
+    const f = $("#dtFound");
+    show(null); found("Which address do you mean? If none of these is yours, check the spelling or choose your district on the map.");
+    places.forEach((c) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fd-choice"; b.textContent = c.address;
+      b.addEventListener("click", () => { place(c, ++seq); });
+      f.appendChild(b);
+    });
+  }
+
+  async function place(c, my) {
+    const d = await districtAt(c.location.x, c.location.y);
+    if (my !== seq) return;
+    if (map && pin) map.removeLayer(pin);
+    if (!d.n) { show(null); found(c.address + " isn't inside a Marion County council district.", true); return; }
+    show(d.n, false);
+    if (map) { pin = L.circleMarker([c.location.y, c.location.x], { radius: 7, color: "#17244f", weight: 2, fillColor: "#f2c200", fillOpacity: 1 }).addTo(map); map.setView([c.location.y, c.location.x], 14); }
+    const type = (c.attributes || {}).Addr_type || "";
+    found(c.address + " is in District " + d.n + "."
+      + (/^Street/.test(type) ? " The point is estimated from the street's address numbers, so check the map if you're near a boundary." : "")
+      + (d.exact ? "" : " The city's boundary service didn't respond, so this used simplified outlines."));
+  }
+
+  async function geocode(text) {
+    const my = ++seq;
+    found("Looking up the address…");
+    try {
+      const u = LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=10&outFields=Addr_type&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text);
+      const good = ((await (await fetch(u)).json()).candidates || []).filter((x) => x.score >= 80)
+        .map((x) => ({ ...x, address: x.address.replace(/^\d+, (?=\d)/, "") })); // parcel matches lead with a parcel number
+      if (my !== seq) return;
+      if (!good.length) { show(null); found("No match for that address in Marion County. Check the spelling, or choose your district on the map.", true); return; }
+      const r = narrow(text, good);
+      if (r.sure) await place(r.places[0], my); else choose(r.places);
+    } catch (e) { if (my === seq) found("The city's address service didn't respond. Try again in a moment.", true); }
+  }
+
+  function showSugg() {
+    const ul = $("#dtSugg");
+    ul.innerHTML = sugg.map((s, i) => '<li role="option" id="dtS' + i + '" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join("");
+    ul.hidden = !sugg.length; $("#dtAddr").setAttribute("aria-expanded", sugg.length ? "true" : "false");
+    ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); pick(sugg[i]); }));
+  }
+  let sseq = 0;
+  function closeSugg() { clearTimeout(timer); sseq++; sugg = []; active = -1; showSugg(); }
+  async function suggest(text) {
+    const my = ++sseq;
+    try {
+      const r = await (await fetch(SUGGEST + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json();
+      if (my !== sseq) return;
+      sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; showSugg();
+    } catch (e) { /* suggestions are optional */ }
+  }
+  function pick(s) { $("#dtAddr").value = s.text; closeSugg(); geocode(s.text); }
+
+  function drawMap() {
+    if (!window.L) { $("#fdMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. The address search and district list still work.</p>'; return; }
+    map = L.map("fdMap", { scrollWheelZoom: false, zoomSnap: 0.25 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(map);
+    D.districts.forEach((x) => {
+      layers[x.n] = L.polygon(x.polys.map((p) => p.map((r) => r.map(([lon, lat]) => [lat, lon]))), { color: "#17244f", weight: 1, fillColor: "#096a44", fillOpacity: 0.04 })
+        .bindTooltip("District " + x.n + " · " + esc(x.name)).on("click", () => { seq++; if (pin) map.removeLayer(pin); found(""); show(x.n, true); }).addTo(map);
+    });
+    map.fitBounds(L.featureGroup(Object.values(layers)).getBounds(), { padding: [8, 8] });
+  }
+
+  fetch("/find-my-district/data.json").then((r) => r.json()).then((d) => {
+    D = d; D.districts.forEach((x) => { DN[x.n] = x; });
+    $("#fdSelect").insertAdjacentHTML("beforeend", D.districts.map((x) => '<option value="' + x.n + '">District ' + x.n + " · " + esc(x.name) + "</option>").join(""));
+    $("#fdSelect").addEventListener("change", (e) => { seq++; if (map && pin) map.removeLayer(pin); found(""); show(+e.target.value || null, true); });
+    drawMap();
+    const inp = $("#dtAddr");
+    inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) { closeSugg(); return; } timer = setTimeout(() => suggest(t), 250); });
+    inp.addEventListener("keydown", (e) => {
+      if (!sugg.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); active = (active + 1) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); active = (active - 1 + sugg.length) % sugg.length; showSugg(); inp.setAttribute("aria-activedescendant", "dtS" + active); }
+      else if (e.key === "Escape") closeSugg();
+      else if (e.key === "Enter" && active >= 0) { e.preventDefault(); pick(sugg[active]); }
+    });
+    inp.addEventListener("blur", () => setTimeout(closeSugg, 150));
+    $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; closeSugg(); geocode(t); });
+    const q = +new URLSearchParams(location.search).get("district");
+    if (DN[q]) show(q, true);
+  }).catch((e) => { console.error(e); found("The data didn't load. Reload the page to try again.", true); });
+})();
+</script>
