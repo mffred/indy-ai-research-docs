@@ -1,0 +1,26 @@
+{
+  "_note": "Sourced items for each councilor's profile on /council-votes (the vote counts come from votes.json, not from this file). Each item needs a url and a 'check' string that must appear word for word on that page. tools/verify_profile_items.py fetches each url, confirms the check string, and writes 'verified' (the date). build.py refuses any item without 'verified'. Kinds: 'quote' (words quoted from a person or a reporter's account), 'coverage' (a headline that names the councilor), 'stance' (a reporter's account of a councilor's position, paraphrased, no quotation marks). Achievements and critiques are added only when a source states them about the councilor. Paywalled outlets (ibj.com, indystar.com) are not used because they cannot be checked.",
+  "items": [
+    {
+      "member": "Brown-J",
+      "kind": "stance",
+      "text": "Voted against several proposals, especially Proposal 3 (a 2025 appointment), because he believed it irresponsible to keep \"rubber stamping\" such departments and appointments without a deeper discussion of their necessity and legality. Reported by the live thread's reporter.",
+      "quote": "continue \"rubber stamping\" such departments and appointments w/o a deeper discussion",
+      "check": "continue \"rubber stamping\" such departments and appointments w/o a deeper discussion",
+      "source": "Indianapolis Documenters live thread, February 3, 2025",
+      "url": "https://indianapolis-in.documenters.org/documents/none-180867/thread/",
+      "proposal": "3-2025",
+      "verified": "2026-12-08"
+    },
+    {
+      "member": "Brown-J",
+      "kind": "coverage",
+      "text": "Introduced a motion to remove the council president and vice president.",
+      "check": "Indianapolis City-County Councilor Jesse Brown introduces motion to remove council president, vice president",
+      "source": "Fox 59",
+      "url": "https://fox59.com/news/indianapolis-city-county-councilor-jesse-brown-introduces-motion-to-remove-council-president-vice-president/",
+      "proposal": "231-2025",
+      "verified": "2026-12-08"
+    }
+  ]
+}

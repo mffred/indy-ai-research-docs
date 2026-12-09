@@ -23,6 +23,7 @@ can be searched and re-parsed without downloading the PDFs again. Not deployed (
 - `sources.json`: every meeting, with the city's URL for each document, page counts and how the text was made.
 - `pdf/`: the downloaded PDFs (git-ignored, re-downloadable from `sources.json`).
 - `tools/ocr_roll_calls.py`: re-runs the OCR.
+- `profiles.json`: sourced items for each councilor's profile on `/council-votes` (a quote or headline, its source link, and the date it was checked). `tools/verify_profile_items.py` fetches each link and confirms the text word for word before `build.py` will publish it.
 - `tools/parse_votes.py`: builds `votes.json` from all of the above; `topics.py` and `topic-overrides.json` tag
   topics; `members.json` holds display names. Then `python3 _src/build.py` rebuilds the page.
 
