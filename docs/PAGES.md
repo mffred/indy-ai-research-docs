@@ -14,7 +14,7 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 
 | Route | Source | Data / built by | Notes |
 | --- | --- | --- | --- |
-| `/council-votes` | `council-votes.html` | `council-data/tools/parse_votes.py`, `build.py` writes `council-votes/data.json` and search index | Every full-council roll call 2021 to Sept 2026. |
+| `/council-votes` | `council-votes.html` | `council-data/tools/parse_votes.py`, `build.py` writes `council-votes/data.json` and search index | Every full-council roll call 2021 to Sept 2026. Each councilor's profile (votes by topic, plus sourced items from `council-data/profiles.json`, checked with `council-data/tools/verify_profile_items.py`). |
 | `/council-votes/focus` | `council-focus.html` | `council-data/focus.py`, `topics.py` | What the Council acts on: proposals by kind, year, committee and No-vote rate. |
 | `/council-quiz` | `council-quiz.html` | `council-data/quiz.json` (generated in the separate `mffred-district19` repo, then copied here) | Quiz of councilor votes. |
 | `/find-my-district` | `find-district.html` (`_fd()` in `build.py`) | `council-data/contacts.json` (hand-copied, re-check it) | Address to district, councilor contacts and six figures. Uses `locate.js`. |

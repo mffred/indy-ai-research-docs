@@ -1316,6 +1316,30 @@ for v in cv["votes"]:
     rows.append([v["date"], v["proposals"][0], ACTIONS.index(v["action"]), {"Passed": "P", "Failed": "F"}.get(v["outcome"], "U"),
                  "".join(codes), flags, SRC_IDX[v["source"]], v["page"], v.get("note"), v.get("cityTally")])
     used.add(v["proposals"][0])
+# Councilor profiles. Vote counts come from the same votes.json records as the list above, grouped by the
+# topic of each vote's first proposal (a vote is counted under each topic its proposal has, so topic rows
+# can add up to more than the total). Records the city's tally contradicts, or that are marked "needs
+# review", are left out. Sourced items come from council-data/profiles.json; build refuses any item that
+# tools/verify_profile_items.py has not checked against its page.
+PROF = json.loads((CD / "profiles.json").read_text())
+COL = {"Yes": 0, "No": 1, "Absent": 2, "Not voting": 3, "Abstain": 3}  # Didn't vote and abstained share a column
+cnt = [{"all": [0, 0, 0, 0], "t": {}} for _ in members]
+for v in cv["votes"]:
+    if not v["proposals"] or v.get("cityTally") or v["status"] == "needs review": continue
+    k = v["proposals"][0]; pr = cv["proposals"][k]
+    tis = [TOPIC_NAMES.index(t) for t in topics_for(k, pr["title"], pr["type"])]
+    for name, how in v["votes"].items():
+        if name not in key_idx: continue
+        i, col = key_idx[name], COL[how]
+        cnt[i]["all"][col] += 1
+        for ti in tis: cnt[i]["t"].setdefault(ti, [0, 0, 0, 0])[col] += 1
+sourced = [[] for _ in members]
+for it in PROF["items"]:
+    if not it.get("verified"):
+        raise SystemExit(f"profiles.json: item for {it['member']} is not verified; run tools/verify_profile_items.py")
+    sourced[key_idx[it["member"]]].append([it["kind"], it["text"], it.get("quote"), it["source"], it["url"], it["verified"]])
+profiles = [{"all": c["all"], "t": [[ti] + c["t"][ti] for ti in sorted(c["t"])], "items": s} if sum(c["all"]) or s else None
+            for c, s in zip(cnt, sourced)]
 # News links (news/news-links.json, checked by hand) and Indianapolis Documenters meeting notes (news/documenters.json)
 news = json.loads((CD / "news" / "news-links.json").read_text())
 PAYWALLED = tuple(news.get("paywalled", []))
@@ -1350,7 +1374,7 @@ for k in used:
         (TEXT_DIR / f"{k}.txt").write_text(re.sub(r"\n{3,}", "\n\n", t).strip() + "\n")
 (ROOT / "council-votes" / "data.json").write_text(json.dumps(
     {"members": [{k: m[k] for k in ("name", "district", "former", "note") if k in m} for m in members],
-     "topics": TOPIC_NAMES, "props": props, "meetings": meetings, "votes": rows}, separators=(",", ":")))
+     "topics": TOPIC_NAMES, "props": props, "meetings": meetings, "votes": rows, "profiles": profiles}, separators=(",", ":")))
 # Full-text search index: word -> proposals whose full text contains it. Common words and bare numbers are
 # left out and a plural "s" is dropped (the page's script normalizes search words the same way). Postings are
 # delta-encoded in base 36 to keep the file small; the page loads it only when someone searches.

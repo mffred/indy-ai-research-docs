@@ -28,6 +28,17 @@
 .cv-who{padding:14px 16px;background:var(--surface);border:1px solid var(--line)}
 .cv-who h2{font-size:24px;margin:0 0 4px}
 .cv-who p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.cv-prof{overflow-x:auto;margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.cv-prof h3{font-size:18px;margin:14px 0 6px}
+.cv-tbl{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+.cv-tbl caption{text-align:left;padding:0 0 6px}
+.cv-tbl th,.cv-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.cv-tbl th[scope=row]{text-align:left}
+.cv-tbl .cv-all th,.cv-tbl .cv-all td{font-weight:700}
+.cv-items{padding-left:18px;font-size:14.5px}
+.cv-items li{margin:8px 0}
+.cv-items blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--line);color:var(--ink-2)}
+.cv-kind{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:4px}
 .cv-list{display:flex;flex-direction:column;gap:12px}
 .cv .card{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .cv .title-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
@@ -299,6 +310,38 @@
     render();
   }
 
+  var KIND = { stance: "Reported position", coverage: "News coverage" };
+  // Per-councilor profile under the header: vote counts by topic (votes.json, built by build.py) and sourced items.
+  function profileHtml(mi) {
+    var p = D.profiles && D.profiles[mi];
+    if (!p) return "";
+    var cell = function (n) { return n.toLocaleString(); };
+    var row = function (label, c, bold) {
+      return "<tr" + (bold ? ' class="cv-all"' : "") + '><th scope="row">' + label + "</th><td>" + cell(c[0]) + "</td><td>" + cell(c[1]) +
+        "</td><td>" + cell(c[2]) + "</td><td>" + cell(c[3]) + "</td><td>" + cell(c[0] + c[1] + c[2] + c[3]) + "</td></tr>";
+    };
+    var rows = p.t.slice().sort(function (a, b) { return (b[1] + b[2] + b[3] + b[4]) - (a[1] + a[2] + a[3] + a[4]); });
+    var html = '<div class="cv-prof"><h3>Votes by topic</h3><table class="cv-tbl"><caption class="cv-hint">Recorded roll-call votes, grouped by the topic of each proposal</caption>' +
+      '<thead><tr><th scope="col">Topic</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Absent</th><th scope="col">Didn&rsquo;t vote or abstained</th><th scope="col">Total</th></tr></thead><tbody>' +
+      row("All topics", p.all, true);
+    rows.forEach(function (r) { html += row(esc(D.topics[r[0]]), r.slice(1), false); });
+    html += "</tbody></table>" +
+      '<p class="cv-hint">Each vote is counted under every topic its proposal has, so the topic rows add up to more than "All topics". Routine group votes and procedural motions are counted too. Votes the city\'s own tally contradicts, and votes marked "Needs review", are left out. These counts show how often a councilor voted a way; they do not show why.</p>';
+    var items = p.items || [];
+    if (items.length) {
+      html += "<h3>Sourced coverage</h3><ul class=\"cv-items\">";
+      items.forEach(function (it) {
+        html += "<li><span class=\"cv-kind\">" + (KIND[it[0]] || "Coverage") + "</span>" + esc(it[1]);
+        if (it[2]) html += "<blockquote>&ldquo;" + esc(it[2]) + "&rdquo;</blockquote>";
+        html += ' <span class="cv-src">Source: <a href="' + esc(it[4]) + '" target="_blank" rel="noopener">' + esc(it[3]) + "</a>, checked " + fmtDate(it[5]) + "</span></li>";
+      });
+      html += "</ul>";
+    } else {
+      html += '<h3>Sourced coverage</h3><p class="cv-hint">No sourced news or meeting-note coverage of this councilor is on file yet.</p>';
+    }
+    return html + "</div>";
+  }
+
   function summary(mi) {
     var box = $("cv-who-box");
     if (mi < 0) {
@@ -316,6 +359,7 @@
     box.hidden = false;
     box.innerHTML = "<h2>" + esc(m.name) + "</h2><p>" + (m.former ? "Former councilor" : "District " + m.district) +
       (first ? " · recorded votes from " + fmtDate(first) + " to " + fmtDate(last) : "") + "</p>" + (m.note ? "<p>" + esc(m.note) + "</p>" : "");
+    box.insertAdjacentHTML("beforeend", profileHtml(mi));
     $("cv-summary").innerHTML = "<span><b>" + results.length.toLocaleString() + "</b> votes match</span>" +
       "<span>Yes <b>" + n.Y + "</b></span><span>No <b>" + n.N + "</b></span><span>Absent <b>" + n.A + "</b></span>" +
       "<span>Didn't vote or abstained <b>" + (n.V + n.S) + "</b></span>" +
