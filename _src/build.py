@@ -40,7 +40,8 @@ NAV_GROUPS = [
     ("Money", [("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
                ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
-    ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")])]),
+    ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
+                       ("Housing", [("/housing", "Vacant and blighted homes", "housing"), ("/housing/prices", "Home prices and incomes", "housing-prices"), ("/housing/owners", "Out-of-state owners", "housing-owners")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
                 ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
                 ("Other cities", [("/police/other-cities", "All three compared", "police-cities"), ("/police/beech-grove", "Beech Grove police", "police-beech-grove"), ("/police/lawrence", "Lawrence police", "police-lawrence"), ("/police/speedway", "Speedway police", "police-speedway")]),
@@ -153,7 +154,7 @@ import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("desktop_icons", SRC / "desktop-icons.py"); _di = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_di)
 _icons = _di.all_icons(32)
 # the traffic safety and public works tab icons, prefixed so they can't clash with the desktop's own
-for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py"), ("ct_", "contracts-icons.py"), ("ce_", "census-icons.py"), ("pl_", "police-icons.py")):
+for _pref, _file in (("ts_", "traffic-icons.py"), ("pw_", "public-works-icons.py"), ("ct_", "contracts-icons.py"), ("ce_", "census-icons.py"), ("pl_", "police-icons.py"), ("hs_", "housing-icons.py")):
     _s = _ilu.spec_from_file_location(_file[:-3].replace("-", "_"), SRC / _file); _m = _ilu.module_from_spec(_s); _s.loader.exec_module(_m)
     _icons.update({_pref + k: v for k, v in _m.all_icons(32).items()})
 d = (SRC / "desktop.html").read_text()
@@ -1278,6 +1279,30 @@ for key, sub, navkey, title, desc in CE_PAGES:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(ce_page, '<main class="dt', "Neighborhoods").replace('<main class="dt data-ps-title="Neighborhoods"', '<main data-ps-title="Neighborhoods" class="dt', 1))
 
+# ---------- Housing: vacant and blighted homes (/housing) ----------
+# Data: _src/housing-data/data.json (build.py there) prices.json (prices.py) and owners.json (owners.py).
+HS_UPDATED = "December 5, 2026"
+(ROOT / "housing").mkdir(exist_ok=True)
+shutil.copyfile(SRC / "housing-data" / "data.json", ROOT / "housing" / "data.json")
+for f in ("prices.json", "owners.json"):
+    shutil.copyfile(SRC / "housing-data" / f, ROOT / "housing" / f)
+_hsspec = _ilu.spec_from_file_location("housing_icons", SRC / "housing-icons.py"); _hsi = _ilu.module_from_spec(_hsspec); _hsspec.loader.exec_module(_hsi)
+_hsicons = _hsi.all_icons(18)
+HS_PAGES = [("housing.html", "", "housing", "Vacant and Blighted Homes in Marion County", "Where Indianapolis's vacant and abandoned houses, boarding orders, unsafe buildings and repair violations are, by census tract and council district."),
+            ("housing-prices.html", "prices", "housing-prices", "Home Prices and Incomes in Marion County", "Home values and rents set against household incomes for every Marion County census tract and Indianapolis council district, with margins of error."),
+            ("housing-owners.html", "owners", "housing-owners", "Out-of-State Home Owners in Marion County", "The share of homes whose owner gets mail outside Indiana, by census tract and Indianapolis council district, from city property records.")]
+for src, sub, navkey, title, desc in HS_PAGES:
+    hs = re.sub(r"<!--I:(\w+)-->", lambda m: _hsicons[m.group(1)], (SRC / src).read_text())
+    hs = hs.replace("/*CE_CSS*/", (SRC / "census.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+    hs = hs.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
+    hs = hs.replace("/*HS_COMMON*/", (SRC / "housing-common.js").read_text())
+    path = "/housing" + ("/" + sub if sub else "")
+    hs = (head(title, desc) + hs.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, HS_UPDATED)
+          + "<main" + hs.split("<main", 1)[1].replace("</main>", foot(HS_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    out_dir = ROOT / "housing" / sub if sub else ROOT / "housing"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(hs, '<main class="dt', "Housing").replace('<main class="dt data-ps-title="Housing"', '<main data-ps-title="Housing" class="dt', 1))
+
 # ---------- Flock cancellations page ----------
 # Self-contained page with its own styles, script and footer. Served as-is apart from the
 # shared site bar and notice, which replaces the page's own AI warning so it doesn't show two.
@@ -1712,7 +1737,10 @@ HOME_GROUPS = [
       ("/road-funding", "How roads are funded", "Gas tax to pothole: the state formulas, and what Indianapolis and Beech Grove get")]),
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
-      ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide")]),
+      ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
+      ("/housing", "Vacant and blighted homes", "The city's vacant list and building code cases, by tract and district"),
+      ("/housing/prices", "Home prices and incomes", "Home values and rents against what households nearby earn"),
+      ("/housing/owners", "Out-of-state owners", "Share of homes whose owner gets mail outside Indiana")]),
     ("Finance", "money", TIF_UPDATED, "Tax increment financing: the property taxes set aside in special districts, and what they pay for.",
      [("/tif", "TIF explorer", "Every district in the county, rated and mapped"),
       ("/tif/money", "TIF money in and out", "Ten years of what each district took in and spent"),

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vacant and Blighted Homes in Marion County</title>
+<meta name="description" content="Where Indianapolis&#x27;s vacant and abandoned houses, boarding orders, unsafe buildings and repair violations are, by census tract and council district.">
+<meta property="og:title" content="Vacant and Blighted Homes in Marion County">
+<meta property="og:description" content="Where Indianapolis&#x27;s vacant and abandoned houses, boarding orders, unsafe buildings and repair violations are, by census tract and council district.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Bitter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+
+
+.dt{max-width:980px;margin:0 auto;padding-top:28px;display:flex;flex-direction:column;gap:26px}
+.dt h1{font-size:clamp(32px,5.5vw,46px);line-height:1.05}
+.dt h2{font-size:26px;line-height:1.15;margin-bottom:10px}
+.dt .eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.dt .lede{max-width:70ch;margin:10px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55}
+.dt p{max-width:72ch}
+.dt .note{font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dt-tile{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dt-tile .v{font-family:var(--ps-title,Georgia,serif);font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dt-tile .l{font-size:13px;color:var(--ink-2)}
+.dt-search{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+.dt-search label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dt-search form{display:flex;gap:8px;flex-wrap:wrap}
+.dt-field{position:relative;flex:1 1 260px;min-width:0}
+.dt-search input{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);padding:8px 10px;width:100%;box-sizing:border-box}
+.dt-search input:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:1px}
+.dt-search .dt-go{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border:1px solid var(--line);cursor:pointer}
+.dt-search .clear{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt-sugg{position:absolute;top:100%;left:0;right:0;z-index:1200;margin:2px 0 0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);box-shadow:var(--ps-drop-menu,0 2px 6px rgba(0,0,0,.2));max-width:640px}
+.dt-sugg[hidden]{display:none}
+.dt-sugg li{padding:8px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--grid)}
+.dt-sugg li:last-child{border-bottom:0}
+.dt-sugg li[aria-selected=true],.dt-sugg li:hover{background:var(--accent-soft)}
+.dt-found{font-size:14px;margin:0;color:var(--ink)}
+.dt-found[hidden]{display:none}
+.dt-found.err{color:var(--down)}
+.dt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;margin:0 0 8px}
+.dt-crumbs button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.dt-crumbs button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt-crumbs .sep{color:var(--muted)}
+.dt-crumbs b{font-weight:600}
+.dt-map{display:flex;flex-direction:column;gap:16px}
+.dt-mapbox{position:relative;border:1px solid var(--line);min-width:0}
+#dtMap{height:640px;width:100%;background:var(--surface)}
+.dt-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.dt-panel{background:var(--surface);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dt-panel h3{font-size:18px;margin:0}
+.dt-panel h4{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dt .chip{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dt .chip[aria-pressed=true]{background:var(--ps-green-ink,#096a44);color:var(--ps-cream,#fdf7e2);border-color:var(--ps-green-ink,#096a44)}
+.dt .chip:disabled{opacity:.45;cursor:not-allowed}
+#dtRaceBox{display:flex;flex-direction:column;gap:6px}
+#dtRaceBox[hidden]{display:none}
+.dt-ramp{display:flex;align-items:center;gap:3px;font-size:12.5px;color:var(--ink-2)}
+.dt-ramp .sw{width:14px}
+.dt-ramp span.t{margin:0 4px}
+.my td b{font-weight:600}
+.dt-legend{display:flex;flex-direction:column;gap:4px;font-size:13px;font-variant-numeric:tabular-nums}
+.dt-legend div{display:flex;align-items:center;gap:8px}
+.dt-legend .cap{font-size:12.5px;color:var(--ink-2);display:block}
+.sw{width:18px;height:12px;flex:none;border:1px solid var(--line)}
+.sw.pin{border:0;width:18px;height:18px;background:none}
+.dt .leaflet-container{font-family:var(--ps-sans,Georgia,serif);background:var(--surface)}
+.dt .leaflet-tile-pane{transition:opacity .35s}
+.dt-drawn .leaflet-tile-pane{opacity:0}
+.dt .leaflet-bar a{background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border-color:var(--ps-navy,#17244f)}
+.dt .leaflet-bar{border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none)}
+.dt .leaflet-control-attribution{font-size:11px;background:rgba(253,247,226,.9)}
+.dt-ctl{font:inherit;font-size:13px;padding:4px 10px;background:var(--ps-cream,#fdf7e2);color:var(--ps-navy,#17244f);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-bevel-raised,none);cursor:pointer}
+.dt-ctl[hidden]{display:none}
+.dt-ctls{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-base{display:flex;gap:4px}
+.dt-base[hidden]{display:none}
+.dt .dt-osm{filter:saturate(.55) contrast(.95)}
+.dt-mode{font-size:12px;background:rgba(253,247,226,.92);border:1px solid var(--ps-navy,#17244f);padding:3px 8px;color:var(--ps-navy,#17244f);max-width:260px}
+.dt-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(253,247,226,.55);font-size:14px;z-index:900;pointer-events:none}
+.dt-loading[hidden]{display:none}
+.dt .leaflet-interactive:focus{outline:none}
+#dtDetail th,#dtDetail td{padding:8px 6px}
+.pl{font-family:var(--ps-mono,monospace);font-size:10px;color:var(--ink);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.dl{font-family:var(--ps-title,Georgia,serif);font-size:17px;color:var(--ps-navy,#17244f);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.rdl{font-size:9.5px;color:var(--ink-2);text-shadow:0 0 2px var(--surface),0 0 2px var(--surface),0 0 3px var(--surface);white-space:nowrap;pointer-events:none}
+.dt .leaflet-div-icon{background:none;border:0}
+.dt .leaflet-tooltip.dt-tt{background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);border:0;box-shadow:none;font-size:13px;padding:5px 8px}
+.dt .leaflet-tooltip.dt-tt::before{display:none}
+.dt-det .code{font-family:var(--ps-title,Georgia,serif);font-size:22px}
+.dt-det .code.mono{font-family:var(--ps-mono,monospace);font-size:20px}
+.dt-det .area{font-size:13px;color:var(--ink-2)}
+.dt-det .empty{color:var(--ink-2);font-size:14px;margin:0}
+.dt-det table{font-size:13px}
+.dt-det th,.dt-det td{padding:4px 6px}
+.dt-det .cur td{background:var(--accent-soft)}
+.dt-det a{font-size:14px}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.dt table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.dt th:first-child,.dt td:first-child,.dt th.l,.dt td.l{text-align:left}
+.dt thead th{font-size:12.5px;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--axis);vertical-align:bottom}
+.dt tbody tr:last-child td{border-bottom:0}
+.dt tfoot td{border-top:1px solid var(--axis);border-bottom:0;font-weight:600}
+.dt th button{all:unset;cursor:pointer}
+.dt th button:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e)}
+.dt th button[aria-sort=descending]::after{content:" \25BC";font-size:9px}
+.dt th button[aria-sort=ascending]::after{content:" \25B2";font-size:9px}
+#dtTable tbody tr{cursor:pointer}
+#dtTable tbody tr:hover{background:var(--accent-soft)}
+#dtTable tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+#dtTable tbody tr:focus-visible{outline:2px solid var(--ps-focus,#0b7a4e);outline-offset:-2px}
+.mono{font-family:var(--ps-mono,monospace)}
+.bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-left:8px}
+.dt ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px}
+.dt li{max-width:78ch}
+.dt-sources ol{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:860px){#dtMap{height:500px}}
+@media (max-width:640px){.dt-side{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.dt-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dt-tile .v{font-size:24px}#dtMap{height:440px}}
+@media (prefers-reduced-motion:reduce){.dt .leaflet-tile-pane{transition:none}}
+
+.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}
+.subnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.px{flex:none;image-rendering:pixelated}
+.ts-tip{position:fixed;z-index:2000;pointer-events:none;background:var(--tip-bg,#17244f);color:var(--tip-ink,#fdf7e2);font-size:13px;line-height:1.4;padding:6px 9px;max-width:280px}
+.ts-tip[hidden]{display:none}
+.ts-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:2px 0 8px}
+.ts-legend span{display:inline-flex;align-items:center;gap:6px}
+.ts-legend i{display:inline-block;width:14px;height:10px;border-radius:2px}
+.ts-dmap svg{display:block;width:100%;height:auto;max-height:560px}
+.ts-dmap path{stroke:#fdf7e2;stroke-width:1.2;cursor:pointer}
+.ts-dmap path:hover,.ts-dmap path:focus,.ts-dmap path.on{stroke:#17244f;stroke-width:2.6;outline:none}
+.ts-dmap .dlab{font-family:var(--ps-title,Georgia,serif);font-size:15px;fill:#17244f;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ts-sel{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.ts-check{display:flex;align-items:center;gap:8px;font-size:14px}
+.ts-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 10px}
+.ce-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.ce-pick .dt-search{margin:0}
+.dt-tile .moe{font-size:13px;color:var(--ink-2);font-family:var(--ps-sans,inherit)}
+.dt-tile .co{font-size:13px;color:var(--ink);margin-top:4px}
+.ce-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ce-bars{background:var(--surface);border:1px solid var(--line);padding:12px 14px}
+.ce-bars h3{margin:0 0 8px}
+.ce-row{margin:0 0 9px;font-size:13.5px}
+.ce-row .t{display:flex;justify-content:space-between;gap:8px}
+.ce-row .t span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ce-bar{position:relative;height:9px;background:var(--grid,#eee);margin-top:3px}
+.ce-bar b{position:absolute;left:0;top:0;bottom:0;background:#2f5aa8}
+.ce-bar.co b{background:#b9c3dc}
+.ce-bar s{position:absolute;top:-2px;bottom:-2px;background:rgba(23,36,79,.28)}
+.pw-table tbody tr[data-n]{cursor:pointer}
+.pw-table tbody tr[data-n]:hover{background:var(--accent-soft)}
+.pw-table tbody tr.sel{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.fold-body{position:relative}
+.fold:not(.open):not(.short) tbody tr.fold-hide{display:none}
+.fold:not(.open):not(.short) .fold-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(to bottom,transparent,var(--surface) 90%);pointer-events:none}
+.fold-more{display:block;margin:8px auto 0;font:inherit;font-weight:600;font-size:14px;padding:7px 16px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--axis)}
+.fold-more:hover{background:var(--accent-soft)}
+.fold.short .fold-more{display:none}
+.dt section ul+h2,.dt section ul+h3{margin-top:22px}
+#ceTractMap{height:clamp(440px,70vh,680px);width:100%;background:var(--surface)}
+.ce-sw{display:inline-block;width:16px;height:12px;border:1px solid rgba(23,36,79,.35)}
+.ce-sw.weak{background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(23,36,79,.45) 3px 4px)}
+.leaflet-container path.ce-weak{fill:url(#ceStripe)}
+.ce-det table td{font-size:13.5px}
+.ce-det .weak{color:#a8401a;font-weight:600}
+@media (max-width:600px){#ceTractMap{height:440px}}
+@media (max-width:900px){.ce-cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.ce-pick{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+<link rel="stylesheet" href="/assets/pinstripe.css">
+<script src="/assets/corrections.js" defer></script>
+</head>
+<body>
+<style>html.in-desktop,html.in-desktop *{cursor:url(/assets/cursors/arrow.png) 0 0,default !important;cursor:-webkit-image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important;cursor:image-set(url(/assets/cursors/arrow.png) 1x,url(/assets/cursors/arrow@2x.png) 2x) 0 0,default !important}html.in-desktop a,html.in-desktop a *,html.in-desktop summary{cursor:url(/assets/cursors/hand.png) 5 0,pointer !important;cursor:-webkit-image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important;cursor:image-set(url(/assets/cursors/hand.png) 1x,url(/assets/cursors/hand@2x.png) 2x) 5 0,pointer !important}html.in-desktop textarea,html.in-desktop input:not([type]),html.in-desktop input[type=text],html.in-desktop input[type=search],html.in-desktop input[type=email],html.in-desktop input[type=url],html.in-desktop input[type=number],html.in-desktop .body.text p,html.in-desktop .body.text h2{cursor:url(/assets/cursors/text.png) 4 8,text !important;cursor:-webkit-image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important;cursor:image-set(url(/assets/cursors/text.png) 1x,url(/assets/cursors/text@2x.png) 2x) 4 8,text !important}html.in-desktop .grip{cursor:nwse-resize !important}@media (forced-colors:active){html.in-desktop,html.in-desktop *{cursor:auto !important}}html.in-desktop .site-bar{display:none!important}@media (max-width:700px){.site-bar a.retro-link{display:none!important}}</style><script>try{if(window.top!==window&&window.top.location.pathname.indexOf("/desktop")===0)document.documentElement.classList.add("in-desktop")}catch(e){}</script><style>.site-bar nav{align-items:center}.site-bar .nav-group{position:relative}.site-bar .nav-group summary{list-style:none;cursor:pointer;font:500 13px/20px var(--ps-sans,inherit);color:var(--ps-navy,inherit);padding:2px 10px;margin:2px 0;user-select:none}.site-bar .nav-group summary::-webkit-details-marker{display:none}.site-bar .nav-group summary::before{content:none !important}header.site-bar{flex-direction:row}.site-bar .nav-group summary::after{content:"";display:inline-block;margin-left:6px;vertical-align:2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.site-bar .nav-group[open] summary,.site-bar .nav-group summary:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2)}.site-bar .nav-group.has-current summary{box-shadow:inset 0 -3px 0 var(--ps-green-ink,#096a44)}.site-bar .nav-group[open].has-current summary{box-shadow:none}.site-bar .nav-group .menu{position:absolute;top:100%;left:0;z-index:1000;min-width:220px;display:flex;flex-direction:column;padding:4px 0;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);box-shadow:var(--ps-drop-menu,2px 2px 0 0 rgba(23,36,79,.6))}.site-bar .nav-group .menu a{margin:0 !important;padding:4px 14px !important;white-space:nowrap}.site-bar .nav-group .menu a:hover{background:var(--ps-navy,#17244f);color:var(--ps-cream,#fdf7e2) !important}.site-bar .nav-toggle{display:none}.site-bar .nav-group .menu.nav-cols{flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:0 6px;width:max-content;max-width:calc(100vw - 24px)}.site-bar .nav-group .nav-col{display:flex;flex-direction:column}.site-bar .nav-group .menu b{font:700 11px/1.4 var(--ps-sans,inherit);text-transform:uppercase;letter-spacing:.05em;color:var(--ps-green-ink,#096a44);padding:4px 14px 3px;margin-bottom:2px;border-bottom:1px solid var(--ps-peri,#768dc6)}@media (min-width:701px){header.site-bar nav{flex:1 1 auto}.site-bar .nav-group.nav-social{margin-left:auto}.site-bar .nav-social .menu{left:auto;right:0}}@media (max-width:700px){.site-bar .nav-group .menu.nav-cols{flex-direction:column;flex-wrap:nowrap;align-items:stretch;width:auto;max-width:none}.site-bar.menu-open .nav-group .menu b{padding:10px 20px 4px}.site-bar .nav-group .menu{position:static;box-shadow:none;min-width:0;margin:0 0 4px}.site-bar nav{width:100%}.site-bar .nav-group[open]{flex-basis:100%}.site-bar .nav-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:42px;height:34px;padding:0 10px;margin:3px 0 3px auto;flex:none;background:var(--ps-cream,#fdf7e2);border:1px solid var(--ps-navy,#17244f);border-radius:0;cursor:pointer;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 var(--ps-peri,#768dc6)}.site-bar .nav-toggle span{display:block;height:3px;background:var(--ps-navy,#17244f);transition:transform .15s,opacity .15s}.site-bar.menu-open .nav-toggle{background:var(--ps-navy,#17244f)}.site-bar.menu-open .nav-toggle span{background:var(--ps-cream,#fdf7e2)}.site-bar.menu-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}.site-bar.menu-open .nav-toggle span:nth-child(2){opacity:0}.site-bar.menu-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}header.site-bar nav{display:none}header.site-bar.menu-open nav{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:2px 0 8px;max-height:calc(100dvh - 60px);overflow-y:auto}.site-bar.menu-open nav>a,.site-bar.menu-open .nav-group summary{padding:10px 8px !important;margin:0 !important;font-size:15px !important}.site-bar.menu-open .nav-group .menu a{padding:9px 20px !important;white-space:normal}}</style><header class="site-bar"><a class="brand" href="/">My Friend Fred Research Docs</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav id="site-nav" aria-label="Site"><details class="nav-group"><summary>City Council</summary><div class="menu"><a href="/find-my-district">Find my district</a><a href="/council-votes">Council votes</a><a href="/council-quiz">Councilor quiz</a><a href="/turnout">Election map</a><a href="/council-votes/focus">What the Council acts on</a></div></details><details class="nav-group"><summary>Money</summary><div class="menu nav-cols"><div class="nav-col"><b>Budgets</b><a href="/budget">City budget</a><a href="/budget/annual-report">Audited finances</a><a href="/beech-grove-budget">Beech Grove budget</a><a href="/budget/vs-actual">Budget vs. actual</a></div><div class="nav-col"><b>Contracts</b><a href="/contracts">Who gets city contracts</a><a href="/contracts/departments">Contracts by department</a><a href="/contracts/amendments">Contracts that grew</a><a href="/contracts/vendors">Look up a vendor</a><a href="/contracts/money-in-politics">Money in politics</a></div><div class="nav-col"><b>TIF</b><a href="/tif">TIF districts</a><a href="/tif/debt">TIF borrowing and debt</a><a href="/tif/money">TIF money in and out</a></div></div></details><details class="nav-group has-current"><summary>Neighborhoods</summary><div class="menu nav-cols"><div class="nav-col"><b>Census</b><a href="/census">Who lives in each district</a><a href="/census/tracts">Census tract map</a></div><div class="nav-col"><b>Housing</b><a href="/housing/prices">Home prices and incomes</a><a href="/housing/owners">Out-of-state owners</a><a href="/housing" aria-current="page">Vacant and blighted homes</a></div></div></details><details class="nav-group"><summary>Police</summary><div class="menu nav-cols"><div class="nav-col"><b>Flock cameras</b><a href="/flock">Flock in Indianapolis</a><a href="/flock/record">Full record</a><a href="/flock/get-involved">Get involved</a><a href="/flock-cancellations">How cities dropped Flock</a><a href="/flock/options">Options for rules</a><a href="/flock/prices">Price list</a><a href="/flock/proposal-395">Proposal 395</a><a href="/flock/experts">What experts recommend</a></div><div class="nav-col"><b>IMPD</b><a href="/police">Police overview</a><a href="/police/records-request">Ask for police records</a><a href="/police/clearance">Cases cleared</a><a href="/police/crime">Crime by district</a><a href="/police/data-inconsistencies">Data inconsistencies</a><a href="/police/force-by-district">Force by district</a><a href="/police/records">Police accountability</a><a href="/police/funding">Police funding</a><a href="/police/response-times">Police response times</a></div><div class="nav-col"><b>Other cities</b><a href="/police/other-cities">All three compared</a><a href="/police/beech-grove">Beech Grove police</a><a href="/police/lawrence">Lawrence police</a><a href="/police/speedway">Speedway police</a></div><div class="nav-col"><b>Sheriff</b><a href="/police/sheriff">Marion County Sheriff</a></div></div></details><details class="nav-group"><summary>Streets</summary><div class="menu nav-cols"><div class="nav-col"><b>Public works</b><a href="/public-works">Is the city keeping up?</a><a href="/road-funding">How roads are funded</a><a href="/public-works/my-street">My street</a><a href="/public-works/paving">Paving by district</a><a href="/public-works/repairs">Potholes and repairs</a><a href="/public-works/road-projects">Road projects</a></div><div class="nav-col"><b>Traffic safety</b><a href="/traffic-safety">Traffic safety</a><a href="/traffic-safety/map">Crash map</a><a href="/traffic-safety/intersection-studies">Intersection safety studies</a><a href="/traffic-safety/interstates">Interstate plans</a><a href="/traffic-safety/streets">Most dangerous streets</a><a href="/traffic-safety/decisions">Safety decisions and money</a><a href="/traffic-safety/plan">Vision Zero plan</a><a href="/traffic-safety/walking-biking">Walking and biking</a></div></div></details><details class="nav-group nav-social"><summary>Social</summary><div class="menu"><a href="https://www.instagram.com/mffred/" target=_blank rel=noopener>Instagram @mffred</a><a href="/year-in-review">My year on Instagram</a><a href="https://www.tiktok.com/@mffred3" target=_blank rel=noopener>TikTok @mffred3</a><a href="https://www.youtube.com/@mffred" target=_blank rel=noopener>YouTube @mffred</a></div></details><a class="retro-link" href="/desktop" title="Browse this site on a retro computer desktop">Retro mode</a></nav></header><script>(function(){var g=document.querySelectorAll('.site-bar .nav-group');g.forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;g.forEach(function(o){if(o!==d)o.open=false});var m=d.querySelector('.menu');m.style.transform='';if(matchMedia('(min-width:701px)').matches){var r=m.getBoundingClientRect(),w=document.documentElement.clientWidth,x=Math.max(Math.min(0,w-8-r.right),8-r.left);if(x)m.style.transform='translateX('+x+'px)'}})});document.addEventListener('click',function(e){g.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')g.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});var h=document.querySelector('header.site-bar'),t=h&&h.querySelector('.nav-toggle');if(t){function set(o){h.classList.toggle('menu-open',o);t.setAttribute('aria-expanded',String(o));t.setAttribute('aria-label',o?'Close menu':'Open menu')}t.addEventListener('click',function(){set(!h.classList.contains('menu-open'))});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('menu-open')){set(false);t.focus()}});matchMedia('(min-width:701px)').addEventListener('change',function(m){if(m.matches)set(false)})}})()</script><aside class="ai-notice" role="note"><span class="tag">AI draft</span><div><b>Preliminary research, generated with AI.</b> This page was drafted with an AI assistant (Claude) from public records and news reports. It may contain mistakes or miss context. Check the linked sources before you rely on, share or cite anything. Found an error? Use the flag next to any section to send a correction with a link to your source. Last updated December 5, 2026.</div></aside><main data-ps-title="Housing" class="dt">
+<nav class="subnav" aria-label="Housing pages">
+  <a href="/housing" aria-current="page"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="2" height="1" fill="#17244f"/><rect x="6" y="2" width="1" height="1" fill="#17244f"/><rect x="7" y="2" width="2" height="1" fill="#c8432b"/><rect x="9" y="2" width="1" height="1" fill="#17244f"/><rect x="5" y="3" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="4" height="1" fill="#c8432b"/><rect x="10" y="3" width="1" height="1" fill="#17244f"/><rect x="4" y="4" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="6" height="1" fill="#c8432b"/><rect x="11" y="4" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="1" height="1" fill="#17244f"/><rect x="4" y="5" width="8" height="1" fill="#c8432b"/><rect x="12" y="5" width="1" height="1" fill="#17244f"/><rect x="2" y="6" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="10" height="1" fill="#c8432b"/><rect x="13" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="14" height="1" fill="#17244f"/><rect x="2" y="8" width="1" height="1" fill="#17244f"/><rect x="3" y="8" width="10" height="1" fill="#fffdf5"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="9" width="1" height="1" fill="#17244f"/><rect x="3" y="9" width="1" height="1" fill="#e2b43b"/><rect x="4" y="9" width="3" height="1" fill="#17244f"/><rect x="7" y="9" width="1" height="1" fill="#e2b43b"/><rect x="8" y="9" width="2" height="1" fill="#fffdf5"/><rect x="10" y="9" width="2" height="1" fill="#17244f"/><rect x="12" y="9" width="1" height="1" fill="#fffdf5"/><rect x="13" y="9" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="2" height="1" fill="#17244f"/><rect x="4" y="10" width="1" height="1" fill="#e2b43b"/><rect x="5" y="10" width="1" height="1" fill="#17244f"/><rect x="6" y="10" width="1" height="1" fill="#e2b43b"/><rect x="7" y="10" width="1" height="1" fill="#17244f"/><rect x="8" y="10" width="2" height="1" fill="#fffdf5"/><rect x="10" y="10" width="1" height="1" fill="#17244f"/><rect x="11" y="10" width="1" height="1" fill="#a9c6f0"/><rect x="12" y="10" width="1" height="1" fill="#fffdf5"/><rect x="13" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="3" height="1" fill="#17244f"/><rect x="5" y="11" width="1" height="1" fill="#e2b43b"/><rect x="6" y="11" width="2" height="1" fill="#17244f"/><rect x="8" y="11" width="2" height="1" fill="#fffdf5"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="11" y="11" width="1" height="1" fill="#a9c6f0"/><rect x="12" y="11" width="1" height="1" fill="#fffdf5"/><rect x="13" y="11" width="1" height="1" fill="#17244f"/><rect x="2" y="12" width="2" height="1" fill="#17244f"/><rect x="4" y="12" width="1" height="1" fill="#e2b43b"/><rect x="5" y="12" width="1" height="1" fill="#17244f"/><rect x="6" y="12" width="1" height="1" fill="#e2b43b"/><rect x="7" y="12" width="1" height="1" fill="#17244f"/><rect x="8" y="12" width="2" height="1" fill="#fffdf5"/><rect x="10" y="12" width="2" height="1" fill="#17244f"/><rect x="12" y="12" width="1" height="1" fill="#fffdf5"/><rect x="13" y="12" width="1" height="1" fill="#17244f"/><rect x="2" y="13" width="1" height="1" fill="#17244f"/><rect x="3" y="13" width="1" height="1" fill="#e2b43b"/><rect x="4" y="13" width="3" height="1" fill="#17244f"/><rect x="7" y="13" width="1" height="1" fill="#e2b43b"/><rect x="8" y="13" width="2" height="1" fill="#fffdf5"/><rect x="10" y="13" width="2" height="1" fill="#17244f"/><rect x="12" y="13" width="1" height="1" fill="#fffdf5"/><rect x="13" y="13" width="1" height="1" fill="#17244f"/><rect x="2" y="14" width="12" height="1" fill="#17244f"/></svg>Vacant and blighted</a>
+  <a href="/housing/prices"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="1" width="7" height="1" fill="#17244f"/><rect x="7" y="2" width="1" height="1" fill="#17244f"/><rect x="8" y="2" width="6" height="1" fill="#e2b43b"/><rect x="14" y="2" width="1" height="1" fill="#17244f"/><rect x="6" y="3" width="1" height="1" fill="#17244f"/><rect x="7" y="3" width="4" height="1" fill="#e2b43b"/><rect x="11" y="3" width="2" height="1" fill="#17244f"/><rect x="13" y="3" width="1" height="1" fill="#e2b43b"/><rect x="14" y="3" width="1" height="1" fill="#17244f"/><rect x="5" y="4" width="1" height="1" fill="#17244f"/><rect x="6" y="4" width="5" height="1" fill="#e2b43b"/><rect x="11" y="4" width="2" height="1" fill="#17244f"/><rect x="13" y="4" width="1" height="1" fill="#e2b43b"/><rect x="14" y="4" width="1" height="1" fill="#17244f"/><rect x="4" y="5" width="1" height="1" fill="#17244f"/><rect x="5" y="5" width="3" height="1" fill="#e2b43b"/><rect x="8" y="5" width="1" height="1" fill="#3d9868"/><rect x="9" y="5" width="5" height="1" fill="#e2b43b"/><rect x="14" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="6" width="2" height="1" fill="#e2b43b"/><rect x="6" y="6" width="4" height="1" fill="#3d9868"/><rect x="10" y="6" width="4" height="1" fill="#e2b43b"/><rect x="14" y="6" width="1" height="1" fill="#17244f"/><rect x="2" y="7" width="1" height="1" fill="#17244f"/><rect x="3" y="7" width="2" height="1" fill="#e2b43b"/><rect x="5" y="7" width="1" height="1" fill="#3d9868"/><rect x="6" y="7" width="1" height="1" fill="#e2b43b"/><rect x="7" y="7" width="1" height="1" fill="#3d9868"/><rect x="8" y="7" width="6" height="1" fill="#e2b43b"/><rect x="14" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="1" height="1" fill="#17244f"/><rect x="2" y="8" width="4" height="1" fill="#e2b43b"/><rect x="6" y="8" width="3" height="1" fill="#3d9868"/><rect x="9" y="8" width="4" height="1" fill="#e2b43b"/><rect x="13" y="8" width="1" height="1" fill="#17244f"/><rect x="0" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="6" height="1" fill="#e2b43b"/><rect x="7" y="9" width="1" height="1" fill="#3d9868"/><rect x="8" y="9" width="1" height="1" fill="#e2b43b"/><rect x="9" y="9" width="1" height="1" fill="#3d9868"/><rect x="10" y="9" width="2" height="1" fill="#e2b43b"/><rect x="12" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="10" width="3" height="1" fill="#e2b43b"/><rect x="5" y="10" width="4" height="1" fill="#3d9868"/><rect x="9" y="10" width="2" height="1" fill="#e2b43b"/><rect x="11" y="10" width="1" height="1" fill="#17244f"/><rect x="2" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="11" width="3" height="1" fill="#e2b43b"/><rect x="6" y="11" width="1" height="1" fill="#3d9868"/><rect x="7" y="11" width="3" height="1" fill="#e2b43b"/><rect x="10" y="11" width="1" height="1" fill="#17244f"/><rect x="3" y="12" width="1" height="1" fill="#17244f"/><rect x="4" y="12" width="5" height="1" fill="#e2b43b"/><rect x="9" y="12" width="1" height="1" fill="#17244f"/><rect x="4" y="13" width="1" height="1" fill="#17244f"/><rect x="5" y="13" width="3" height="1" fill="#e2b43b"/><rect x="8" y="13" width="1" height="1" fill="#17244f"/><rect x="5" y="14" width="3" height="1" fill="#17244f"/></svg>Prices and incomes</a>
+  <a href="/housing/owners"><svg class="px" viewBox="0 0 16 16" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="3" width="16" height="1" fill="#17244f"/><rect x="0" y="4" width="2" height="1" fill="#17244f"/><rect x="2" y="4" width="12" height="1" fill="#fffdf5"/><rect x="14" y="4" width="2" height="1" fill="#17244f"/><rect x="0" y="5" width="1" height="1" fill="#17244f"/><rect x="1" y="5" width="1" height="1" fill="#fffdf5"/><rect x="2" y="5" width="1" height="1" fill="#17244f"/><rect x="3" y="5" width="10" height="1" fill="#fffdf5"/><rect x="13" y="5" width="1" height="1" fill="#17244f"/><rect x="14" y="5" width="1" height="1" fill="#fffdf5"/><rect x="15" y="5" width="1" height="1" fill="#17244f"/><rect x="0" y="6" width="1" height="1" fill="#17244f"/><rect x="1" y="6" width="2" height="1" fill="#fffdf5"/><rect x="3" y="6" width="1" height="1" fill="#17244f"/><rect x="4" y="6" width="8" height="1" fill="#fffdf5"/><rect x="12" y="6" width="1" height="1" fill="#17244f"/><rect x="13" y="6" width="2" height="1" fill="#fffdf5"/><rect x="15" y="6" width="1" height="1" fill="#17244f"/><rect x="0" y="7" width="1" height="1" fill="#17244f"/><rect x="1" y="7" width="3" height="1" fill="#fffdf5"/><rect x="4" y="7" width="1" height="1" fill="#17244f"/><rect x="5" y="7" width="6" height="1" fill="#fffdf5"/><rect x="11" y="7" width="1" height="1" fill="#17244f"/><rect x="12" y="7" width="3" height="1" fill="#fffdf5"/><rect x="15" y="7" width="1" height="1" fill="#17244f"/><rect x="0" y="8" width="1" height="1" fill="#17244f"/><rect x="1" y="8" width="4" height="1" fill="#fffdf5"/><rect x="5" y="8" width="2" height="1" fill="#17244f"/><rect x="7" y="8" width="2" height="1" fill="#fffdf5"/><rect x="9" y="8" width="2" height="1" fill="#17244f"/><rect x="11" y="8" width="4" height="1" fill="#fffdf5"/><rect x="15" y="8" width="1" height="1" fill="#17244f"/><rect x="0" y="9" width="1" height="1" fill="#17244f"/><rect x="1" y="9" width="6" height="1" fill="#fffdf5"/><rect x="7" y="9" width="2" height="1" fill="#17244f"/><rect x="9" y="9" width="6" height="1" fill="#fffdf5"/><rect x="15" y="9" width="1" height="1" fill="#17244f"/><rect x="0" y="10" width="1" height="1" fill="#17244f"/><rect x="1" y="10" width="14" height="1" fill="#fffdf5"/><rect x="15" y="10" width="1" height="1" fill="#17244f"/><rect x="0" y="11" width="1" height="1" fill="#17244f"/><rect x="1" y="11" width="14" height="1" fill="#fffdf5"/><rect x="15" y="11" width="1" height="1" fill="#17244f"/><rect x="0" y="12" width="16" height="1" fill="#17244f"/></svg>Out-of-state owners</a>
+</nav>
+
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>Where are the vacant and blighted homes?</h1>
+  <p class="lede">The city keeps a list of vacant and abandoned houses, and a record of every code enforcement case. This map totals both by census tract, a few thousand people each. Type an address to see how its tract compares with the county. No single property or owner is shown.</p>
+</header>
+
+<section>
+  <div class="dt-tiles" id="hsTiles"></div>
+</section>
+
+<section id="map">
+  <h2>The map</h2>
+  <div class="dt-search">
+    <label for="dtAddr">Find your neighborhood</label>
+    <form id="dtSearch" autocomplete="off" role="search">
+      <div class="dt-field">
+        <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+        <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" class="dt-go">Look it up</button>
+    </form>
+    <p class="dt-found" id="dtFound" role="status" hidden></p>
+    <p class="note" id="dtPriv" style="margin:0">Addresses are looked up with the City of Indianapolis address service. This site doesn't save what you type.</p>
+  </div>
+  <div class="ts-filters">
+    <label class="ts-check" for="hsShow">Show <select id="hsShow" class="ts-sel"></select></label>
+    <label class="ts-check" for="hsDist">District <select id="hsDist" class="ts-sel"></select></label>
+  </div>
+  <p id="hsWhat" class="note"></p>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Marion County census tracts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="hsLegTitle">Colors</h3><div class="dt-legend" id="hsLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="hsDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="districts">
+  <h2>By council district</h2>
+  <p>Per 1,000 homes, so large and small districts can be compared. Click a column to sort, or a row to see that district on the map.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="hsTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section id="years">
+  <h2>Code cases over time</h2>
+  <p>Addresses with at least one case of each kind opened that year, countywide. <span id="hsPartial"></span> A change can reflect how much the city inspected or how it recorded cases, not only the condition of homes.</p>
+  <div class="tbl-wrap"><table id="hsYears"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>The vacant list has no dates.</b> The city's layer doesn't say when a house was added or last checked. Some may since have been repaired, sold or torn down, and some vacant houses may be missing.</li>
+    <li><b>A code case is a record, not a verdict.</b> Many cases start with a complaint, so places where people report more can show more. Cases marked void or "no violation" are left out; open and unconfirmed investigations of unsafe buildings are counted.</li>
+    <li><b>Not only houses.</b> Code cases can concern businesses, garages and other buildings.</li>
+    <li><b>The measures overlap.</b> One property can be on the vacant list and have all three kinds of case. Don't add them together.</li>
+    <li><b>Survey vacancy is a different thing.</b> The Census Bureau counts any home with nobody living in it, including ones for rent or for sale. It's an estimate with a margin of error.</li>
+    <li><b>Rates in small tracts jump around.</b> Where a tract has few homes, a handful of properties makes a large rate.</li>
+    <li><b>It doesn't show causes or prices.</b> This page says where these properties are, not why, or what they do to home values.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How it's counted</h2>
+  <ul>
+    <li><b>Vacant list:</b> one count per parcel, placed by the parcel's center. <span id="hsStatus"></span></li>
+    <li><b>Boarded:</b> distinct addresses with a "Vacant Board Order" violation case. <b>Unsafe building:</b> an "Unsafe Buildings" investigation or violation. <b>Repair violation:</b> a "Building" or "Repair No Hearing" violation. Each counts cases opened from January 1, <span class="hs-since"></span> through <span class="hs-latest"></span>.</li>
+    <li><b>Location:</b> case records have no map points, so each address is located with the city's address service. <span id="hsPlaced"></span></li>
+    <li><b>Per 1,000 homes:</b> divided by the Census Bureau's estimate of housing units (<span class="hs-acs"></span>). District figures split tracts by where people lived in 2020, as on the <a href="/census/about">Census pages</a>; properties are placed in districts by their own location.</li>
+  </ul>
+  <p>The page is built by <code>_src/housing-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/data.json">data.json</a>.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Infrastructure/MapServer/2" target="_blank" rel="noopener">Abandoned and Vacant Houses</a>. Downloaded <span class="hs-built"></span>.</li>
+    <li>City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/1" target="_blank" rel="noopener">Code Enforcement Violations and Investigations</a>. Downloaded <span class="hs-built"></span>.</li>
+    <li>U.S. Census Bureau, American Community Survey <span class="hs-acs"></span> 5-year estimates, table B25002 (occupancy status), from the <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/" target="_blank" rel="noopener">ACS summary files</a>; tract outlines from <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb</a>.</li>
+    <li>Council districts: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+<footer class="site-foot">My Friend Fred Research Docs is a work in progress. Figures come from the linked public documents; summaries and analysis were generated with AI and spot-checked, not independently verified. Nothing here is legal or financial advice. Last updated December 5, 2026.<br><b>Paid for by My Friend Fred for Indy.</b><br>Researched and built by Fred Miller (MFFRED), a Garfield Park homeowner running for City-County Council in District 19. More at <a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">myfriendfred.org</a>.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => Math.round(n).toLocaleString("en-US");
+  const r1 = (v) => v == null ? "–" : v.toFixed(v < 10 ? 1 : 0);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NAVY = "#17244f", BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  // key: [menu label, table heading, what it means]
+  const M = {
+    listed: ["On the city's vacant or abandoned list", "Vacant list", "Houses on the city's list of vacant and abandoned houses. The list has no dates."],
+    boarded: ["Boarding orders", "Boarded", "Addresses where the city opened a case to board up a vacant building."],
+    unsafe: ["Unsafe building cases", "Unsafe", "Addresses with an unsafe building case, including investigations still unconfirmed."],
+    repair: ["Building repair violations", "Repair", "Addresses with a violation for a building in need of repair."],
+    survey: ["Share of homes empty (Census survey)", "Empty (survey)", "The Census Bureau's estimate of all homes with nobody living in them, including homes for rent or sale."],
+  };
+  const KEYS = Object.keys(M);
+  const rate = (a, k) => !a.units ? null : k === "survey" ? 100 * a.vacantSurvey / a.units : 1000 * a[k] / a.units;
+  const show = (v, k) => v == null ? "–" : k === "survey" ? r1(v) + "%" : r1(v);
+  const SMALL = 300; // homes: below this a rate is too jumpy to shade
+
+  // Shared by the two housing pages (build.py inlines this): point-in-shape, folding tables, address lookup.
+  function inRing(pt, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+  const inRings = (pt, rings) => rings.reduce((c, r) => inRing(pt, r) ? !c : c, false);
+
+  function folds() {
+    document.querySelectorAll(".fold").forEach((f) => {
+      const keep = +(f.dataset.rows || 8), body = f.querySelector(".fold-body"), btn = f.querySelector(".fold-more");
+      const label = () => { const n = f.querySelectorAll("tbody tr").length, open = f.classList.contains("open"); f.classList.toggle("short", n <= keep + 1); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Show fewer ▴" : "Show all " + n + " " + f.dataset.unit + " ▾"; };
+      const mark = () => { f.querySelectorAll("tbody tr").forEach((r, i) => r.classList.toggle("fold-hide", !r.classList.contains("sel") && i >= keep)); label(); };
+      new MutationObserver(mark).observe(body.querySelector("tbody"), { childList: true });
+      mark(); btn.onclick = () => { f.classList.toggle("open"); label(); };
+    });
+  }
+
+  function addressSearch(onPoint) {
+      let sugg = [], active = -1, timer = null, seq = 0;
+      const LOCATOR = "https://gis.indy.gov/server/rest/services/Locators/IndyAddresses/GeocodeServer";
+      const found = (msg, err) => { const f = $("#dtFound"); f.hidden = !msg; f.textContent = msg || ""; f.classList.toggle("err", !!err); };
+      const inp = $("#dtAddr"), ul = $("#dtSugg");
+      function list() { ul.innerHTML = sugg.map((s, i) => '<li role="option" aria-selected="' + (i === active) + '">' + esc(s.text) + "</li>").join(""); ul.hidden = !sugg.length; inp.setAttribute("aria-expanded", sugg.length ? "true" : "false"); ul.querySelectorAll("li").forEach((li, i) => li.addEventListener("mousedown", (e) => { e.preventDefault(); inp.value = sugg[i].text; const s = sugg[i]; close(); geocode(s.text, s.magicKey); })); }
+      function close() { clearTimeout(timer); seq++; sugg = []; active = -1; list(); }
+      async function suggest(text) { const my = ++seq; try { const r = await (await fetch(LOCATOR + "/suggest?f=json&maxSuggestions=6&location=-86.15,39.77&text=" + encodeURIComponent(text))).json(); if (my !== seq) return; sugg = (r.suggestions || []).filter((s) => !s.isCollection); active = -1; list(); } catch (e) { } }
+      async function geocode(text, key) {
+        found("Looking up the address…");
+        try {
+          const r = await (await fetch(LOCATOR + "/findAddressCandidates?f=json&outSR=4326&maxLocations=6&location=-86.15,39.77&SingleLine=" + encodeURIComponent(text) + (key ? "&magicKey=" + encodeURIComponent(key) : ""))).json();
+          const c = (r.candidates || []).find((x) => x.score >= 80);
+          if (!c) return found("No match for that address in Marion County. Check the spelling, or add the city.", true);
+          onPoint([c.location.x, c.location.y], c.address, found);
+        } catch (e) { found("The city's address service didn't respond. Try again in a moment.", true); }
+      }
+      inp.addEventListener("input", () => { clearTimeout(timer); const t = inp.value.trim(); if (t.length < 4) return close(); timer = setTimeout(() => suggest(t), 250); });
+      inp.addEventListener("keydown", (e) => { if (!sugg.length) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : sugg.length - 1)) % sugg.length; list(); } else if (e.key === "Escape") close(); else if (e.key === "Enter" && active >= 0) { e.preventDefault(); const s = sugg[active]; inp.value = s.text; close(); geocode(s.text, s.magicKey); } });
+      inp.addEventListener("blur", () => setTimeout(close, 150));
+      $("#dtSearch").addEventListener("submit", (e) => { e.preventDefault(); const t = inp.value.trim(); if (!t) return; close(); geocode(t); });
+    }
+
+  fetch("/housing/data.json").then((r) => r.json()).then((D) => {
+    const C = D.county, day = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const fill = (c, v) => document.querySelectorAll(c).forEach((e) => { e.textContent = v; });
+    fill(".hs-since", D.since); fill(".hs-latest", day(D.latestCase)); fill(".hs-built", day(D.built)); fill(".hs-acs", D.acs);
+    $("#hsStatus").textContent = "The city marks " + n0(C.status.Abandoned) + " as abandoned and " + n0(C.status.Vacant) + " as vacant.";
+    $("#hsPlaced").textContent = "Placed in a tract: " + ["boarded", "unsafe", "repair"].map((k) => M[k][1].toLowerCase() + " " + (100 * C.placed[k] / C[k]).toFixed(1) + "%").join(", ") + ". The rest count in county totals only.";
+    const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
+    const when = " since January " + D.since;
+    $("#hsTiles").innerHTML = tile(n0(C.listed), "houses on the city's vacant or abandoned list") + tile(n0(C.boarded), "addresses with a boarding order case" + when)
+      + tile(n0(C.unsafe), "addresses with an unsafe building case" + when) + tile(n0(C.repair), "addresses with a building repair violation" + when);
+
+    // years
+    const names = D.yearKinds.map((k) => M[k][0]), lastY = +D.latestCase.slice(0, 4);
+    $("#hsPartial").textContent = lastY + " runs only through " + day(D.latestCase) + ".";
+    $("#hsYears thead").innerHTML = '<tr><th class="l">Year opened</th>' + names.map((n) => "<th>" + n + "</th>").join("") + "</tr>";
+    $("#hsYears tbody").innerHTML = D.years.map((r) => '<tr><td class="l">' + r[0] + (r[0] === lastY ? " (so far)" : "") + "</td>" + r.slice(1).map((v) => "<td>" + n0(v) + "</td>").join("") + "</tr>").join("");
+
+    // district table
+    let sk = "listed", sd = -1, mk = "listed", dSel = null, tSel = null;
+    function table() {
+      const rows = D.districts.map((d) => Object.assign({ n: d.n, member: d.member }, Object.fromEntries(KEYS.map((k) => [k, rate(d, k)]))));
+      rows.sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      const cols = [["n", "District"], ["member", "Councilor"]].concat(KEYS.map((k) => [k, M[k][1]]));
+      $("#hsTable thead tr").innerHTML = cols.map(([k, t]) => '<th scope="col"' + (k === "n" || k === "member" ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#hsTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } table(); });
+      $("#hsTable tbody").innerHTML = rows.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (r.n === dSel ? ' class="sel"' : "") + '><td class="l">' + r.n + '</td><td class="l">' + esc(r.member) + "</td>" + KEYS.map((k) => "<td>" + show(r[k], k) + "</td>").join("") + "</tr>").join("");
+      $("#hsTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { dSel = +tr.dataset.n; $("#hsDist").value = dSel; draw(); fit(); $("#map").scrollIntoView({ behavior: "smooth" }); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    }
+
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    function detail() {
+      const t = D.tracts.find((x) => x.t === tSel), d = D.districts.find((x) => x.n === dSel), a = t || d;
+      const title = t ? "Tract " + name(t) : d ? "District " + d.n : "Marion County";
+      const where = t ? "In " + Object.entries(t.dw).sort((x, y) => y[1] - x[1]).map(([n]) => "District " + n).join(", ") + "<br>" : d ? esc(d.member) + "<br>" : "";
+      const county = { units: C.units, vacantSurvey: C.vacantSurvey, listed: C.listed, boarded: C.boarded, unsafe: C.unsafe, repair: C.repair };
+      const rows = KEYS.map((k) => '<tr><td class="l" style="white-space:normal">' + M[k][1] + "</td>" + (a ? "<td>" + (k === "survey" ? "" : n0(a[k])) + "</td><td><b>" + show(rate(a, k), k) + "</b></td>" : "") + "<td>" + show(rate(county, k), k) + "</td></tr>").join("");
+      $("#hsDetail").innerHTML = "<h3>" + title + '</h3><p style="margin:0;font-size:14px">' + where + "about " + n0((a || C).units) + ' homes</p><div class="tbl-wrap"><table><thead><tr><th class="l"></th>' + (a ? "<th>Count</th><th>Rate</th>" : "") + "<th>County</th></tr></thead><tbody>" + rows + '</tbody></table></div><p class="note" style="margin:0">Rates are per 1,000 homes; survey vacancy is a percent of homes.' + (a ? "" : " Click a tract to compare it.") + (t && t.units < SMALL ? " This tract has few homes, so its rates are a rough guide." : "") + "</p>";
+    }
+
+    let map = null, layer = null;
+    const ll = (c) => [c[1], c[0]];
+    function fit() {
+      if (!map) return;
+      const d = D.districts.find((x) => x.n === dSel);
+      map.fitBounds(L.latLngBounds((d ? d.polys.flatMap((p) => p[0]) : D.tracts.flatMap((t) => t.rings.flat())).map(ll)), { padding: [12, 12] });
+    }
+    function draw() {
+      $("#hsWhat").textContent = M[mk][2] + (mk === "boarded" || mk === "unsafe" || mk === "repair" ? " Cases opened since January " + D.since + "." : "");
+      // zero is its own color; the rest split into five groups with about the same number of tracts
+      const vals = D.tracts.filter((t) => t.units >= SMALL).map((t) => rate(t, mk)).filter((v) => v > 0).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]);
+      const color = (t) => { if (t.units < SMALL) return "#cfcfcf"; const v = rate(t, mk); if (!v) return "#fffdf5"; let k = 0; while (k < 4 && v >= br[k]) k++; return BLUE[k]; };
+      const sw = (c, t) => '<div><span class="ce-sw" style="background:' + c + '"></span>' + t + "</div>";
+      $("#hsLegTitle").textContent = mk === "survey" ? "Percent of homes empty" : "Per 1,000 homes";
+      $("#hsLegend").innerHTML = sw("#fffdf5", "None") + BLUE.map((c, i) => sw(c, i === 0 ? "Under " + show(br[0], mk) : i === 4 ? show(br[3], mk) + " or more" : show(br[i - 1], mk) + " to " + show(br[i], mk))).join("") + sw("#cfcfcf", "Fewer than " + SMALL + " homes")
+        + '<span class="cap">Each blue is about a fifth of the tracts that have any, not an equal step.</span>';
+      if (map) {
+        if (layer) map.removeLayer(layer);
+        let chosen = null;
+        layer = L.layerGroup(D.tracts.map((t) => {
+          const on = t.t === tSel, inD = !dSel || t.dw[dSel];
+          const pg = L.polygon(t.rings.map((r) => r.map(ll)), { color: on ? NAVY : "#8a93ad", weight: on ? 3 : 0.7, fillColor: color(t), fillOpacity: inD ? 0.8 : 0.2 });
+          pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + (mk === "survey" ? show(rate(t, mk), mk) + " of homes empty" : n0(t[mk]) + " · " + show(rate(t, mk), mk) + " per 1,000 homes"), { className: "dt-tt", sticky: true });
+          pg.on("click", () => { tSel = tSel === t.t ? null : t.t; draw(); });
+          if (on) chosen = pg;
+          return pg;
+        })).addTo(map);
+        if (chosen) chosen.bringToFront();
+      }
+      detail(); table(); url();
+    }
+    function url() { const u = new URLSearchParams(); if (mk !== "listed") u.set("show", mk); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); }
+
+    const q = new URLSearchParams(location.search);
+    if (M[q.get("show")]) mk = q.get("show");
+    dSel = +q.get("district") || null; tSel = q.get("tract");
+    $("#hsShow").innerHTML = KEYS.map((k) => '<option value="' + k + '">' + esc(M[k][0]) + "</option>").join(""); $("#hsShow").value = mk;
+    $("#hsDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((d) => '<option value="' + d.n + '">District ' + d.n + (d.member ? " · " + esc(d.member) : "") + "</option>").join(""); $("#hsDist").value = dSel || "";
+    $("#hsShow").onchange = () => { mk = $("#hsShow").value; draw(); };
+    $("#hsDist").onchange = () => { dSel = +$("#hsDist").value || null; tSel = null; draw(); fit(); };
+    if (window.L) {
+      map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      fit();
+      L.layerGroup(D.districts.map((d) => L.polygon(d.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.3, opacity: 0.6, fill: false, interactive: false, pane: "markerPane" }))).addTo(map);
+    } else $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>';
+    addressSearch((pt, address, found) => {
+      const t = D.tracts.find((x) => inRings(pt, x.rings));
+      if (!t) return found(address + " isn't inside a Marion County census tract.", true);
+      found(address + " is in census tract " + name(t) + ".");
+      tSel = t.t; dSel = null; $("#hsDist").value = ""; draw();
+      if (map) map.fitBounds(L.latLngBounds(t.rings.flat().map(ll)), { padding: [60, 60], maxZoom: 15 });
+    });
+    draw(); folds();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
+
+</body>
+</html>

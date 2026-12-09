@@ -1,0 +1,215 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/*CE_CSS*/
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="Housing pages">
+  <a href="/housing" aria-current="page"><!--I:boarded-->Vacant and blighted</a>
+  <a href="/housing/prices"><!--I:price-->Prices and incomes</a>
+  <a href="/housing/owners"><!--I:owner-->Out-of-state owners</a>
+</nav>
+
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>Where are the vacant and blighted homes?</h1>
+  <p class="lede">The city keeps a list of vacant and abandoned houses, and a record of every code enforcement case. This map totals both by census tract, a few thousand people each. Type an address to see how its tract compares with the county. No single property or owner is shown.</p>
+</header>
+
+<section>
+  <div class="dt-tiles" id="hsTiles"></div>
+</section>
+
+<section id="map">
+  <h2>The map</h2>
+  <div class="dt-search">
+    <label for="dtAddr">Find your neighborhood</label>
+    <form id="dtSearch" autocomplete="off" role="search">
+      <div class="dt-field">
+        <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+        <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" class="dt-go">Look it up</button>
+    </form>
+    <p class="dt-found" id="dtFound" role="status" hidden></p>
+    <p class="note" id="dtPriv" style="margin:0">Addresses are looked up with the City of Indianapolis address service. This site doesn't save what you type.</p>
+  </div>
+  <div class="ts-filters">
+    <label class="ts-check" for="hsShow">Show <select id="hsShow" class="ts-sel"></select></label>
+    <label class="ts-check" for="hsDist">District <select id="hsDist" class="ts-sel"></select></label>
+  </div>
+  <p id="hsWhat" class="note"></p>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Marion County census tracts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="hsLegTitle">Colors</h3><div class="dt-legend" id="hsLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="hsDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="districts">
+  <h2>By council district</h2>
+  <p>Per 1,000 homes, so large and small districts can be compared. Click a column to sort, or a row to see that district on the map.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="hsTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section id="years">
+  <h2>Code cases over time</h2>
+  <p>Addresses with at least one case of each kind opened that year, countywide. <span id="hsPartial"></span> A change can reflect how much the city inspected or how it recorded cases, not only the condition of homes.</p>
+  <div class="tbl-wrap"><table id="hsYears"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>The vacant list has no dates.</b> The city's layer doesn't say when a house was added or last checked. Some may since have been repaired, sold or torn down, and some vacant houses may be missing.</li>
+    <li><b>A code case is a record, not a verdict.</b> Many cases start with a complaint, so places where people report more can show more. Cases marked void or "no violation" are left out; open and unconfirmed investigations of unsafe buildings are counted.</li>
+    <li><b>Not only houses.</b> Code cases can concern businesses, garages and other buildings.</li>
+    <li><b>The measures overlap.</b> One property can be on the vacant list and have all three kinds of case. Don't add them together.</li>
+    <li><b>Survey vacancy is a different thing.</b> The Census Bureau counts any home with nobody living in it, including ones for rent or for sale. It's an estimate with a margin of error.</li>
+    <li><b>Rates in small tracts jump around.</b> Where a tract has few homes, a handful of properties makes a large rate.</li>
+    <li><b>It doesn't show causes or prices.</b> This page says where these properties are, not why, or what they do to home values.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How it's counted</h2>
+  <ul>
+    <li><b>Vacant list:</b> one count per parcel, placed by the parcel's center. <span id="hsStatus"></span></li>
+    <li><b>Boarded:</b> distinct addresses with a "Vacant Board Order" violation case. <b>Unsafe building:</b> an "Unsafe Buildings" investigation or violation. <b>Repair violation:</b> a "Building" or "Repair No Hearing" violation. Each counts cases opened from January 1, <span class="hs-since"></span> through <span class="hs-latest"></span>.</li>
+    <li><b>Location:</b> case records have no map points, so each address is located with the city's address service. <span id="hsPlaced"></span></li>
+    <li><b>Per 1,000 homes:</b> divided by the Census Bureau's estimate of housing units (<span class="hs-acs"></span>). District figures split tracts by where people lived in 2020, as on the <a href="/census/about">Census pages</a>; properties are placed in districts by their own location.</li>
+  </ul>
+  <p>The page is built by <code>_src/housing-data/build.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/data.json">data.json</a>.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Infrastructure/MapServer/2" target="_blank" rel="noopener">Abandoned and Vacant Houses</a>. Downloaded <span class="hs-built"></span>.</li>
+    <li>City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_NonSpatial/MapServer/1" target="_blank" rel="noopener">Code Enforcement Violations and Investigations</a>. Downloaded <span class="hs-built"></span>.</li>
+    <li>U.S. Census Bureau, American Community Survey <span class="hs-acs"></span> 5-year estimates, table B25002 (occupancy status), from the <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/" target="_blank" rel="noopener">ACS summary files</a>; tract outlines from <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb</a>.</li>
+    <li>Council districts: City of Indianapolis GIS, as on the <a href="/turnout">Election map</a>. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => Math.round(n).toLocaleString("en-US");
+  const r1 = (v) => v == null ? "–" : v.toFixed(v < 10 ? 1 : 0);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NAVY = "#17244f", BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  // key: [menu label, table heading, what it means]
+  const M = {
+    listed: ["On the city's vacant or abandoned list", "Vacant list", "Houses on the city's list of vacant and abandoned houses. The list has no dates."],
+    boarded: ["Boarding orders", "Boarded", "Addresses where the city opened a case to board up a vacant building."],
+    unsafe: ["Unsafe building cases", "Unsafe", "Addresses with an unsafe building case, including investigations still unconfirmed."],
+    repair: ["Building repair violations", "Repair", "Addresses with a violation for a building in need of repair."],
+    survey: ["Share of homes empty (Census survey)", "Empty (survey)", "The Census Bureau's estimate of all homes with nobody living in them, including homes for rent or sale."],
+  };
+  const KEYS = Object.keys(M);
+  const rate = (a, k) => !a.units ? null : k === "survey" ? 100 * a.vacantSurvey / a.units : 1000 * a[k] / a.units;
+  const show = (v, k) => v == null ? "–" : k === "survey" ? r1(v) + "%" : r1(v);
+  const SMALL = 300; // homes: below this a rate is too jumpy to shade
+
+/*HS_COMMON*/
+  fetch("/housing/data.json").then((r) => r.json()).then((D) => {
+    const C = D.county, day = (s) => new Date(s + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const fill = (c, v) => document.querySelectorAll(c).forEach((e) => { e.textContent = v; });
+    fill(".hs-since", D.since); fill(".hs-latest", day(D.latestCase)); fill(".hs-built", day(D.built)); fill(".hs-acs", D.acs);
+    $("#hsStatus").textContent = "The city marks " + n0(C.status.Abandoned) + " as abandoned and " + n0(C.status.Vacant) + " as vacant.";
+    $("#hsPlaced").textContent = "Placed in a tract: " + ["boarded", "unsafe", "repair"].map((k) => M[k][1].toLowerCase() + " " + (100 * C.placed[k] / C[k]).toFixed(1) + "%").join(", ") + ". The rest count in county totals only.";
+    const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
+    const when = " since January " + D.since;
+    $("#hsTiles").innerHTML = tile(n0(C.listed), "houses on the city's vacant or abandoned list") + tile(n0(C.boarded), "addresses with a boarding order case" + when)
+      + tile(n0(C.unsafe), "addresses with an unsafe building case" + when) + tile(n0(C.repair), "addresses with a building repair violation" + when);
+
+    // years
+    const names = D.yearKinds.map((k) => M[k][0]), lastY = +D.latestCase.slice(0, 4);
+    $("#hsPartial").textContent = lastY + " runs only through " + day(D.latestCase) + ".";
+    $("#hsYears thead").innerHTML = '<tr><th class="l">Year opened</th>' + names.map((n) => "<th>" + n + "</th>").join("") + "</tr>";
+    $("#hsYears tbody").innerHTML = D.years.map((r) => '<tr><td class="l">' + r[0] + (r[0] === lastY ? " (so far)" : "") + "</td>" + r.slice(1).map((v) => "<td>" + n0(v) + "</td>").join("") + "</tr>").join("");
+
+    // district table
+    let sk = "listed", sd = -1, mk = "listed", dSel = null, tSel = null;
+    function table() {
+      const rows = D.districts.map((d) => Object.assign({ n: d.n, member: d.member }, Object.fromEntries(KEYS.map((k) => [k, rate(d, k)]))));
+      rows.sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      const cols = [["n", "District"], ["member", "Councilor"]].concat(KEYS.map((k) => [k, M[k][1]]));
+      $("#hsTable thead tr").innerHTML = cols.map(([k, t]) => '<th scope="col"' + (k === "n" || k === "member" ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#hsTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } table(); });
+      $("#hsTable tbody").innerHTML = rows.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (r.n === dSel ? ' class="sel"' : "") + '><td class="l">' + r.n + '</td><td class="l">' + esc(r.member) + "</td>" + KEYS.map((k) => "<td>" + show(r[k], k) + "</td>").join("") + "</tr>").join("");
+      $("#hsTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { dSel = +tr.dataset.n; $("#hsDist").value = dSel; draw(); fit(); $("#map").scrollIntoView({ behavior: "smooth" }); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    }
+
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    function detail() {
+      const t = D.tracts.find((x) => x.t === tSel), d = D.districts.find((x) => x.n === dSel), a = t || d;
+      const title = t ? "Tract " + name(t) : d ? "District " + d.n : "Marion County";
+      const where = t ? "In " + Object.entries(t.dw).sort((x, y) => y[1] - x[1]).map(([n]) => "District " + n).join(", ") + "<br>" : d ? esc(d.member) + "<br>" : "";
+      const county = { units: C.units, vacantSurvey: C.vacantSurvey, listed: C.listed, boarded: C.boarded, unsafe: C.unsafe, repair: C.repair };
+      const rows = KEYS.map((k) => '<tr><td class="l" style="white-space:normal">' + M[k][1] + "</td>" + (a ? "<td>" + (k === "survey" ? "" : n0(a[k])) + "</td><td><b>" + show(rate(a, k), k) + "</b></td>" : "") + "<td>" + show(rate(county, k), k) + "</td></tr>").join("");
+      $("#hsDetail").innerHTML = "<h3>" + title + '</h3><p style="margin:0;font-size:14px">' + where + "about " + n0((a || C).units) + ' homes</p><div class="tbl-wrap"><table><thead><tr><th class="l"></th>' + (a ? "<th>Count</th><th>Rate</th>" : "") + "<th>County</th></tr></thead><tbody>" + rows + '</tbody></table></div><p class="note" style="margin:0">Rates are per 1,000 homes; survey vacancy is a percent of homes.' + (a ? "" : " Click a tract to compare it.") + (t && t.units < SMALL ? " This tract has few homes, so its rates are a rough guide." : "") + "</p>";
+    }
+
+    let map = null, layer = null;
+    const ll = (c) => [c[1], c[0]];
+    function fit() {
+      if (!map) return;
+      const d = D.districts.find((x) => x.n === dSel);
+      map.fitBounds(L.latLngBounds((d ? d.polys.flatMap((p) => p[0]) : D.tracts.flatMap((t) => t.rings.flat())).map(ll)), { padding: [12, 12] });
+    }
+    function draw() {
+      $("#hsWhat").textContent = M[mk][2] + (mk === "boarded" || mk === "unsafe" || mk === "repair" ? " Cases opened since January " + D.since + "." : "");
+      // zero is its own color; the rest split into five groups with about the same number of tracts
+      const vals = D.tracts.filter((t) => t.units >= SMALL).map((t) => rate(t, mk)).filter((v) => v > 0).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]);
+      const color = (t) => { if (t.units < SMALL) return "#cfcfcf"; const v = rate(t, mk); if (!v) return "#fffdf5"; let k = 0; while (k < 4 && v >= br[k]) k++; return BLUE[k]; };
+      const sw = (c, t) => '<div><span class="ce-sw" style="background:' + c + '"></span>' + t + "</div>";
+      $("#hsLegTitle").textContent = mk === "survey" ? "Percent of homes empty" : "Per 1,000 homes";
+      $("#hsLegend").innerHTML = sw("#fffdf5", "None") + BLUE.map((c, i) => sw(c, i === 0 ? "Under " + show(br[0], mk) : i === 4 ? show(br[3], mk) + " or more" : show(br[i - 1], mk) + " to " + show(br[i], mk))).join("") + sw("#cfcfcf", "Fewer than " + SMALL + " homes")
+        + '<span class="cap">Each blue is about a fifth of the tracts that have any, not an equal step.</span>';
+      if (map) {
+        if (layer) map.removeLayer(layer);
+        let chosen = null;
+        layer = L.layerGroup(D.tracts.map((t) => {
+          const on = t.t === tSel, inD = !dSel || t.dw[dSel];
+          const pg = L.polygon(t.rings.map((r) => r.map(ll)), { color: on ? NAVY : "#8a93ad", weight: on ? 3 : 0.7, fillColor: color(t), fillOpacity: inD ? 0.8 : 0.2 });
+          pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + (mk === "survey" ? show(rate(t, mk), mk) + " of homes empty" : n0(t[mk]) + " · " + show(rate(t, mk), mk) + " per 1,000 homes"), { className: "dt-tt", sticky: true });
+          pg.on("click", () => { tSel = tSel === t.t ? null : t.t; draw(); });
+          if (on) chosen = pg;
+          return pg;
+        })).addTo(map);
+        if (chosen) chosen.bringToFront();
+      }
+      detail(); table(); url();
+    }
+    function url() { const u = new URLSearchParams(); if (mk !== "listed") u.set("show", mk); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); }
+
+    const q = new URLSearchParams(location.search);
+    if (M[q.get("show")]) mk = q.get("show");
+    dSel = +q.get("district") || null; tSel = q.get("tract");
+    $("#hsShow").innerHTML = KEYS.map((k) => '<option value="' + k + '">' + esc(M[k][0]) + "</option>").join(""); $("#hsShow").value = mk;
+    $("#hsDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((d) => '<option value="' + d.n + '">District ' + d.n + (d.member ? " · " + esc(d.member) : "") + "</option>").join(""); $("#hsDist").value = dSel || "";
+    $("#hsShow").onchange = () => { mk = $("#hsShow").value; draw(); };
+    $("#hsDist").onchange = () => { dSel = +$("#hsDist").value || null; tSel = null; draw(); fit(); };
+    if (window.L) {
+      map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      fit();
+      L.layerGroup(D.districts.map((d) => L.polygon(d.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.3, opacity: 0.6, fill: false, interactive: false, pane: "markerPane" }))).addTo(map);
+    } else $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>';
+    addressSearch((pt, address, found) => {
+      const t = D.tracts.find((x) => inRings(pt, x.rings));
+      if (!t) return found(address + " isn't inside a Marion County census tract.", true);
+      found(address + " is in census tract " + name(t) + ".");
+      tSel = t.t; dSel = null; $("#hsDist").value = ""; draw();
+      if (map) map.fitBounds(L.latLngBounds(t.rings.flat().map(ll)), { padding: [60, 60], maxZoom: 15 });
+    });
+    draw(); folds();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>

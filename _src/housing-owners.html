@@ -1,0 +1,183 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/*CE_CSS*/
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="Housing pages">
+  <a href="/housing"><!--I:boarded-->Vacant and blighted</a>
+  <a href="/housing/prices"><!--I:price-->Prices and incomes</a>
+  <a href="/housing/owners" aria-current="page"><!--I:owner-->Out-of-state owners</a>
+</nav>
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>How many homes have out-of-state owners?</h1>
+  <p class="lede">The city's property records list a mailing address for each owner. This map shows, for each census tract, the share of homes whose owner gets mail outside Indiana. It's a rough sign of outside ownership, not proof of who is an investor. No owner or property is shown.</p>
+</header>
+
+<section>
+  <div class="dt-tiles" id="hsTiles"></div>
+</section>
+
+<section id="map">
+  <h2>The map</h2>
+  <div class="dt-search">
+    <label for="dtAddr">Find your neighborhood</label>
+    <form id="dtSearch" autocomplete="off" role="search">
+      <div class="dt-field">
+        <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+        <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" class="dt-go">Look it up</button>
+    </form>
+    <p class="dt-found" id="dtFound" role="status" hidden></p>
+    <p class="note" id="dtPriv" style="margin:0">Addresses are looked up with the City of Indianapolis address service. This site doesn't save what you type.</p>
+  </div>
+  <div class="ts-filters">
+    <label class="ts-check" for="hsDist">District <select id="hsDist" class="ts-sel"></select></label>
+  </div>
+  <p class="note">Share of homes whose owner's mailing address is outside Indiana.</p>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Marion County census tracts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="hsLegTitle">Colors</h3><div class="dt-legend" id="hsLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="hsDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="districts">
+  <h2>By council district</h2>
+  <p>Click a column to sort, or a row to see that district on the map.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="hsTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section id="states">
+  <h2>Where the mail goes</h2>
+  <p>The most common places outside Indiana, countywide.</p>
+  <div class="tbl-wrap"><table id="hsStates"><thead><tr><th class="l">Owner's mailing state</th><th>Homes</th><th>Share of out-of-state homes</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>A mailing address isn't a profile of the owner.</b> It can be a family member who moved away, a trust, or an office that handles mail for someone local.</li>
+    <li><b>It misses investors based in Indiana.</b> A local landlord, or an out-of-state company using an Indiana address, counts as in-state.</li>
+    <li><b>Out-of-state doesn't mean rented, empty or neglected.</b> This page doesn't test any of those.</li>
+    <li><b>One moment only.</b> The city's layer has no "as of" date, and this page can't show whether the share is rising or falling.</li>
+    <li><b>Apartment buildings aren't counted.</b> Their units aren't listed one by one.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How it's counted</h2>
+  <ul>
+    <li><b>Homes:</b> one- to three-family houses, mobile homes and condo units, one per parcel, by the city's property class code. Vacant lots and apartment buildings are left out.</li>
+    <li><b>Outside Indiana:</b> a mailing address in another U.S. state or territory, or a foreign country. <span id="hsUnknown"></span></li>
+    <li><b>Location:</b> each parcel is placed by the middle of its outline. Tracts with fewer than 300 homes are grayed out.</li>
+  </ul>
+  <p>Built by <code>_src/housing-data/owners.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/owners.json">owners.json</a>. Only totals are published.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>City of Indianapolis GIS, <a href="https://gis.indy.gov/server/rest/services/MapIndy/MapIndyProperty/MapServer/10" target="_blank" rel="noopener">MapIndy property layer, Parcel</a>: property class and owner mailing state. Downloaded <span class="hs-got"></span>.</li>
+    <li>Census tract outlines: <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb</a>. Council districts: City of Indianapolis GIS. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NAVY = "#17244f", BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  const SMALL = 300;
+  const share = (a) => a.known ? a.out / a.known : null;
+  const pc = (v) => v == null ? "–" : (100 * v).toFixed(1) + "%";
+  const STATE = { CA: "California", GA: "Georgia", TX: "Texas", OH: "Ohio", FL: "Florida", IL: "Illinois", UT: "Utah", AZ: "Arizona", NY: "New York", NV: "Nevada", CO: "Colorado", NJ: "New Jersey", MI: "Michigan", NC: "North Carolina", PA: "Pennsylvania", KY: "Kentucky", WA: "Washington", TN: "Tennessee", MO: "Missouri", MD: "Maryland", VA: "Virginia", MA: "Massachusetts", WI: "Wisconsin", DE: "Delaware", WY: "Wyoming", abroad: "Outside the United States" };
+
+/*HS_COMMON*/
+
+  fetch("/housing/owners.json").then((r) => r.json()).then((D) => {
+    const C = D.county;
+    document.querySelectorAll(".hs-got").forEach((e) => { e.textContent = new Date(D.downloaded + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); });
+    const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
+    $("#hsTiles").innerHTML = tile(pc(share(C)), "of homes in Marion County have an owner who gets mail outside Indiana") + tile(n0(C.out), "homes with an out-of-state mailing address") + tile(n0(C.homes), "homes counted");
+    $("#hsUnknown").textContent = n0(C.homes - C.known) + " homes with a blank or unreadable state are left out of the shares.";
+    $("#hsStates tbody").innerHTML = D.states.map(([s, n]) => '<tr><td class="l">' + esc(STATE[s] || s) + "</td><td>" + n0(n) + "</td><td>" + pc(n / C.out) + "</td></tr>").join("");
+
+    let sk = "share", sd = -1, dSel = null, tSel = null, map = null, layer = null;
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    const ll = (c) => [c[1], c[0]];
+    function table() {
+      const rows = D.districts.map((d) => ({ n: d.n, member: d.member, homes: d.homes, out: d.out, share: share(d) }));
+      rows.sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      const cols = [["n", "District"], ["member", "Councilor"], ["share", "Out-of-state share"], ["out", "Out-of-state homes"], ["homes", "All homes"]];
+      $("#hsTable thead tr").innerHTML = cols.map(([k, t]) => '<th scope="col"' + (k === "n" || k === "member" ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#hsTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } table(); });
+      $("#hsTable tbody").innerHTML = rows.map((r) => '<tr tabindex="0" data-n="' + r.n + '"' + (r.n === dSel ? ' class="sel"' : "") + '><td class="l">' + r.n + '</td><td class="l">' + esc(r.member) + "</td><td>" + pc(r.share) + "</td><td>" + n0(r.out) + "</td><td>" + n0(r.homes) + "</td></tr>").join("");
+      $("#hsTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { dSel = +tr.dataset.n; tSel = null; $("#hsDist").value = dSel; draw(); fit(); $("#map").scrollIntoView({ behavior: "smooth" }); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    }
+    function detail() {
+      const t = D.tracts.find((x) => x.t === tSel), d = !t && D.districts.find((x) => x.n === dSel), a = t || d;
+      const title = t ? "Tract " + name(t) : d ? "District " + d.n : "Marion County";
+      const where = t ? "In " + Object.entries(t.dw).sort((x, y) => y[1] - x[1]).map(([n]) => "District " + n).join(", ") : d ? esc(d.member) : "";
+      const row = (label, f) => '<tr><td class="l" style="white-space:normal">' + label + "</td>" + (a ? "<td>" + f(a) + "</td>" : "") + "<td>" + f(C) + "</td></tr>";
+      $("#hsDetail").innerHTML = "<h3>" + title + "</h3>" + (where ? '<p style="margin:0;font-size:14px">' + where + "</p>" : "") + '<div class="tbl-wrap"><table><thead><tr><th class="l"></th>' + (a ? "<th>Here</th>" : "") + "<th>County</th></tr></thead><tbody>"
+        + row("Out-of-state share", (x) => "<b>" + pc(share(x)) + "</b>") + row("Out-of-state homes", (x) => n0(x.out)) + row("All homes", (x) => n0(x.homes)) + "</tbody></table></div>"
+        + '<p class="note" style="margin:0">' + (!a ? "Click a tract to compare it." : t && t.homes < SMALL ? "This tract has few homes, so its share is a rough guide." : "") + "</p>";
+    }
+    function fit() {
+      if (!map) return;
+      const d = D.districts.find((x) => x.n === dSel);
+      map.fitBounds(L.latLngBounds((d ? d.polys.flatMap((p) => p[0]) : D.tracts.flatMap((t) => t.rings.flat())).map(ll)), { padding: [12, 12] });
+    }
+    function draw() {
+      const vals = D.tracts.filter((t) => t.homes >= SMALL).map(share).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]);
+      const color = (t) => { if (t.homes < SMALL) return "#cfcfcf"; let k = 0; while (k < 4 && share(t) >= br[k]) k++; return BLUE[k]; };
+      const sw = (c, t) => '<div><span class="ce-sw" style="background:' + c + '"></span>' + t + "</div>";
+      $("#hsLegTitle").textContent = "Out-of-state share";
+      $("#hsLegend").innerHTML = BLUE.map((c, i) => sw(c, i === 0 ? "Under " + pc(br[0]) : i === 4 ? pc(br[3]) + " or more" : pc(br[i - 1]) + " to " + pc(br[i]))).join("") + sw("#cfcfcf", "Fewer than " + SMALL + " homes")
+        + '<span class="cap">Each color is about a fifth of the tracts, not an equal step.</span>';
+      if (map) {
+        if (layer) map.removeLayer(layer);
+        let chosen = null;
+        layer = L.layerGroup(D.tracts.map((t) => {
+          const on = t.t === tSel, inD = !dSel || t.dw[dSel];
+          const pg = L.polygon(t.rings.map((r) => r.map(ll)), { color: on ? NAVY : "#8a93ad", weight: on ? 3 : 0.7, fillColor: color(t), fillOpacity: inD ? 0.8 : 0.2 });
+          pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + pc(share(t)) + " out of state · " + n0(t.out) + " of " + n0(t.homes) + " homes", { className: "dt-tt", sticky: true });
+          pg.on("click", () => { tSel = tSel === t.t ? null : t.t; draw(); });
+          if (on) chosen = pg;
+          return pg;
+        })).addTo(map);
+        if (chosen) chosen.bringToFront();
+      }
+      detail(); table(); url();
+    }
+    function url() { const u = new URLSearchParams(); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); }
+
+    const q = new URLSearchParams(location.search);
+    dSel = +q.get("district") || null; tSel = q.get("tract");
+    $("#hsDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((d) => '<option value="' + d.n + '">District ' + d.n + (d.member ? " · " + esc(d.member) : "") + "</option>").join(""); $("#hsDist").value = dSel || "";
+    $("#hsDist").onchange = () => { dSel = +$("#hsDist").value || null; tSel = null; draw(); fit(); };
+    if (window.L) {
+      map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      fit();
+      L.layerGroup(D.districts.map((d) => L.polygon(d.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.3, opacity: 0.6, fill: false, interactive: false, pane: "markerPane" }))).addTo(map);
+    } else $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>';
+    addressSearch((pt, address, found) => {
+      const t = D.tracts.find((x) => inRings(pt, x.rings));
+      if (!t) return found(address + " isn't inside a Marion County census tract.", true);
+      found(address + " is in census tract " + name(t) + ".");
+      tSel = t.t; dSel = null; $("#hsDist").value = ""; draw();
+      if (map) map.fitBounds(L.latLngBounds(t.rings.flat().map(ll)), { padding: [60, 60], maxZoom: 15 });
+    });
+    draw(); folds();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
