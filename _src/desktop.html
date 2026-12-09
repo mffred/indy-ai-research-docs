@@ -530,7 +530,7 @@ const wins = new Map();
 function activate(w){
   document.querySelectorAll(".win.active").forEach(x => x.classList.remove("active"));
   if (!w) { $("#appText").textContent = "Desktop"; $("#appIcon").innerHTML = ""; return; }
-  w.classList.add("active"); w.style.zIndex = ++zTop;
+  w.classList.add("active"); w.style.zIndex = ++zTop + (w.classList.contains("ontop") ? 50000 : 0);   // "ontop" windows (Camera) stay above the rest
   const it = info(w.dataset.k); $("#appText").textContent = it ? it.t : w.dataset.title; $("#appIcon").innerHTML = it ? ICON[it.i].replace('width="32" height="32"', 'width="16" height="16"') : "";
 }
 function zoomRects(from, to, done){
@@ -564,7 +564,7 @@ function makeWin(k, title, iconKey, cls, w0, h0){
   win.addEventListener("pointerdown", () => activate(win), true);
   $(".close", win).onclick = () => closeWin(win);
   $(".zoom", win).onclick = () => {
-    if (win.dataset.prev) { win.style.cssText = win.dataset.prev; delete win.dataset.prev; win.style.zIndex = zTop; }
+    if (win.dataset.prev) { win.style.cssText = win.dataset.prev; delete win.dataset.prev; win.style.zIndex = zTop + (win.classList.contains("ontop") ? 50000 : 0); }
     else { win.dataset.prev = win.style.cssText; Object.assign(win.style, {left: "2px", top: "2px", width: (desk.clientWidth - 4) + "px", height: (desk.clientHeight - 4) + "px"}); }
   };
   $(".shade", win).onclick = () => win.classList.toggle("shaded");
@@ -1052,6 +1052,11 @@ function camWin(){
   // Camera Lab: a separate window, so it can sit outside the part of the screen being streamed
   function labWin(){
     if (wins.has("camlab")) { const w = wins.get("camlab"); w.classList.remove("shaded"); return activate(w); }
+  function setTop(on){
+    store.set("cam.top", on ? "1" : "0"); win.classList.toggle("ontop", on);
+    win.style.zIndex = ++zTop + (on ? 50000 : 0);
+  }
+  if (store.get("cam.top") === "1") setTop(true);
     const c0 = cascade, lab = makeWin("camlab", "Camera Lab", null, "camlab", 320, 470); cascade = c0; wins.set("camlab", lab);
     lab.style.left = Math.max(8, Math.min(desk.clientWidth - 328, win.offsetLeft + win.offsetWidth + 10)) + "px";
     lab.style.top = Math.max(6, Math.min(desk.clientHeight - lab.offsetHeight - 6, win.offsetTop)) + "px";
@@ -1062,12 +1067,15 @@ function camWin(){
       slider("w", "Pixels wide", 48, 480, 8) + slider("levels", "Color levels", 2, 12, 1) +
       `<label>Palette<select data-fx="palette">${Object.entries(CAM_PALETTES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}</select></label>` +
       slider("bright", "Brightness", 50, 180, 5) + slider("contrast", "Contrast", 50, 220, 5) + slider("sat", "Saturation", 0, 250, 5) +
-      `<div class="row"><label><input type="checkbox" data-fx="dither">Dither</label><label><input type="checkbox" data-fx="mirror">Mirror</label></div><hr>` +
+      `<div class="row"><label><input type="checkbox" data-fx="dither">Dither</label><label><input type="checkbox" data-fx="mirror">Mirror</label></div>` +
+      `<div class="row"><label><input type="checkbox" data-top>Always on top of other windows</label></div><hr>` +
       `<label>Name<input type="text" data-name maxlength="30" placeholder="My filter"></label>` +
       `<div class="row"><button type="button" class="pbtn def" data-save>Save filter</button><button type="button" class="pbtn" data-del>Delete</button><button type="button" class="pbtn" data-reset>Reset</button></div>`;
     const preset = $("[data-preset]", box), name = $("[data-name]", box), del = $("[data-del]", box);
     function show(chosen){
       const saved = mine(), opt = k => `<option value="${esc(k)}">${esc(k)}</option>`;
+    const top = $("[data-top]", box); top.checked = win.classList.contains("ontop");
+    top.onchange = () => { setTop(top.checked); };
       preset.innerHTML = `<option value="">Custom</option>` + Object.keys(CAM_BUILTIN).map(opt).join("") + Object.keys(saved).map(opt).join("");
       preset.value = chosen || ""; del.disabled = !Object.hasOwn(saved, preset.value);
       box.querySelectorAll("[data-fx]").forEach(el => {
