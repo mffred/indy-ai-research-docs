@@ -86,9 +86,10 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | `/census/tracts` | `census.html` | as above | Tract map. |
 | `/census/about` | `census.html` | | Method and margins of error. |
 | `/census/contribute` | `census.html` | | Open tasks. |
-| `/housing` | `housing.html` | `housing-data/build.py`, `housing-icons.py` | **Not on main.** Vacant and blighted homes. |
-| `/housing/prices` | `housing-prices.html`, `housing-common.js` | `housing-data/prices.py` | **Not on main.** Home prices and incomes. |
-| `/housing/owners` | `housing-owners.html`, `housing-common.js` | `housing-data/owners.py` | **Not on main.** Out-of-state owners. |
+| `/housing` | `housing.html` | `housing-data/build.py`, `housing-icons.py` | Vacant and blighted homes. |
+| `/housing/prices` | `housing-prices.html`, `housing-common.js` | `housing-data/prices.py` | Home prices and incomes. |
+| `/housing/owners` | `housing-owners.html`, `housing-common.js` | `housing-data/owners.py` | Out-of-state owners. |
+| `/housing/homelessness` | `housing-need.html`, `housing-common.js` | `housing-data/need.py` | Affordable-rental gap, evictions, subsidized units, homeless counts, shelter beds. |
 
 ## Police
 

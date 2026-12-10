@@ -45,6 +45,25 @@ ICONS = {
         ".....KKK........",
         "................",
     ],
+    # A bed: somewhere to sleep
+    "bed": [
+        "................",
+        "................",
+        "................",
+        "KK..............",
+        "KRK.............",
+        "KRK.............",
+        "KRKKKKKKKKKKKKK.",
+        "KRKWWWKBBBBBBBK.",
+        "KRKWWWKBBBBBBBKK",
+        "KRKKKKKKKKKKKKRK",
+        "KRRRRRRRRRRRRRRK",
+        "KKKKKKKKKKKKKKKK",
+        "KK............KK",
+        "KK............KK",
+        "................",
+        "................",
+    ],
     # An envelope: the owner's mailing address
     "owner": [
         "................",

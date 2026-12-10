@@ -127,13 +127,13 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - **Records request** (`/police/records-request`): recheck addresses and fees, and IC 5-14-3 (changed July 2026, HEA 1360). The city-county portal is indy.mycusthelp.com. iga.in.gov code text is readable only by walking the shadow DOM. indy.gov pages need a few seconds of JavaScript.
 - **Data inconsistencies** is the page for records that disagree. Keep it factual.
 
-## Housing (not yet on main)
+## Housing
 
 - **Vacant and blighted homes**: the city vacant layer (`OpenData_Infrastructure/2`) has no dates and 18 duplicate parcel rows. Code cases (`OpenData_NonSpatial/1`) have no coordinates, so they are batch-geocoded with IndyAddresses. Building-case types start in 2014. The parcel layer has no year built.
 - **Prices**: ACS 2020 to 2024. County value $224,000, income $66,346, ratio 3.4. District medians come from brackets with no margin, so do not claim them precisely. Use "expensive or affordable for local incomes", not "over or under valued".
 - **Owners**: `MapIndy/MapIndyProperty/MapServer/10` has no "as of" date. It ignores `returnCentroid`. Home class is the code at the end of `PROPERTY_SUB_CLASS_DESCRIPTION`. Some duplicate `PARCEL_I` rows. 293,214 homes; 7.6% have a mailing address outside Indiana.
 - Historical sources checked: FHFA county and tract HPI, Census permits (www2 econ/bps/County, 1990 on), Zillow ZHVI (2003 on) and ZORI (2015 on).
-- Not published: `/housing` and its tabs are on the `housing` work, not on origin/main.
+- **Rent and homelessness** (`need.py`): HUD's open-data ArcGIS layers (huduser.gov blocks scripts). CHAS is ACS 2016 to 2020. LIHTC stops at 2020. Voucher tracts are about half suppressed, so no county total. Eviction Lab's monthly file is 71 MB, its `filings_2020` column holds each month's filings for every year, and the latest month is partial. Homeless counts, school counts, state awards and city grants are typed into `need.py` or the page from PDFs. Awards cover six rounds only. Shelter beds come from HUD's Housing Inventory Count PDFs (`files.hudexchange.info/reports/published/CoC_HIC_CoC_IN-503-<year>_IN_<year>.pdf`); 2025 was the newest on 2026-12-09.
 
 ## Local governments (not yet on main)
 
