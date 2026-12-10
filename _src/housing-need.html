@@ -16,28 +16,39 @@
   <a href="/housing"><!--I:boarded-->Vacant and blighted</a>
   <a href="/housing/prices"><!--I:price-->Prices and incomes</a>
   <a href="/housing/owners"><!--I:owner-->Out-of-state owners</a>
-  <a href="/housing/homelessness" aria-current="page"><!--I:bed-->Rent and homelessness</a>
+  <a href="/housing/rent"><!--I:key-->Rent and evictions</a>
+  <a href="/housing/homelessness"><!--I:bed-->Homelessness</a>
+  <a href="/housing/camping"><!--I:tent-->Camping law</a>
 </nav>
 
-<header>
+<header data-page="rent">
   <div class="eyebrow">Indianapolis and Marion County · Housing</div>
-  <h1>Low-income rent, evictions and homelessness</h1>
-  <p class="lede">How many rentals the lowest-income households can afford, how often landlords file to evict, where subsidized housing is, how many people have no home, how many shelter beds there are, and what the city and state are doing. The sources cover different years, so each section says which.</p>
+  <h1>How often are renters taken to eviction court?</h1>
+  <p class="lede">Eviction filings by council district, how many rentals the lowest-income households can afford, and where subsidized housing is. The sources cover different years, so each section says which.</p>
 </header>
 
-<section>
-  <div class="dt-tiles" id="hnTiles"></div>
+<header data-page="homeless">
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>How many people have no home?</h1>
+  <p class="lede">The yearly one-night count, shelter beds, homeless students and the city's federal housing grants. The sources cover different years, so each section says which.</p>
+  <p><b>Need a bed tonight? Call <a href="tel:211">211</a>.</b></p>
+</header>
+
+<header data-page="camping">
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>Is it illegal to sleep outside in Indianapolis?</h1>
+  <p class="lede">On public land that isn't set aside for it, yes: a state law has banned it since July 1, 2026. A criminal charge can come only after a warning, and the law allows some defenses.</p>
+</header>
+
+<section data-page="rent">
+  <div class="dt-tiles" id="hnTiles" data-set="rent"></div>
 </section>
 
-<section id="gap">
-  <h2>Affordable rentals</h2>
-  <p>For every 100 of Marion County's lowest-income renter households, there were about <b class="hn-per30"></b> rentals they could afford that were either vacant or already lived in by a household like theirs. HUD calls these households "extremely low-income": they earn 30% or less of the area's median family income, adjusted for household size.</p>
-  <div class="ce-bars" id="hnGap"></div>
-  <p><span id="hnBurden"></span> Affordable here means rent and utilities take no more than 30% of income. Each group includes the ones above it in the list.</p>
-  <p class="srcline">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD, Comprehensive Housing Affordability Strategy (CHAS) data</a>, Marion County, from the 2016–2020 American Community Survey.</p>
+<section data-page="homeless">
+  <div class="dt-tiles" id="hnTiles" data-set="homeless"></div>
 </section>
 
-<section id="evictions">
+<section data-page="rent" id="evictions">
   <h2>Eviction filings</h2>
   <p id="hnEvSay"></p>
   <div class="ce-bars" id="hnYears"></div>
@@ -63,7 +74,15 @@
   <p class="srcline">Source: <a href="https://evictionlab.org/eviction-tracking/indianapolis-in/" target="_blank" rel="noopener">Eviction Lab, Eviction Tracking System</a>, monthly filings by census tract. Renter households: Census Bureau, American Community Survey 2020–2024.</p>
 </section>
 
-<section id="subsidized">
+<section data-page="rent" id="gap">
+  <h2>Affordable rentals</h2>
+  <p>For every 100 of Marion County's lowest-income renter households, there were about <b class="hn-per30"></b> rentals they could afford that were either vacant or already lived in by a household like theirs. HUD calls these households "extremely low-income": they earn 30% or less of the area's median family income, adjusted for household size.</p>
+  <div class="ce-bars" id="hnGap"></div>
+  <p><span id="hnBurden"></span> Affordable here means rent and utilities take no more than 30% of income. Each group includes the ones above it in the list.</p>
+  <p class="srcline">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD, Comprehensive Housing Affordability Strategy (CHAS) data</a>, Marion County, from the 2016–2020 American Community Survey.</p>
+</section>
+
+<section data-page="rent" id="subsidized">
   <h2>Subsidized housing</h2>
   <p>Three federal programs that HUD publishes property by property. Don't add them together: one apartment can be counted in more than one.</p>
   <div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Program</th><th scope="col">Properties</th><th scope="col">Units</th></tr></thead><tbody id="hnPrograms"></tbody></table></div>
@@ -74,7 +93,7 @@
   <p class="srcline">Sources: <a href="https://hudgis-hud.opendata.arcgis.com/" target="_blank" rel="noopener">HUD open data</a> (search "Low-Income Housing Tax Credit Properties", "Multifamily Properties - Assisted" and "Public Housing Developments"). Awards: Indiana Housing and Community Development Authority, linked in each row.</p>
 </section>
 
-<section id="homeless">
+<section data-page="homeless" id="homeless">
   <h2>Homelessness</h2>
   <p>Once a year, volunteers and outreach workers count the people in shelters, in transitional housing and outside on one night in late January. On January 28, 2026, they counted <b>1,821</b>: 1,346 in emergency shelters, 203 in transitional housing and 272 outside. The total was 6 higher than in 2025, and the number outside was 18% lower.</p>
   <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">January count</th><th scope="col">Total</th><th scope="col">In shelter</th><th scope="col">Outside</th></tr></thead><tbody id="hnCount"></tbody></table></div>
@@ -85,10 +104,11 @@
     <li>In 2025, between 200 and 400 people became homeless for the first time each month.</li>
     <li>97% of people in permanent supportive housing (long-term rent help with services) stayed housed in fiscal year 2025.</li>
   </ul>
+  <p>For the rules on sleeping outside, see <a href="/housing/camping">Camping law</a>.</p>
   <p class="srcline">Source: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Coalition for Homelessness Intervention and Prevention, Indianapolis State of Homelessness</a>, July 28, 2026 (slides 17–37, 61–75).</p>
 </section>
 
-<section id="shelters">
+<section data-page="homeless" id="shelters">
   <h2>Shelter beds</h2>
   <p>In January 2025, Indianapolis had <b class="hn-beds"></b> emergency shelter beds. These figures show how many beds exist on one night, not how many are open today. If you need a bed now, call 211.</p>
   <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">January count</th><th scope="col">Total</th><th scope="col">Year-round</th><th scope="col">Winter only</th><th scope="col">Overflow</th></tr></thead><tbody id="hnBeds"></tbody></table></div>
@@ -102,18 +122,11 @@
   <h3>Who runs the beds, January 2025</h3>
   <div class="fold" data-unit="providers" data-rows="6"><div class="fold-body"><div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Provider</th><th scope="col">Emergency beds</th></tr></thead><tbody id="hnProviders"></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
   <p class="note">Winter-only and overflow beds are included. Transitional housing, which had another 222 beds, isn't.</p>
-  <h3>A new shelter: the Housing Hub</h3>
-  <p>The Housing Hub will be the first emergency shelter the city has built with public money, and Indianapolis's first "low-barrier" one, meaning it sets few conditions for getting in. It will have 150 beds and is <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">scheduled to open in 2027</a>.</p>
-  <ul>
-    <li><b>Who will run it:</b> Aspire Indiana Health runs the shelter. Goodwill Horizon House runs the day center and help finding housing.</li>
-    <li><b>Cost:</b> $32 million, with $20 million from the Indiana Housing and Community Development Authority and $12 million from the city.</li>
-    <li><b>Where the idea came from:</b> a state task force on low-barrier shelters, set up in 2022.</li>
-  </ul>
-  <p class="srcline">Housing Hub: <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">City of Indianapolis, Homelessness Initiatives</a>. Bed count: <a href="https://www.wishtv.com/news/politics/state-city-leaders-break-ground-on-32m-emergency-shelter-in-indianapolis/" target="_blank" rel="noopener">WISH-TV, October 30, 2025</a>.</p>
+  <p>A new 150-bed shelter, the <a href="/housing/camping#hub">Housing Hub</a>, is scheduled to open in 2027.</p>
   <p class="srcline">Sources: HUD Housing Inventory Count reports for the Indianapolis Continuum of Care, <a href="https://files.hudexchange.info/reports/published/CoC_HIC_CoC_IN-503-2025_IN_2025.pdf" target="_blank" rel="noopener">2025</a> and <a href="https://files.hudexchange.info/reports/published/CoC_HIC_CoC_IN-503-2024_IN_2024.pdf" target="_blank" rel="noopener">2024</a>. Empty beds: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Indianapolis State of Homelessness</a>, July 2026, slides 26–31.</p>
 </section>
 
-<section id="students">
+<section data-page="homeless" id="students">
   <h2>Homeless students</h2>
   <p>Schools use a wider definition than the January count. It includes children staying with another family because they lost their housing, and those living in motels. That's one reason Marion County schools reported <b>4,988</b> homeless students in 2023, far more than the one-night count of people of all ages.</p>
   <div class="ce-bars" id="hnStudents"></div>
@@ -123,22 +136,19 @@
   <p class="srcline">Source: <a href="https://brightlanelearning.org/wp-content/uploads/2025/02/Final_Homeless-Education-Report_2024.pdf" target="_blank" rel="noopener">Brightlane Learning, Homeless Education 2024 report</a>, tables 1 and 3, using Indiana Department of Education data.</p>
 </section>
 
-<section id="city">
-  <h2>What the city is doing</h2>
-  <h3>Streets to Home Indy</h3>
-  <p>Launched in June 2025, the program aims to end chronic and unsheltered homelessness in Indianapolis by 2028. It works on one camp at a time: it moves everyone living there into housing, with support services, and then closes the site.</p>
-  <ul>
-    <li><b>Who runs it:</b> the Coalition for Homelessness Intervention and Prevention leads, with the city's Office of Public Health and Safety, the Mayor's Leadership Council on Homelessness and outreach partners.</li>
-    <li><b>So far:</b> 220 people had moved from outside into housing as of July 27, 2026, and the coalition reports 95% were still housed.</li>
-    <li><b>Privacy:</b> the program doesn't name a camp until it has closed and its residents have been connected to housing.</li>
-  </ul>
-  <h3>Getting in touch</h3>
-  <p>The Office of Public Health and Safety answers questions about homelessness at <a href="tel:+13173274291">317-327-4291</a> or <a href="mailto:OPHShousing@indy.gov">OPHShousing@indy.gov</a>. If you need a bed tonight, call 211.</p>
-  <p>To hand out food or clothing, the city's designated site is 955 Kentucky Avenue. Registering with the office first isn't required, but the city encourages it.</p>
-  <p class="srcline">Sources: <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">City of Indianapolis, Homelessness Initiatives</a>. Results so far: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Indianapolis State of Homelessness</a>, July 2026, slide 75.</p>
+<section data-page="homeless" id="money">
+  <h2>The city's federal housing grants</h2>
+  <p>The city's draft plan for 2026 lists about $16.2 million in four yearly grants from HUD. This isn't all of the public money spent on housing or homelessness.</p>
+  <div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Grant</th><th class="l" scope="col">Mainly for</th><th scope="col">2026</th></tr></thead><tbody>
+    <tr><td class="l">Community Development Block Grant</td><td class="l">Neighborhoods, home repair, services</td><td>$8,968,202</td></tr>
+    <tr><td class="l">HOME</td><td class="l">Affordable housing</td><td>$3,783,846</td></tr>
+    <tr><td class="l">Housing Opportunities for Persons With AIDS</td><td class="l">Housing for people with HIV/AIDS</td><td>$2,693,791</td></tr>
+    <tr><td class="l">Emergency Solutions Grant</td><td class="l">Homeless shelter and prevention</td><td>$778,735</td></tr>
+  </tbody></table></div>
+  <p class="srcline">Source: <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmpvau28u2vvl07lj7oopiq9r" target="_blank" rel="noopener">City of Indianapolis 2026 Annual Action Plan</a>, draft of June 1, 2026.</p>
 </section>
 
-<section id="camping">
+<section data-page="camping" id="camping">
   <h2>Camping rules</h2>
   <h3>State law, since July 1, 2026</h3>
   <p><a href="https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.06.ENRH.pdf" target="_blank" rel="noopener">Senate Enrolled Act 285</a> bans camping, sleeping or taking long-term shelter on state or local government land that isn't authorized for it.</p>
@@ -160,37 +170,65 @@
   <p class="srcline">Sources: <a href="https://iga.in.gov/pdf-documents/124/2026/senate/bills/SB0285/SB0285.06.ENRH.pdf" target="_blank" rel="noopener">Senate Enrolled Act 285</a> (2026, P.L. 138), Indiana Code 36-1-31.5; <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">City of Indianapolis, Homelessness Initiatives</a>. This is a summary, not legal advice.</p>
 </section>
 
-<section id="money">
-  <h2>The city's federal housing grants</h2>
-  <p>The city's draft plan for 2026 lists about $16.2 million in four yearly grants from HUD. This isn't all of the public money spent on housing or homelessness.</p>
-  <div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Grant</th><th class="l" scope="col">Mainly for</th><th scope="col">2026</th></tr></thead><tbody>
-    <tr><td class="l">Community Development Block Grant</td><td class="l">Neighborhoods, home repair, services</td><td>$8,968,202</td></tr>
-    <tr><td class="l">HOME</td><td class="l">Affordable housing</td><td>$3,783,846</td></tr>
-    <tr><td class="l">Housing Opportunities for Persons With AIDS</td><td class="l">Housing for people with HIV/AIDS</td><td>$2,693,791</td></tr>
-    <tr><td class="l">Emergency Solutions Grant</td><td class="l">Homeless shelter and prevention</td><td>$778,735</td></tr>
-  </tbody></table></div>
-  <p class="srcline">Source: <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmpvau28u2vvl07lj7oopiq9r" target="_blank" rel="noopener">City of Indianapolis 2026 Annual Action Plan</a>, draft of June 1, 2026.</p>
+<section data-page="camping" id="city">
+  <h2>What the city is doing</h2>
+  <h3>Streets to Home Indy</h3>
+  <p>Launched in June 2025, the program aims to end chronic and unsheltered homelessness in Indianapolis by 2028. It works on one camp at a time: it moves everyone living there into housing, with support services, and then closes the site.</p>
+  <ul>
+    <li><b>Who runs it:</b> the Coalition for Homelessness Intervention and Prevention leads, with the city's Office of Public Health and Safety, the Mayor's Leadership Council on Homelessness and outreach partners.</li>
+    <li><b>So far:</b> 220 people had moved from outside into housing as of July 27, 2026, and the coalition reports 95% were still housed.</li>
+    <li><b>Privacy:</b> the program doesn't name a camp until it has closed and its residents have been connected to housing.</li>
+  </ul>
+  <h3>Getting in touch</h3>
+  <p>The Office of Public Health and Safety answers questions about homelessness at <a href="tel:+13173274291">317-327-4291</a> or <a href="mailto:OPHShousing@indy.gov">OPHShousing@indy.gov</a>. If you need a bed tonight, call 211.</p>
+  <p>To hand out food or clothing, the city's designated site is 955 Kentucky Avenue. Registering with the office first isn't required, but the city encourages it.</p>
+  <p class="srcline">Sources: <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">City of Indianapolis, Homelessness Initiatives</a>. Results so far: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Indianapolis State of Homelessness</a>, July 2026, slide 75.</p>
 </section>
 
-<section id="limits">
+<section data-page="camping" id="hub">
+  <h2>A new shelter: the Housing Hub</h2>
+  <p>The Housing Hub will be the first emergency shelter the city has built with public money, and Indianapolis's first "low-barrier" one, meaning it sets few conditions for getting in. It will have 150 beds and is <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">scheduled to open in 2027</a>.</p>
+  <ul>
+    <li><b>Who will run it:</b> Aspire Indiana Health runs the shelter. Goodwill Horizon House runs the day center and help finding housing.</li>
+    <li><b>Cost:</b> $32 million, with $20 million from the Indiana Housing and Community Development Authority and $12 million from the city.</li>
+    <li><b>Where the idea came from:</b> a state task force on low-barrier shelters, set up in 2022.</li>
+  </ul>
+  <p class="srcline">Housing Hub: <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">City of Indianapolis, Homelessness Initiatives</a>. Bed count: <a href="https://www.wishtv.com/news/politics/state-city-leaders-break-ground-on-32m-emergency-shelter-in-indianapolis/" target="_blank" rel="noopener">WISH-TV, October 30, 2025</a>.</p>
+</section>
+
+<section data-page="rent" id="limits">
   <h2>Before you use these numbers</h2>
   <ul>
     <li><b>The affordability figures are the oldest.</b> They cover 2016–2020, before rents rose after the pandemic. They're survey estimates with margins of error not shown here.</li>
-    <li><b>There's no neighborhood count of homelessness.</b> The January count is published for the county as a whole.</li>
     <li><b>The tax-credit list has gaps.</b> HUD's data stops at projects opened in 2020, and the newer state award lists here don't cover every round.</li>
     <li><b>An award isn't a finished building.</b></li>
     <li><b>These figures don't show cause.</b> A district with many subsidized units and many filings doesn't mean one leads to the other.</li>
   </ul>
 </section>
 
-<section id="method">
+<section data-page="rent" id="method">
   <h2>How it's worked out</h2>
   <ul>
     <li><b>Rentals per 100 households:</b> HUD's count of rentals that are affordable at an income level and are vacant or occupied by a household at or below it, divided by the renter households at or below it.</li>
     <li><b>Filings per 100 renter households:</b> a district's estimated filings in one year divided by its renter households. Tracts are split between districts by where their people lived in 2020, as on the <a href="/census/about">Census pages</a>.</li>
     <li><b>Map:</b> the five colors are equal steps between the lowest and highest district. District outlines are from City of Indianapolis GIS; the street map is <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
     <li><b>Subsidized units by district:</b> each property is placed by HUD's map point. Tax-credit units are the low-income units only.</li>
-    <li><b>Homeless counts, shelter beds, school counts, awards and grants</b> are typed in from the linked documents.</li>
+    <li><b>Tax-credit award rounds</b> are typed in from the linked documents.</li>
+  </ul>
+  <p>Built by <code>_src/housing-data/need.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/need.json">need.json</a>. Downloaded <span class="hn-built"></span>.</p>
+</section>
+
+<section data-page="homeless" id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>There's no neighborhood count of homelessness.</b> The January count is published for the county as a whole.</li>
+  </ul>
+</section>
+
+<section data-page="homeless" id="method">
+  <h2>How it's worked out</h2>
+  <ul>
+    <li><b>Homeless counts, shelter beds, school counts and grants</b> are typed in from the linked documents.</li>
   </ul>
   <p>Built by <code>_src/housing-data/need.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/need.json">need.json</a>. Downloaded <span class="hn-built"></span>.</p>
 </section>
@@ -214,14 +252,22 @@
     const count = D.count[D.count.length - 1], pupils = D.students[D.students.length - 1];
     fill(".hn-per30", per(G.bands[0])); fill(".hn-ry", E.rateYear); fill(".hn-built", date(D.built));
 
+    const total = (b) => b[1] + b[2] + b[3];
+    const through = date(E.through, { month: "long" }), now = +E.through.slice(0, 4), change = E.ytd[1] / E.ytd[0] - 1;
     const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
-    $("#hnTiles").innerHTML = tile(per(G.bands[0]), "affordable, available rentals per 100 lowest-income renter households, " + G.years.replace("-", "–"))
-      + tile(n0(year), "eviction filings in " + E.rateYear) + tile(n0(count[1]), "people homeless on one night in January " + count[0]) + tile(n0(pupils[1]), "homeless students in Marion County schools, " + pupils[0]);
+    const T = $("#hnTiles");
+    if (T) T.innerHTML = T.dataset.set === "rent"
+      ? tile(n0(year), "eviction filings in " + E.rateYear) + tile(n0(E.ytd[1]), "eviction filings, January through " + through + " " + now)
+        + tile(per(G.bands[0]), "affordable, available rentals per 100 lowest-income renter households, " + G.years.replace("-", "–"))
+        + tile(Math.round(100 * G.burdened30 / G.bands[0].households) + "%", "of those households spent more than 30% of income on housing")
+      : tile(n0(count[1]), "people homeless on one night in January " + count[0]) + tile(n0(count[3]), "of them were outside")
+        + tile(n0(total(D.beds[D.beds.length - 1])), "emergency shelter beds, January " + D.beds[D.beds.length - 1][0])
+        + tile(n0(pupils[1]), "homeless students in Marion County schools, " + pupils[0]);
 
+    if ($("#hnGap")) {
     $("#hnGap").innerHTML = G.bands.map((b) => bar("Households earning " + b.limit + "% of median or less", per(b) + " rentals per 100 · " + n0(b.homes) + " for " + n0(b.households), b.homes / b.households)).join("");
     $("#hnBurden").textContent = "Of the " + n0(G.bands[0].households) + " lowest-income renter households, " + n0(G.burdened30) + " (" + Math.round(100 * G.burdened30 / G.bands[0].households) + "%) spent more than 30% of their income on housing.";
 
-    const through = date(E.through, { month: "long" }), now = +E.through.slice(0, 4), change = E.ytd[1] / E.ytd[0] - 1;
     $("#hnEvSay").textContent = "Landlords filed " + n0(year) + " eviction cases in Marion County in " + E.rateYear + ", about " + Math.round(100 * year / E.renters) + " for every 100 renter households. From January through " + through + " " + now + " they filed " + n0(E.ytd[1]) + ", " + Math.abs(Math.round(100 * change)) + "% " + (change < 0 ? "fewer" : "more") + " than in the same months of " + (now - 1) + ".";
     const top = Math.max(...E.years.map((y) => y[1]));
     $("#hnYears").innerHTML = E.years.map(([y, n]) => bar(y === now ? y + ", January–" + through : y === 2020 ? "2020 (pandemic limits on evictions)" : y, n0(n), n / top)).join("");
@@ -306,8 +352,9 @@
     const sum = (i) => D.awards.reduce((s, a) => s + a[i], 0);
     $("#hnAwardSay").textContent = "The state's award lists for " + D.awards.length + " funding rounds from 2020 to 2026 include " + sum(1) + " Indianapolis projects with " + n0(sum(2)) + " units.";
     $("#hnAwards").innerHTML = D.awards.map(([round, projects, units, file]) => cells('<a href="https://www.in.gov/ihcda/files/' + file + '" target="_blank" rel="noopener">' + round + "</a>", [projects, n0(units)])).join("");
+    }
 
-    const total = (b) => b[1] + b[2] + b[3];
+    if ($("#hnBeds")) {
     fill(".hn-beds", n0(total(D.beds[D.beds.length - 1])));
     $("#hnBeds").innerHTML = D.beds.slice().reverse().map((b) => cells(b[0], [n0(total(b)), n0(b[1]), n0(b[2]), n0(b[3])])).join("");
     $("#hnProviders").innerHTML = D.providers.map(([name, n]) => cells(esc(name), [n0(n)])).join("");
@@ -315,6 +362,7 @@
     const most = Math.max(...D.students.map((s) => s[1]));
     $("#hnStudents").innerHTML = D.students.map(([y, n]) => bar(y, n0(n), n / most)).join("");
     $("#hnSchools").innerHTML = D.schools.slice().sort((a, b) => b[3] - a[3]).map(([name, a, b, c]) => cells(name, [n0(a), n0(b), n0(c)])).join("");
+    }
     folds();
   }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
 })();
