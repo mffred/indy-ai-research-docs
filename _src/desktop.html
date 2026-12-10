@@ -427,6 +427,10 @@ const PAGES = {
   ctHelp:  {t: "Help Improve Contracts", i: "ct_contribute", u: "/contracts/contribute"},
   ce:      {t: "Who Lives Here", i: "ce_people", u: "/census"},
   ceTract: {t: "Census Tract Map", i: "ce_overview", u: "/census/tracts"},
+  hsVacant: {t: "Vacant and Blighted Homes", i: "hs_boarded", u: "/housing"},
+  hsPrice: {t: "Home Prices and Incomes", i: "hs_price", u: "/housing/prices"},
+  hsOwner: {t: "Out-of-State Owners", i: "hs_owner", u: "/housing/owners"},
+  hsNeed: {t: "Rent and Homelessness", i: "hs_bed", u: "/housing/homelessness"},
   ceAbout: {t: "About the Census Data", i: "ce_about", u: "/census/about"},
   ceHelp:  {t: "Help Improve Census Pages", i: "ce_contribute", u: "/census/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
@@ -451,7 +455,8 @@ const FOLDERS = {
     ["Contracts", ["ct", "ctVend", "ctDept", "ctAmend", "ctPol", "ctAbout", "ctHelp"]],
     ["TIF", ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]]]},
   censusF: {t: "Neighborhoods", i: "ce_people", sections: [
-    ["Census", ["ce", "ceTract", "ceAbout", "ceHelp"]]]},
+    ["Census", ["ce", "ceTract", "ceAbout", "ceHelp"]],
+    ["Housing", ["hsVacant", "hsPrice", "hsOwner", "hsNeed"]]]},
   flockF:  {t: "Police", i: "camera", sections: [
     ["Flock cameras", ["flock", "flock395", "flockOpt", "flockExp", "flockGo", "flockPr", "flockRec", "cancel"]],
     ["IMPD", ["police", "policeAsk", "policeClear", "policeCrime", "policeCon", "policeForce", "policeRec", "policeFund", "policeResp"]],
@@ -1049,14 +1054,14 @@ function camWin(){
     cancelAnimationFrame(frame); canvas.hidden = !on; video.classList.toggle("off", on);
     if (on) draw();
   }
-  // Camera Lab: a separate window, so it can sit outside the part of the screen being streamed
-  function labWin(){
-    if (wins.has("camlab")) { const w = wins.get("camlab"); w.classList.remove("shaded"); return activate(w); }
   function setTop(on){
     store.set("cam.top", on ? "1" : "0"); win.classList.toggle("ontop", on);
     win.style.zIndex = ++zTop + (on ? 50000 : 0);
   }
   if (store.get("cam.top") === "1") setTop(true);
+  // Camera Lab: a separate window, so it can sit outside the part of the screen being streamed
+  function labWin(){
+    if (wins.has("camlab")) { const w = wins.get("camlab"); w.classList.remove("shaded"); return activate(w); }
     const c0 = cascade, lab = makeWin("camlab", "Camera Lab", null, "camlab", 320, 470); cascade = c0; wins.set("camlab", lab);
     lab.style.left = Math.max(8, Math.min(desk.clientWidth - 328, win.offsetLeft + win.offsetWidth + 10)) + "px";
     lab.style.top = Math.max(6, Math.min(desk.clientHeight - lab.offsetHeight - 6, win.offsetTop)) + "px";
@@ -1071,11 +1076,11 @@ function camWin(){
       `<div class="row"><label><input type="checkbox" data-top>Always on top of other windows</label></div><hr>` +
       `<label>Name<input type="text" data-name maxlength="30" placeholder="My filter"></label>` +
       `<div class="row"><button type="button" class="pbtn def" data-save>Save filter</button><button type="button" class="pbtn" data-del>Delete</button><button type="button" class="pbtn" data-reset>Reset</button></div>`;
+    const top = $("[data-top]", box); top.checked = win.classList.contains("ontop");
+    top.onchange = () => { setTop(top.checked); };
     const preset = $("[data-preset]", box), name = $("[data-name]", box), del = $("[data-del]", box);
     function show(chosen){
       const saved = mine(), opt = k => `<option value="${esc(k)}">${esc(k)}</option>`;
-    const top = $("[data-top]", box); top.checked = win.classList.contains("ontop");
-    top.onchange = () => { setTop(top.checked); };
       preset.innerHTML = `<option value="">Custom</option>` + Object.keys(CAM_BUILTIN).map(opt).join("") + Object.keys(saved).map(opt).join("");
       preset.value = chosen || ""; del.disabled = !Object.hasOwn(saved, preset.value);
       box.querySelectorAll("[data-fx]").forEach(el => {

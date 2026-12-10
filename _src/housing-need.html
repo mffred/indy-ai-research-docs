@@ -1,0 +1,279 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/*CE_CSS*/
+.ts-filters .ts-check{max-width:100%;min-width:0}
+.ts-filters .ts-sel{min-width:0;max-width:100%}
+.hn-lab{font:700 12px/18px var(--ps-sans,system-ui);width:22px!important;height:18px!important;text-align:center;color:#17244f;background:rgba(255,255,255,.82);border-radius:3px;pointer-events:none}
+.srcline{font-size:12.5px;color:var(--muted)}
+.srcline a{color:var(--accent)}
+.ce-row .t{flex-wrap:wrap}
+.ce-row .t span:last-child{white-space:normal}
+.hn-prog td.l{white-space:normal}
+.hn-prog small{display:block;font-size:12.5px;color:var(--ink-2)}
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="Housing pages">
+  <a href="/housing"><!--I:boarded-->Vacant and blighted</a>
+  <a href="/housing/prices"><!--I:price-->Prices and incomes</a>
+  <a href="/housing/owners"><!--I:owner-->Out-of-state owners</a>
+  <a href="/housing/homelessness" aria-current="page"><!--I:bed-->Rent and homelessness</a>
+</nav>
+
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>Low-income rent, evictions and homelessness</h1>
+  <p class="lede">How many rentals the lowest-income households can afford, how often landlords file to evict, where subsidized housing is, how many people have no home, and how many shelter beds there are. The sources cover different years, so each section says which.</p>
+</header>
+
+<section>
+  <div class="dt-tiles" id="hnTiles"></div>
+</section>
+
+<section id="gap">
+  <h2>Affordable rentals</h2>
+  <p>For every 100 of Marion County's lowest-income renter households, there were about <b class="hn-per30"></b> rentals they could afford that were either vacant or already lived in by a household like theirs. HUD calls these households "extremely low-income": they earn 30% or less of the area's median family income, adjusted for household size.</p>
+  <div class="ce-bars" id="hnGap"></div>
+  <p><span id="hnBurden"></span> Affordable here means rent and utilities take no more than 30% of income. Each group includes the ones above it in the list.</p>
+  <p class="srcline">Source: <a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noopener">HUD, Comprehensive Housing Affordability Strategy (CHAS) data</a>, Marion County, from the 2016–2020 American Community Survey.</p>
+</section>
+
+<section id="evictions">
+  <h2>Eviction filings</h2>
+  <p id="hnEvSay"></p>
+  <div class="ce-bars" id="hnYears"></div>
+  <p class="note">A filing is a court case a landlord opens. It isn't the same as a household being removed, and one household can be filed against more than once.</p>
+  <h3>By council district, <span class="hn-ry"></span></h3>
+  <p>Pick what the map shows. Click a district on the map or in the table for its figures.</p>
+  <div class="ts-filters">
+    <label class="ts-check" for="hnShow">Show <select id="hnShow" class="ts-sel"></select></label>
+    <label class="ts-check" for="hnDist">District <select id="hnDist" class="ts-sel"></select></label>
+  </div>
+  <p id="hnWhat" class="note"></p>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Indianapolis council districts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="hnLegTitle">Colors</h3><div class="dt-legend" id="hnLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="hnDetail" aria-live="polite"></div>
+    </div>
+  </div>
+  <p>Click a column to sort.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="hnTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note">District figures are estimates: each census tract's filings are split between districts by where its people live. <span id="hnUnplaced"></span> Unit counts are from HUD and are explained under <a href="#subsidized">Subsidized housing</a>.</p>
+  <p>The <a href="https://www.fhcci.org/wp-content/uploads/2026/09/9-15-26-FHCCI-Evictions-2.0-Report.pdf" target="_blank" rel="noopener">Fair Housing Center of Central Indiana's September 2026 report</a> looked at who files. For 2025, it found that over two-thirds of filings came from apartment properties, and that subsidized apartment properties filed 10.4 cases per 100 units, against 21.1 for apartment properties overall. It also found higher filing rates in majority Black and Hispanic neighborhoods than in majority white ones at similar incomes.</p>
+  <p class="srcline">Source: <a href="https://evictionlab.org/eviction-tracking/indianapolis-in/" target="_blank" rel="noopener">Eviction Lab, Eviction Tracking System</a>, monthly filings by census tract. Renter households: Census Bureau, American Community Survey 2020–2024.</p>
+</section>
+
+<section id="subsidized">
+  <h2>Subsidized housing</h2>
+  <p>Three federal programs that HUD publishes property by property. Don't add them together: one apartment can be counted in more than one.</p>
+  <div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Program</th><th scope="col">Properties</th><th scope="col">Units</th></tr></thead><tbody id="hnPrograms"></tbody></table></div>
+  <p>Rent vouchers, which tenants use in private housing, aren't shown. HUD hides the count in about half of the county's census tracts, so the tracts don't add up to a total.</p>
+  <h3>Newer tax-credit awards</h3>
+  <p id="hnAwardSay"></p>
+  <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">Award round</th><th scope="col">Indianapolis projects</th><th scope="col">Units</th></tr></thead><tbody id="hnAwards"></tbody></table></div>
+  <p class="srcline">Sources: <a href="https://hudgis-hud.opendata.arcgis.com/" target="_blank" rel="noopener">HUD open data</a> (search "Low-Income Housing Tax Credit Properties", "Multifamily Properties - Assisted" and "Public Housing Developments"). Awards: Indiana Housing and Community Development Authority, linked in each row.</p>
+</section>
+
+<section id="homeless">
+  <h2>Homelessness</h2>
+  <p>Once a year, volunteers and outreach workers count the people in shelters, in transitional housing and outside on one night in late January. On January 28, 2026, they counted <b>1,821</b>: 1,346 in emergency shelters, 203 in transitional housing and 272 outside. The total was 6 higher than in 2025, and the number outside was 18% lower.</p>
+  <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">January count</th><th scope="col">Total</th><th scope="col">In shelter</th><th scope="col">Outside</th></tr></thead><tbody id="hnCount"></tbody></table></div>
+  <p class="note">The 2021 count was affected by COVID-19. The 2026 count was taken in unusual cold, about −4°F.</p>
+  <h3>What the coalition that runs the count also reports</h3>
+  <ul>
+    <li>Black residents were 56% of the people counted in 2026 and 27% of the county's population.</li>
+    <li>In 2025, between 200 and 400 people became homeless for the first time each month.</li>
+    <li>Its Streets to Home Indy program had moved 220 people from outside into housing as of July 27, 2026, and 95% were still housed.</li>
+    <li>97% of people in permanent supportive housing (long-term rent help with services) stayed housed in fiscal year 2025.</li>
+  </ul>
+  <p class="srcline">Source: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Coalition for Homelessness Intervention and Prevention, Indianapolis State of Homelessness</a>, July 28, 2026 (slides 17–37, 61–75).</p>
+</section>
+
+<section id="shelters">
+  <h2>Shelter beds</h2>
+  <p>In January 2025, Indianapolis had <b class="hn-beds"></b> emergency shelter beds. These figures show how many beds exist on one night, not how many are open today. If you need a bed now, call 211.</p>
+  <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">January count</th><th scope="col">Total</th><th scope="col">Year-round</th><th scope="col">Winter only</th><th scope="col">Overflow</th></tr></thead><tbody id="hnBeds"></tbody></table></div>
+  <h3>Empty beds aren't always usable</h3>
+  <p>On the night of the January 2026 count, 335 emergency shelter beds were empty and 272 people were outside. The coalition that runs the count says:</p>
+  <ul>
+    <li>Most empty beds were reserved for certain groups, such as people fleeing violence, people on a housing waitlist or women with children.</li>
+    <li>Some can't take people with certain disabilities or health conditions, support animals or some kinds of households.</li>
+    <li>A quarter of emergency beds are open only December through March.</li>
+  </ul>
+  <h3>Who runs the beds, January 2025</h3>
+  <div class="fold" data-unit="providers" data-rows="6"><div class="fold-body"><div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Provider</th><th scope="col">Emergency beds</th></tr></thead><tbody id="hnProviders"></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p class="note">Winter-only and overflow beds are included. Transitional housing, which had another 222 beds, isn't.</p>
+  <h3>A new shelter</h3>
+  <p>A city-backed shelter with 150 beds and few conditions for entry is <a href="https://www.indy.gov/activity/homelessness-initiatives" target="_blank" rel="noopener">scheduled to open in 2027</a>. The <a href="https://www.wishtv.com/news/politics/state-city-leaders-break-ground-on-32m-emergency-shelter-in-indianapolis/" target="_blank" rel="noopener">$32 million project</a> has $20 million from the state and $12 million from the city.</p>
+  <p class="srcline">Sources: HUD Housing Inventory Count reports for the Indianapolis Continuum of Care, <a href="https://files.hudexchange.info/reports/published/CoC_HIC_CoC_IN-503-2025_IN_2025.pdf" target="_blank" rel="noopener">2025</a> and <a href="https://files.hudexchange.info/reports/published/CoC_HIC_CoC_IN-503-2024_IN_2024.pdf" target="_blank" rel="noopener">2024</a>. Empty beds: <a href="https://www.chipindy.org/wp-content/uploads/2026/07/7.28.2026-State-of-Homelessness-Slides-for-Public-Dissemination.pdf" target="_blank" rel="noopener">Indianapolis State of Homelessness</a>, July 2026, slides 26–31.</p>
+</section>
+
+<section id="students">
+  <h2>Homeless students</h2>
+  <p>Schools use a wider definition than the January count. It includes children staying with another family because they lost their housing, and those living in motels. That's one reason Marion County schools reported <b>4,988</b> homeless students in 2023, far more than the one-night count of people of all ages.</p>
+  <div class="ce-bars" id="hnStudents"></div>
+  <h3>Largest district counts</h3>
+  <div class="tbl-wrap"><table class="pw-table"><thead><tr><th class="l" scope="col">School district</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th></tr></thead><tbody id="hnSchools"></tbody></table></div>
+  <p class="note">Years are as labeled in the report. Charter schools aren't listed. A higher count can mean a district is better at identifying students, not only that it has more.</p>
+  <p class="srcline">Source: <a href="https://brightlanelearning.org/wp-content/uploads/2025/02/Final_Homeless-Education-Report_2024.pdf" target="_blank" rel="noopener">Brightlane Learning, Homeless Education 2024 report</a>, tables 1 and 3, using Indiana Department of Education data.</p>
+</section>
+
+<section id="money">
+  <h2>The city's federal housing grants</h2>
+  <p>The city's draft plan for 2026 lists about $16.2 million in four yearly grants from HUD. This isn't all of the public money spent on housing or homelessness.</p>
+  <div class="tbl-wrap"><table class="pw-table hn-prog"><thead><tr><th class="l" scope="col">Grant</th><th class="l" scope="col">Mainly for</th><th scope="col">2026</th></tr></thead><tbody>
+    <tr><td class="l">Community Development Block Grant</td><td class="l">Neighborhoods, home repair, services</td><td>$8,968,202</td></tr>
+    <tr><td class="l">HOME</td><td class="l">Affordable housing</td><td>$3,783,846</td></tr>
+    <tr><td class="l">Housing Opportunities for Persons With AIDS</td><td class="l">Housing for people with HIV/AIDS</td><td>$2,693,791</td></tr>
+    <tr><td class="l">Emergency Solutions Grant</td><td class="l">Homeless shelter and prevention</td><td>$778,735</td></tr>
+  </tbody></table></div>
+  <p class="srcline">Source: <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmpvau28u2vvl07lj7oopiq9r" target="_blank" rel="noopener">City of Indianapolis 2026 Annual Action Plan</a>, draft of June 1, 2026.</p>
+</section>
+
+<section id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>The affordability figures are the oldest.</b> They cover 2016–2020, before rents rose after the pandemic. They're survey estimates with margins of error not shown here.</li>
+    <li><b>There's no neighborhood count of homelessness.</b> The January count is published for the county as a whole.</li>
+    <li><b>The tax-credit list has gaps.</b> HUD's data stops at projects opened in 2020, and the newer state award lists here don't cover every round.</li>
+    <li><b>An award isn't a finished building.</b></li>
+    <li><b>These figures don't show cause.</b> A district with many subsidized units and many filings doesn't mean one leads to the other.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How it's worked out</h2>
+  <ul>
+    <li><b>Rentals per 100 households:</b> HUD's count of rentals that are affordable at an income level and are vacant or occupied by a household at or below it, divided by the renter households at or below it.</li>
+    <li><b>Filings per 100 renter households:</b> a district's estimated filings in one year divided by its renter households. Tracts are split between districts by where their people lived in 2020, as on the <a href="/census/about">Census pages</a>.</li>
+    <li><b>Map:</b> the five colors are equal steps between the lowest and highest district. District outlines are from City of Indianapolis GIS; the street map is <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+    <li><b>Subsidized units by district:</b> each property is placed by HUD's map point. Tax-credit units are the low-income units only.</li>
+    <li><b>Homeless counts, shelter beds, school counts, awards and grants</b> are typed in from the linked documents.</li>
+  </ul>
+  <p>Built by <code>_src/housing-data/need.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/need.json">need.json</a>. Downloaded <span class="hn-built"></span>.</p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const date = (s, o) => new Date(s + "T12:00:00").toLocaleDateString("en-US", o || { month: "long", day: "numeric", year: "numeric" });
+
+/*HS_COMMON*/
+
+  fetch("/housing/need.json").then((r) => r.json()).then((D) => {
+    const fill = (c, v) => document.querySelectorAll(c).forEach((e) => { e.textContent = v; });
+    const G = D.gap, E = D.evictions, per = (b) => Math.round(100 * b.homes / b.households);
+    const bar = (label, value, share) => '<div class="ce-row"><div class="t"><span>' + label + "</span><span>" + value + '</span></div><div class="ce-bar"><b style="width:' + Math.min(100, 100 * share) + '%"></b></div></div>';
+    const cells = (first, rest) => '<tr><td class="l">' + first + "</td>" + rest.map((v) => "<td>" + v + "</td>").join("") + "</tr>";
+    const year = E.years.find((y) => y[0] === E.rateYear)[1];
+    const count = D.count[D.count.length - 1], pupils = D.students[D.students.length - 1];
+    fill(".hn-per30", per(G.bands[0])); fill(".hn-ry", E.rateYear); fill(".hn-built", date(D.built));
+
+    const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
+    $("#hnTiles").innerHTML = tile(per(G.bands[0]), "affordable, available rentals per 100 lowest-income renter households, " + G.years.replace("-", "–"))
+      + tile(n0(year), "eviction filings in " + E.rateYear) + tile(n0(count[1]), "people homeless on one night in January " + count[0]) + tile(n0(pupils[1]), "homeless students in Marion County schools, " + pupils[0]);
+
+    $("#hnGap").innerHTML = G.bands.map((b) => bar("Households earning " + b.limit + "% of median or less", per(b) + " rentals per 100 · " + n0(b.homes) + " for " + n0(b.households), b.homes / b.households)).join("");
+    $("#hnBurden").textContent = "Of the " + n0(G.bands[0].households) + " lowest-income renter households, " + n0(G.burdened30) + " (" + Math.round(100 * G.burdened30 / G.bands[0].households) + "%) spent more than 30% of their income on housing.";
+
+    const through = date(E.through, { month: "long" }), now = +E.through.slice(0, 4), change = E.ytd[1] / E.ytd[0] - 1;
+    $("#hnEvSay").textContent = "Landlords filed " + n0(year) + " eviction cases in Marion County in " + E.rateYear + ", about " + Math.round(100 * year / E.renters) + " for every 100 renter households. From January through " + through + " " + now + " they filed " + n0(E.ytd[1]) + ", " + Math.abs(Math.round(100 * change)) + "% " + (change < 0 ? "fewer" : "more") + " than in the same months of " + (now - 1) + ".";
+    const top = Math.max(...E.years.map((y) => y[1]));
+    $("#hnYears").innerHTML = E.years.map(([y, n]) => bar(y === now ? y + ", January–" + through : y === 2020 ? "2020 (pandemic limits on evictions)" : y, n0(n), n / top)).join("");
+    $("#hnUnplaced").textContent = n0(E.unplaced) + " filings in " + E.rateYear + " have no tract and aren't in any district.";
+
+    let sk = "rate", sd = -1, mk = "rate", dSel = null, map = null, layer = null;
+    const NAVY = "#17244f", BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+    const one = (v) => v.toFixed(1), ll = (c) => [c[1], c[0]];
+    // key: [menu label, short label, format, what it means]
+    const M = {
+      rate: ["Eviction filings per 100 renter households", "Per 100 renter households", one, "Filings in " + E.rateYear + " for every 100 households that rent. Darker means filings are more common."],
+      filings: ["Number of eviction filings", "Filings", n0, "Eviction cases filed in " + E.rateYear + ". Districts with more renters tend to have more."],
+      lihtc: ["Tax-credit units", "Tax-credit units", n0, "Low-income units in Low-Income Housing Tax Credit properties that opened by " + D.programs.lihtc.newest + "."],
+      assisted: ["HUD-assisted units", "HUD-assisted units", n0, "Apartments with federal rent help tied to the building."],
+    };
+    const pick = (n) => { dSel = n; $("#hnDist").value = n || ""; draw(); table(); fit(); };
+    function detail() {
+      const d = D.districts.find((x) => x.n === dSel);
+      const county = { rate: one(100 * year / E.renters), filings: n0(year), lihtc: n0(D.programs.lihtc.units), assisted: n0(D.programs.assisted.units) };
+      const rows = Object.keys(M).map((k) => '<tr><td class="l" style="white-space:normal">' + M[k][1] + "</td>" + (d ? "<td>" + M[k][2](d[k]) + "</td>" : "") + "<td>" + county[k] + "</td></tr>").join("");
+      $("#hnDetail").innerHTML = "<h3>" + (d ? "District " + d.n : "Marion County") + "</h3>" + (d ? '<p style="margin:0;font-size:14px">' + esc(d.member) + "</p>" : "")
+        + '<div class="tbl-wrap"><table><thead><tr><th class="l"></th>' + (d ? "<th>District</th>" : "") + "<th>County</th></tr></thead><tbody>" + rows + "</tbody></table></div>"
+        + (d ? "" : '<p class="note" style="margin:0">Click a district to compare it.</p>');
+    }
+    function fit() {
+      if (!map) return;
+      const d = D.districts.find((x) => x.n === dSel);
+      map.fitBounds(L.latLngBounds((d ? [d] : D.districts).flatMap((x) => x.polys.flatMap((p) => p[0])).map(ll)), { padding: [12, 12] });
+    }
+    function draw() {
+      const m = M[mk], vals = D.districts.map((d) => d[mk]), lo = Math.min(...vals), step = (Math.max(...vals) - lo) / 5;
+      const br = [1, 2, 3, 4].map((i) => mk === "rate" ? Math.round(10 * (lo + i * step)) / 10 : Math.round(lo + i * step));
+      const color = (v) => BLUE[br.filter((b) => v >= b).length];
+      $("#hnWhat").textContent = m[3];
+      $("#hnLegTitle").textContent = m[0];
+      $("#hnLegend").innerHTML = BLUE.map((c, i) => '<div><span class="ce-sw" style="background-color:' + c + '"></span>' + (i === 0 ? "Under " + m[2](br[0]) : i === 4 ? m[2](br[3]) + " or more" : m[2](br[i - 1]) + " to under " + m[2](br[i])) + "</div>").join("");
+      if (map) {
+        if (layer) map.removeLayer(layer);
+        let chosen = null;
+        layer = L.layerGroup(D.districts.map((d) => {
+          const on = d.n === dSel;
+          const pg = L.polygon(d.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: on ? 3.5 : 1, fillColor: color(d[mk]), fillOpacity: !dSel || on ? 0.82 : 0.4 });
+          pg.bindTooltip("<b>District " + d.n + "</b> · " + esc(d.member) + "<br>" + m[1] + ": " + m[2](d[mk]), { className: "dt-tt", sticky: true });
+          pg.on("click", () => pick(on ? null : d.n));
+          if (on) chosen = pg;
+          return pg;
+        })).addTo(map);
+        if (chosen) chosen.bringToFront();
+      }
+      detail();
+    }
+    const cols = [["n", "District"], ["member", "Councilor"], ["filings", "Filings"], ["rate", "Per 100 renter households"], ["lihtc", "Tax-credit units"], ["assisted", "HUD-assisted units"]];
+    function table() {
+      const rows = D.districts.slice().sort((a, b) => (a[sk] > b[sk] ? 1 : a[sk] < b[sk] ? -1 : 0) * sd);
+      $("#hnTable thead tr").innerHTML = cols.map(([k, t]) => '<th scope="col"' + (k === "n" || k === "member" ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#hnTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } table(); });
+      $("#hnTable tbody").innerHTML = rows.map((d) => '<tr tabindex="0" data-n="' + d.n + '"' + (d.n === dSel ? ' class="sel"' : "") + '><td class="l">' + d.n + '</td><td class="l">' + esc(d.member) + "</td><td>" + n0(d.filings) + "</td><td>" + d.rate.toFixed(1) + "</td><td>" + n0(d.lihtc) + "</td><td>" + n0(d.assisted) + "</td></tr>").join("");
+      $("#hnTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { pick(+tr.dataset.n); $("#hnShow").scrollIntoView({ behavior: "smooth" }); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    }
+    $("#hnShow").innerHTML = Object.keys(M).map((k) => '<option value="' + k + '">' + M[k][0] + "</option>").join("");
+    $("#hnDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((d) => '<option value="' + d.n + '">District ' + d.n + " · " + esc(d.member) + "</option>").join("");
+    $("#hnShow").onchange = () => { mk = $("#hnShow").value; draw(); };
+    $("#hnDist").onchange = () => pick(+$("#hnDist").value || null);
+    if (window.L) {
+      map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      fit();
+      D.districts.forEach((d) => {
+        const big = d.polys.slice().sort((a, b) => b[0].length - a[0].length)[0];
+        L.marker(L.latLngBounds(big[0].map(ll)).getCenter(), { icon: L.divIcon({ className: "hn-lab", html: d.n }), interactive: false, keyboard: false }).addTo(map);
+      });
+    } else $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>';
+    draw(); table();
+
+    const P = D.programs;
+    $("#hnPrograms").innerHTML = [
+      ["Low-Income Housing Tax Credit", P.lihtc, "Privately owned, with rent limits. Low-income units only; newest project opened in " + P.lihtc.newest + "."],
+      ["HUD-assisted apartments", P.assisted, "Privately owned, with federal rent help tied to the building."],
+      ["Public housing", P.public, "Owned by the Indianapolis Housing Agency."],
+    ].map(([name, p, note]) => cells(name + "<small>" + note + "</small>", [n0(p.places), n0(p.units)])).join("");
+    const sum = (i) => D.awards.reduce((s, a) => s + a[i], 0);
+    $("#hnAwardSay").textContent = "The state's award lists for " + D.awards.length + " funding rounds from 2020 to 2026 include " + sum(1) + " Indianapolis projects with " + n0(sum(2)) + " units.";
+    $("#hnAwards").innerHTML = D.awards.map(([round, projects, units, file]) => cells('<a href="https://www.in.gov/ihcda/files/' + file + '" target="_blank" rel="noopener">' + round + "</a>", [projects, n0(units)])).join("");
+
+    const total = (b) => b[1] + b[2] + b[3];
+    fill(".hn-beds", n0(total(D.beds[D.beds.length - 1])));
+    $("#hnBeds").innerHTML = D.beds.slice().reverse().map((b) => cells(b[0], [n0(total(b)), n0(b[1]), n0(b[2]), n0(b[3])])).join("");
+    $("#hnProviders").innerHTML = D.providers.map(([name, n]) => cells(esc(name), [n0(n)])).join("");
+    $("#hnCount").innerHTML = D.count.slice().reverse().map(([y, t, s, u]) => cells(y, [n0(t), n0(s), n0(u)])).join("");
+    const most = Math.max(...D.students.map((s) => s[1]));
+    $("#hnStudents").innerHTML = D.students.map(([y, n]) => bar(y, n0(n), n / most)).join("");
+    $("#hnSchools").innerHTML = D.schools.slice().sort((a, b) => b[3] - a[3]).map(([name, a, b, c]) => cells(name, [n0(a), n0(b), n0(c)])).join("");
+    folds();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>

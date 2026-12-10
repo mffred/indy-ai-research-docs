@@ -1,0 +1,205 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+/*CE_CSS*/
+</style>
+<main class="dt">
+<nav class="subnav" aria-label="Housing pages">
+  <a href="/housing"><!--I:boarded-->Vacant and blighted</a>
+  <a href="/housing/prices" aria-current="page"><!--I:price-->Prices and incomes</a>
+  <a href="/housing/owners"><!--I:owner-->Out-of-state owners</a>
+  <a href="/housing/homelessness"><!--I:bed-->Rent and homelessness</a>
+</nav>
+
+<header>
+  <div class="eyebrow">Indianapolis and Marion County · Housing</div>
+  <h1>Are homes affordable for the people who live nearby?</h1>
+  <p class="lede">This map sets what homes are worth, and what rent costs, against what households in the same census tract earn. A high price-to-income figure means homes are expensive for local incomes. It doesn't mean a house is priced wrong. Type an address to compare its tract with the county.</p>
+</header>
+
+<section>
+  <div class="dt-tiles" id="hsTiles"></div>
+  <p class="note">Census Bureau survey estimates for <span class="hs-acs"></span>, pooled over five years. Home values are what owners said their homes were worth, not sale prices.</p>
+</section>
+
+<section id="map">
+  <h2>The map</h2>
+  <div class="dt-search">
+    <label for="dtAddr">Find your neighborhood</label>
+    <form id="dtSearch" autocomplete="off" role="search">
+      <div class="dt-field">
+        <input id="dtAddr" type="text" inputmode="search" placeholder="Street address, e.g. 200 E Washington St" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dtSugg" aria-describedby="dtPriv">
+        <ul class="dt-sugg" id="dtSugg" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" class="dt-go">Look it up</button>
+    </form>
+    <p class="dt-found" id="dtFound" role="status" hidden></p>
+    <p class="note" id="dtPriv" style="margin:0">Addresses are looked up with the City of Indianapolis address service. This site doesn't save what you type.</p>
+  </div>
+  <div class="ts-filters">
+    <label class="ts-check" for="hsShow">Show <select id="hsShow" class="ts-sel"></select></label>
+    <label class="ts-check" for="hsDist">District <select id="hsDist" class="ts-sel"></select></label>
+    <label class="ts-check" for="hsWeak"><input type="checkbox" id="hsWeak" checked> Stripe estimates with wide margins</label>
+  </div>
+  <p id="hsWhat" class="note"></p>
+  <div class="dt-map">
+    <div class="dt-mapbox"><div id="ceTractMap" role="region" aria-label="Map of Marion County census tracts shaded by the chosen measure"></div></div>
+    <div class="dt-side">
+      <div class="dt-panel"><h3 id="hsLegTitle">Colors</h3><div class="dt-legend" id="hsLegend"></div></div>
+      <div class="dt-panel dt-det ce-det" id="hsDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="districts">
+  <h2>By council district</h2>
+  <p>District medians are estimated from value and income brackets. Click a column to sort, or a row to see that district on the map.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body"><div class="tbl-wrap"><table id="hsTable" class="pw-table"><thead><tr></tr></thead><tbody></tbody></table></div></div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+</section>
+
+<section id="limits">
+  <h2>Before you use these numbers</h2>
+  <ul>
+    <li><b>Values are owners' estimates.</b> The survey asks owners what their home would sell for. These aren't sales or tax assessments.</li>
+    <li><b>They're not current.</b> Five years of answers (<span class="hs-acs"></span>) are pooled, so recent price changes show up only partly.</li>
+    <li><b>The two halves count different people.</b> Home value covers owner-occupied homes; income covers all households, renters included. A tract with a few costly homes and many lower-income renters can show a very high figure.</li>
+    <li><b>Margins can be wide.</b> Striped tracts have a margin of error large next to the estimate. Two neighboring tracts may not truly differ.</li>
+    <li><b>A low figure isn't the same as easy to afford.</b> It leaves out mortgage rates, property taxes, insurance, repairs and down payments.</li>
+    <li><b>It doesn't show why.</b> This page doesn't test what causes prices or incomes to differ.</li>
+  </ul>
+</section>
+
+<section id="method">
+  <h2>How it's worked out</h2>
+  <ul>
+    <li><b>Price-to-income:</b> the median value of owner-occupied homes divided by the median household income. 3.0 means a typical home is worth three years of a typical household's income. Its margin uses the Census Bureau's formula for a ratio.</li>
+    <li><b>Rent:</b> median gross rent, which includes utilities. <b>Rent burden:</b> the share of renter households paying 30% or more of their income in gross rent.</li>
+    <li><b>District figures:</b> each tract is split between districts by where its people lived in 2020, as on the <a href="/census/about">Census pages</a>. Medians are estimated from brackets and carry no margin here. <span id="hsCheck"></span></li>
+    <li><b>Wide margin:</b> coefficient of variation over 30%.</li>
+  </ul>
+  <p>Built by <code>_src/housing-data/prices.py</code> in the site's <a href="https://github.com/mffred/indy-ai-research-docs" target="_blank" rel="noopener">public repository</a>, which writes <a href="/housing/prices.json">prices.json</a>.</p>
+</section>
+
+<footer class="dt-sources">
+  <div class="eyebrow">Sources</div>
+  <ol>
+    <li>U.S. Census Bureau, American Community Survey <span class="hs-acs"></span> 5-year estimates, tables B19001, B19013, B25064, B25070, B25075 and B25077, from the <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/" target="_blank" rel="noopener">ACS summary files</a>. Downloaded <span class="hs-built"></span>.</li>
+    <li>Ratio and proportion margins: <a href="https://www.census.gov/programs-surveys/acs/library/handbooks/general.html" target="_blank" rel="noopener">Understanding and Using American Community Survey Data</a>, chapter 8.</li>
+    <li>Tract outlines: <a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/6" target="_blank" rel="noopener">TIGERweb</a>. Council districts: City of Indianapolis GIS. Addresses: the City of Indianapolis address locator. Street map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</li>
+  </ol>
+</footer>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ceStripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" fill="rgba(23,36,79,.5)"/></pattern></defs></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const n0 = (n) => Math.round(n).toLocaleString("en-US");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const usd = (v) => "$" + n0(v), usdK = (v) => "$" + Math.round(v / 1000) + "K";
+  const x1 = (v) => v.toFixed(1), pc = (v) => Math.round(100 * v) + "%";
+  const NAVY = "#17244f", BLUE = ["#e6edf8", "#b5c8e8", "#7d9dd4", "#4470b8", "#1c3a78"];
+  // key: [menu label, short label, format, margin format, what it means]
+  const M = {
+    ratio: ["Home price against income", "Price ÷ income", x1, (m) => "± " + m.toFixed(1), "Years of a typical household's income that a typical home is worth. Higher means less affordable for people living there."],
+    value: ["Typical home value", "Home value", usdK, (m) => "± " + usdK(m), "Median value of owner-occupied homes, as estimated by their owners."],
+    income: ["Typical household income", "Income", usdK, (m) => "± " + usdK(m), "Median income of all households, owners and renters."],
+    rent: ["Typical monthly rent", "Rent", usd, (m) => "± " + usd(m), "Median gross rent, including utilities."],
+    burden: ["Renters paying 30%+ of income in rent", "Rent burden", pc, (m) => "± " + Math.round(100 * m) + " pts", "Share of renter households paying 30% or more of their income in rent and utilities."],
+  };
+  const KEYS = Object.keys(M), DKEYS = ["ratio", "value", "income", "burden"];
+  const weak = (v) => !v || !v[0] || v[1] / 1.645 / v[0] > 0.3;
+
+/*HS_COMMON*/
+
+  fetch("/housing/prices.json").then((r) => r.json()).then((D) => {
+    const C = D.county, fill = (c, v) => document.querySelectorAll(c).forEach((e) => { e.textContent = v; });
+    fill(".hs-acs", D.acs); fill(".hs-built", new Date(D.built + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }));
+    const tile = (v, l) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>";
+    $("#hsTiles").innerHTML = tile(usd(C.value[0]), "typical home value in Marion County, ± " + usd(C.value[1])) + tile(usd(C.income[0]), "typical household income, ± " + usd(C.income[1]))
+      + tile(x1(C.ratio[0]) + "×", "home value as a multiple of income") + tile(usd(C.rent[0]), "typical monthly rent with utilities, ± " + usd(C.rent[1])) + tile(pc(C.burden[0]), "of renters pay 30% or more of their income in rent");
+    $("#hsCheck").textContent = "Run on the whole county, the bracket method gives a home value of " + usd(C.bracketCheck.value) + " (published " + usd(C.value[0]) + ") and an income of " + usd(C.bracketCheck.income) + " (published " + usd(C.income[0]) + ").";
+
+    let sk = "ratio", sd = -1, mk = "ratio", dSel = null, tSel = null, map = null, layer = null;
+    const name = (t) => (+t.t / 100).toFixed(2).replace(/\.00$/, "");
+    const ll = (c) => [c[1], c[0]];
+    function table() {
+      const rows = D.districts.slice().sort((a, b) => { const v = (d) => sk === "burden" ? d.burden[0] : d[sk]; return (v(a) > v(b) ? 1 : v(a) < v(b) ? -1 : 0) * sd; });
+      const cols = [["n", "District"], ["member", "Councilor"]].concat(DKEYS.map((k) => [k, M[k][1]]));
+      $("#hsTable thead tr").innerHTML = cols.map(([k, t]) => '<th scope="col"' + (k === "n" || k === "member" ? ' class="l"' : "") + '><button type="button" data-k="' + k + '"' + (k === sk ? ' aria-sort="' + (sd > 0 ? "ascending" : "descending") + '"' : "") + ">" + t + "</button></th>").join("");
+      $("#hsTable thead").querySelectorAll("button").forEach((b) => b.onclick = () => { const k = b.dataset.k; if (k === sk) sd = -sd; else { sk = k; sd = k === "n" || k === "member" ? 1 : -1; } table(); });
+      $("#hsTable tbody").innerHTML = rows.map((d) => '<tr tabindex="0" data-n="' + d.n + '"' + (d.n === dSel ? ' class="sel"' : "") + '><td class="l">' + d.n + '</td><td class="l">' + esc(d.member) + "</td><td>" + x1(d.ratio) + "</td><td>" + usd(d.value) + "</td><td>" + usd(d.income) + "</td><td>" + pc(d.burden[0]) + "</td></tr>").join("");
+      $("#hsTable tbody").querySelectorAll("tr").forEach((tr) => { const go = () => { dSel = +tr.dataset.n; tSel = null; $("#hsDist").value = dSel; draw(); fit(); $("#map").scrollIntoView({ behavior: "smooth" }); }; tr.onclick = go; tr.onkeydown = (e) => { if (e.key === "Enter") go(); }; });
+    }
+    function detail() {
+      const t = D.tracts.find((x) => x.t === tSel), d = !t && D.districts.find((x) => x.n === dSel);
+      const title = t ? "Tract " + name(t) : d ? "District " + d.n : "Marion County";
+      const where = t ? "In " + Object.entries(t.dw).sort((x, y) => y[1] - x[1]).map(([n]) => "District " + n).join(", ") : d ? esc(d.member) : "";
+      const mine = (k) => { if (t) return t[k] ? M[k][2](t[k][0]) + ' <span style="color:var(--ink-2)">' + M[k][3](t[k][1]) + "</span>" + (weak(t[k]) ? ' <span class="weak">*</span>' : "") : "–"; if (k === "burden") return pc(d.burden[0]); return d[k] == null ? "–" : M[k][2](d[k]); };
+      const one = t || d;
+      const rows = KEYS.map((k) => '<tr><td class="l" style="white-space:normal">' + M[k][1] + "</td>" + (one ? "<td>" + mine(k) + "</td>" : "") + "<td>" + M[k][2](C[k][0]) + "</td></tr>").join("");
+      let say = "";
+      if (t && t.ratio) {
+        const gap = t.ratio[0] - C.ratio[0], unsure = Math.abs(gap) <= Math.hypot(t.ratio[1], C.ratio[1]);
+        say = "<p style=\"margin:0;font-size:14px\"><b>" + (unsure ? "Too close to tell apart from the county." : gap > 0 ? "Homes here are expensive for local incomes, compared with the county." : "Homes here are affordable for local incomes, compared with the county.") + "</b></p>";
+      }
+      $("#hsDetail").innerHTML = "<h3>" + title + "</h3>" + (where ? '<p style="margin:0;font-size:14px">' + where + "</p>" : "") + say + '<div class="tbl-wrap"><table><thead><tr><th class="l"></th>' + (one ? "<th>Here</th>" : "") + "<th>County</th></tr></thead><tbody>" + rows + "</tbody></table></div>"
+        + '<p class="note" style="margin:0">' + (t ? '<span class="weak">*</span> Wide margin: treat as a rough guide.' : d ? "District rent isn't estimated." : "Click a tract to compare it.") + "</p>";
+    }
+    function fit() {
+      if (!map) return;
+      const d = D.districts.find((x) => x.n === dSel);
+      map.fitBounds(L.latLngBounds((d ? d.polys.flatMap((p) => p[0]) : D.tracts.flatMap((t) => t.rings.flat())).map(ll)), { padding: [12, 12] });
+    }
+    function draw() {
+      const m = M[mk], stripe = $("#hsWeak").checked;
+      $("#hsWhat").textContent = m[4];
+      const vals = D.tracts.filter((t) => t[mk]).map((t) => t[mk][0]).sort((a, b) => a - b);
+      const br = [1, 2, 3, 4].map((i) => vals[Math.floor(i * vals.length / 5)]);
+      const color = (v) => { if (!v) return "#cfcfcf"; let k = 0; while (k < 4 && v[0] >= br[k]) k++; return BLUE[k]; };
+      const sw = (c, t, cls) => '<div><span class="ce-sw' + (cls || "") + '" style="background-color:' + c + '"></span>' + t + "</div>";
+      $("#hsLegTitle").textContent = m[0];
+      $("#hsLegend").innerHTML = BLUE.map((c, i) => sw(c, i === 0 ? "Under " + m[2](br[0]) : i === 4 ? m[2](br[3]) + " or more" : m[2](br[i - 1]) + " to " + m[2](br[i]))).join("") + sw("#cfcfcf", "No estimate")
+        + (stripe ? sw("#7d9dd4", "Wide margin", " weak") : "") + '<span class="cap">Each color is about a fifth of the tracts, not an equal step.</span>';
+      if (map) {
+        if (layer) map.removeLayer(layer);
+        let chosen = null;
+        layer = L.layerGroup(D.tracts.map((t) => {
+          const v = t[mk], on = t.t === tSel, inD = !dSel || t.dw[dSel], rings = t.rings.map((r) => r.map(ll));
+          const pg = L.polygon(rings, { color: on ? NAVY : "#8a93ad", weight: on ? 3 : 0.7, fillColor: color(v), fillOpacity: inD ? 0.8 : 0.2 });
+          pg.bindTooltip("<b>Tract " + name(t) + "</b><br>" + m[1] + ": " + (v ? m[2](v[0]) + " " + m[3](v[1]) + (weak(v) ? "<br><i>Wide margin</i>" : "") : "no estimate"), { className: "dt-tt", sticky: true });
+          pg.on("click", () => { tSel = tSel === t.t ? null : t.t; draw(); });
+          if (on) chosen = pg;
+          return stripe && v && weak(v) && inD ? L.layerGroup([pg, L.polygon(rings, { stroke: false, fillOpacity: 1, className: "ce-weak", interactive: false })]) : pg;
+        })).addTo(map);
+        if (chosen) chosen.bringToFront();
+      }
+      detail(); table(); url();
+    }
+    function url() { const u = new URLSearchParams(); if (mk !== "ratio") u.set("show", mk); if (dSel) u.set("district", dSel); if (tSel) u.set("tract", tSel); history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash); }
+
+    const q = new URLSearchParams(location.search);
+    if (M[q.get("show")]) mk = q.get("show");
+    dSel = +q.get("district") || null; tSel = q.get("tract");
+    $("#hsShow").innerHTML = KEYS.map((k) => '<option value="' + k + '">' + esc(M[k][0]) + "</option>").join(""); $("#hsShow").value = mk;
+    $("#hsDist").innerHTML = '<option value="">All of Marion County</option>' + D.districts.map((d) => '<option value="' + d.n + '">District ' + d.n + (d.member ? " · " + esc(d.member) : "") + "</option>").join(""); $("#hsDist").value = dSel || "";
+    $("#hsShow").onchange = () => { mk = $("#hsShow").value; draw(); };
+    $("#hsDist").onchange = () => { dSel = +$("#hsDist").value || null; tSel = null; draw(); fit(); };
+    $("#hsWeak").onchange = draw;
+    if (window.L) {
+      map = L.map("ceTractMap", { zoomSnap: 0.25, scrollWheelZoom: false, maxZoom: 18 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: "dt-osm", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      fit();
+      L.layerGroup(D.districts.map((d) => L.polygon(d.polys.map((p) => p.map((r) => r.map(ll))), { color: NAVY, weight: 1.3, opacity: 0.6, fill: false, interactive: false, pane: "markerPane" }))).addTo(map);
+    } else $("#ceTractMap").innerHTML = '<p class="note" style="padding:16px">The map library didn’t load. Reload the page to try again.</p>';
+    addressSearch((pt, address, found) => {
+      const t = D.tracts.find((x) => inRings(pt, x.rings));
+      if (!t) return found(address + " isn't inside a Marion County census tract.", true);
+      found(address + " is in census tract " + name(t) + ".");
+      tSel = t.t; dSel = null; $("#hsDist").value = ""; draw();
+      if (map) map.fitBounds(L.latLngBounds(t.rings.flat().map(ll)), { padding: [60, 60], maxZoom: 15 });
+    });
+    draw(); folds();
+  }).catch((e) => { console.error(e); $("main").insertAdjacentHTML("afterbegin", '<p class="note">The data didn’t load. Reload the page to try again.</p>'); });
+})();
+</script>
