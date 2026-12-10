@@ -430,7 +430,9 @@ const PAGES = {
   hsVacant: {t: "Vacant and Blighted Homes", i: "hs_boarded", u: "/housing"},
   hsPrice: {t: "Home Prices and Incomes", i: "hs_price", u: "/housing/prices"},
   hsOwner: {t: "Out-of-State Owners", i: "hs_owner", u: "/housing/owners"},
-  hsNeed: {t: "Rent and Homelessness", i: "hs_bed", u: "/housing/homelessness"},
+  hsRent: {t: "Rent and Evictions", i: "hs_key", u: "/housing/rent"},
+  hsNeed: {t: "Homelessness", i: "hs_bed", u: "/housing/homelessness"},
+  hsCamp: {t: "Camping Law", i: "hs_tent", u: "/housing/camping"},
   ceAbout: {t: "About the Census Data", i: "ce_about", u: "/census/about"},
   ceHelp:  {t: "Help Improve Census Pages", i: "ce_contribute", u: "/census/contribute"},
   home:    {t: "All Docs (Home Page)", i: "readme", u: "/"},
@@ -456,7 +458,7 @@ const FOLDERS = {
     ["TIF", ["tif", "tifMoney", "tifDebt", "tifRes", "tifHelp"]]]},
   censusF: {t: "Neighborhoods", i: "ce_people", sections: [
     ["Census", ["ce", "ceTract", "ceAbout", "ceHelp"]],
-    ["Housing", ["hsVacant", "hsPrice", "hsOwner", "hsNeed"]]]},
+    ["Housing", ["hsVacant", "hsPrice", "hsOwner", "hsRent", "hsNeed", "hsCamp"]]]},
   flockF:  {t: "Police", i: "camera", sections: [
     ["Flock cameras", ["flock", "flock395", "flockOpt", "flockExp", "flockGo", "flockPr", "flockRec", "cancel"]],
     ["IMPD", ["police", "policeAsk", "policeClear", "policeCrime", "policeCon", "policeForce", "policeRec", "policeFund", "policeResp"]],

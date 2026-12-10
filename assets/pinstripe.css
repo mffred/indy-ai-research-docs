@@ -30,7 +30,7 @@ h1,h2,h3,h4{font-family:var(--ps-title) !important;font-weight:400 !important;co
 .tile .v,.date b,.detail h4{font-family:var(--ps-title) !important;font-weight:400 !important}
 svg text{font-family:var(--ps-sans) !important}
 .chip,summary,button,input,select,textarea{font-family:var(--ps-sans) !important}
-::selection{background:var(--ps-sky);color:var(--ps-navy)}
+::selection{background:var(--ps-navy);color:var(--ps-cream)}
 a{color:var(--ps-green-ink)}
 .eyebrow,.go{color:var(--ps-green-ink) !important}
 li::marker{color:var(--ps-green)}

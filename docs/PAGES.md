@@ -89,7 +89,9 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | `/housing` | `housing.html` | `housing-data/build.py`, `housing-icons.py` | Vacant and blighted homes. |
 | `/housing/prices` | `housing-prices.html`, `housing-common.js` | `housing-data/prices.py` | Home prices and incomes. |
 | `/housing/owners` | `housing-owners.html`, `housing-common.js` | `housing-data/owners.py` | Out-of-state owners. |
-| `/housing/homelessness` | `housing-need.html`, `housing-common.js` | `housing-data/need.py` | Affordable-rental gap, evictions, subsidized units, homeless counts, shelter beds. |
+| `/housing/rent` | `housing-need.html` (`data-page="rent"`), `housing-common.js` | `housing-data/need.py` | Evictions, affordable-rental gap, subsidized units. |
+| `/housing/homelessness` | `housing-need.html` (`data-page="homeless"`) | `housing-data/need.py` | Homeless counts, shelter beds, students, federal grants. |
+| `/housing/camping` | `housing-need.html` (`data-page="camping"`) | none (text) | State camping law, city rules, Streets to Home, Housing Hub. |
 
 ## Police
 
