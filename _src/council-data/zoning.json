@@ -1,0 +1,246 @@
+{
+ "fetched": "2026-12-10",
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "outcomes": [
+  "Approved",
+  "Denied",
+  "Withdrawn",
+  "Dismissed",
+  "Other"
+ ],
+ "kinds": {
+  "rezoning": {
+   "rows": 956,
+   "cases": 921,
+   "unplaced": 0,
+   "byYear": [
+    [
+     135,
+     7,
+     25,
+     0,
+     1
+    ],
+    [
+     154,
+     6,
+     25,
+     4,
+     0
+    ],
+    [
+     134,
+     7,
+     21,
+     1,
+     1
+    ],
+    [
+     131,
+     10,
+     5,
+     0,
+     3
+    ],
+    [
+     128,
+     6,
+     4,
+     0,
+     0
+    ],
+    [
+     110,
+     2,
+     1,
+     0,
+     0
+    ]
+   ]
+  },
+  "variance": {
+   "rows": 3079,
+   "cases": 1935,
+   "unplaced": 0,
+   "byYear": [
+    [
+     349,
+     25,
+     38,
+     2,
+     3
+    ],
+    [
+     249,
+     44,
+     58,
+     1,
+     0
+    ],
+    [
+     257,
+     25,
+     35,
+     2,
+     0
+    ],
+    [
+     204,
+     25,
+     54,
+     1,
+     0
+    ],
+    [
+     221,
+     30,
+     36,
+     2,
+     0
+    ],
+    [
+     225,
+     12,
+     36,
+     1,
+     0
+    ]
+   ]
+  }
+ },
+ "latest": "2026-11-18",
+ "districts": [
+  {
+   "n": 1,
+   "rezoning": 14,
+   "variance": 63
+  },
+  {
+   "n": 2,
+   "rezoning": 32,
+   "variance": 99
+  },
+  {
+   "n": 3,
+   "rezoning": 15,
+   "variance": 58
+  },
+  {
+   "n": 4,
+   "rezoning": 12,
+   "variance": 46
+  },
+  {
+   "n": 5,
+   "rezoning": 8,
+   "variance": 16
+  },
+  {
+   "n": 6,
+   "rezoning": 15,
+   "variance": 29
+  },
+  {
+   "n": 7,
+   "rezoning": 45,
+   "variance": 137
+  },
+  {
+   "n": 8,
+   "rezoning": 86,
+   "variance": 163
+  },
+  {
+   "n": 9,
+   "rezoning": 34,
+   "variance": 76
+  },
+  {
+   "n": 10,
+   "rezoning": 0,
+   "variance": 7
+  },
+  {
+   "n": 11,
+   "rezoning": 13,
+   "variance": 18
+  },
+  {
+   "n": 12,
+   "rezoning": 63,
+   "variance": 123
+  },
+  {
+   "n": 13,
+   "rezoning": 108,
+   "variance": 186
+  },
+  {
+   "n": 14,
+   "rezoning": 24,
+   "variance": 40
+  },
+  {
+   "n": 15,
+   "rezoning": 25,
+   "variance": 13
+  },
+  {
+   "n": 16,
+   "rezoning": 13,
+   "variance": 40
+  },
+  {
+   "n": 17,
+   "rezoning": 40,
+   "variance": 69
+  },
+  {
+   "n": 18,
+   "rezoning": 136,
+   "variance": 312
+  },
+  {
+   "n": 19,
+   "rezoning": 29,
+   "variance": 72
+  },
+  {
+   "n": 20,
+   "rezoning": 42,
+   "variance": 90
+  },
+  {
+   "n": 21,
+   "rezoning": 29,
+   "variance": 35
+  },
+  {
+   "n": 22,
+   "rezoning": 42,
+   "variance": 66
+  },
+  {
+   "n": 23,
+   "rezoning": 19,
+   "variance": 58
+  },
+  {
+   "n": 24,
+   "rezoning": 31,
+   "variance": 48
+  },
+  {
+   "n": 25,
+   "rezoning": 46,
+   "variance": 71
+  }
+ ]
+}

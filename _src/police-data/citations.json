@@ -1,0 +1,367 @@
+{
+ "fetched": "2026-12-10",
+ "latest": "2026-12-06",
+ "years": [
+  2024,
+  2025,
+  2026
+ ],
+ "last": 2025,
+ "byYear": [
+  {
+   "all": 20673,
+   "tickets": 15869,
+   "warnings": 4804
+  },
+  {
+   "all": 21251,
+   "tickets": 17564,
+   "warnings": 3687
+  },
+  {
+   "all": 18473,
+   "tickets": 14783,
+   "warnings": 3690
+  }
+ ],
+ "reasons": [
+  {
+   "name": "Speeding",
+   "counts": [
+    9704,
+    9642,
+    8546
+   ]
+  },
+  {
+   "name": "License plate or registration",
+   "counts": [
+    4881,
+    5756,
+    5054
+   ]
+  },
+  {
+   "name": "Driver's license (none, suspended or not carried)",
+   "counts": [
+    4518,
+    4541,
+    3700
+   ]
+  },
+  {
+   "name": "Red light or stop sign",
+   "counts": [
+    1644,
+    1587,
+    1353
+   ]
+  },
+  {
+   "name": "Seat belt or child seat",
+   "counts": [
+    1858,
+    1484,
+    1022
+   ]
+  },
+  {
+   "name": "Holding a phone",
+   "counts": [
+    563,
+    1109,
+    854
+   ]
+  },
+  {
+   "name": "No insurance",
+   "counts": [
+    681,
+    1077,
+    954
+   ]
+  },
+  {
+   "name": "Driving while intoxicated",
+   "counts": [
+    431,
+    382,
+    192
+   ]
+  },
+  {
+   "name": "Other",
+   "counts": [
+    4228,
+    4056,
+    3641
+   ]
+  }
+ ],
+ "race": [
+  {
+   "name": "White",
+   "all": 10731,
+   "tickets": 8487,
+   "warnings": 2244
+  },
+  {
+   "name": "Black",
+   "all": 8568,
+   "tickets": 7270,
+   "warnings": 1298
+  },
+  {
+   "name": "Asian",
+   "all": 294,
+   "tickets": 230,
+   "warnings": 64
+  },
+  {
+   "name": "American Indian",
+   "all": 12,
+   "tickets": 10,
+   "warnings": 2
+  },
+  {
+   "name": "Unknown",
+   "all": 1646,
+   "tickets": 1567,
+   "warnings": 79
+  }
+ ],
+ "countyRace": {
+  "White": 0.4952,
+  "Black": 0.2714,
+  "Hispanic or Latino (any race)": 0.1376,
+  "Asian": 0.0402,
+  "Two or more races": 0.0488,
+  "Other": 0.0067
+ },
+ "acs": "2020-2024",
+ "districts": [
+  {
+   "n": 1,
+   "cities": [],
+   "all": 300,
+   "tickets": 253,
+   "warnings": 47,
+   "speeding": 59
+  },
+  {
+   "n": 2,
+   "cities": [],
+   "all": 351,
+   "tickets": 280,
+   "warnings": 71,
+   "speeding": 135
+  },
+  {
+   "n": 3,
+   "cities": [],
+   "all": 958,
+   "tickets": 733,
+   "warnings": 225,
+   "speeding": 508
+  },
+  {
+   "n": 4,
+   "cities": [
+    "Lawrence"
+   ],
+   "all": 300,
+   "tickets": 251,
+   "warnings": 49,
+   "speeding": 98
+  },
+  {
+   "n": 5,
+   "cities": [],
+   "all": 964,
+   "tickets": 851,
+   "warnings": 113,
+   "speeding": 184
+  },
+  {
+   "n": 6,
+   "cities": [],
+   "all": 727,
+   "tickets": 673,
+   "warnings": 54,
+   "speeding": 352
+  },
+  {
+   "n": 7,
+   "cities": [],
+   "all": 1616,
+   "tickets": 1287,
+   "warnings": 329,
+   "speeding": 904
+  },
+  {
+   "n": 8,
+   "cities": [],
+   "all": 1711,
+   "tickets": 1532,
+   "warnings": 179,
+   "speeding": 580
+  },
+  {
+   "n": 9,
+   "cities": [
+    "Lawrence"
+   ],
+   "all": 724,
+   "tickets": 670,
+   "warnings": 54,
+   "speeding": 524
+  },
+  {
+   "n": 10,
+   "cities": [
+    "Lawrence"
+   ],
+   "all": 140,
+   "tickets": 38,
+   "warnings": 102,
+   "speeding": 89
+  },
+  {
+   "n": 11,
+   "cities": [
+    "Speedway"
+   ],
+   "all": 801,
+   "tickets": 728,
+   "warnings": 73,
+   "speeding": 138
+  },
+  {
+   "n": 12,
+   "cities": [],
+   "all": 1486,
+   "tickets": 1280,
+   "warnings": 206,
+   "speeding": 328
+  },
+  {
+   "n": 13,
+   "cities": [],
+   "all": 735,
+   "tickets": 618,
+   "warnings": 117,
+   "speeding": 325
+  },
+  {
+   "n": 14,
+   "cities": [],
+   "all": 942,
+   "tickets": 851,
+   "warnings": 91,
+   "speeding": 669
+  },
+  {
+   "n": 15,
+   "cities": [],
+   "all": 111,
+   "tickets": 99,
+   "warnings": 12,
+   "speeding": 32
+  },
+  {
+   "n": 16,
+   "cities": [
+    "Speedway"
+   ],
+   "all": 1124,
+   "tickets": 969,
+   "warnings": 155,
+   "speeding": 517
+  },
+  {
+   "n": 17,
+   "cities": [],
+   "all": 1128,
+   "tickets": 893,
+   "warnings": 235,
+   "speeding": 607
+  },
+  {
+   "n": 18,
+   "cities": [],
+   "all": 1823,
+   "tickets": 1565,
+   "warnings": 258,
+   "speeding": 459
+  },
+  {
+   "n": 19,
+   "cities": [
+    "Beech Grove"
+   ],
+   "all": 797,
+   "tickets": 651,
+   "warnings": 146,
+   "speeding": 346
+  },
+  {
+   "n": 20,
+   "cities": [
+    "Beech Grove"
+   ],
+   "all": 708,
+   "tickets": 541,
+   "warnings": 167,
+   "speeding": 509
+  },
+  {
+   "n": 21,
+   "cities": [],
+   "all": 960,
+   "tickets": 538,
+   "warnings": 422,
+   "speeding": 756
+  },
+  {
+   "n": 22,
+   "cities": [],
+   "all": 1000,
+   "tickets": 794,
+   "warnings": 206,
+   "speeding": 669
+  },
+  {
+   "n": 23,
+   "cities": [
+    "Southport"
+   ],
+   "all": 689,
+   "tickets": 502,
+   "warnings": 187,
+   "speeding": 282
+  },
+  {
+   "n": 24,
+   "cities": [],
+   "all": 354,
+   "tickets": 292,
+   "warnings": 62,
+   "speeding": 114
+  },
+  {
+   "n": 25,
+   "cities": [],
+   "all": 90,
+   "tickets": 69,
+   "warnings": 21,
+   "speeding": 30
+  }
+ ],
+ "unplaced": {
+  "all": 712,
+  "tickets": 606,
+  "warnings": 106
+ },
+ "rows": 98881,
+ "otherRows": 2413
+}

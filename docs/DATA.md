@@ -127,6 +127,15 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - **Records request** (`/police/records-request`): recheck addresses and fees, and IC 5-14-3 (changed July 2026, HEA 1360). The city-county portal is indy.mycusthelp.com. iga.in.gov code text is readable only by walking the shadow DOM. indy.gov pages need a few seconds of JavaScript.
 - **Data inconsistencies** is the page for records that disagree. Keep it factual.
 
+## Open data added December 2026
+
+- **Traffic citations** (`police-data/citations.py`): `IMPD_Public_Data/MapServer/2`, 2024 on. One row per offense, so group by `CitationNumber`. Only the fields counted are downloaded (the layer also holds age, height, home ZIP and vehicle). Not every stop is in it. The race field has no Hispanic category.
+- **Tax sale parcels** (`housing-data/taxsale.py`): `TaxSaleViewer/TaxSaleParcels_BuildingBlocks/MapServer/0`. Statuses are today's. 2019 taxes mostly "Not Sold" and 2021 mostly "Unknown". A few OBJECTIDs repeat.
+- **Zoning cases** (`council-data/zoning.py`): rezonings `OpenData_PlanningZoning/MapServer/8`, variances `MapIndy/Zoning/MapServer/1`. About half the rows have no decision date. Variances have several rows per case. Never request petitioner names.
+- **Pothole records** (`public-works-data/potholes.py`): `PotholeViewer/PotholeViewer_version2/MapServer/1`, 2025 on. Roughly agrees with 311 for 2026 (median 14 days against 12) but counts differ.
+- **Older elections** (`turnout-data/history.py`): `MapIndy/VotingPrecinctsElectionResults/MapServer/0`. No 2020, 2022 or 2023 November general; 2020 and 2022 are typed in from the Indiana Secretary of State turnout reports (`STATE` in the script). Its 2023 primary total matches the Election Board file.
+- **Looked at and left out:** tax abatements (end 2017), sidewalk and curb ratings (2013), landlord registry (no dates), monthly revenue PDFs, surplus parcels.
+
 ## Housing
 
 - **Vacant and blighted homes**: the city vacant layer (`OpenData_Infrastructure/2`) has no dates and 18 duplicate parcel rows. Code cases (`OpenData_NonSpatial/1`) have no coordinates, so they are batch-geocoded with IndyAddresses. Building-case types start in 2014. The parcel layer has no year built.

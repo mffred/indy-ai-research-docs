@@ -1,0 +1,159 @@
+{
+ "fetched": "2026-12-10",
+ "elections": [
+  {
+   "year": 2008,
+   "type": "primary",
+   "precincts": 590,
+   "registered": 653606,
+   "ballots": 239450
+  },
+  {
+   "year": 2008,
+   "type": "general",
+   "precincts": 590,
+   "registered": 697559,
+   "ballots": 381759
+  },
+  {
+   "year": 2010,
+   "type": "primary",
+   "precincts": 590,
+   "registered": 585817,
+   "ballots": 88634
+  },
+  {
+   "year": 2010,
+   "type": "general",
+   "precincts": 590,
+   "registered": 589416,
+   "ballots": 215808
+  },
+  {
+   "year": 2011,
+   "type": "primary",
+   "precincts": 590,
+   "registered": 596146,
+   "ballots": 74582
+  },
+  {
+   "year": 2011,
+   "type": "general",
+   "precincts": 590,
+   "registered": 602244,
+   "ballots": 180764
+  },
+  {
+   "year": 2012,
+   "type": "primary",
+   "precincts": 600,
+   "registered": 612370,
+   "ballots": 129283
+  },
+  {
+   "year": 2012,
+   "type": "general",
+   "precincts": 600,
+   "registered": 640675,
+   "ballots": 361416
+  },
+  {
+   "year": 2014,
+   "type": "primary",
+   "precincts": 600,
+   "registered": 647895,
+   "ballots": 51609
+  },
+  {
+   "year": 2014,
+   "type": "general",
+   "precincts": 600,
+   "registered": 650472,
+   "ballots": 160568
+  },
+  {
+   "year": 2015,
+   "type": "primary",
+   "precincts": 600,
+   "registered": 654453,
+   "ballots": 50522
+  },
+  {
+   "year": 2015,
+   "type": "general",
+   "precincts": 600,
+   "registered": 660871,
+   "ballots": 150192
+  },
+  {
+   "year": 2016,
+   "type": "primary",
+   "precincts": 600,
+   "registered": 675568,
+   "ballots": 220903
+  },
+  {
+   "year": 2016,
+   "type": "general",
+   "precincts": 600,
+   "registered": 699982,
+   "ballots": 370498
+  },
+  {
+   "year": 2018,
+   "type": "primary",
+   "precincts": 597,
+   "registered": 629563,
+   "ballots": 98718
+  },
+  {
+   "year": 2018,
+   "type": "general",
+   "precincts": 597,
+   "registered": 647977,
+   "ballots": 309686
+  },
+  {
+   "year": 2019,
+   "type": "primary",
+   "precincts": 597,
+   "registered": 628541,
+   "ballots": 54286
+  },
+  {
+   "year": 2019,
+   "type": "general",
+   "precincts": 600,
+   "registered": 635328,
+   "ballots": 153977
+  },
+  {
+   "year": 2020,
+   "type": "primary",
+   "precincts": 600,
+   "registered": 644808,
+   "ballots": 142374
+  },
+  {
+   "year": 2020,
+   "type": "general",
+   "registered": 670086,
+   "ballots": 394554,
+   "source": "https://in.gov/sos/elections/voter-information/files/Election_Turnout_and_Registration_20201202_052923PM.pdf"
+  },
+  {
+   "year": 2022,
+   "type": "primary",
+   "precincts": 621,
+   "registered": 678067,
+   "ballots": 73086
+  },
+  {
+   "year": 2022,
+   "type": "general",
+   "registered": 658578,
+   "ballots": 224149,
+   "source": "https://www.in.gov/dA/a52134672a/Election_Turnout_and_Registration-2022-General.pdf?language_id=1"
+  }
+ ]
+}

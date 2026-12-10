@@ -1,0 +1,38 @@
+<!--PNAV:tickets-->
+<h1>Traffic tickets and warnings</h1>
+<p>What Indianapolis Metropolitan Police Department (IMPD) officers wrote drivers up for, who they wrote up and where, from the city's table of citations. Totals only: no driver, officer or address is shown. Records run from January 2024 to __LATEST__. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>IMPD's table holds <b>__ALL_NOW__ traffic tickets and warnings</b> for __LAST__: <b>__TICKETS_NOW__ tickets</b> and <b>__WARNINGS_NOW__ warnings</b> only.</li>
+<li><b>Speeding</b> was the most common reason, on <b>__SPEED_SHARE__</b> of them. License plate or registration problems and driver's license problems came next.</li>
+<li>The driver was recorded as <b>Black on __BLACK_SHARE__</b>. Black residents are __BLACK_POP__ of Marion County. This alone does not show why the two differ: see <a href="#who">the limits</a>.</li>
+</ul>
+<p class="note"><b>Read this first.</b> This is not a record of every traffic stop. A stop that ended with no ticket and no written warning is not here, and the table does not say how many warnings go unrecorded. It starts in 2024, so there are only two full years.</p>
+
+<h2 id="years">By year</h2>
+__YEARS__
+<p>One ticket or warning can list several offenses. It is counted once here, as a ticket if any offense on it was cited, and as a warning if all of them were warnings. __LATEST_YEAR__ is not a full year.</p>
+<p class="src">Records: <a href="__LAYER__">IMPD citations</a>, rows typed "Traffic Citation" or "Traffic Warning", grouped by citation number. Ordinance and off-road rows are left out.</p>
+
+<h2 id="why">What they were for</h2>
+__REASONS__
+<p>These add to more than the totals, because one ticket can have several reasons. The groups are this site's own, made from each row's offense code and description.</p>
+<p class="src">Records: the <code>OffenseCode</code> and <code>Violation_Desc</code> fields of <a href="__LAYER__">IMPD citations</a>.</p>
+
+<h2 id="who">Who got them, __LAST__</h2>
+__RACE__
+<p>This comparison has limits. County residents are not the same as the people driving on county roads, and some drivers live elsewhere. Where officers patrol affects who is stopped. Beech Grove, Lawrence, Speedway and Southport have their own police but are in the county figure. The citation table's race field has no Hispanic category, while the Census column counts only residents of each race who are not Hispanic, so the two columns are not on the same basis. A gap between the columns does not by itself show why it exists.</p>
+<p class="src">Records: the <code>Race</code> field of <a href="__LAYER__">IMPD citations</a>, as recorded by the officer; residents from Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Shares are computed.</p>
+
+<h2 id="districts">By council district, __LAST__</h2>
+<p>Where the ticket or warning was written, not where the driver lives.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>* The district includes part of Lawrence, Speedway, Beech Grove or Southport. Where a city has its own police, its tickets are not counted here. __UNPLACED__ in __LAST__ had no map point inside a district and count in the citywide figures only. Counts are not rates: a district with a busy highway or main road will have more drivers passing through.</p>
+<p class="src">Records: map points in <a href="__LAYER__">IMPD citations</a>; district outlines from <a href="https://gis.indy.gov/server/rest/services/OpenData/OpenData_Political/MapServer/1">the city's council district map</a>.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open <a href="__LAYER__">the citations table</a>, choose <b>Query</b>, set <b>Where</b> to <code>iYear=__LAST__ AND CitationType='Traffic Citation'</code>, set <b>Out Fields</b> to <code>CitationNumber</code>, and tick <b>Return distinct values</b> and <b>Return count only</b>. It should be near __TICKETS_NOW__, the ticket count above.</li>
+<li><a href="/police/traffic-tickets.json">Download the figures on this page</a>.</li>
+</ul>

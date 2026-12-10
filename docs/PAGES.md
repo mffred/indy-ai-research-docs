@@ -15,10 +15,10 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | Route | Source | Data / built by | Notes |
 | --- | --- | --- | --- |
 | `/council-votes` | `council-votes.html` | `council-data/tools/parse_votes.py`, `build.py` writes `council-votes/data.json` and search index | Every full-council roll call 2021 to Sept 2026. Each councilor's profile (votes by topic, plus sourced items from `council-data/profiles.json`, checked with `council-data/tools/verify_profile_items.py`). |
-| `/council-votes/focus` | `council-focus.html` | `council-data/focus.py`, `topics.py` | What the Council acts on: proposals by kind, year, committee and No-vote rate. |
+| `/council-votes/focus` | `council-focus.html` | `council-data/focus.py`, `topics.py` | What the Council acts on: proposals by kind, year, committee and No-vote rate. Zoning cases section from `council-data/zoning.py` (`zoning.json`). |
 | `/council-quiz` | `council-quiz.html` | `council-data/quiz.json` (generated in the separate `mffred-district19` repo, then copied here) | Quiz of councilor votes. |
 | `/find-my-district` | `find-district.html` (`_fd()` in `build.py`) | `council-data/contacts.json` (hand-copied, re-check it) | Address to district, councilor contacts and six figures. Uses `locate.js`. |
-| `/turnout` | `turnout-city.html` | `turnout-data/build_city.py` (raw in gitignored `raw/`) | Countywide election map. `/turnout?district=19` opens one district. |
+| `/turnout` | `turnout-city.html` | `turnout-data/build_city.py` (raw in gitignored `raw/`) | Countywide election map. `/turnout?district=19` opens one district. Earlier-elections table from `turnout-data/history.py`. |
 | `/district-19-turnout` | redirect | `vercel.json` | Redirects to `/turnout?district=19`. |
 
 ## Flock
@@ -71,7 +71,7 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | --- | --- | --- | --- |
 | `/public-works` | `public-works.html` (`PW_PAGES`) | `public-works-data/build.py` | Is the city keeping up? Paving and repair-request closure. |
 | `/public-works/my-street` | `public-works.html` | as above, plus `api/road-projects.js` | Address lookup for paving, repairs and projects. |
-| `/public-works/repairs` | `public-works.html` | as above | Repair requests by district. |
+| `/public-works/repairs` | `public-works.html` | as above | Repair requests by district. Pothole-record section from `public-works-data/potholes.py`. |
 | `/public-works/paving` | `public-works.html` | as above | Paving by district. |
 | `/public-works/road-projects` | `public-works.html` | `api/road-projects.js` (live, cached) | Road closures and projects. |
 | `/public-works/about` | `public-works.html` | | Method and sources. |
@@ -86,7 +86,7 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | `/census/tracts` | `census.html` | as above | Tract map. |
 | `/census/about` | `census.html` | | Method and margins of error. |
 | `/census/contribute` | `census.html` | | Open tasks. |
-| `/housing` | `housing.html` | `housing-data/build.py`, `housing-icons.py` | Vacant and blighted homes. |
+| `/housing` | `housing.html` | `housing-data/build.py`, `housing-icons.py` | Vacant and blighted homes. Tax sale section from `housing-data/taxsale.py`. |
 | `/housing/prices` | `housing-prices.html`, `housing-common.js` | `housing-data/prices.py` | Home prices and incomes. |
 | `/housing/owners` | `housing-owners.html`, `housing-common.js` | `housing-data/owners.py` | Out-of-state owners. |
 | `/housing/rent` | `housing-need.html` (`data-page="rent"`), `housing-common.js` | `housing-data/need.py` | Evictions, affordable-rental gap, subsidized units. |
@@ -104,6 +104,7 @@ Source pages are `police-*.html`. Data scripts are in `police-data/`. `police-da
 | `/police/funding` | `police-funding.html` | `police-data/funding.py` writes `funding.json` | Budget and FTE, comparing same-basis figures only. |
 | `/police/response-times` | `police-response.html` | `fetch_calls.py` (about 20 min for all years), `response.py` writes `response.json` | Median and slowest 10% by district, urgent list stated on the page. |
 | `/police/crime` | `police-crime.html` | `fetch_crime.py`, `crime.py` (NIBRS layer, district by CaseNum join) | Violent and property crime by district. |
+| `/police/traffic-tickets` | `police-tickets.html` | `fetch_citations.py`, `citations.py` writes `citations.json` | Traffic tickets and warnings by year, reason, race and district, 2024 on. |
 | `/police/clearance` | `police-clearance.html` | `clearance.py` (run `crime.py` first) | Cases cleared (arrest plus exceptional). |
 | `/police/force-by-district` | `police-force.html` | `fetch_force.py`, `force.py` | Use-of-force cases by district, placed by geocoding the block. |
 | `/police/other-cities` | `police-cities.html` | `fetch_fbi.py`, `fetch_gateway.py`, `cities.py` writes `cities.json` | Beech Grove, Lawrence, Speedway police next to IMPD. Lawrence section from `lawrence-review.json`. |
