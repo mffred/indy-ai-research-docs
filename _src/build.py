@@ -43,7 +43,7 @@ NAV_GROUPS = [
     ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
                        ("Housing", [("/housing", "Vacant and blighted homes", "housing"), ("/housing/prices", "Home prices and incomes", "housing-prices"), ("/housing/owners", "Out-of-state owners", "housing-owners"), ("/housing/rent", "Rent and evictions", "housing-rent"), ("/housing/homelessness", "Homelessness", "housing-need"), ("/housing/camping", "Camping law", "housing-camping")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
-                ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
+                ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/traffic-tickets", "Traffic tickets", "police-tickets"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
                 ("Other cities", [("/police/other-cities", "All three compared", "police-cities"), ("/police/beech-grove", "Beech Grove police", "police-beech-grove"), ("/police/lawrence", "Lawrence police", "police-lawrence"), ("/police/speedway", "Speedway police", "police-speedway")]),
                 ("Sheriff", [("/police/sheriff", "Marion County Sheriff", "police-sheriff")])]),
     ("Streets", [("Public works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads"), ("/road-funding", "How roads are funded", "road-funding")]),
@@ -587,6 +587,40 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
 
+# ---------- Traffic tickets and warnings (/police/traffic-tickets) ----------
+# Data: _src/police-data/citations.json (fetch_citations.py downloads the rows, citations.py counts them).
+tk = json.loads((SRC / "police-data" / "citations.json").read_text())
+_i = tk["years"].index(tk["last"])
+_tot = tk["byYear"][_i]["all"]
+assert sum(x["all"] for x in tk["districts"]) + tk["unplaced"]["all"] == _tot == sum(x["all"] for x in tk["race"]), "tickets: counts don't add up"
+assert tk["reasons"][0]["name"] == "Speeding", "tickets: the page says speeding is the most common reason"
+_black = next(x for x in tk["race"] if x["name"] == "Black")
+_pct = lambda a, b: f"{100 * a / b:.0f}%" if b else "—"
+_pop = {"White": "White", "Black": "Black", "Asian": "Asian"}
+_through = _day(tk["latest"]).split(",")[0]
+_ylab = [str(y) if y <= tk["last"] else f"{y}, to {_through}" for y in tk["years"]]
+_tf = {
+    "LATEST": _day(tk["latest"]), "FETCHED": _day(tk["fetched"]), "LAST": str(tk["last"]), "LATEST_YEAR": str(tk["years"][-1]),
+    "ACS": tk["acs"].replace("-", "–"), "LAYER": "https://gis.indy.gov/server/rest/services/IMPD/IMPD_Public_Data/MapServer/2",
+    "ALL_NOW": _n(_tot), "TICKETS_NOW": _n(tk["byYear"][_i]["tickets"]), "WARNINGS_NOW": _n(tk["byYear"][_i]["warnings"]),
+    "SPEED_SHARE": _pct(tk["reasons"][0]["counts"][_i], _tot),
+    "BLACK_SHARE": _pct(_black["all"], _tot), "BLACK_POP": _pct(tk["countyRace"]["Black"], 1),
+    "YEARS": _table(("Year", "Tickets", "Warnings only", "Total"), [(l, _n(y["tickets"]), _n(y["warnings"]), _n(y["all"])) for l, y in zip(_ylab, tk["byYear"])]),
+    "REASONS": _table(("Reason", *_ylab), [(r["name"], *map(_n, r["counts"])) for r in tk["reasons"]]),
+    "RACE": _table(("Driver's race, as recorded", "Tickets and warnings", "Share", "Share of county residents", "Ended in a warning only"),
+                   [(x["name"], _n(x["all"]), _pct(x["all"], _tot), _pct(tk["countyRace"][x["name"]], 1) if x["name"] in _pop else "—",
+                     _pct(x["warnings"], x["all"]) if x["all"] >= 100 else "—") for x in tk["race"]]),
+    "DISTRICTS": _table(("District", "Tickets", "Warnings only", "Share that were warnings", "Share for speeding"),
+                        [(f'{x["n"]}{" *" if x["cities"] else ""}', _n(x["tickets"]), _n(x["warnings"]), _pct(x["warnings"], x["all"]), _pct(x["speeding"], x["all"])) for x in tk["districts"]]),
+    "UNPLACED": _n(tk["unplaced"]["all"]),
+}
+tk_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _tf[m.group(1)], (SRC / "police-tickets.html").read_text())
+tk_page = (head("Indianapolis Traffic Tickets and Warnings", "What IMPD ticketed and warned drivers for, by year, race and City-County Council district, with the limits of the records stated.")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("police-tickets") + notice("/police/traffic-tickets", "December 10, 2026") + '<main class="doc">' + tk_body + "</main>" + foot("December 10, 2026") + "\n</body>\n</html>\n")
+(ROOT / "police" / "traffic-tickets").mkdir(exist_ok=True)
+(ROOT / "police" / "traffic-tickets" / "index.html").write_text(theme(tk_page, '<main class="doc"', "Traffic Tickets"))
+(ROOT / "police" / "traffic-tickets.json").write_text((SRC / "police-data" / "citations.json").read_text())
+
 # ---------- Crime by district (/police/crime) ----------
 # Data: _src/police-data/crime.json (fetch_crime.py downloads the incidents, crime.py counts and checks them).
 cr = json.loads((SRC / "police-data" / "crime.json").read_text())
@@ -946,6 +980,7 @@ def budget_subnav(current):
 # the police pages' tabs, with their own pixel icons
 POLICE_PAGES = [("overview", "/police", "Overview"), ("records", "/police/records", "Records"), ("funding", "/police/funding", "Funding"),
                 ("response", "/police/response-times", "Response times"), ("crime", "/police/crime", "Crime"),
+                ("tickets", "/police/traffic-tickets", "Traffic tickets"),
                 ("cleared", "/police/clearance", "Cases cleared"), ("force", "/police/force-by-district", "Force by district"), ("cities", "/police/other-cities", "Other cities"), ("sheriff", "/police/sheriff", "Sheriff"),
                 ("concerns", "/police/data-inconsistencies", "Data inconsistencies"),
                 ("ask", "/police/records-request", "Ask for records")]
@@ -1200,6 +1235,20 @@ for key, sub, navkey, title, desc in TS_PAGES:
 # Data: _src/public-works-data/ (built by _src/public-works-data/build.py). Road projects load live through
 # api/road-projects.js; projects.json is the fallback copy. Same one-source, many-pages pattern as /traffic-safety.
 PW_UPDATED = "December 2, 2026"
+PW_REPAIRS_UPDATED = "December 10, 2026"
+def _potholes_html():
+    """The pothole-record section of /public-works/repairs, from public-works-data/potholes.json (potholes.py)."""
+    p = json.loads((SRC / "public-works-data" / "potholes.json").read_text())
+    through = _day(p["latest"])
+    body = "".join(f'<tr><td class="l">{y["year"]}{", to " + through.split(",")[0] if y["year"] == int(p["latest"][:4]) else ""}</td><td>{y["n"]:,}</td><td>{y["resolved"]:,}</td>'
+                   f'<td>{y["median"]}</td><td>{y["p90"]}</td><td>{100 * y["within7"] / y["resolved"]:.0f}%</td></tr>' for y in p["years"])
+    layer = "https://gis.indy.gov/server/rest/services/PotholeViewer/PotholeViewer_version2/MapServer/1"
+    return f'''<section data-page="repairs">
+  <h2>A second record: potholes since 2025</h2>
+  <p>The city also keeps a separate pothole table with the time of each call and the time it was marked done, for 2025 as well as this year.</p>
+  <div class="tbl-wrap"><table><thead><tr><th class="l">Year called in</th><th>Pothole records</th><th>Marked done</th><th>Median days</th><th>1 in 10 took at least</th><th>Done within a week</th></tr></thead><tbody>{body}</tbody></table></div>
+  <p class="note">These don't match the request figures above exactly: this table has its own records and counts, and the city doesn't say how the two relate. Don't add them together. "Days" runs from the first call to the time marked done, for records marked done, so the newest year will rise as slower ones close. Records: <a href="{layer}" target="_blank" rel="noopener">City of Indianapolis pothole records</a>, downloaded {_day(p["fetched"])}.</p>
+</section>'''
 (ROOT / "public-works" / "p").mkdir(parents=True, exist_ok=True)
 for f in ("data.json", "projects.json"):
     shutil.copyfile(SRC / "public-works-data" / f, ROOT / "public-works" / f)
@@ -1209,6 +1258,7 @@ _pspec = _ilu.spec_from_file_location("public_works_icons", SRC / "public-works-
 _pwicons = _pi.all_icons(18)
 psrc = re.sub(r"<!--I:(\w+)-->", lambda m: _pwicons[m.group(1)], (SRC / "public-works.html").read_text())
 psrc = psrc.replace("/*__LOCATE__*/", LOCATE_JS)
+psrc = psrc.replace("<!--POTHOLES-->", _potholes_html())
 psrc = psrc.replace("/*DT_CSS*/", (SRC / "turnout-city.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
 PW_PAGES = [("overview", "", "pw", "Is Indianapolis Keeping Up With Its Streets?", "How much of Indianapolis's pavement gets repaved each year, how fast street repair requests are closed, and benchmarks from the city's own pavement study and other Indiana cities."),
             ("street", "my-street", "pw-street", "My Street: Paving, Potholes and Road Work", "Type an Indianapolis address to see when nearby streets were last repaved, repair requests reported nearby and whether they were closed, and road projects coming up."),
@@ -1221,8 +1271,9 @@ for key, sub, navkey, title, desc in PW_PAGES:
     pg = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + key + r'")[^"]*"[^>]*>.*?</\1>\n*', "", psrc, flags=re.S)
     pg = pg.replace(f'data-p="{key}"', f'data-p="{key}" aria-current="page"', 1)
     path = "/public-works" + ("/" + sub if sub else "")
-    pw_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, PW_UPDATED)
-               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(PW_UPDATED) + "\n</main>", 1) + "\n</body>\n</html>\n")
+    _upd = PW_REPAIRS_UPDATED if key == "repairs" else PW_UPDATED
+    pw_page = (head(title, desc) + pg.split("<main", 1)[0] + "</head>\n<body>\n" + bar(navkey) + notice(path, _upd)
+               + "<main" + pg.split("<main", 1)[1].replace("</main>", foot(_upd) + "\n</main>", 1) + "\n</body>\n</html>\n")
     out_dir = ROOT / "public-works" / sub if sub else ROOT / "public-works"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(theme(pw_page, '<main class="dt', "Public Works").replace('<main class="dt data-ps-title="Public Works"', '<main data-ps-title="Public Works" class="dt', 1))
@@ -1283,9 +1334,32 @@ for key, sub, navkey, title, desc in CE_PAGES:
 # Data: _src/housing-data/data.json (build.py there) prices.json (prices.py), owners.json (owners.py) and need.json (need.py).
 HS_UPDATED = "December 5, 2026"
 HS_NEED_UPDATED = "December 9, 2026"
+HS_VACANT_UPDATED = "December 10, 2026"
+def _taxsale_html():
+    """The "Tax sales" section of /housing, from housing-data/taxsale.json (taxsale.py)."""
+    t = json.loads((SRC / "housing-data" / "taxsale.json").read_text())
+    label = lambda y: f"{y.split()[0]} taxes, due {y.split()[-1]}"
+    for b in t["byYear"]:
+        assert sum(b["counts"]) == b["listed"], "tax sale: outcomes don't add up"
+    years = _table(("Tax year", "Parcels listed", *t["outcomes"]),
+                   [(label(b["taxYear"]), _n(b["listed"]), *map(_n, b["counts"])) for b in t["byYear"]])
+    top = sorted(t["districts"], key=lambda x: -x["listed"])
+    dist = _table(("District", "Parcels listed"), [(str(x["n"]), _n(x["listed"])) for x in top])
+    first, last = t["recent"][0].split()[0], t["recent"][-1].split()[0]
+    layer = "https://gis.indy.gov/server/rest/services/TaxSaleViewer/TaxSaleParcels_BuildingBlocks/MapServer/0"
+    return f'''<section id="taxsales">
+  <h2>Tax sales</h2>
+  <p>When property taxes go unpaid, a parcel can be listed for the county's tax sale. These are the parcels listed for each tax year and the status the city's records give each one today. A listed parcel is not necessarily vacant, or a home, and most are not sold.</p>
+  {years}
+  <p>Newer years have had less time to be settled. The records for 2019 taxes mostly say "Not Sold" and those for 2021 taxes mostly say "Unknown", so their outcomes can't be compared with other years. The city does not publish what each status means.</p>
+  <h3>By council district, {first} to {last} taxes</h3>
+  <p>The number of listings over those three tax years. A parcel listed in two years counts twice.</p>
+  <div class="fold" data-unit="districts" data-rows="10"><div class="fold-body">{dist}</div><button type="button" class="fold-more" aria-expanded="false"></button></div>
+  <p>{_n(t["unplaced"])} listings had no location inside a district. Records: <a href="{layer}" target="_blank" rel="noopener">City of Indianapolis tax sale parcels</a>, downloaded {_day(t["fetched"])}.</p>
+</section>'''
 (ROOT / "housing").mkdir(exist_ok=True)
 shutil.copyfile(SRC / "housing-data" / "data.json", ROOT / "housing" / "data.json")
-for f in ("prices.json", "owners.json", "need.json"):
+for f in ("prices.json", "owners.json", "need.json", "taxsale.json"):
     shutil.copyfile(SRC / "housing-data" / f, ROOT / "housing" / f)
 _hsspec = _ilu.spec_from_file_location("housing_icons", SRC / "housing-icons.py"); _hsi = _ilu.module_from_spec(_hsspec); _hsspec.loader.exec_module(_hsi)
 _hsicons = _hsi.all_icons(18)
@@ -1304,6 +1378,9 @@ for src, sub, navkey, title, desc in HS_PAGES:
     hs = hs.replace("/*HS_COMMON*/", (SRC / "housing-common.js").read_text())
     path = "/housing" + ("/" + sub if sub else "")
     updated = HS_UPDATED
+    if src == "housing.html":
+        updated = HS_VACANT_UPDATED
+        hs = hs.replace("<!--TAXSALE-->", _taxsale_html())
     if src == "housing-need.html":
         updated = HS_NEED_UPDATED
         hs = re.sub(r'<(section|header)\b[^>]*\bdata-page="(?!' + HS_NEED_KEYS[sub] + r'")[^"]*"[^>]*>.*?</\1>\n*', "", hs, flags=re.S)
@@ -1460,7 +1537,7 @@ quiz_page = (head("Which Councilor Votes Like You?", "A short quiz built from re
 # ---------- What the Council acts on (/council-votes/focus) ----------
 # Data: _src/council-data/focus.py sorts every proposal in city-proposals/ into one kind. Source _src/council-focus.html.
 import focus
-FOCUS_UPDATED = "December 7, 2026"
+FOCUS_UPDATED = "December 10, 2026"
 _fp = focus.load()
 _label = dict(focus.KINDS)
 _when = lambda d: "{:%B} {}, {}".format(datetime.date.fromisoformat(d), int(d[8:]), d[:4])
@@ -1552,6 +1629,23 @@ _cf = {
                    f'<span>{p["year"]} · {p["yes"]} Yes, {p["noes"]} No · {p["outcome"].lower()}</span></li>' for p in _top),
     **{f"I_{k}": v for k, v in _cf_icons.items()},
 }
+_zn = json.loads((SRC / "council-data" / "zoning.json").read_text())   # zoning.py: rezoning and variance decisions
+def _zn_html(head_cells, body):   # not _table(): the name it uses, rows, is reused further up
+    th = "".join(f'<th{" class=n" if i else ""}>{h}</th>' for i, h in enumerate(head_cells))
+    tr = "".join("<tr>" + "".join(f'<td{" class=n" if i else ""}>{c}</td>' for i, c in enumerate(r)) + "</tr>" for r in body)
+    return f'<div class="tablewrap"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+def _zn_table(kind):
+    k = _zn["kinds"][kind]
+    assert sum(map(sum, k["byYear"])) == k["cases"] == sum(x[kind] for x in _zn["districts"]) + k["unplaced"], "zoning: counts don't add up"
+    keep = [i for i in range(len(_zn["outcomes"])) if any(r[i] for r in k["byYear"])]
+    return _zn_html(("Year", *[_zn["outcomes"][i] for i in keep], "Total"),
+                  [(str(y), *[_n(r[i]) for i in keep], _n(sum(r))) for y, r in zip(_zn["years"], k["byYear"])])
+_cf.update({
+    "ZN_rezoning": _zn_table("rezoning"), "ZN_variance": _zn_table("variance"),
+    "ZN_districts": '<details><summary>Show all 25 districts</summary>' + _zn_html(("District", "Rezoning cases", "Variance cases"),
+                    [(str(x["n"]), _n(x["rezoning"]), _n(x["variance"])) for x in _zn["districts"]]) + "</details>",
+    "ZN_LATEST": _day(_zn["latest"]), "ZN_FETCHED": _day(_zn["fetched"]), "ZN_THIS": str(_zn["years"][-1]),
+})
 cf_body = re.sub(r"__([A-Za-z0-9_]+?)__", lambda m: _cf[m.group(1)], (SRC / "council-focus.html").read_text())
 cf_css = """<style>
 main.doc{max-width:1000px}
@@ -1610,13 +1704,53 @@ cf_page = (head("What the City-County Council Acts On", "Every Indianapolis City
 # ---------- Countywide turnout map (/turnout) ----------
 # Data: _src/turnout-data/city/ (built by _src/turnout-data/build_city.py): data.json has district outlines and every
 # precinct's numbers; d/<n>.json has one district's precinct shapes and roads, loaded when someone clicks into it.
-CITYMAP_UPDATED = "November 23, 2026"
+CITYMAP_UPDATED = "December 10, 2026"
 import shutil
 (ROOT / "turnout" / "d").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(SRC / "turnout-data" / "city" / "data.json", ROOT / "turnout" / "data.json")
 for f in (SRC / "turnout-data" / "city" / "d").glob("*.json"):
     shutil.copyfile(f, ROOT / "turnout" / "d" / f.name)
 cp = (SRC / "turnout-city.html").read_text().replace("/*__LOCATE__*/", LOCATE_JS)
+def _history_chart(elections):
+    """Turnout by year, one line for primaries and one for generals. x is in percent so text stays readable on phones."""
+    y0, y1 = min(e["year"] for e in elections), max(e["year"] for e in elections)
+    x = lambda yr: f"{12 + 84 * (yr - y0) / (y1 - y0):.2f}%"
+    y = lambda pct: f"{200 - 3 * pct:.1f}"  # 0% at 200px, 60% at 20px
+    out = [f'<line x1="9%" x2="99%" y1="{y(t)}" y2="{y(t)}" stroke="#000" stroke-opacity=".12"/>'
+           f'<text x="7%" y="{y(t)}" dy="4" text-anchor="end">{t}%</text>' for t in (0, 20, 40, 60)]
+    for yr in sorted({e["year"] for e in elections}):
+        out.append(f'<text x="{x(yr)}" y="220" text-anchor="middle">\u2019{yr % 100:02d}</text>')
+        if yr % 4 == 0:
+            out.append(f'<text x="{x(yr)}" y="238" text-anchor="middle" style="font-size:15px">\u2605</text>')
+    for kind, color in (("general", "#d9541e"), ("primary", "#2a78d6")):
+        pts = sorted((e["year"], 100 * e["ballots"] / e["registered"]) for e in elections if e["type"] == kind)
+        assert max(p for _, p in pts) <= 60, "turnout is above the chart's 60% axis"
+        out += [f'<line x1="{x(a)}" y1="{y(p)}" x2="{x(b)}" y2="{y(q)}" stroke="{color}" stroke-width="2"/>' for (a, p), (b, q) in zip(pts, pts[1:])]
+        for yr, pct in pts:
+            tip = f"<title>{yr} {kind}: {pct:.1f}% turnout{', presidential year' if yr % 4 == 0 else ''}</title>"
+            mark = (f'<circle cx="{x(yr)}" cy="{y(pct)}" r="4.5"' if kind == "primary"
+                    else f'<rect x="{x(yr)}" y="{y(pct)}" width="9" height="9" transform="translate(-4.5 -4.5)"')
+            out.append(f'{mark} fill="{color}" stroke="#fff" stroke-width="1.5">{tip}</{"circle" if kind == "primary" else "rect"}>')
+    key = lambda color, shape, label: f'<span style="white-space:nowrap"><span aria-hidden="true" style="color:{color};margin-right:6px">{shape}</span>{label}</span>'
+    return (f'<p style="display:flex;flex-wrap:wrap;gap:4px 18px">{key("#d9541e", "■", "General (November)")}{key("#2a78d6", "●", "Primary (spring)")}'
+            f'<span style="white-space:nowrap">\u2605 Presidential election year</span></p>'
+            f'<svg width="100%" height="246" role="img" aria-label="Line chart of Marion County turnout in primary and general elections, {y0} to {y1}. The table below has every figure." style="display:block;font-size:12px;fill:currentColor;overflow:visible">{"".join(out)}</svg>')
+
+def _history_html():
+    """The "Earlier elections" table on /turnout, from turnout-data/history.json (history.py)."""
+    h = json.loads((SRC / "turnout-data" / "history.json").read_text())
+    body = "".join(f'<tr><td>{e["year"]} {e["type"]}{"*" if "source" in e else ""}</td><td class="n">{100 * e["ballots"] / e["registered"]:.1f}%</td>'
+                   f'<td class="n">{e["ballots"]:,}</td><td class="n">{e["registered"]:,}</td></tr>' for e in reversed(h["elections"]))
+    layer = "https://gis.indy.gov/server/rest/services/MapIndy/VotingPrecinctsElectionResults/MapServer/0"
+    state = {e["year"]: e["source"] for e in h["elections"] if "source" in e}
+    return f'''<section>
+  <h2>Earlier elections, 2008 to 2022</h2>
+  <p>Countywide turnout before the elections on the map above. Compare like with like: presidential years draw far more voters than city or midterm years, and primaries fewer still.</p>
+  {_history_chart(h["elections"])}
+  <div class="tbl-wrap"><table><thead><tr><th>Election</th><th class="n">Turnout</th><th class="n">Ballots</th><th class="n">Registered</th></tr></thead><tbody>{body}</tbody></table></div>
+  <p>* The November 2020 and November 2022 general elections are not in the city's data. Those two rows are from the Indiana Secretary of State's turnout reports for <a href="{state[2020]}" target="_blank" rel="noopener">2020</a> and <a href="{state[2022]}" target="_blank" rel="noopener">2022</a> (see the Marion County row). Special elections are left out. Registration counts rise and fall as voter rolls are cleaned up, which changes turnout shares. The other elections are added up from precinct rows in the <a href="{layer}" target="_blank" rel="noopener">City of Indianapolis election results layer</a>, downloaded {_day(h["fetched"])}; its May 2023 primary total matches the Election Board file used above.</p>
+</section>'''
+cp = cp.replace("<!--HISTORY-->", _history_html())
 city_page = (head("How Indianapolis Votes", "Turnout, party margins and the 2023 mayor's race for all 621 Marion County precincts across six elections, 2023 to 2026, by City-County Council district.")
              + "</head>\n<body>\n" + bar("citymap") + notice("/turnout", CITYMAP_UPDATED) + cp + foot(CITYMAP_UPDATED) + "\n</body>\n</html>\n")
 (ROOT / "turnout" / "index.html").write_text(theme(city_page, '<main class="dt"', "Election Map"))
@@ -1769,6 +1903,7 @@ HOME_GROUPS = [
       ("/police/response-times", "Police response times", "How long officers take to arrive, by council district"),
       ("/police/crime", "Crime by district", "Violent and property crime reports, 2023 to 2025"),
       ("/police/clearance", "Cases cleared", "How many crime reports end in an arrest or are otherwise closed"),
+      ("/police/traffic-tickets", "Traffic tickets", "What drivers were ticketed and warned for, and where"),
       ("/police/force-by-district", "Force by district", "Where police reported using force, 2023 to 2025"),
       ("/police/other-cities", "Beech Grove, Lawrence, Speedway", "Crime, clearances and police spending in the cities with their own police"),
       ("/police/sheriff", "Marion County Sheriff", "The jail, the courts and what the office costs"),

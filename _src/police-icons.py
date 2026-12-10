@@ -8,6 +8,25 @@ _di = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_di)
 
 ICONS = {
+    # Traffic tickets: a paper ticket with a torn edge
+    "tickets": [
+        "................",
+        "...KKKKKKKKKK...",
+        "...KYYYYYYYYK...",
+        "...KYKKKKKKYK...",
+        "...KYYYYYYYYK...",
+        "...KYSSSSSSYK...",
+        "...KYYYYYYYYK...",
+        "...KYSSSSYYYK...",
+        "...KYYYYYYYYK...",
+        "...KYSSSSSSYK...",
+        "...KYYYYYYYYK...",
+        "...KYYYRRRRYK...",
+        "...KYYYYYYYYK...",
+        "...KYKYKYKYKK...",
+        "...K.K.K.K.K....",
+        "................",
+    ],
     # Overview: four small panels
     "overview": [
         "................",

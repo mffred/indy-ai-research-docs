@@ -1,0 +1,208 @@
+{
+ "fetched": "2026-12-10",
+ "outcomes": [
+  "Paid off (\"Satisfied\")",
+  "Redeemed by owner",
+  "On a payment plan",
+  "Sold, or deed issued",
+  "Other or unknown"
+ ],
+ "byYear": [
+  {
+   "taxYear": "2018 PAYABLE 2019",
+   "listed": 2560,
+   "counts": [
+    1510,
+    457,
+    137,
+    265,
+    191
+   ]
+  },
+  {
+   "taxYear": "2019 PAYABLE 2020",
+   "listed": 2791,
+   "counts": [
+    1592,
+    0,
+    0,
+    0,
+    1199
+   ]
+  },
+  {
+   "taxYear": "2020 PAYABLE 2021",
+   "listed": 2992,
+   "counts": [
+    1317,
+    802,
+    186,
+    420,
+    267
+   ]
+  },
+  {
+   "taxYear": "2021 PAYABLE 2022",
+   "listed": 2307,
+   "counts": [
+    1,
+    2,
+    0,
+    94,
+    2210
+   ]
+  },
+  {
+   "taxYear": "2022 PAYABLE 2023",
+   "listed": 2211,
+   "counts": [
+    930,
+    724,
+    196,
+    184,
+    177
+   ]
+  },
+  {
+   "taxYear": "2023 PAYABLE 2024",
+   "listed": 2186,
+   "counts": [
+    924,
+    740,
+    238,
+    146,
+    138
+   ]
+  },
+  {
+   "taxYear": "2024 PAYABLE 2025",
+   "listed": 2461,
+   "counts": [
+    1006,
+    668,
+    256,
+    14,
+    517
+   ]
+  },
+  {
+   "taxYear": "2025 PAYABLE 2026",
+   "listed": 2482,
+   "counts": [
+    1076,
+    103,
+    230,
+    878,
+    195
+   ]
+  }
+ ],
+ "recent": [
+  "2023 PAYABLE 2024",
+  "2024 PAYABLE 2025",
+  "2025 PAYABLE 2026"
+ ],
+ "districts": [
+  {
+   "n": 1,
+   "listed": 115
+  },
+  {
+   "n": 2,
+   "listed": 162
+  },
+  {
+   "n": 3,
+   "listed": 77
+  },
+  {
+   "n": 4,
+   "listed": 80
+  },
+  {
+   "n": 5,
+   "listed": 95
+  },
+  {
+   "n": 6,
+   "listed": 93
+  },
+  {
+   "n": 7,
+   "listed": 173
+  },
+  {
+   "n": 8,
+   "listed": 1250
+  },
+  {
+   "n": 9,
+   "listed": 468
+  },
+  {
+   "n": 10,
+   "listed": 107
+  },
+  {
+   "n": 11,
+   "listed": 205
+  },
+  {
+   "n": 12,
+   "listed": 827
+  },
+  {
+   "n": 13,
+   "listed": 740
+  },
+  {
+   "n": 14,
+   "listed": 234
+  },
+  {
+   "n": 15,
+   "listed": 137
+  },
+  {
+   "n": 16,
+   "listed": 169
+  },
+  {
+   "n": 17,
+   "listed": 433
+  },
+  {
+   "n": 18,
+   "listed": 629
+  },
+  {
+   "n": 19,
+   "listed": 476
+  },
+  {
+   "n": 20,
+   "listed": 166
+  },
+  {
+   "n": 21,
+   "listed": 148
+  },
+  {
+   "n": 22,
+   "listed": 101
+  },
+  {
+   "n": 23,
+   "listed": 115
+  },
+  {
+   "n": 24,
+   "listed": 75
+  },
+  {
+   "n": 25,
+   "listed": 51
+  }
+ ],
+ "unplaced": 3
+}
