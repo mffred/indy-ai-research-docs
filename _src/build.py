@@ -4,7 +4,7 @@ import pathlib, markdown, re, html, urllib.parse, json, sys, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 UPDATED = "September 28, 2026"  # default "last updated" date; pages updated since carry their own below
-VOTES_UPDATED = "November 23, 2026"
+VOTES_UPDATED = "December 22, 2026"
 FLOCK_UPDATED = "December 7, 2026"
 CANCEL_UPDATED = "November 23, 2026"
 BUDGET_UPDATED = "November 23, 2026"
