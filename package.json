@@ -3,7 +3,7 @@
   "private": true,
   "description": "Static research pages plus two Google Sheets functions: /api/crew (crew interest form) and /api/feedback (the on-page correction form).",
   "scripts": {
-    "test": "node --test _src/tests/crew.test.js _src/tests/feedback.test.js _src/tests/council-votes.test.js"
+    "test": "node --test _src/tests/crew.test.js _src/tests/feedback.test.js _src/tests/council-votes.test.js _src/tests/budget.test.js"
   },
   "dependencies": {
     "googleapis": "189.0.0"

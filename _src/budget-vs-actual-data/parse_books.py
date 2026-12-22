@@ -238,8 +238,8 @@ for y in YEARS:
 out["restated_adopted"] = restated
 
 # How these actuals compare with /budget's SPEND table ($ millions). They differ only by classification and restatement:
-# /budget keeps pensions under debt before 2022 and takes 2019-2021 from an earlier summary table.
-BUDGET_PAGE = {2019: (434.8, 256.0, 287.1, 93.7, 161.8), 2020: (409.1, 262.6, 295.0, 91.1, 499.5), 2021: (458.2, 265.8, 320.8, 100.1, 363.9),
+# /budget takes 2019-2021 from an earlier summary table, with police and fire pensions moved from debt to public safety.
+BUDGET_PAGE = {2019: (490.4, 256.0, 287.1, 93.7, 106.2), 2020: (463.6, 262.6, 295.0, 91.1, 445.0), 2021: (512.8, 265.8, 320.8, 100.1, 309.3),
                2022: (538.9, 262.2, 322.2, 334.9, 142.9), 2023: (519.5, 290.9, 420.4, 317.1, 108.6), 2024: (608.3, 309.0, 398.8, 216.9, 179.1),
                2025: (672.9, 328.7, 433.2, 131.4, 110.3)}
 out["budget_page_total"] = {y: round(sum(v), 1) for y, v in BUDGET_PAGE.items()}

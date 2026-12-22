@@ -174,7 +174,7 @@ select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px 
       </div>
     </div>
     <div class="chart-scroll"><svg id="spendChart" role="img" aria-label="Stacked bar chart of Indianapolis appropriations by function, 2019 to 2027"></svg></div>
-    <p class="note">A = actual spending, AD = adopted. Not adjusted for inflation. 2020–2021 debt includes one-time debt and pension transactions, and 2022–2024 executive/administrative spending is inflated by one-time money run through those accounts, most likely federal pandemic relief (ARPA). Compare those years with care.</p>
+    <p class="note">A = actual spending, AD = adopted. Not adjusted for inflation. Police and fire pensions are counted as public safety in every year; for 2019–2021 the books listed them with debt, so this page moves them (about $55M a year). 2020–2021 debt includes large one-time transactions, and 2022–2024 executive/administrative spending is inflated by one-time money run through those accounts, most likely federal pandemic relief (ARPA). Compare those years with care.</p>
     <button type="button" class="link-btn" id="spendTableBtn" aria-expanded="false">Show as table</button>
     <div class="tbl-wrap" id="spendTable" hidden></div>
   </div>
@@ -267,7 +267,7 @@ select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px 
 <section>
   <h2>Reading the numbers</h2>
   <ul class="plain">
-    <li>Since 2019, public safety spending is up 75% and infrastructure &amp; community development is up 84%, against 54% for the budget overall. Criminal justice is up 41%.</li>
+    <li>Since 2019, infrastructure &amp; community development spending is up 84%, against 54% for the budget overall. Public safety is up 55% and criminal justice 41%.</li>
     <li>2023, 2024 and 2025 all ended with spending above revenue, covered by fund balance. The 2027 budget as introduced was balanced on paper with a $43K surplus, and projects $402M in total fund balance at the end of 2027.</li>
     <li>The 2027 increase leans on intergovernmental money (+$96M) and on property and income tax growth (+$88M combined). Some of the road match relies on a spring 2027 <a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmucweqj40awh07kbtke98d7l">income-tax distribution</a> that won't be certain until next year.</li>
     <li>IndyGo, Health &amp; Hospital Corporation (Eskenazi), the library and the airport budget separately and are not in these totals.</li>
@@ -282,7 +282,8 @@ select{font:inherit;font-size:13px;padding:5px 8px;border-radius:6px;border:1px 
     <li><a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmucweqj40awh07kbtke98d7l">2027 Estimated Local Income Tax Distribution for Marion County Units</a> (the spring 2027 distribution the road match relies on)</li>
     <li><a href="https://www.indy.gov/activity/city-and-county-budget">City and County Budget page, indy.gov</a> (all budget books and ordinances; the adopted 2027 book is not posted yet)</li>
     <li><a href="https://us-east-1-indy.graphassets.com/ActDBC5rvRWeCZlNNnLrDz/cmlbepoky0d9d07iqv9rd0eb4">2026 Adopted Budget</a> (2022–2023 actuals, 2026 department totals)</li>
-    <li><a href="https://xmaps.indy.gov/ODP/Download/OFM/Budget/Proposed/2023%20Proposed%20Budget.pdf">2023 Proposed Budget</a> (2019–2021 actuals)</li>
+    <li><a href="https://xmaps.indy.gov/ODP/Download/OFM/Budget/Proposed/2023%20Proposed%20Budget.pdf">2023 Proposed Budget</a> (2019–2021 actuals by function, p. 15)</li>
+    <li><a href="https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2022%20Adopted%20Budget.pdf">2022 Adopted Budget</a> (2019 police and fire pensions, p. 85) · <a href="https://xmaps.indy.gov/ODP/Download/OFM/Budget/Adopted/2023%20Adopted%20Budget.pdf">2023 Adopted Budget</a> (2020–2021 pensions, p. 80)</li>
     <li><a href="https://mirrorindy.org/indianapolis-city-county-budget-explained-2027/">Mirror Indy: budget basics and 2027 calendar</a> · <a href="https://mirrorindy.org/2027-indianapolis-budget-mayor-joe-hogsett-city-county-council-meeting/">first look at the 2027 budget</a></li>
     <li><a href="https://www.wishtv.com/news/politics/hogsett-proposed-2027-budget/">WISH-TV: $400M for IMPD, DPW and OPHS changes</a> · <a href="https://www.wthr.com/article/news/local/indys-19-billion-budget-promises-more-for-roads-as-drivers-prepare-to-pay-more-indianapolis-mayor-joe-hogsett-indiana/531-388289e7-56dc-4acc-b92e-51f2ba67ff8a">WTHR: roads and the wheel tax</a></li>
     <li><a href="https://mirrorindy.org/indianapolis-2027-budget-approved-city-county-council-joe-hogsett-impd/">Mirror Indy: council approves the 2027 budget</a> · <a href="https://www.wishtv.com/news/politics/indianapolis-council-passes-2027-budget-with-400m-for-public-safety/">WISH-TV: council passes 2027 budget</a> · <a href="https://www.wfyi.org/wfyi-news/2026-10-19/indianapolis-city-council-council-passes-2027-budget">WFYI: council passes 2027 budget</a></li>
@@ -301,9 +302,9 @@ const CATS=[
   {k:'db',n:'Debt obligations',c:'--s5'}
 ];
 const SPEND=[
-  {y:2019,s:'A', ps:434.8,cj:256.0,ci:287.1,ex:93.7, db:161.8},
-  {y:2020,s:'A', ps:409.1,cj:262.6,ci:295.0,ex:91.1, db:499.5},
-  {y:2021,s:'A', ps:458.2,cj:265.8,ci:320.8,ex:100.1,db:363.9},
+  {y:2019,s:'A', ps:490.4,cj:256.0,ci:287.1,ex:93.7, db:106.2},
+  {y:2020,s:'A', ps:463.6,cj:262.6,ci:295.0,ex:91.1, db:445.0},
+  {y:2021,s:'A', ps:512.8,cj:265.8,ci:320.8,ex:100.1,db:309.3},
   {y:2022,s:'A', ps:538.9,cj:262.2,ci:322.2,ex:334.9,db:142.9},
   {y:2023,s:'A', ps:519.5,cj:290.9,ci:420.4,ex:317.1,db:108.6},
   {y:2024,s:'A', ps:608.3,cj:309.0,ci:398.8,ex:216.9,db:179.1},

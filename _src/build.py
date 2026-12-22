@@ -7,7 +7,7 @@ UPDATED = "September 28, 2026"  # default "last updated" date; pages updated sin
 VOTES_UPDATED = "December 22, 2026"
 FLOCK_UPDATED = "December 7, 2026"
 CANCEL_UPDATED = "November 23, 2026"
-BUDGET_UPDATED = "November 23, 2026"
+BUDGET_UPDATED = "December 22, 2026"
 SITE = "https://airesearch.myfriendfred.org"
 ISSUES = "https://github.com/mffred/indy-ai-research-docs/issues/new"
 
