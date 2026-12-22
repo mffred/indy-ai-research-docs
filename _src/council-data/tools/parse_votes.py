@@ -277,6 +277,16 @@ def members_by_meeting(minutes_votes):
     return {d: [k for k, c in by[d].items() if c >= 0.5 * n[d]] for d in by}
 
 
+# Ali Brown resigned on this date. From then on a plain "Brown" in the records can only be Jesse Brown;
+# before it, a plain "Brown" is Ali (see members.json).
+ALI_BROWN_LEFT = "2026-09-10"
+
+
+def resolve_brown(v):
+    if v["date"] > ALI_BROWN_LEFT and "Brown" in v["votes"]:
+        v["votes"] = {("Brown-J" if k == "Brown" else k): x for k, x in v["votes"].items()}
+
+
 def main():
     titles, types, sponsors, rezonings = {}, {}, {}, {}
     minutes_votes = []
@@ -303,6 +313,10 @@ def main():
     for mt in SOURCES:
         if mt["rollCall"] and mt["rollCall"].get("url"):
             sheet_votes += parse_roll_call_sheets(mt["date"], members.get(mt["date"]))
+
+    # Before the two sources are compared, so "Brown" in one and "J. Brown" in the other count as the same vote
+    for v in minutes_votes + sheet_votes:
+        resolve_brown(v)
 
     urls = {mt["date"]: {"minutes": (mt["minutes"] or {}).get("url"), "rollCall": (mt["rollCall"] or {}).get("url")} for mt in SOURCES}
     sheet_dates = {v["date"] for v in sheet_votes}
