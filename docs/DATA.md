@@ -103,7 +103,7 @@ What each dataset is, where it comes from, and the traps that have already cost 
 
 - Camera locations come from OpenStreetMap volunteers. They are not official. Say so on the page.
 - The 2024 Flock contract is public: indy.gov contract number 21416 (price list on `/flock/prices`, pages 23 to 25). The contract search with `vendor_name=flock` lists six Flock records back to 2020.
-- Date-bound text (the Dec 15 and 16 meetings and the Prop 395 votes) must be refreshed after each meeting.
+- Date-bound text (meetings, the Prop 395 council vote and House Bill 1054) must be refreshed after each meeting.
 - `flock-data/build.py --fetch` pulls the camera data. Run it with `python3 -I`.
 
 ## Police (`police-data/`)

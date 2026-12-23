@@ -26,7 +26,7 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | Route | Source | Data / built by | Notes |
 | --- | --- | --- | --- |
 | `/flock` | `flock-home.html`, `flock-lookup.js` | `flock-data/build.py --fetch` (OpenStreetMap volunteers, not official) | Start page: camera map and district counts. |
-| `/flock/proposal-395` | `flock-395.html` | | Proposal 395 and its 13 report items. Date-bound text: refresh after the Dec 15 and 16 meetings and the vote. |
+| `/flock/proposal-395` | `flock-395.html` | | Proposal 395 and its 13 report items. Date-bound text: refresh after the January 2027 council vote. |
 | `/flock/options` | `flock-options.html` | | Safeguard options (neutral wording). |
 | `/flock/experts` | `flock-experts.html` | | Experts and organisations, quoted. Quote popups from `flock-quotes.html`. |
 | `/flock/get-involved` | `flock-involved.html` | | How to take part. |
