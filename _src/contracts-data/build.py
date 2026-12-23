@@ -13,6 +13,10 @@ Each record is one document: a signed contract or an amendment. An amendment's a
 total, not the added money (checked against the PDFs, e.g. contract 20425: $365,189 + $26,600 = $391,789), so the
 build groups documents by contract number and counts each contract once, at the largest total on file.
 
+The records don't number the documents. They are ordered by start and expiration date, never by amount. When the
+earliest documents share both dates but name different amounts, the first amount can't be known: the contract is
+marked "order unknown" (unk), gets no first amount, and is left out of the growth counts and totals.
+
 Writes data.json (totals by year, department, type and vendor) and contracts.json (every contract, for the
 vendor lookup and the tables).
 """
@@ -155,6 +159,10 @@ def money(s):
     return round(float(v)) if v else None
 
 
+def dates(r):
+    return (r.get("start_date") or "", r.get("current_expiration_date") or "")
+
+
 def placeholder(v):
     """$999,000,000 or $9,999,999: a stand-in ceiling, not a contract amount."""
     return bool(v) and v >= 9_000_000 and str(v).startswith("999")
@@ -180,19 +188,23 @@ def main():
     names = defaultdict(Counter)
     contracts = []
     for no, docs in by_no.items():
-        docs.sort(key=lambda r: (r.get("start_date") or "", r.get("current_expiration_date") or "", money(r.get("contract_amounts")) or 0))
-        amts = [money(r.get("contract_amounts")) for r in docs]
-        amts_k = [a for a in amts if a]  # a $0 amendment usually only changes dates, so it isn't a new total
-        cap = any(placeholder(a) for a in amts_k)
-        amts_k = [a for a in amts_k if not placeholder(a)]
+        docs.sort(key=lambda r: (dates(r), r["id"]))  # id only makes the listing repeatable; it says nothing about order
+        # a $0 amendment usually only changes dates, so it isn't a new total
+        dated = [(dates(r), money(r.get("contract_amounts"))) for r in docs]
+        cap = any(placeholder(a) for _, a in dated)
+        dated = [(d, a) for d, a in dated if a and not placeholder(a)]
+        amts_k = [a for _, a in dated]
         # An amount more than 3 times every other document's, followed by a lower one, is almost surely a typo
         # (e.g. contract 12686: $1.4M, $1.4M, $118.6M, $1.4M). Leave it out and flag the contract.
         odd = False
         if len(amts_k) >= 3:
             m = max(amts_k); i = amts_k.index(m); rest = amts_k[:i] + amts_k[i + 1:]
-            if i != len(amts_k) - 1 and m > 3 * max(rest):
+            if any(d > dated[i][0] for d, _ in dated) and m > 3 * max(rest):
                 odd, amts_k = True, rest
-        first, top = (amts_k[0] if amts_k else None), (max(amts_k) if amts_k else None)
+                del dated[i]
+        opening = {a for d, a in dated if d == dated[0][0]}
+        unk = len(opening) > 1
+        first, top = (dated[0][1] if dated and not unk else None), (max(amts_k) if amts_k else None)
         vk = vendor_key(docs[-1].get("vendor_name"))
         for r in docs:
             names[vendor_key(r.get("vendor_name"))][(r.get("vendor_name") or "").strip()] += 1
@@ -203,7 +215,7 @@ def main():
             "what": re.sub(r"\s+", " ", (docs[-1].get("commodity_description") or "")).strip().capitalize(),
             "start": start if start != "9999" else None, "year": int(start[:4]) if start[:4].isdigit() else None,
             "end": max((r.get("current_expiration_date") or "") for r in docs) or None,
-            "first": first, "value": top, "cap": cap, "odd": odd, "docs": len(docs), "amends": sum(1 for r in docs[1:]),
+            "first": first, "value": top, "cap": cap, "odd": odd, "unk": unk, "docs": len(docs), "amends": sum(1 for r in docs[1:]),
             "files": [{"id": r["id"], "kind": (r.get("document_type") or "").strip(), "amt": money(r.get("contract_amounts")), "date": r.get("start_date"), "exp": r.get("current_expiration_date")} for r in docs],
         })
     vendors = {}
@@ -219,7 +231,8 @@ def main():
     # ---------- totals ----------
     def tot(cs):
         return {"n": len(cs), "value": sum(c["value"] or 0 for c in cs), "grew": sum(1 for c in cs if c["value"] and c["first"] and c["value"] > c["first"]),
-                "growth": sum((c["value"] - c["first"]) for c in cs if c["value"] and c["first"] and c["value"] > c["first"])}
+                "growth": sum((c["value"] - c["first"]) for c in cs if c["value"] and c["first"] and c["value"] > c["first"]),
+                "unk": sum(1 for c in cs if c["unk"])}
     by_year = {y: tot([c for c in contracts if c["year"] == y]) for y in years}
     by_type_year = {t: {y: tot([c for c in contracts if c["year"] == y and c["type"] == t]) for y in years} for t in sorted({c["type"] for c in contracts})}
     dept_names = {}
@@ -244,12 +257,13 @@ def main():
     by_vendor.sort(key=lambda v: -v["value"])
     caps = [c for c in contracts if c["cap"]]
     print(f"{len(caps)} contracts carry a placeholder ceiling (left out of totals):", [(c["vendor"], c["no"]) for c in caps])
+    print(f"{sum(c['unk'] for c in contracts)} contracts have no knowable first amount (order unknown; left out of growth)")
     odd = [c for c in contracts if c["odd"]]
     print(f"{len(odd)} contracts have one document with an out-of-line amount (left out):", [(c["vendor"], c["no"]) for c in odd])
-    out = {"odd": [{"no": c["no"], "vendor": c["vendor"]} for c in odd], "caps": [{"no": c["no"], "vendor": c["vendor"], "what": c["what"], "start": c["start"]} for c in caps], "fetched": raw["fetched"], "years": years, "docs": len(rows), "n": len(contracts), "byYear": by_year, "byTypeYear": by_type_year,
+    out = {"odd": [{"no": c["no"], "vendor": c["vendor"]} for c in odd], "caps": [{"no": c["no"], "vendor": c["vendor"], "what": c["what"], "start": c["start"]} for c in caps], "fetched": raw["fetched"], "years": years, "docs": len(rows), "n": len(contracts), "unk": sum(c["unk"] for c in contracts), "byYear": by_year, "byTypeYear": by_type_year,
            "byDept": by_dept, "vendors": by_vendor[:400], "nVendors": len(by_vendor), "docUrl": DOC}
     (HERE / "data.json").write_text(json.dumps(out, separators=(",", ":")))
-    slim = [{k: c[k] for k in ("no", "v", "vendor", "dept", "type", "what", "start", "end", "first", "value", "cap", "odd", "amends", "files")} for c in contracts]
+    slim = [{k: c[k] for k in ("no", "v", "vendor", "dept", "type", "what", "start", "end", "first", "value", "cap", "odd", "unk", "amends", "files")} for c in contracts]
     (HERE / "contracts.json").write_text(json.dumps(slim, separators=(",", ":")))
     print(f"data.json {len(json.dumps(out)) // 1024} KB; contracts.json {len(json.dumps(slim)) // 1024} KB")
     for v in by_vendor[:12]:

@@ -76,6 +76,7 @@ What each dataset is, where it comes from, and the traps that have already cost 
 
 - Source: indy.gov contract search API (`/api/v1/indy_find_contracts`). Search since 2007 times out, so download in four amount ranges. PDFs are at `/api/v1/indy_contract_document/<id>`.
 - Each amendment restates the contract's new total (checked on contract 20425). Group by contract number and take the maximum. $0 amendments are date-only.
+- The records don't number documents. Order them by start and expiration date, never by amount. If the earliest ones share both dates but differ in amount, the contract is "order unknown" (`unk`): no first amount, not counted as grown. 705 contracts as of the 2026-12-02 download.
 - Excluded: placeholders ($999,000,000 JP Morgan, $9,999,999 CBRE) and isolated spikes (more than three times the others, and not the last).
 - Posting is thin in 2007 to 2008 and 2014 to 2016. "Competable" and "Non-competable" labels appear only from about 2020.
 - Campaign finance for city offices is still PDFs at the Election Board, so the politics page is links only.
