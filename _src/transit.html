@@ -1,0 +1,37 @@
+<h1>Bus service by council district</h1>
+<p>How many people live within a short walk of an IndyGo bus stop, and how often the bus comes. From IndyGo's schedule for __FEED_START__ to __FEED_END__ and the 2020 Census. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li><b>__ANY__ of Marion County residents</b> live within a quarter mile of a bus stop.</li>
+<li><b>__FREQ__</b> live that close to a stop where a bus comes <b>every 15 minutes or better</b> during the day.</li>
+<li><b>__NFAST__ of IndyGo's __NROUTES__ routes</b> run that often. <b>__NHOUR__</b> run about once an hour.</li>
+<li>The gap between districts is large. In <b>District __TOP__</b>, __TOP_SHARE__ of residents are near frequent service. In <b>__NONE__ of the 25 districts</b>, fewer than 1 in 100 are.</li>
+</ul>
+<p class="note"><b>Read this first.</b> Distances are straight lines, so the real walk is often longer and may have no sidewalk. Times are what the schedule says, not whether buses arrive on time.</p>
+
+<h2 id="districts">By council district</h2>
+<p>Share of each district's residents who live within a quarter mile of a stop with a frequent bus (every 15 minutes or better), and of any bus stop.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>"Ride to work" is the share of workers who told the Census they usually take public transit to work. It is a survey estimate with a wide margin of error in a single district. <a href="/find-my-district">Find your district</a>.</p>
+<p class="src">Stops and schedule: <a href="__GTFS__">IndyGo's schedule file</a>. Residents: <a href="__TIGER__">2020 Census blocks</a>. Commuting: Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Shares are computed.</p>
+
+<h2 id="routes">How often each route runs</h2>
+<p>Average time between buses in each direction from 7 a.m. to 7 p.m. on a weekday, counted at the route's busiest stop. Parts of a route with branches or short trips get fewer buses than this.</p>
+__ROUTES__
+<p class="src">Computed from <a href="__GTFS__">IndyGo's schedule file</a> for __DAY__.</p>
+
+<h2 id="method">How this was counted</h2>
+<ul>
+<li>A resident is "near a stop" if the middle of their census block is within a quarter mile of it, about a five-minute walk.</li>
+<li>A stop is "frequent" if at least 48 buses leave it between 7 a.m. and 7 p.m. on __DAY__. That averages one every 15 minutes or better. Routes that share a stop are added together, a route that uses a stop in both directions counts only the busier one, and a bus that passes a stop twice on one trip counts once.</li>
+<li>Evenings, nights and weekends are not measured in the frequency figures. Service at those times can be much thinner.</li>
+<li>Population is from 2020, so newer homes are missing.</li>
+<li>Only IndyGo's scheduled buses are counted, not on-demand rides or other providers.</li>
+</ul>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Look up any route's timetable at <a href="https://www.indygo.net/">indygo.net</a> and count the buses between 7 a.m. and 7 p.m.</li>
+<li><a href="/transit/data.json">Download the figures on this page</a>.</li>
+</ul>

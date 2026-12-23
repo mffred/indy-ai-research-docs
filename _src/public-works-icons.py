@@ -10,6 +10,25 @@ _di = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_di)
 
 ICONS = {
+    # Bus service by district: a city bus, front view
+    "bus": [
+        "................",
+        "...KKKKKKKKKK...",
+        "..KYYYYYYYYYYK..",
+        "..KYKKKKKKKKYK..",
+        "..KYKBBBBBBKYK..",
+        "..KYKBBBBBBKYK..",
+        "..KYKBBBBBBKYK..",
+        "..KYKKKKKKKKYK..",
+        "..KYYYYYYYYYYK..",
+        "..KYWWYYYYWWYK..",
+        "..KYWWYYYYWWYK..",
+        "..KYYYYYYYYYYK..",
+        "..KKKKKKKKKKKK..",
+        "...KSSK..KSSK...",
+        "...KKKK..KKKK...",
+        "................",
+    ],
     # Is the city keeping up? A traffic cone
     "cone": [
         "................",

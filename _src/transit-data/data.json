@@ -1,0 +1,334 @@
+{
+ "feedStart": "20261120",
+ "feedEnd": "20270213",
+ "day": "20261209",
+ "fetched": "2026-12-10",
+ "acs": "2020-2024",
+ "stops": 2368,
+ "frequentStops": 530,
+ "county": {
+  "pop": 977203,
+  "any": 419838,
+  "frequent": 135162
+ },
+ "unplaced": 0,
+ "districts": [
+  {
+   "n": 1,
+   "pop": 38656,
+   "any": 13005,
+   "frequent": 1526,
+   "commute": 0.0156
+  },
+  {
+   "n": 2,
+   "pop": 39907,
+   "any": 12402,
+   "frequent": 185,
+   "commute": 0.0092
+  },
+  {
+   "n": 3,
+   "pop": 38578,
+   "any": 7491,
+   "frequent": 1855,
+   "commute": 0.0035
+  },
+  {
+   "n": 4,
+   "pop": 39557,
+   "any": 516,
+   "frequent": 0,
+   "commute": 0.0088
+  },
+  {
+   "n": 5,
+   "pop": 39355,
+   "any": 24558,
+   "frequent": 0,
+   "commute": 0.0146
+  },
+  {
+   "n": 6,
+   "pop": 39678,
+   "any": 13601,
+   "frequent": 0,
+   "commute": 0.0047
+  },
+  {
+   "n": 7,
+   "pop": 39243,
+   "any": 26309,
+   "frequent": 14324,
+   "commute": 0.0083
+  },
+  {
+   "n": 8,
+   "pop": 39094,
+   "any": 31853,
+   "frequent": 10953,
+   "commute": 0.0505
+  },
+  {
+   "n": 9,
+   "pop": 39535,
+   "any": 21715,
+   "frequent": 10243,
+   "commute": 0.0138
+  },
+  {
+   "n": 10,
+   "pop": 39314,
+   "any": 3581,
+   "frequent": 2260,
+   "commute": 0.0035
+  },
+  {
+   "n": 11,
+   "pop": 38261,
+   "any": 19194,
+   "frequent": 1015,
+   "commute": 0.0045
+  },
+  {
+   "n": 12,
+   "pop": 38998,
+   "any": 35972,
+   "frequent": 23048,
+   "commute": 0.0312
+  },
+  {
+   "n": 13,
+   "pop": 39597,
+   "any": 38744,
+   "frequent": 29395,
+   "commute": 0.0379
+  },
+  {
+   "n": 14,
+   "pop": 39391,
+   "any": 26739,
+   "frequent": 17627,
+   "commute": 0.0319
+  },
+  {
+   "n": 15,
+   "pop": 38740,
+   "any": 13319,
+   "frequent": 5148,
+   "commute": 0.0144
+  },
+  {
+   "n": 16,
+   "pop": 39555,
+   "any": 21555,
+   "frequent": 3523,
+   "commute": 0.0182
+  },
+  {
+   "n": 17,
+   "pop": 38674,
+   "any": 15064,
+   "frequent": 0,
+   "commute": 0.0006
+  },
+  {
+   "n": 18,
+   "pop": 39194,
+   "any": 32108,
+   "frequent": 8141,
+   "commute": 0.0247
+  },
+  {
+   "n": 19,
+   "pop": 38462,
+   "any": 25293,
+   "frequent": 3508,
+   "commute": 0.0096
+  },
+  {
+   "n": 20,
+   "pop": 39075,
+   "any": 4881,
+   "frequent": 2176,
+   "commute": 0.0023
+  },
+  {
+   "n": 21,
+   "pop": 39478,
+   "any": 5755,
+   "frequent": 0,
+   "commute": 0.0041
+  },
+  {
+   "n": 22,
+   "pop": 39420,
+   "any": 4611,
+   "frequent": 0,
+   "commute": 0.0017
+  },
+  {
+   "n": 23,
+   "pop": 38606,
+   "any": 15963,
+   "frequent": 235,
+   "commute": 0.0046
+  },
+  {
+   "n": 24,
+   "pop": 38461,
+   "any": 5108,
+   "frequent": 0,
+   "commute": 0.0024
+  },
+  {
+   "n": 25,
+   "pop": 38374,
+   "any": 501,
+   "frequent": 0,
+   "commute": 0.0002
+  }
+ ],
+ "routes": [
+  {
+   "route": "90",
+   "name": "Red Line",
+   "minutes": 10
+  },
+  {
+   "route": "10",
+   "name": "10th Street",
+   "minutes": 15
+  },
+  {
+   "route": "3",
+   "name": "East Michigan St",
+   "minutes": 15
+  },
+  {
+   "route": "8",
+   "name": "Washington",
+   "minutes": 15
+  },
+  {
+   "route": "92",
+   "name": "Purple Line",
+   "minutes": 15
+  },
+  {
+   "route": "34",
+   "name": "ML King/Michigan Rd",
+   "minutes": 29
+  },
+  {
+   "route": "37",
+   "name": "Park 100",
+   "minutes": 29
+  },
+  {
+   "route": "7",
+   "name": "West Michigan St",
+   "minutes": 29
+  },
+  {
+   "route": "11",
+   "name": "East 16th St",
+   "minutes": 30
+  },
+  {
+   "route": "2",
+   "name": "East 34th St",
+   "minutes": 30
+  },
+  {
+   "route": "21",
+   "name": "East 21st St",
+   "minutes": 30
+  },
+  {
+   "route": "25",
+   "name": "West 16th St",
+   "minutes": 30
+  },
+  {
+   "route": "26",
+   "name": "Keystone",
+   "minutes": 30
+  },
+  {
+   "route": "28",
+   "name": "St. Vincent",
+   "minutes": 30
+  },
+  {
+   "route": "30",
+   "name": "30th Street",
+   "minutes": 30
+  },
+  {
+   "route": "5",
+   "name": "East 25th St",
+   "minutes": 30
+  },
+  {
+   "route": "6",
+   "name": "Harding",
+   "minutes": 30
+  },
+  {
+   "route": "82",
+   "name": "82nd St",
+   "minutes": 30
+  },
+  {
+   "route": "87",
+   "name": "Eastside Connector",
+   "minutes": 30
+  },
+  {
+   "route": "19",
+   "name": "Broad Ripple",
+   "minutes": 31
+  },
+  {
+   "route": "29",
+   "name": "South Madison",
+   "minutes": 45
+  },
+  {
+   "route": "13",
+   "name": "Raymond Street",
+   "minutes": 60
+  },
+  {
+   "route": "15",
+   "name": "West 34th St",
+   "minutes": 60
+  },
+  {
+   "route": "16",
+   "name": "Emerson",
+   "minutes": 60
+  },
+  {
+   "route": "24",
+   "name": "Mars Hill",
+   "minutes": 60
+  },
+  {
+   "route": "31",
+   "name": "U S 31",
+   "minutes": 60
+  },
+  {
+   "route": "38",
+   "name": "West 38th St",
+   "minutes": 60
+  },
+  {
+   "route": "56",
+   "name": "Beech Grove",
+   "minutes": 60
+  }
+ ]
+}

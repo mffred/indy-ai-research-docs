@@ -47,6 +47,7 @@ NAV_GROUPS = [
                 ("Other cities", [("/police/other-cities", "All three compared", "police-cities"), ("/police/beech-grove", "Beech Grove police", "police-beech-grove"), ("/police/lawrence", "Lawrence police", "police-lawrence"), ("/police/speedway", "Speedway police", "police-speedway")]),
                 ("Sheriff", [("/police/sheriff", "Marion County Sheriff", "police-sheriff")])]),
     ("Streets", [("Public works", [("/public-works", "Is the city keeping up?", "pw"), ("/public-works/my-street", "My street", "pw-street"), ("/public-works/repairs", "Potholes and repairs", "pw-repairs"), ("/public-works/paving", "Paving by district", "pw-paving"), ("/public-works/road-projects", "Road projects", "pw-roads"), ("/road-funding", "How roads are funded", "road-funding")]),
+                 ("Transit", [("/transit", "Bus service by district", "transit")]),
                  ("Traffic safety", [("/traffic-safety", "Traffic safety", "ts"), ("/traffic-safety/map", "Crash map", "ts-map"), ("/traffic-safety/streets", "Most dangerous streets", "ts-streets"), ("/traffic-safety/walking-biking", "Walking and biking", "ts-walk"), ("/traffic-safety/decisions", "Safety decisions and money", "ts-decisions"), ("/traffic-safety/plan", "Vision Zero plan", "ts-plan"), ("/traffic-safety/intersection-studies", "Intersection safety studies", "ts-studies"), ("/traffic-safety/interstates", "Interstate plans", "ts-propel")])]),
     ("Social", [(None, [("https://www.instagram.com/mffred/", "Instagram @mffred", "ig"), ("https://www.youtube.com/@mffred", "YouTube @mffred", "yt"), ("https://www.tiktok.com/@mffred3", "TikTok @mffred3", "tt"), ("/year-in-review", "My year on Instagram", "yir")])]),
 ]
@@ -587,6 +588,33 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times").mkdir(exist_ok=True)
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
+
+# ---------- Bus service by district (/transit) ----------
+# Data: _src/transit-data/data.json (build.py there reads IndyGo's schedule file and 2020 Census blocks).
+tr = json.loads((SRC / "transit-data" / "data.json").read_text())
+TRANSIT_UPDATED = "December 22, 2026"
+_share = lambda a, b: "under 1%" if 0 < a / b < .005 else f"{100 * a / b:.0f}%"
+_ymd = lambda d: _day(f"{d[:4]}-{d[4:6]}-{d[6:]}")
+_trd = sorted(tr["districts"], key=lambda x: (-x["frequent"] / x["pop"], -x["any"] / x["pop"]))
+_trf = {
+    "FEED_START": _ymd(tr["feedStart"]), "FEED_END": _ymd(tr["feedEnd"]), "DAY": _ymd(tr["day"]), "FETCHED": _day(tr["fetched"]),
+    "ACS": tr["acs"].replace("-", "–"), "GTFS": "https://realtime.indygo.net/InfoPoint/gtfs-zip.ashx",
+    "TIGER": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10",
+    "ANY": _share(tr["county"]["any"], tr["county"]["pop"]), "FREQ": _share(tr["county"]["frequent"], tr["county"]["pop"]),
+    "NFAST": str(sum(r["minutes"] <= 15 for r in tr["routes"])), "NROUTES": str(len(tr["routes"])),
+    "NHOUR": str(sum(r["minutes"] >= 55 for r in tr["routes"])),
+    "TOP": str(_trd[0]["n"]), "TOP_SHARE": _share(_trd[0]["frequent"], _trd[0]["pop"]),
+    "NONE": str(sum(x["frequent"] / x["pop"] < .01 for x in _trd)),
+    "DISTRICTS": _table(("District", "Frequent bus", "Any bus", "Ride to work"),
+                        [(x["n"], _share(x["frequent"], x["pop"]), _share(x["any"], x["pop"]), f'{100 * x["commute"]:.1f}%') for x in _trd]),
+    "ROUTES": _table(("Route", "A bus about every"), [(f'{r["route"]} {r["name"]}', f'{r["minutes"]} minutes') for r in tr["routes"]]),
+}
+tr_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _trf[m.group(1)], (SRC / "transit.html").read_text())
+tr_page = (head("Indianapolis Bus Service by Council District", "How many residents of each City-County Council district live near an IndyGo bus stop, and how often the bus comes.")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("transit") + notice("/transit", TRANSIT_UPDATED) + '<main class="doc">' + tr_body + "</main>" + foot(TRANSIT_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "transit").mkdir(exist_ok=True)
+(ROOT / "transit" / "index.html").write_text(theme(tr_page, '<main class="doc"', "Bus Service"))
+(ROOT / "transit" / "data.json").write_text((SRC / "transit-data" / "data.json").read_text())
 
 # ---------- Traffic tickets and warnings (/police/traffic-tickets) ----------
 # Data: _src/police-data/citations.json (fetch_citations.py downloads the rows, citations.py counts them).
@@ -1883,7 +1911,8 @@ HOME_GROUPS = [
       ("/public-works/repairs", "Potholes and repairs", "Requests and close times for all 25 council districts"),
       ("/public-works/paving", "Paving by district", "Every street on a map, colored by the year it was last paved"),
       ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly"),
-      ("/road-funding", "How roads are funded", "Gas tax to pothole: the state formulas, and what Indianapolis and Beech Grove get")]),
+      ("/road-funding", "How roads are funded", "Gas tax to pothole: the state formulas, and what Indianapolis and Beech Grove get"),
+      ("/transit", "Bus service by district", "Who lives near a bus stop, and how often the bus comes")]),
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
