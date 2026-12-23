@@ -40,7 +40,7 @@ NAV_GROUPS = [
     ("Money", [("Budgets", [("/budget", "City budget", "budget"), ("/budget/vs-actual", "Budget vs. actual", "budget-vs"), ("/budget/annual-report", "Audited finances", "budget-audit"), ("/beech-grove-budget", "Beech Grove budget", "bg")]),
                ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
-    ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
+    ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts"), ("/census/change", "How districts changed", "ce-change")]),
                        ("Health", [("/health", "Health by district", "health")]),
                        ("Jobs", [("/jobs", "Jobs by district", "jobs")]),
                        ("Schools", [("/schools", "Schools by district", "schools")]),
@@ -591,6 +591,35 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times").mkdir(exist_ok=True)
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
+
+# ---------- How the districts changed (/census/change) ----------
+# Data: _src/change-data/data.json (build.py there compares the 2015-2019 and 2020-2024 Census surveys).
+cc = json.loads((SRC / "change-data" / "data.json").read_text())
+CHANGE_UPDATED = "December 22, 2026"
+_cy = cc["county"]
+_rise = lambda k, x: x[k]["now"] / x[k]["then"] - 1
+_top_inc = sorted(cc["districts"], key=lambda d: -_rise("income", d))[:3]
+_pop_hi = max(cc["districts"], key=lambda d: _rise("pop", d)); _pop_lo = min(cc["districts"], key=lambda d: _rise("pop", d))
+assert _rise("income", _cy) > 0 and _rise("rent", _cy) > 0 and _cy["poverty"]["now"] < _cy["poverty"]["then"] and _cy["owners"]["now"] > _cy["owners"]["then"], "change page: the summary's wording assumes these directions"
+assert _pop_hi["pop"]["clear"] and _pop_lo["pop"]["clear"] and _rise("pop", _pop_lo) < 0
+_ccf = {
+    "SHORT": "\n".join([
+        f'<li>After inflation, Marion County\'s <b>median household income rose {_rise("income", _cy):.0%}</b>, from ${_cy["income"]["then"]:,.0f} to ${_cy["income"]["now"]:,.0f}.</li>',
+        f'<li><b>Median rent rose {_rise("rent", _cy):.0%}</b>, also after inflation, from ${_cy["rent"]["then"]:,} to ${_cy["rent"]["now"]:,} a month.</li>',
+        f'<li><b>Poverty fell</b> from {_cy["poverty"]["then"]:.0%} to {_cy["poverty"]["now"]:.0%}, and <b>homeownership rose</b> from {_cy["owners"]["then"]:.0%} to {_cy["owners"]["now"]:.0%}.</li>',
+        "<li>Estimated incomes rose fastest in " + ", ".join(f'<b>District {d["n"]}</b> (+{_rise("income", d):.0%})' for d in _top_inc) + ".</li>",
+        f'<li>Population grew most in <b>District {_pop_hi["n"]}</b> (+{_rise("pop", _pop_hi):.0%}) and shrank most in <b>District {_pop_lo["n"]}</b> ({_rise("pop", _pop_lo):.0%}).</li>']),
+    "OPTIONS": "".join(f'<option value="{i}">{t}</option>' for i, t in enumerate(["Median household income", "Median rent", "Population", "Poverty", "Homeownership", "Rent-burdened renters"])),
+    "ACS_OLD": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/",
+    "ACS_NEW": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+    "INFLATION": f'{cc["inflation"]:.3f}', "DATA": json.dumps({"county": cc["county"], "districts": cc["districts"]}, separators=(",", ":")),
+}
+cc_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _ccf[m.group(1)], (SRC / "census-change.html").read_text())
+cc_page = (head("How Indianapolis Council Districts Changed", "Income, rent, poverty, homeownership and population in each City-County Council district, 2015-2019 compared with 2020-2024.")
+           + pd_css + "</head>\n<body>\n" + bar("ce-change") + notice("/census/change", CHANGE_UPDATED) + '<main class="doc">' + cc_body + "</main>" + foot(CHANGE_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "census" / "change").mkdir(parents=True, exist_ok=True)
+(ROOT / "census" / "change" / "index.html").write_text(theme(cc_page, '<main class="doc"', "Neighborhood Change"))
+(ROOT / "census" / "change" / "data.json").write_text((SRC / "change-data" / "data.json").read_text())
 
 # ---------- Schools by district (/schools) ----------
 # Data: _src/schools-data/data.json (build.py there matches state school files to the city's school map).
@@ -2010,6 +2039,7 @@ HOME_GROUPS = [
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
+      ("/census/change", "How districts changed", "Income, rent and poverty now compared with five years earlier"),
       ("/health", "Health by district", "CDC estimates of diabetes, insurance, food insecurity and more"),
       ("/jobs", "Jobs by district", "Where the jobs are, and how many are near a frequent bus"),
       ("/schools", "Schools by district", "Enrollment, test results and absence at public and charter schools"),

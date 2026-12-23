@@ -1,0 +1,84 @@
+<style>
+.cc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.cc-pick select{font:inherit;padding:6px 8px;max-width:100%}
+.cc-wrap th{white-space:normal;vertical-align:bottom}
+.cc-wrap th,.cc-wrap td{padding-left:6px;padding-right:6px}
+@media (max-width:480px){.cc-wrap th,.cc-wrap td{padding-left:4px;padding-right:4px;font-size:13px}}
+.cc-wrap td.n{white-space:nowrap}
+.cc-wrap tr.county td{font-weight:700}
+</style>
+<h1>How the districts changed</h1>
+<p>Income, rent, poverty, homeownership and population in each City-County Council district, comparing the Census Bureau's 2015–2019 survey with its 2020–2024 survey. Both are placed on today's district map. Dollar figures are adjusted for inflation to 2024 dollars. <a href="/census">See who lives in each district now</a>.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+__SHORT__
+</ul>
+<p class="note"><b>Read this first.</b> These are survey estimates, and in a single district the margin of error can be large. A district's income can rise because its residents earn more, or because different people moved in. These figures cannot tell which. The later period includes the pandemic.</p>
+
+<h2 id="compare">Compare districts</h2>
+<div class="cc-pick"><label for="ccMeasure"><b>Show</b></label><select id="ccMeasure">__OPTIONS__</select></div>
+<p id="ccMeaning" aria-live="polite"></p>
+<div class="tbl-wrap cc-wrap"><table id="ccTable"><thead><tr><th>District</th><th class="n">2015–19</th><th class="n">2020–24</th><th class="n">Change</th></tr></thead><tbody></tbody></table></div>
+<p id="ccNote"></p>
+<p class="src">Census survey estimates (<a href="__ACS_OLD__">2015–2019</a>, <a href="__ACS_NEW__">2020–2024</a>). District figures and changes are computed. Inflation from the <a href="https://www.bls.gov/cpi/">Consumer Price Index</a>.</p>
+
+<h2 id="one">One district at a time</h2>
+<div class="cc-pick"><label for="ccDistrict"><b>District</b></label><select id="ccDistrict"></select></div>
+<div class="tbl-wrap cc-wrap"><table id="ccOne"><thead><tr><th>Measure</th><th class="n">2015–19</th><th class="n">2020–24</th><th class="n">Change</th></tr></thead><tbody></tbody></table></div>
+<p>* A change larger than the survey's margin of error. <a href="/find-my-district">Find your district</a>.</p>
+
+<h2 id="method">How this was counted</h2>
+<ul>
+<li>The Census Bureau publishes estimates for census tracts. A district's figure adds up its tracts, splitting a tract between districts by where its people live. The older survey uses the 2010 tract lines and the newer one the 2020 lines, each split with that census's block counts.</li>
+<li>Each period is five years of survey answers pooled together, so it is not a snapshot of one year.</li>
+<li>Median income and median rent are estimated from brackets, such as the number of households earning $50,000 to $60,000. They have no margin of error here, so treat changes of a few percent as no change.</li>
+<li>Rent includes utilities. "Rent-burdened" means a renter spends 30% or more of income on rent and utilities.</li>
+<li>Dollars from 2015–2019 are multiplied by __INFLATION__ to match 2024 prices.</li>
+</ul>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>On <a href="https://data.census.gov/">data.census.gov</a>, search Marion County, Indiana, with table B19013 (income) or B25064 (rent) and compare the 2019 and 2024 five-year estimates. The county medians there will differ slightly, because this page estimates medians from brackets.</li>
+<li><a href="/census/change/data.json">Download the figures on this page</a>.</li>
+</ul>
+<script>
+(function(){
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const money = v => "$" + Math.round(v).toLocaleString("en-US");
+const M = [
+  {k: "income", label: "Median household income", meaning: "The middle household's yearly income, in 2024 dollars.", fmt: money, kind: "pct"},
+  {k: "rent", label: "Median rent", meaning: "The middle renter's monthly rent and utilities, in 2024 dollars.", fmt: money, kind: "pct"},
+  {k: "pop", label: "Population", meaning: "People living in the district.", fmt: v => Math.round(v).toLocaleString("en-US"), kind: "pct"},
+  {k: "poverty", label: "Poverty", meaning: "Share of people below the federal poverty line.", fmt: v => Math.round(100 * v) + "%", kind: "pts"},
+  {k: "owners", label: "Homeownership", meaning: "Share of homes lived in by their owner.", fmt: v => Math.round(100 * v) + "%", kind: "pts"},
+  {k: "burden", label: "Rent-burdened renters", meaning: "Share of renters spending 30% or more of income on rent.", fmt: v => Math.round(100 * v) + "%", kind: "pts"}
+];
+const delta = (m, c) => m.kind === "pct" ? c.now / c.then - 1 : c.now - c.then;
+function change(m, c){
+  const d = Math.round(100 * delta(m, c));
+  const text = (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + (m.kind === "pct" ? "%" : Math.abs(d) === 1 ? " pt" : " pts");
+  return text + (c.clear ? "*" : "");
+}
+const cells = (m, c) => `<td class="n">${m.fmt(c.then)}</td><td class="n">${m.fmt(c.now)}</td><td class="n">${change(m, c)}</td>`;
+function compare(){
+  const m = M[$("ccMeasure").value];
+  const rows = D.districts.map(d => ({name: "District " + d.n, c: d[m.k]})).concat({name: "Marion County", c: D.county[m.k], county: true})
+    .sort((a, b) => delta(m, b.c) - delta(m, a.c));
+  $("ccMeaning").textContent = m.meaning + " Ordered from the biggest increase to the biggest decrease.";
+  $("ccTable").tBodies[0].innerHTML = rows.map(r => `<tr${r.county ? ' class="county"' : ""}><td>${r.county ? "County" : r.name.replace("District ", "")}</td>${cells(m, r.c)}</tr>`).join("");
+  $("ccNote").textContent = "clear" in D.county[m.k] ? "* A change larger than the survey's margin of error. Changes without a star may be noise." + (m.kind === "pts" ? " A “pt” is one percentage point." : "") : "Medians have no margin of error here; treat changes of a few percent as no change.";
+}
+function one(){
+  const d = D.districts[+$("ccDistrict").value];
+  $("ccOne").tBodies[0].innerHTML = M.map(m => `<tr><td>${m.label}</td>${cells(m, d[m.k])}</tr>`).join("");
+}
+$("ccDistrict").innerHTML = D.districts.map((d, i) => `<option value="${i}">${d.n}</option>`).join("");
+const asked = +new URLSearchParams(location.search).get("district");
+if (asked >= 1 && asked <= 25) $("ccDistrict").value = asked - 1;
+$("ccMeasure").onchange = compare;
+$("ccDistrict").onchange = one;
+compare(); one();
+})();
+</script>

@@ -198,6 +198,12 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - The state sheet's absence total includes private schools; the script sums public and charter rows instead.
 - Online schools are excluded. Chronically absent = missed 10% or more of school days (IDOE).
 
+## Neighborhood change (`change-data/`)
+
+- 2019 five-year tables are at `www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/5YRData/` (same pipe format as 2024). National files, about 440 MB for the six tables across both years; the script keeps Marion County rows only.
+- 2019 uses 2010 tracts: weight with 2010 blocks (`tigerWMS_Census2010/MapServer/18`).
+- Inflation factor is CPI-U annual average 2024/2019, typed into the script.
+
 ## Retro desktop, music and camera
 
 - These are not data sets. See `CLAUDE.md` and the comments in `_src/desktop.html`, `assets/ambient.js`.
