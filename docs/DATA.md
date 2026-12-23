@@ -165,6 +165,16 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - Leaflet is loaded from cdnjs. CARTO basemaps now need an API key, so do not use them.
 - The city's 2024 aerial is `Imagery/2024_Spring_WebMercator`.
 
+## Transit (`transit-data/`)
+
+- A trip can pass one stop twice (route 38 loops at its end), so count each (trip, stop) once.
+- Routes sharing a stop may use different `direction_id` values: add routes together per stop, and take only the busier direction of any one route.
+
+- IndyGo GTFS: `https://realtime.indygo.net/InfoPoint/gtfs-zip.ashx` (4.8 MB zip). IndyGo's developer and terms pages returned 404 on 2026-12-10, so terms were not read. The old `indygo.net/.../wp-gtfs` copies are stale.
+- No `calendar.txt`: service days are all in `calendar_dates.txt`. The feed only covers about three months, so move `DAY` in `build.py` when refreshing.
+- The city's `sde_AlternativeTransit` bus stop layer has no dates; not used.
+- Frequent = 48 or more boardable departures from a stop, all routes added, 7 a.m. to 7 p.m.
+
 ## Retro desktop, music and camera
 
 - These are not data sets. See `CLAUDE.md` and the comments in `_src/desktop.html`, `assets/ambient.js`.
