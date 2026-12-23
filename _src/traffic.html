@@ -139,6 +139,7 @@
 
 <section data-page="overview">
   <div class="dt-tiles" id="tsTiles"></div>
+  <p class="note">These counts come from the city's crash layer. The city's Vision Zero annual report counts 85 deaths in 2025, from state crash records; the two sources <a href="/traffic-safety/plan">count differently</a>.</p>
 </section>
 
 <section data-page="overview">
@@ -425,7 +426,7 @@
     <li><b>Serious injuries:</b> the report counts 3,057 serious and incapacitating injuries in 2021 and 994 in 2025, a 67.5% drop (page 5). The city's own crash layer also shows injury crashes falling by about 70% in 2025, which <a href="/traffic-safety/about">About the data</a> treats as a likely change in record-keeping. The report doesn't discuss whether reporting changed.</li>
     <li><b>Fatal Crash Review Team:</b> since 2022 the team has reviewed 338 fatal crashes and advanced more than 82 recommendations: 19 completed, 31 in progress or programmed into a project, 11 not done because they need major capital money, 12 under evaluation and 9 not yet categorized (pages 10–11). The completed ones are listed below.</li>
     <li><b>Money:</b> DPW received $500,000 in the spring 2025 budget cycle for four review-team recommendations and $1 million in the fall for quick-build materials and safety projects (page 13). The report counts "over $70 million in safety-related projects completed in 2025," but notes that figure is the total cost of projects that include Complete Streets elements (page 14). The plan itself doesn't commit a budget.</li>
-    <li><b>Enforcement:</b> IMPD made 50,051 traffic stops in 2025, 46% of them within 500 feet of the High Injury Network, and wrote 27,772 citations (pages 19–20). Speeding was the most common citation.</li>
+    <li><b>Enforcement:</b> IMPD made 50,051 traffic stops in 2025, 46% of them within 500 feet of the High Injury Network, and wrote 27,772 citations (pages 19–20). Speeding was the most common citation. That figure appears to count each offense: the city's citation table has 27,771 such rows for 2025, which make up <a href="/police/traffic-tickets">17,564 tickets</a>, since one ticket can list several.</li>
     <li><b>Prosecutor:</b> from July 1, 2025, the Marion County Prosecutor's deferral program accepts only drivers cited for 1 to 15 mph over the limit, down from 25 (page 22).</li>
   </ul>
   <h3 style="margin-top:18px">Fixes the review team has completed</h3>
@@ -737,7 +738,7 @@
 
     // the reporting breaks, stated with the numbers
     const b = (y, k) => n0(C[y][k]);
-    $("#tsBreaks").innerHTML = "<b>Injury crashes</b> run between " + b("2024", "injuryCrashes") + " and " + b("2016", "injuryCrashes") + " a year through 2024, then drop to " + b("2025", "injuryCrashes") + " in 2025. <b>Pedestrian crashes</b> fall from " + b("2023", "ped") + " in 2023 to " + b("2024", "ped") + " in 2024, while pedestrian deaths barely change (" + C["2023"].pedDeaths + " and " + C["2024"].pedDeaths + "). <b>Bicycle crashes</b> are missing entirely for 2024 and 2025. <b>Hit-and-run</b> is marked on " + b("2022", "hitRun") + " crashes in 2022, " + b("2023", "hitRun") + " in 2023 and none after. All four look like changes in the records rather than on the street, so they aren't charted here. These are questions to put to DPW and IMPD.";
+    $("#tsBreaks").innerHTML = "<b>Injury crashes</b> run between " + b("2024", "injuryCrashes") + " and " + b("2016", "injuryCrashes") + " a year through 2024, then drop to " + b("2025", "injuryCrashes") + " in 2025. <b>Pedestrian crashes</b> fall from " + b("2023", "ped") + " in 2023 to " + b("2024", "ped") + " in 2024, while pedestrian deaths fall less, from " + C["2023"].pedDeaths + " to " + C["2024"].pedDeaths + ". <b>Bicycle crashes</b> are missing entirely for 2024 and 2025. <b>Hit-and-run</b> is marked on " + b("2022", "hitRun") + " crashes in 2022, " + b("2023", "hitRun") + " in 2023 and none after. All four look like changes in the records rather than on the street, so they aren't charted here. These are questions to put to DPW and IMPD.";
     document.querySelectorAll(".ts-last").forEach((e) => { e.textContent = fmtDate(new Date(D.last + "T12:00:00")); });
 
     // districts: SVG map + table, deaths 2021-2025
