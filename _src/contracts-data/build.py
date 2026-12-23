@@ -63,6 +63,12 @@ def download():
 SUFFIX = r"\b(INCORPORATED|INC|LLC|L L C|LLP|PLLC|LTD|CORPORATION|CORP|CO|COMPANY|PC|P C|PSC|LP|NA|N A|THE|DBA|D B A)\b"
 
 
+# Contracts posted under two numbers: same start date, description, department and amount. Counted once.
+SAME_CONTRACT = {"21711": "15465"}  # fuel cards: Fleetcor, renamed Corpay
+RENAMED = {"FLEETCOR TECHNOLOGIES": "CORPAY"}
+RENAMED_LABEL = {"CORPAY": "Corpay Inc. (formerly Fleetcor Technologies)"}
+
+
 def vendor_key(name):
     s = (name or "").upper().replace("&", " AND ").replace("+", " AND ")
     s = re.sub(r"\(.*?\)", " ", s)
@@ -75,7 +81,7 @@ def vendor_key(name):
         if t == s:
             break
         s = t
-    return s
+    return RENAMED.get(s, s)
 
 
 ACRO = {"LLC", "LLP", "PLLC", "PC", "INC", "II", "III", "IV", "USA", "US", "IU", "IUPUI", "IMPD", "DPW", "IT", "CDW", "HNTB", "CSX", "TKO", "IBM", "NA", "CPA", "DLZ", "RQAW", "AECOM", "WSP", "HWC", "GRW", "CHA", "CBRE", "JP", "ATC", "KSM", "IHCDA", "YMCA", "YWCA", "IPS", "AT&T", "MCCOY", "LTD"}
@@ -115,16 +121,25 @@ DEPT_NAME = {"14DPW": "Public Works", "13DMD": "Metropolitan Development", "11EA
              "CITY/COUNTY": "City and county (no department given)", "45ELC": "Election Board", "34COM": "Community Corrections", "52ASR": "Assessor's Office",
              "32FOR": "Forensic Services Agency", "49TRS": "Treasurer's Office", "55MSA": "Metro Emergency Services Agency", "44CLK": "Clerk's Office",
              "42AUD": "Auditor's Office", "1BACS": "Animal Care Services", "48REC": "Recorder's Office", "31CSP": "Child Support (Prosecutor)", "54COP": "Prosecutor's Office", "30PRO": "Prosecutor's Office", "30CRT": "Courts"}
+# Misspelled department codes, where the intended one is plain, and codes that can't be read.
+DEPT_TYPO = {"14DDPW": "14DPW", "14DPWN": "14DPW", "14FPW": "14DPW", "1DPW": "14DPW", "14": "14DPW", "13DMDM": "13DMD", "17DP": "17DPR",
+             "CITY-COUNTY": "CITY/COUNTY", "CITY/ COUNTY WIDE": "CITY/COUNTY"}
+DEPT_UNCLEAR = {"35CCT", "35CRT", "52ISAR", "PC", "TC"}
+DEPT_NAME.update({"50SRV": "Surveyor's Office", "UNCLEAR": "Unclear in the city's record"})
 _labels = {}
 
 
 def dept_of(raw):
     s = re.sub(r"\s+", " ", (raw or "").strip().upper())
-    s = re.sub(r"^RFB-", "", s)
+    s = re.sub(r"^RF[BPQ]-", "", s)  # a solicitation number: RFQ-14DPW-884
+    s = re.sub(r"^(\d{1,2}) (?=[A-Z]{3})", r"\1", s)  # 14 DPW
+    s = DEPT_TYPO.get(re.sub(r"\s+ONLY$", "", s).split("-7")[0], s)
+    if re.sub(r"\s+ONLY$", "", s) in DEPT_UNCLEAR:
+        return "UNCLEAR", DEPT_NAME["UNCLEAR"]
     m = re.match(r"^(\d{1,2}[A-Z]{3,5})\b", s)
     code = m.group(1) if m else None
     if code:
-        code = DEPT_ALIAS.get(code, code)
+        code = DEPT_TYPO.get(code, DEPT_ALIAS.get(code, code))
         lab = re.sub(r"^\d{1,2}[A-Z]{3,5}\s*[:\-]?\s*", "", s).replace(" ONLY", "").strip(" :-")
         if lab and code not in DEPT_NAME:
             _labels.setdefault(code, lab)
@@ -184,7 +199,8 @@ def main():
 
     by_no = defaultdict(list)
     for r in rows:
-        by_no[(r.get("contract_number") or r["id"]).strip()].append(r)
+        no = (r.get("contract_number") or r["id"]).strip()
+        by_no[SAME_CONTRACT.get(no, no)].append(r)
     names = defaultdict(Counter)
     contracts = []
     for no, docs in by_no.items():
@@ -220,7 +236,7 @@ def main():
         })
     vendors = {}
     for k, c in names.items():
-        vendors[k] = nice(c.most_common(1)[0][0])
+        vendors[k] = RENAMED_LABEL.get(k) or nice(c.most_common(1)[0][0])
     for c in contracts:
         c["vendor"] = vendors.get(c["v"], c["v"])
     contracts.sort(key=lambda c: (c["start"] or "", c["no"]))
