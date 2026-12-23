@@ -398,7 +398,7 @@
     const R = D.req, t = R.years[TY()], openAll = Object.values(R.years).reduce((a, x) => a + x.open, 0), openPrev = Object.entries(R.years).reduce((a, [y, x]) => a + (y < TY() ? x.open : 0), 0);
     $("#poTiles").innerHTML = [
       [(100 * avg5 / tot).toFixed(1) + "%", "of the city's pavement repaved a year on average, " + (lastY - 4) + "–" + lastY],
-      [pct(twenty, tot), "of the city's pavement was last repaved " + (Y - 20) + " or earlier, as far as the records show"],
+      [pct(twenty, tot), "of the city's pavement was last repaved " + (Y - 20) + " or earlier. Most of that, " + pct(old, tot) + " of all pavement, is dated 1986, which may mean the date was never recorded"],
       [t.median == null ? "–" : n0(t.median), "median days to close a street repair request made in " + TY() + " (" + pct(t.within7, t.timed) + " closed within a week)"],
       [n0(openAll), "street repair requests still marked open, " + n0(openPrev) + " of them made before " + TY()]
     ].map(([v, l]) => '<div class="dt-tile"><span class="v">' + v + '</span><span class="l">' + l + "</span></div>").join("");

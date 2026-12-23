@@ -945,7 +945,7 @@ el("reading").innerHTML = [
       `<b>${worst.length} districts rate weak</b> on the two-year scorecard. The largest by revenue are ${worst.slice(0,3).map(r => dl(r.d.id, esc(nm(r.d))) + " (" + esc(lc(r.why[0])) + ")").join(", ")}.`,
       shrink.length ? `<b>Shrinking over ten years:</b> ${shrink.map(r => dl(r.ids[0], esc(r.label)) + " (" + pct1(r.g) + ")").join(", ")}.` : "",
       `<b>${behind.length} districts are behind on their debt</b> at their 2025 pace. ${behindDev.length === behind.length ? "All of them owe" : behindDev.length + " of them owe"} mostly developer-backed bonds, so the developer, not the city, takes any shortfall.`,
-      `<b>Public buildings return the least, statewide.</b> Indianapolis has borrowed ${M(hTot("public"))} against TIF districts for public buildings, parks and arts. That's the kind of spending the state's review found went with the least growth per dollar.`,
+      `<b>Public buildings went with less growth, statewide.</b> Indianapolis has borrowed ${M(hTot("public"))} against TIF districts for public buildings, parks and arts. In the state's review, government buildings, parks and vehicles went with the least growth per dollar of any named kind of spending. The review doesn't show that the spending caused the difference.`,
     ], [["/tif#score", "Scorecard"], ["/tif/debt#repay", "Can each district repay?"]]],
     ["Which are doing best?", [
       `<b>${best.length} districts rate strong.</b> The largest by revenue are ${names(best, 4)}.`,

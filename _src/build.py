@@ -411,7 +411,7 @@ page = (head("How Road Funding Works in Indiana", "Where Indiana road money come
 
 # ---------- Police accountability (/police) ----------
 # Data: _src/police-data/data.json (fetch.py downloads the city's IMPD tables, build.py there counts them).
-PD_UPDATED = "December 7, 2026"
+PD_UPDATED = "December 22, 2026"
 pd = json.loads((SRC / "police-data" / "data.json").read_text())
 _pf, _pk, _ps, _pdis, _pa = (pd[k] for k in ("force", "complaints", "shootings", "discipline", "awards"))
 _n = lambda v: f"{v:,}"
@@ -770,7 +770,7 @@ _ov = {
     "CHART_property": _cols(_years3("property"), "Property crime reports by year.", fmt=_n, mark={str(y) for y in cr["years"]}),
     "CHART_cleared": _hb(sorted(_kindshare, key=lambda x: -x[1]), top=100, fmt=lambda v: f"{v}%"),
     "CHART_force": _hb(_rec["types"][:4]),
-    "CHART_staff": _cols([(str(y), v) for y, v in zip(fd["fte"]["years"], fd["fte"]["police"])], "Full-time police employees by year.", every=3, fmt=_n,
+    "CHART_staff": _cols([(str(y), v) for y, v in zip(fd["fte"]["years"], fd["fte"]["police"])], "Full-time-equivalent police employees by year.", every=3, fmt=_n,
                          mark={str(fd["fte"]["years"][0]), str(fd["fte"]["years"][-1])}),
     "CHART_discipline": _hb(_pdis["actions"]),
     "DATA": json.dumps(_ov_data),
@@ -1200,7 +1200,7 @@ for f in sorted([*(SRC / "tif-data").glob("*.csv"), SRC / "tif-data" / "tif_boun
 # data.json has citywide and district totals, every fatal crash and the High Injury Network; d/<n>.json has every crash
 # in one council district since 2023, loaded on the map page. Styles are the election map's, plus the page's own.
 import shutil
-TS_UPDATED = "December 2, 2026"
+TS_UPDATED = "December 22, 2026"
 (ROOT / "traffic-safety" / "d").mkdir(parents=True, exist_ok=True)
 for f in ("data.json", "walk.json", "decisions.json", "studies.json", "plan.json", "propel.json"):
     shutil.copyfile(SRC / "traffic-data" / f, ROOT / "traffic-safety" / f)
@@ -1235,7 +1235,7 @@ for key, sub, navkey, title, desc in TS_PAGES:
 # ---------- Public works pages (/public-works) ----------
 # Data: _src/public-works-data/ (built by _src/public-works-data/build.py). Road projects load live through
 # api/road-projects.js; projects.json is the fallback copy. Same one-source, many-pages pattern as /traffic-safety.
-PW_UPDATED = "December 2, 2026"
+PW_UPDATED = "December 22, 2026"
 PW_REPAIRS_UPDATED = "December 10, 2026"
 def _potholes_html():
     """The pothole-record section of /public-works/repairs, from public-works-data/potholes.json (potholes.py)."""
