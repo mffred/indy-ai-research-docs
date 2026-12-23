@@ -14,7 +14,7 @@ SOURCES = json.load(open(os.path.join(HERE, "sources.json")))["meetings"]
 # Surnames as the records print them -> canonical key. Two Evanses served 2021-23 and two Browns from
 # 2024, which the records tell apart with -E/-J and -A/-J (or A./J. Brown).
 SURNAMES = ["Adamson", "Allen", "Annee", "Bain", "Barth", "Boots", "Brown-A", "Brown-J", "Brown", "Cahill",
-            "Carlino", "Delaney", "Dilk", "Evans-E", "Evans-J", "Evans", "Gibson", "Graves", "Gray", "Hart",
+            "Carlino", "Delaney", "Dilk", "Evans-E", "Evans-J", "Evans", "Fries", "Gibson", "Graves", "Gray", "Hart",
             "Jackson", "Jones", "Larrison", "Lewis", "Mascari", "Masquelier", "McCormick", "Mowery", "Mulholland", "Nielsen",
             "Oliver", "Osili", "Perkins", "Potts", "Ray", "Roberts", "Robinson", "Wells"]
 LABELS = {"YEAS": "Yes", "YEA": "Yes", "NAYS": "No", "NAY": "No", "ABSENT": "Absent", "EXCUSED": "Absent",

@@ -35,7 +35,7 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - News links are hand-verified and links only, in `news/news-links.json`, with a `searched` list. Reader suggestions come through the `news-link` form. IndyStar is not reachable by the web search tool.
 - Committee minutes are on each committee's indy.gov page by year (a JavaScript page). Not yet collected.
 - **Councilor quiz**: `_src/council-data/quiz.json` is written by `scripts/build_council_quiz.py` in the separate `mffred-district19` repo, then copied here. That script must match the council roster. The District 11 change (Wells former, Fries current) is in the script; re-run after any roster change. Rerunning an old copy of the script undoes the change.
-- **Councilor roster**: the city roster lists Jaclyn Fries for District 11 (succeeded Crista Lee Wells, who resigned effective 2026-10-31). `members.json` and some pages still say Wells. Check the district when you edit.
+- **Councilor roster**: District 11 is Jaclyn Fries (chosen 2026-11-23 to succeed Crista Lee Wells). On a roster change update `members.json`, `contacts.json`, `quiz.json` and the `member` names in each dashboard's data; `_src/tests/roster.test.js` checks they agree.
 - Older records: "Brown" in 2021 to 2023 is Ali Brown; "Carlino" is Crista Lee Wells (`members.json`).
 
 ## TIF districts (`tif-data/`)

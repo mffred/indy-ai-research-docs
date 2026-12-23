@@ -1759,7 +1759,7 @@ city_page = (head("How Indianapolis Votes", "Turnout, party margins and the 2023
 
 # ---------- Find your council district ----------
 # No data of its own beyond council-data/contacts.json: the rest is read from the other dashboards' data files.
-FD_UPDATED = "December 8, 2026"
+FD_UPDATED = "December 22, 2026"
 def _fd():
     load = lambda p: json.loads((ROOT / p).read_text())
     by_n = lambda d: {int(x["n"]): x for x in d["districts"]}
