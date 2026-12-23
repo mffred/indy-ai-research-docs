@@ -9,6 +9,25 @@ _di = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_di)
 
 ICONS = {
+    # Health by district: a heart with a cross
+    "health": [
+        "................",
+        "................",
+        "..KKKK....KKKK..",
+        ".KRRRRK..KRRRRK.",
+        "KRRRRRRKKRRRRRRK",
+        "KRRRRRRWWRRRRRRK",
+        "KRRRRRRWWRRRRRRK",
+        "KRRRRWWWWWWRRRRK",
+        ".KRRRWWWWWWRRRK.",
+        "..KRRRRWWRRRRK..",
+        "...KRRRWWRRRK...",
+        "....KRRRRRRK....",
+        ".....KRRRRK.....",
+        "......KRRK......",
+        ".......KK.......",
+        "................",
+    ],
     # Who lives here: two neighbors in front of a house
     "people": [
         "................",

@@ -1,0 +1,69 @@
+<style>
+.hl-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.hl-pick select{font:inherit;padding:6px 8px;max-width:100%}
+.hl-bar{display:block;height:10px;background:#2a78d6;min-width:2px}
+#hlTable td:first-child{white-space:nowrap}
+#hlTable td:nth-child(2){width:55%}
+#hlTable tr.county td{font-weight:700}
+#hlTable tr.county .hl-bar{background:#16213f}
+</style>
+<h1>Health by council district</h1>
+<p>Estimates of how common eleven health conditions and needs are among adults in each City-County Council district. From the Centers for Disease Control and Prevention's PLACES project, __RELEASE__ release. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+__SHORT__
+</ul>
+<p class="note"><b>Read this first.</b> These are modeled estimates, not counts of patients. The CDC <a href="https://www.cdc.gov/places/methodology/index.html">builds them</a> from a national telephone survey, modeling answers by age, sex, race and ethnicity, education and local poverty, then applying that to who lives in each area. Differences between districts largely reflect who lives there, and small ones mean little.</p>
+
+<h2 id="districts">Compare districts</h2>
+<div class="hl-pick"><label for="hlMeasure"><b>Show</b></label><select id="hlMeasure">__OPTIONS__</select></div>
+<p id="hlMeaning" aria-live="polite"></p>
+<div class="tbl-wrap"><table id="hlTable"><thead><tr><th>District</th><th aria-label="Bar"></th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
+<p><a href="/find-my-district">Find your district</a>.</p>
+<p class="src">Estimates: <a href="__SOURCE__">CDC PLACES census tract data</a>. District and county figures are computed from the tract estimates.</p>
+
+<h2 id="all">Every figure, district by district</h2>
+<p>Pick a district to see all eleven next to Marion County.</p>
+<div class="hl-pick"><label for="hlDistrict"><b>District</b></label><select id="hlDistrict"></select></div>
+<div class="tbl-wrap"><table id="hlOne"><thead><tr><th>Measure</th><th class="n">District</th><th class="n">County</th></tr></thead><tbody></tbody></table></div>
+
+<h2 id="method">How this was counted</h2>
+<ul>
+<li>The CDC publishes an estimate for each census tract. A district's figure is the average of its tracts, weighted by how many adults of each tract live in the district.</li>
+<li>Where a tract is split between districts, its adults are divided in proportion to the 2020 population on each side.</li>
+<li>The district figures are this site's own. The CDC does not publish them. It publishes a margin of error for each tract, but this page does not compute one for districts.</li>
+<li>The Marion County line is the same average of tracts, so it can differ from the CDC's separate county estimate. The largest gaps: food insecurity is 19.9% here and 18.6% from the CDC, and lack of transportation 10.3% and 9.5%.</li>
+<li>Because the estimates are modeled, the CDC says they <a href="https://www.cdc.gov/places/faqs/index.html">should not be used</a> to judge local programs or policies, or to track local change over time.</li>
+<li>Most figures are from 2023 survey answers. Dental visits are from 2022.</li>
+</ul>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open <a href="__SOURCE__">the CDC data</a> and filter <b>CountyName</b> to Marion and <b>StateAbbr</b> to IN to see every tract's estimate.</li>
+<li><a href="/health/data.json">Download the district figures on this page</a>.</li>
+</ul>
+<script>
+(function(){
+const M = __DATA__;
+const $ = id => document.getElementById(id);
+const pct = v => v.toFixed(0) + "%";
+function compare(){
+  const m = M[$("hlMeasure").value];
+  const rows = m.districts.map((v, i) => ({name: "District " + (i + 1), v})).concat({name: "Marion County", v: m.county, county: true}).sort((a, b) => b.v - a.v);
+  const top = rows[0].v;
+  $("hlMeaning").textContent = m.meaning + ", " + m.year + ".";
+  $("hlTable").tBodies[0].innerHTML = rows.map(r => `<tr${r.county ? ' class="county"' : ""}><td>${r.name}</td><td><span class="hl-bar" style="width:${(100 * r.v / top).toFixed(1)}%"></span></td><td class="n">${pct(r.v)}</td></tr>`).join("");
+}
+function one(){
+  const i = +$("hlDistrict").value;
+  $("hlOne").tBodies[0].innerHTML = M.map(m => `<tr><td>${m.label}</td><td class="n">${pct(m.districts[i])}</td><td class="n">${pct(m.county)}</td></tr>`).join("");
+}
+$("hlDistrict").innerHTML = M[0].districts.map((_, i) => `<option value="${i}">${i + 1}</option>`).join("");
+const asked = +new URLSearchParams(location.search).get("district");
+if (asked >= 1 && asked <= 25) $("hlDistrict").value = asked - 1;
+$("hlMeasure").onchange = compare;
+$("hlDistrict").onchange = one;
+compare(); one();
+})();
+</script>
