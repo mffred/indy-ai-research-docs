@@ -1683,7 +1683,7 @@ main.doc{max-width:1000px}
 .cf-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .cf-col div i:last-child{border-radius:4px 4px 0 0}
 .cf-col span{font-size:12px;font-variant-numeric:tabular-nums}.cf-col em{position:absolute;top:100%;font-style:normal;font-size:12px}
-.cf-card details{font-size:14px;margin:0 0 10px}.cf-card summary{cursor:pointer;font-weight:600}.cf-card .tablewrap{overflow-x:auto}
+.cf-card details{font-size:14px;margin:0 0 10px}.cf-card summary{cursor:pointer;font-weight:600}.doc .tablewrap{overflow-x:auto}
 .cf-card.cf-self{align-self:start}.cf-key a,.cf-bars a{color:inherit;text-decoration-style:dotted}
 .cf-kinds{margin:8px 0 12px}.cf-kinds details{margin:0;border-bottom:1px dotted var(--ink);scroll-margin-top:12px}
 .cf-kinds summary{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;font-size:13.5px;padding:7px 0;cursor:pointer;list-style:none}
