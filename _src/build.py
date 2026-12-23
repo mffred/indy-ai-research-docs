@@ -42,6 +42,7 @@ NAV_GROUPS = [
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
     ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
                        ("Health", [("/health", "Health by district", "health")]),
+                       ("Jobs", [("/jobs", "Jobs by district", "jobs")]),
                        ("Housing", [("/housing", "Vacant and blighted homes", "housing"), ("/housing/prices", "Home prices and incomes", "housing-prices"), ("/housing/owners", "Out-of-state owners", "housing-owners"), ("/housing/rent", "Rent and evictions", "housing-rent"), ("/housing/homelessness", "Homelessness", "housing-need"), ("/housing/camping", "Camping law", "housing-camping")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
                 ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/traffic-tickets", "Traffic tickets", "police-tickets"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
@@ -589,6 +590,39 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times").mkdir(exist_ok=True)
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
+
+# ---------- Jobs by district (/jobs) ----------
+# Data: _src/jobs-data/data.json (build.py there places Census LODES job counts in districts and near bus stops).
+jb = json.loads((SRC / "jobs-data" / "data.json").read_text())
+JOBS_UPDATED = "December 22, 2026"
+_jfeed = json.loads((SRC / "transit-data" / "data.json").read_text())  # the bus stops come from the same schedule
+_jc = jb["county"]
+_jsh = lambda a, b: "under 1%" if 0 < a / b < .005 else f"{100 * a / b:.0f}%"
+_jd = sorted(jb["districts"], key=lambda x: -x["jobs"])
+_ji = {i["name"]: i for i in jb["industries"]}
+_jbf = {
+    "FEED_START": _day(f'{_jfeed["feedStart"][:4]}-{_jfeed["feedStart"][4:6]}-{_jfeed["feedStart"][6:]}'),
+    "FEED_END": _day(f'{_jfeed["feedEnd"][:4]}-{_jfeed["feedEnd"][4:6]}-{_jfeed["feedEnd"][6:]}'),
+    "YEAR": str(jb["year"]), "FETCHED": _day(jb["fetched"]), "ACS": jb["acs"].replace("-", "–"),
+    "LODES": "https://lehd.ces.census.gov/data/",
+    "JOBS": f'{_jc["jobs"]:,}', "TOP1": str(_jd[0]["n"]), "TOP2": str(_jd[1]["n"]), "TOP_SHARE": _jsh(_jd[0]["jobs"] + _jd[1]["jobs"], _jc["jobs"]),
+    "FREQ": _jsh(_jc["frequent"], _jc["jobs"]), "ANY": _jsh(_jc["any"], _jc["jobs"]),
+    "MFG": _jsh(_ji["Manufacturing"]["frequent"], _ji["Manufacturing"]["jobs"]),
+    "WARE": _jsh(_ji["Transportation and warehouses"]["frequent"], _ji["Transportation and warehouses"]["jobs"]),
+    "LOW": _jsh(_jc["lowFrequent"], _jc["jobs"] - _jc["high"]), "HIGH": _jsh(_jc["highFrequent"], _jc["high"]),
+    "DISTRICTS": _table(("District", "Jobs", "Per 100", "Frequent bus"),
+                        [(x["n"], f'{x["jobs"]:,}', f'{100 * x["jobs"] / x["workers"]:.0f}', _jsh(x["frequent"], x["jobs"])) for x in _jd]),
+    "INDUSTRIES": _table(("Kind of work", "Jobs", "Frequent bus"),
+                         [(i["name"], f'{i["jobs"]:,}', _jsh(i["frequent"], i["jobs"])) for i in jb["industries"] if i["jobs"] >= 1000]),
+}
+assert _ji["Manufacturing"]["frequent"] / _ji["Manufacturing"]["jobs"] < _jc["frequent"] / _jc["jobs"], "jobs: the page says factory jobs are harder to reach"
+assert _jc["lowFrequent"] / (_jc["jobs"] - _jc["high"]) < _jc["highFrequent"] / _jc["high"], "jobs: the page says lower-paid jobs are less often near a bus"
+jb_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _jbf[m.group(1)], (SRC / "jobs.html").read_text())
+jb_page = (head("Indianapolis Jobs by Council District", "Where Marion County's jobs are, by City-County Council district and industry, and how many are near a frequent bus.")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("jobs") + notice("/jobs", JOBS_UPDATED) + '<main class="doc">' + jb_body + "</main>" + foot(JOBS_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "jobs").mkdir(exist_ok=True)
+(ROOT / "jobs" / "index.html").write_text(theme(jb_page, '<main class="doc"', "Jobs"))
+(ROOT / "jobs" / "data.json").write_text((SRC / "jobs-data" / "data.json").read_text())
 
 # ---------- Health by district (/health) ----------
 # Data: _src/health-data/data.json (build.py there averages CDC PLACES tract estimates into districts).
@@ -1942,6 +1976,7 @@ HOME_GROUPS = [
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
       ("/health", "Health by district", "CDC estimates of diabetes, insurance, food insecurity and more"),
+      ("/jobs", "Jobs by district", "Where the jobs are, and how many are near a frequent bus"),
       ("/housing", "Vacant and blighted homes", "The city's vacant list and building code cases, by tract and district"),
       ("/housing/prices", "Home prices and incomes", "Home values and rents against what households nearby earn"),
       ("/housing/owners", "Out-of-state owners", "Share of homes whose owner gets mail outside Indiana"),

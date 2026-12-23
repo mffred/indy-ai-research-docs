@@ -1,0 +1,38 @@
+<h1>Jobs by council district</h1>
+<p>Where Marion County's jobs are, and how many are near a bus. Job counts are from the Census Bureau for __YEAR__; bus stops are from IndyGo's schedule for __FEED_START__ to __FEED_END__. Downloaded __FETCHED__.</p>
+
+<h2 id="short">The short version</h2>
+<ul>
+<li>Marion County had <b>__JOBS__ jobs</b> in __YEAR__.</li>
+<li>They are bunched together. <b>Districts __TOP1__ and __TOP2__</b> hold <b>__TOP_SHARE__</b> of them.</li>
+<li>Only <b>__FREQ__ of jobs</b> are within a quarter mile of a stop where a bus comes every 15 minutes or better. __ANY__ are near any bus stop.</li>
+<li>Some of the biggest kinds of work are the hardest to reach: <b>__MFG__ of manufacturing jobs</b> and <b>__WARE__ of warehouse and transportation jobs</b> are near a frequent bus.</li>
+<li>Jobs paying about $40,000 a year or less are less likely to be near a frequent bus (<b>__LOW__</b>) than better-paid ones (<b>__HIGH__</b>).</li>
+</ul>
+<p class="note"><b>Read this first.</b> These count jobs where the employer reports them. A company or school system with many sites may report them all at one address. Self-employed people are not counted.</p>
+
+<h2 id="districts">By council district</h2>
+<p>"Per 100" compares the jobs in a district with the number of working people who live there. It is the number of jobs for every 100 of those workers. Above 100 means more jobs than workers; below 100 means there are not enough jobs in the district for all of them.</p>
+<div class="wait">__DISTRICTS__</div>
+<p>"Frequent bus" is the share of the district's jobs within a quarter mile of frequent service. <a href="/transit">See bus service for residents</a>.</p>
+<p class="src">Jobs: <a href="__LODES__">Census workplace counts by block (LODES)</a>. Working residents: Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Bus stops: <a href="/transit">IndyGo's schedule</a>. Shares are computed.</p>
+
+<h2 id="industries">What kind of work</h2>
+__INDUSTRIES__
+<p class="src">Jobs by industry from <a href="__LODES__">the same Census file</a>. Group names are shortened, and groups with fewer than 1,000 jobs are left out.</p>
+
+<h2 id="method">How this was counted</h2>
+<ul>
+<li>The Census Bureau counts jobs on each census block. A block's jobs go to the district that contains the middle of the block.</li>
+<li>The count covers jobs reported for unemployment insurance, plus federal civilian jobs. A person with two jobs counts twice. The Bureau adds small random changes to block counts to protect privacy.</li>
+<li>"Near a bus" means within a quarter mile in a straight line, so the real walk is often longer.</li>
+<li>Frequency is measured on a weekday from 7 a.m. to 7 p.m. Many shifts start or end outside those hours.</li>
+<li>The pay split is the Census Bureau's: more than $3,333 a month, or $3,333 and under.</li>
+<li>Jobs and working residents come from different sources and years, so treat "per 100 workers" as a rough guide.</li>
+</ul>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open the Census Bureau's <a href="https://onthemap.ces.census.gov/">OnTheMap</a> and select Marion County to see job counts for __YEAR__ or the latest year it offers.</li>
+<li><a href="/jobs/data.json">Download the figures on this page</a>.</li>
+</ul>

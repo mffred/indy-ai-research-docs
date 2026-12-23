@@ -115,6 +115,8 @@ def near(g, x, y):
 
 
 any_g, freq_g = grid(served), grid(frequent)
+# for jobs-data/build.py
+(RAW / "stops.json").write_text(json.dumps({"served": [stops[i] for i in sorted(served)], "frequent": [stops[i] for i in sorted(frequent)]}))
 county = collections.Counter()
 dist = collections.defaultdict(collections.Counter)
 for b in blocks():

@@ -1,0 +1,368 @@
+{
+ "year": 2024,
+ "fetched": "2026-12-10",
+ "acs": "2020-2024",
+ "county": {
+  "jobs": 674994,
+  "high": 425636,
+  "any": 426389,
+  "frequent": 229925,
+  "highFrequent": 156708,
+  "lowFrequent": 73217
+ },
+ "unplaced": 0,
+ "districts": [
+  {
+   "n": 1,
+   "jobs": 47379,
+   "workers": 20955,
+   "high": 30436,
+   "frequent": 11088,
+   "any": 29881,
+   "top": "Health care and social services",
+   "topJobs": 13732
+  },
+  {
+   "n": 2,
+   "jobs": 26204,
+   "workers": 21230,
+   "high": 15673,
+   "frequent": 40,
+   "any": 12118,
+   "top": "Health care and social services",
+   "topJobs": 5831
+  },
+  {
+   "n": 3,
+   "jobs": 41814,
+   "workers": 20997,
+   "high": 24203,
+   "frequent": 6335,
+   "any": 24611,
+   "top": "Health care and social services",
+   "topJobs": 16226
+  },
+  {
+   "n": 4,
+   "jobs": 42966,
+   "workers": 21304,
+   "high": 25623,
+   "frequent": 0,
+   "any": 16358,
+   "top": "Retail",
+   "topJobs": 7568
+  },
+  {
+   "n": 5,
+   "jobs": 11951,
+   "workers": 19331,
+   "high": 5643,
+   "frequent": 0,
+   "any": 9339,
+   "top": "Retail",
+   "topJobs": 3245
+  },
+  {
+   "n": 6,
+   "jobs": 32472,
+   "workers": 18636,
+   "high": 21394,
+   "frequent": 0,
+   "any": 14298,
+   "top": "Office support and temp agencies",
+   "topJobs": 5572
+  },
+  {
+   "n": 7,
+   "jobs": 19388,
+   "workers": 22677,
+   "high": 7905,
+   "frequent": 12261,
+   "any": 14183,
+   "top": "Education",
+   "topJobs": 3172
+  },
+  {
+   "n": 8,
+   "jobs": 12984,
+   "workers": 16995,
+   "high": 7192,
+   "frequent": 4614,
+   "any": 8334,
+   "top": "Health care and social services",
+   "topJobs": 2140
+  },
+  {
+   "n": 9,
+   "jobs": 18763,
+   "workers": 17705,
+   "high": 13113,
+   "frequent": 3585,
+   "any": 11441,
+   "top": "Construction",
+   "topJobs": 3139
+  },
+  {
+   "n": 10,
+   "jobs": 15700,
+   "workers": 20527,
+   "high": 8387,
+   "frequent": 2199,
+   "any": 3787,
+   "top": "Health care and social services",
+   "topJobs": 2163
+  },
+  {
+   "n": 11,
+   "jobs": 8781,
+   "workers": 18147,
+   "high": 4620,
+   "frequent": 479,
+   "any": 3951,
+   "top": "Retail",
+   "topJobs": 1415
+  },
+  {
+   "n": 12,
+   "jobs": 107220,
+   "workers": 20556,
+   "high": 78761,
+   "frequent": 98948,
+   "any": 105165,
+   "top": "Health care and social services",
+   "topJobs": 23891
+  },
+  {
+   "n": 13,
+   "jobs": 13273,
+   "workers": 21100,
+   "high": 7613,
+   "frequent": 11109,
+   "any": 12817,
+   "top": "Professional and technical",
+   "topJobs": 2060
+  },
+  {
+   "n": 14,
+   "jobs": 20864,
+   "workers": 18705,
+   "high": 12238,
+   "frequent": 10968,
+   "any": 15045,
+   "top": "Health care and social services",
+   "topJobs": 9788
+  },
+  {
+   "n": 15,
+   "jobs": 6369,
+   "workers": 18088,
+   "high": 3539,
+   "frequent": 255,
+   "any": 4706,
+   "top": "Transportation and warehouses",
+   "topJobs": 1120
+  },
+  {
+   "n": 16,
+   "jobs": 16431,
+   "workers": 19132,
+   "high": 10344,
+   "frequent": 4773,
+   "any": 11194,
+   "top": "Manufacturing",
+   "topJobs": 5187
+  },
+  {
+   "n": 17,
+   "jobs": 42317,
+   "workers": 16562,
+   "high": 28965,
+   "frequent": 0,
+   "any": 8825,
+   "top": "Transportation and warehouses",
+   "topJobs": 10096
+  },
+  {
+   "n": 18,
+   "jobs": 91648,
+   "workers": 19696,
+   "high": 66643,
+   "frequent": 58355,
+   "any": 79108,
+   "top": "Health care and social services",
+   "topJobs": 15810
+  },
+  {
+   "n": 19,
+   "jobs": 8803,
+   "workers": 16494,
+   "high": 4589,
+   "frequent": 449,
+   "any": 6326,
+   "top": "Health care and social services",
+   "topJobs": 1722
+  },
+  {
+   "n": 20,
+   "jobs": 20779,
+   "workers": 19100,
+   "high": 11654,
+   "frequent": 3534,
+   "any": 5394,
+   "top": "Retail",
+   "topJobs": 3907
+  },
+  {
+   "n": 21,
+   "jobs": 17502,
+   "workers": 19891,
+   "high": 10399,
+   "frequent": 0,
+   "any": 2722,
+   "top": "Transportation and warehouses",
+   "topJobs": 7649
+  },
+  {
+   "n": 22,
+   "jobs": 13260,
+   "workers": 21801,
+   "high": 8369,
+   "frequent": 0,
+   "any": 3421,
+   "top": "Construction",
+   "topJobs": 2477
+  },
+  {
+   "n": 23,
+   "jobs": 15479,
+   "workers": 18161,
+   "high": 7544,
+   "frequent": 933,
+   "any": 11392,
+   "top": "Retail",
+   "topJobs": 3530
+  },
+  {
+   "n": 24,
+   "jobs": 8770,
+   "workers": 17927,
+   "high": 3306,
+   "frequent": 0,
+   "any": 3179,
+   "top": "Hotels and restaurants",
+   "topJobs": 2367
+  },
+  {
+   "n": 25,
+   "jobs": 13877,
+   "workers": 20528,
+   "high": 7483,
+   "frequent": 0,
+   "any": 8794,
+   "top": "Health care and social services",
+   "topJobs": 6847
+  }
+ ],
+ "industries": [
+  {
+   "name": "Health care and social services",
+   "jobs": 129053,
+   "frequent": 65101
+  },
+  {
+   "name": "Manufacturing",
+   "jobs": 57645,
+   "frequent": 7149
+  },
+  {
+   "name": "Office support and temp agencies",
+   "jobs": 56054,
+   "frequent": 14782
+  },
+  {
+   "name": "Retail",
+   "jobs": 52600,
+   "frequent": 9450
+  },
+  {
+   "name": "Professional and technical",
+   "jobs": 50242,
+   "frequent": 21596
+  },
+  {
+   "name": "Education",
+   "jobs": 47171,
+   "frequent": 20855
+  },
+  {
+   "name": "Hotels and restaurants",
+   "jobs": 46882,
+   "frequent": 16348
+  },
+  {
+   "name": "Transportation and warehouses",
+   "jobs": 42097,
+   "frequent": 2152
+  },
+  {
+   "name": "Construction",
+   "jobs": 35568,
+   "frequent": 4821
+  },
+  {
+   "name": "Wholesale",
+   "jobs": 32484,
+   "frequent": 3005
+  },
+  {
+   "name": "Finance and insurance",
+   "jobs": 30044,
+   "frequent": 15376
+  },
+  {
+   "name": "Government",
+   "jobs": 27983,
+   "frequent": 25488
+  },
+  {
+   "name": "Other services",
+   "jobs": 22017,
+   "frequent": 7750
+  },
+  {
+   "name": "Arts and recreation",
+   "jobs": 10941,
+   "frequent": 5230
+  },
+  {
+   "name": "Real estate",
+   "jobs": 10854,
+   "frequent": 2488
+  },
+  {
+   "name": "Company headquarters",
+   "jobs": 10785,
+   "frequent": 3135
+  },
+  {
+   "name": "Information",
+   "jobs": 9282,
+   "frequent": 4391
+  },
+  {
+   "name": "Utilities",
+   "jobs": 2552,
+   "frequent": 799
+  },
+  {
+   "name": "Farming",
+   "jobs": 549,
+   "frequent": 9
+  },
+  {
+   "name": "Mining",
+   "jobs": 191,
+   "frequent": 0
+  }
+ ]
+}

@@ -183,6 +183,12 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - The county line is the same tract average, not CDC's county estimate (dataset `swc5-untb`), which differs most for food insecurity (18.6%) and transportation (9.5%).
 - The model uses age, sex, race/ethnicity, education and poverty, not individual income.
 
+## Jobs (`jobs-data/`)
+
+- Census LEHD LODES8 workplace file: `https://lehd.ces.census.gov/data/lodes/LODES8/in/wac/in_wac_S000_JT00_2024.csv.gz` (1.3 MB). `w_geocode` is the 2020 block; `CE03` is jobs over $3,333 a month; `CNS01`-`CNS20` are industries.
+- Employers may report many sites at one address. Self-employed are not counted.
+- Run `transit-data/build.py` first: it writes the bus stop list to `transit-data/raw/stops.json`.
+
 ## Retro desktop, music and camera
 
 - These are not data sets. See `CLAUDE.md` and the comments in `_src/desktop.html`, `assets/ambient.js`.

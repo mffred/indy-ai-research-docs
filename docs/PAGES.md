@@ -83,6 +83,7 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 
 | Route | Source | Data / built by | Notes |
 | --- | --- | --- | --- |
+| `/jobs` | `jobs.html` | `jobs-data/build.py` writes `data.json` | Jobs by council district and distance to a frequent bus. |
 | `/health` | `health.html` | `health-data/build.py` writes `data.json` | CDC PLACES estimates by council district. `?district=19` preselects a district. |
 | `/census` | `census.html` (`CE_PAGES`) | `census-data/build.py` (ACS 2020 to 2024 5-year, raw gitignored) | Who lives in each council district. |
 | `/census/tracts` | `census.html` | as above | Tract map. |
