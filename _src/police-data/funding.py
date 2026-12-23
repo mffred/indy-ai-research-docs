@@ -62,7 +62,7 @@ out = {
     "funds": [[r[0], r[5]] for r in funds], "spend": [[r[0], r[2], r[5]] for r in spend],
     "positions": {"funded": int(positions[0].replace(",", "")), "filled": int(positions[1].replace(",", ""))},
     "fte": {"years": cf["years"], "police": cf["fte"]["Police Department"], "source": cf["source"]},
-    "contracts": {"n": dept["n"], "value": dept["value"], "grew": dept["grew"], "growth": dept["growth"], "top": dept["top"], "fetched": ct["fetched"]},
+    "contracts": {"n": dept["n"], "value": dept["value"], "grew": dept["grew"], "growth": dept["growth"], "unk": dept["unk"], "top": dept["top"], "fetched": ct["fetched"]},
     "book2027": src("adopted", 2027), "book2017": src("adopted", 2017),
 }
 (HERE / "funding.json").write_text(json.dumps(out, separators=(",", ":")))

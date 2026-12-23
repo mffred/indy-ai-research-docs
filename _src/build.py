@@ -486,6 +486,7 @@ fd = json.loads((SRC / "police-data" / "funding.json").read_text())
 _m = lambda v: f"${v / 1e6:,.1f} million" if v < 1e9 else f"${v / 1e9:,.2f} billion"
 _x27 = fd["b2027"] - fd["pension2027"]
 _c = fd["contracts"]
+FUND_UPDATED = "December 22, 2026"
 _ff = {
     "B27": _m(fd["b2027"]), "SHARE": f"{100 * fd['b2027'] / fd['city2027']:.0f}%", "CITY27": _m(fd["city2027"]), "B17": _m(fd["b2017"]), "B27X": _m(_x27),
     "GROWTH": f"{100 * (_x27 / fd['b2017'] - 1):.0f}%",
@@ -498,12 +499,12 @@ _ff = {
     "SPEND": _table(("Kind of spending", "2026 adopted", "2027"), [(k, _m(a), _m(b)) for k, a, b in fd["spend"]]),
     "FUNDS": _table(("Fund", "2027"), [(k, _m(v)) for k, v in fd["funds"]]),
     "FTE": _bars([(str(y), v) for y, v in zip(fd["fte"]["years"], fd["fte"]["police"])], "yr"),
-    "CT_N": _n(_c["n"]), "CT_V": _m(_c["value"]), "CT_GREW": _n(_c["grew"]), "CT_GROWTH": _m(_c["growth"]), "CT_DATE": _day(_c["fetched"]),
+    "CT_N": _n(_c["n"]), "CT_V": _m(_c["value"]), "CT_GREW": _n(_c["grew"]), "CT_GROWTH": _m(_c["growth"]), "CT_UNK": _n(_c["unk"]), "CT_DATE": _day(_c["fetched"]),
     "VENDORS": _table(("Largest IMPD vendors since 2007", "Contract value"), [(k, _m(v)) for k, v in _c["top"]]),
 }
 fd_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _ff[m.group(1)], (SRC / "police-funding.html").read_text())
 fd_page = (head("What Indianapolis Police Cost", "IMPD's budget and actual spending, staffing and largest contracts, from the city's budget books, audited report and contract search.")
-           + pd_css + "</head>\n<body>\n" + bar("police-funding") + notice("/police/funding", PD_UPDATED) + '<main class="doc">' + fd_body + "</main>" + foot(PD_UPDATED) + "\n</body>\n</html>\n")
+           + pd_css + "</head>\n<body>\n" + bar("police-funding") + notice("/police/funding", FUND_UPDATED) + '<main class="doc">' + fd_body + "</main>" + foot(FUND_UPDATED) + "\n</body>\n</html>\n")
 (ROOT / "police" / "funding").mkdir(exist_ok=True)
 (ROOT / "police" / "funding" / "index.html").write_text(theme(fd_page, '<main class="doc"', "Police Funding"))
 (ROOT / "police" / "funding.json").write_text((SRC / "police-data" / "funding.json").read_text())
@@ -1280,7 +1281,7 @@ for key, sub, navkey, title, desc in PW_PAGES:
 
 # ---------- City contracts pages (/contracts) ----------
 # Data: _src/contracts-data/ (built by _src/contracts-data/build.py from the city's public contract search).
-CT_UPDATED = "December 2, 2026"
+CT_UPDATED = "December 22, 2026"
 (ROOT / "contracts").mkdir(parents=True, exist_ok=True)
 for f in ("data.json", "contracts.json"):
     shutil.copyfile(SRC / "contracts-data" / f, ROOT / "contracts" / f)
