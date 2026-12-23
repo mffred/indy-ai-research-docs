@@ -41,6 +41,7 @@ NAV_GROUPS = [
                ("Contracts", [("/contracts", "Who gets city contracts", "ct"), ("/contracts/vendors", "Look up a vendor", "ct-vendors"), ("/contracts/departments", "Contracts by department", "ct-depts"), ("/contracts/amendments", "Contracts that grew", "ct-amend"), ("/contracts/money-in-politics", "Money in politics", "ct-politics")]),
                ("TIF", [("/tif", "TIF districts", "tif"), ("/tif/money", "TIF money in and out", "tif-money"), ("/tif/debt", "TIF borrowing and debt", "tif-debt")])]),
     ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
+                       ("Health", [("/health", "Health by district", "health")]),
                        ("Housing", [("/housing", "Vacant and blighted homes", "housing"), ("/housing/prices", "Home prices and incomes", "housing-prices"), ("/housing/owners", "Out-of-state owners", "housing-owners"), ("/housing/rent", "Rent and evictions", "housing-rent"), ("/housing/homelessness", "Homelessness", "housing-need"), ("/housing/camping", "Camping law", "housing-camping")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
                 ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/traffic-tickets", "Traffic tickets", "police-tickets"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
@@ -588,6 +589,30 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times").mkdir(exist_ok=True)
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
+
+# ---------- Health by district (/health) ----------
+# Data: _src/health-data/data.json (build.py there averages CDC PLACES tract estimates into districts).
+hl = json.loads((SRC / "health-data" / "data.json").read_text())
+HEALTH_UPDATED = "December 22, 2026"
+_hm = {m["id"]: m for m in hl["measures"]}
+def _hl_range(mid, what):
+    m = _hm[mid]; d = m["districts"]
+    return (f'<li><b>{what}:</b> from <b>{min(d):.0f}%</b> of adults in District {d.index(min(d)) + 1} to <b>{max(d):.0f}%</b> in District {d.index(max(d)) + 1}. '
+            f'Marion County: {m["county"]:.0f}%.</li>')
+_hlf = {
+    "RELEASE": str(hl["release"]), "FETCHED": _day(hl["fetched"]),
+    "SOURCE": "https://data.cdc.gov/500-Cities-Places/PLACES-Local-Data-for-Better-Health-Census-Tract-D/cwsq-ngmh",
+    "SHORT": "\n".join([_hl_range("DIABETES", "Diabetes"), _hl_range("FOODINSECU", "Ran short of food"),
+                        _hl_range("ACCESS2", "No health insurance (ages 18 to 64)"), _hl_range("DENTAL", "Saw a dentist in the past year")]),
+    "OPTIONS": "".join(f'<option value="{i}">{m["label"]}</option>' for i, m in enumerate(hl["measures"])),
+    "DATA": json.dumps(hl["measures"], separators=(",", ":")),
+}
+hl_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _hlf[m.group(1)], (SRC / "health.html").read_text())
+hl_page = (head("Health in Indianapolis by Council District", "CDC estimates of diabetes, asthma, insurance, food insecurity and more for each City-County Council district.")
+           + pd_css + "</head>\n<body>\n" + bar("health") + notice("/health", HEALTH_UPDATED) + '<main class="doc">' + hl_body + "</main>" + foot(HEALTH_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "health").mkdir(exist_ok=True)
+(ROOT / "health" / "index.html").write_text(theme(hl_page, '<main class="doc"', "Health"))
+(ROOT / "health" / "data.json").write_text((SRC / "health-data" / "data.json").read_text())
 
 # ---------- Bus service by district (/transit) ----------
 # Data: _src/transit-data/data.json (build.py there reads IndyGo's schedule file and 2020 Census blocks).
@@ -1916,6 +1941,7 @@ HOME_GROUPS = [
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
+      ("/health", "Health by district", "CDC estimates of diabetes, insurance, food insecurity and more"),
       ("/housing", "Vacant and blighted homes", "The city's vacant list and building code cases, by tract and district"),
       ("/housing/prices", "Home prices and incomes", "Home values and rents against what households nearby earn"),
       ("/housing/owners", "Out-of-state owners", "Share of homes whose owner gets mail outside Indiana"),

@@ -175,6 +175,14 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - The city's `sde_AlternativeTransit` bus stop layer has no dates; not used.
 - Frequent = 48 or more boardable departures from a stop, all routes added, 7 a.m. to 7 p.m.
 
+## Health (`health-data/`)
+
+- CDC PLACES tract data, 2025 release: `https://data.cdc.gov/resource/cwsq-ngmh.json`, `countyfips='18097'`, `datavaluetypeid='CrdPrv'`. 252 Marion County tracts, no key needed.
+- Model-based estimates. Most are 2023 survey data; dental, screening, sleep and teeth measures are 2022.
+- District figures are weighted by adults times the share of the tract's 2020 population in the district.
+- The county line is the same tract average, not CDC's county estimate (dataset `swc5-untb`), which differs most for food insecurity (18.6%) and transportation (9.5%).
+- The model uses age, sex, race/ethnicity, education and poverty, not individual income.
+
 ## Retro desktop, music and camera
 
 - These are not data sets. See `CLAUDE.md` and the comments in `_src/desktop.html`, `assets/ambient.js`.
