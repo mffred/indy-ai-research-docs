@@ -9,6 +9,25 @@ _di = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_di)
 
 ICONS = {
+    # Schools by district: a schoolhouse with a flag
+    "school": [
+        "........KRRR....",
+        "........KRRR....",
+        "........K.......",
+        ".......KKK......",
+        "......KRRRK.....",
+        ".....KRRRRRK....",
+        "....KRRRRRRRK...",
+        "...KKKKKKKKKKK..",
+        ".KKKYYYYWYYYYKKK",
+        ".KYKYBBYYYBBYKYK",
+        ".KYKYBBKKKBBYKYK",
+        ".KYKYYYKWKYYYKYK",
+        ".KBKYBBKWKBBYKBK",
+        ".KYKYBBKWKBBYKYK",
+        ".KKKKKKKKKKKKKKK",
+        "................",
+    ],
     # Jobs by district: a briefcase
     "jobs": [
         "................",

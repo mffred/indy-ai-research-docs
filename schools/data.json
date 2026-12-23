@@ -1,0 +1,738 @@
+{
+ "fetched": "2026-12-10",
+ "unmatched": 24,
+ "online": 8,
+ "stateAbsent": 0.16595767216057516,
+ "county": {
+  "schools": 240,
+  "charters": 68,
+  "students": 142459,
+  "meals": 78101,
+  "passed": 12597,
+  "tested": 63075,
+  "absent": 38724,
+  "counted": 162598
+ },
+ "traditional": {
+  "schools": 172,
+  "charters": 0,
+  "students": 118579,
+  "meals": 62556,
+  "passed": 10919,
+  "tested": 53155,
+  "absent": 26918,
+  "counted": 133234
+ },
+ "charter": {
+  "schools": 68,
+  "charters": 68,
+  "students": 23880,
+  "meals": 15545,
+  "passed": 1678,
+  "tested": 9920,
+  "absent": 11806,
+  "counted": 29364
+ },
+ "districts": [
+  {
+   "n": 1,
+   "schools": 3,
+   "charters": 0,
+   "students": 1611,
+   "meals": 811,
+   "passed": 186,
+   "tested": 784,
+   "absent": 266,
+   "counted": 1770
+  },
+  {
+   "n": 2,
+   "schools": 9,
+   "charters": 0,
+   "students": 8503,
+   "meals": 3790,
+   "passed": 940,
+   "tested": 3320,
+   "absent": 1554,
+   "counted": 9424
+  },
+  {
+   "n": 3,
+   "schools": 7,
+   "charters": 1,
+   "students": 6644,
+   "meals": 3153,
+   "passed": 853,
+   "tested": 2525,
+   "absent": 1317,
+   "counted": 7234
+  },
+  {
+   "n": 4,
+   "schools": 3,
+   "charters": 1,
+   "students": 1828,
+   "meals": 764,
+   "passed": 416,
+   "tested": 1096,
+   "absent": 169,
+   "counted": 1860
+  },
+  {
+   "n": 5,
+   "schools": 9,
+   "charters": 3,
+   "students": 4536,
+   "meals": 2718,
+   "passed": 400,
+   "tested": 2235,
+   "absent": 1199,
+   "counted": 5420
+  },
+  {
+   "n": 6,
+   "schools": 9,
+   "charters": 1,
+   "students": 7967,
+   "meals": 4272,
+   "passed": 472,
+   "tested": 3308,
+   "absent": 1906,
+   "counted": 8718
+  },
+  {
+   "n": 7,
+   "schools": 9,
+   "charters": 2,
+   "students": 2745,
+   "meals": 1052,
+   "passed": 385,
+   "tested": 1408,
+   "absent": 693,
+   "counted": 3134
+  },
+  {
+   "n": 8,
+   "schools": 16,
+   "charters": 13,
+   "students": 6151,
+   "meals": 4090,
+   "passed": 321,
+   "tested": 2438,
+   "absent": 3013,
+   "counted": 7322
+  },
+  {
+   "n": 9,
+   "schools": 12,
+   "charters": 6,
+   "students": 4727,
+   "meals": 2638,
+   "passed": 139,
+   "tested": 1756,
+   "absent": 2268,
+   "counted": 5887
+  },
+  {
+   "n": 10,
+   "schools": 9,
+   "charters": 1,
+   "students": 8582,
+   "meals": 4304,
+   "passed": 889,
+   "tested": 4685,
+   "absent": 1326,
+   "counted": 9315
+  },
+  {
+   "n": 11,
+   "schools": 9,
+   "charters": 1,
+   "students": 3630,
+   "meals": 1465,
+   "passed": 351,
+   "tested": 1952,
+   "absent": 601,
+   "counted": 4206
+  },
+  {
+   "n": 12,
+   "schools": 15,
+   "charters": 12,
+   "students": 5832,
+   "meals": 3501,
+   "passed": 193,
+   "tested": 1928,
+   "absent": 2260,
+   "counted": 6861
+  },
+  {
+   "n": 13,
+   "schools": 12,
+   "charters": 2,
+   "students": 5807,
+   "meals": 3168,
+   "passed": 788,
+   "tested": 2617,
+   "absent": 2660,
+   "counted": 7008
+  },
+  {
+   "n": 14,
+   "schools": 8,
+   "charters": 3,
+   "students": 5511,
+   "meals": 2955,
+   "passed": 159,
+   "tested": 979,
+   "absent": 1593,
+   "counted": 6181
+  },
+  {
+   "n": 15,
+   "schools": 7,
+   "charters": 3,
+   "students": 3982,
+   "meals": 2266,
+   "passed": 288,
+   "tested": 2399,
+   "absent": 764,
+   "counted": 4538
+  },
+  {
+   "n": 16,
+   "schools": 9,
+   "charters": 0,
+   "students": 8041,
+   "meals": 4788,
+   "passed": 436,
+   "tested": 2575,
+   "absent": 2016,
+   "counted": 8906
+  },
+  {
+   "n": 17,
+   "schools": 10,
+   "charters": 0,
+   "students": 5910,
+   "meals": 3916,
+   "passed": 396,
+   "tested": 3334,
+   "absent": 1562,
+   "counted": 6885
+  },
+  {
+   "n": 18,
+   "schools": 17,
+   "charters": 10,
+   "students": 6718,
+   "meals": 4562,
+   "passed": 344,
+   "tested": 2914,
+   "absent": 3635,
+   "counted": 8656
+  },
+  {
+   "n": 19,
+   "schools": 10,
+   "charters": 6,
+   "students": 3531,
+   "meals": 2306,
+   "passed": 313,
+   "tested": 2105,
+   "absent": 1646,
+   "counted": 4368
+  },
+  {
+   "n": 20,
+   "schools": 9,
+   "charters": 0,
+   "students": 4999,
+   "meals": 2795,
+   "passed": 373,
+   "tested": 2219,
+   "absent": 1032,
+   "counted": 5774
+  },
+  {
+   "n": 21,
+   "schools": 11,
+   "charters": 1,
+   "students": 6782,
+   "meals": 3586,
+   "passed": 483,
+   "tested": 2952,
+   "absent": 1731,
+   "counted": 7787
+  },
+  {
+   "n": 22,
+   "schools": 8,
+   "charters": 0,
+   "students": 6583,
+   "meals": 3708,
+   "passed": 920,
+   "tested": 3174,
+   "absent": 1059,
+   "counted": 7253
+  },
+  {
+   "n": 23,
+   "schools": 13,
+   "charters": 2,
+   "students": 7790,
+   "meals": 4627,
+   "passed": 698,
+   "tested": 3381,
+   "absent": 2348,
+   "counted": 9021
+  },
+  {
+   "n": 24,
+   "schools": 4,
+   "charters": 0,
+   "students": 1778,
+   "meals": 1200,
+   "passed": 157,
+   "tested": 796,
+   "absent": 248,
+   "counted": 2101
+  },
+  {
+   "n": 25,
+   "schools": 12,
+   "charters": 0,
+   "students": 12271,
+   "meals": 5666,
+   "passed": 1697,
+   "tested": 6195,
+   "absent": 1858,
+   "counted": 12969
+  }
+ ],
+ "mayor": [
+  {
+   "name": "Andrew J Brown Academy",
+   "district": 8,
+   "students": 483,
+   "passed": 46.0,
+   "tested": 294.0,
+   "absent": 214.0,
+   "counted": 586.0
+  },
+  {
+   "name": "Avondale Meadows Academy",
+   "district": 8,
+   "students": 288,
+   "passed": 5.0,
+   "tested": 105.0,
+   "absent": 110.0,
+   "counted": 350.0
+  },
+  {
+   "name": "Avondale Meadows Middle School",
+   "district": 8,
+   "students": 156,
+   "passed": 14.0,
+   "tested": 169.0,
+   "absent": 54.0,
+   "counted": 197.0
+  },
+  {
+   "name": "BELIEVE Circle City High School",
+   "district": 12,
+   "students": 218,
+   "passed": null,
+   "tested": null,
+   "absent": 146.0,
+   "counted": 326.0
+  },
+  {
+   "name": "BELIEVE Indy Accelerator",
+   "district": 12,
+   "students": 16,
+   "passed": null,
+   "tested": null,
+   "absent": null,
+   "counted": null
+  },
+  {
+   "name": "Charles A Tindley Accelerated Sch",
+   "district": 8,
+   "students": 263,
+   "passed": 5.0,
+   "tested": 105.0,
+   "absent": 130.0,
+   "counted": 326.0
+  },
+  {
+   "name": "Damar Charter Academy",
+   "district": 21,
+   "students": 175,
+   "passed": 0.0,
+   "tested": 30.0,
+   "absent": 81.0,
+   "counted": 202.0
+  },
+  {
+   "name": "Emma Donnan Elementary and Middle",
+   "district": 19,
+   "students": 449,
+   "passed": 40.0,
+   "tested": 313.0,
+   "absent": 143.0,
+   "counted": 568.0
+  },
+  {
+   "name": "Enlace Academy",
+   "district": 5,
+   "students": 678,
+   "passed": 75.0,
+   "tested": 444.0,
+   "absent": 66.0,
+   "counted": 716.0
+  },
+  {
+   "name": "Excel Center - Meadows",
+   "district": 8,
+   "students": 376,
+   "passed": null,
+   "tested": null,
+   "absent": 578.0,
+   "counted": 605.0
+  },
+  {
+   "name": "Excel Center - Michigan Street",
+   "district": 18,
+   "students": 332,
+   "passed": null,
+   "tested": null,
+   "absent": 556.0,
+   "counted": 570.0
+  },
+  {
+   "name": "Excel Center - Shadeland",
+   "district": 9,
+   "students": 411,
+   "passed": null,
+   "tested": null,
+   "absent": 662.0,
+   "counted": 704.0
+  },
+  {
+   "name": "Excel Center - Southeast",
+   "district": 19,
+   "students": 309,
+   "passed": null,
+   "tested": null,
+   "absent": 474.0,
+   "counted": 480.0
+  },
+  {
+   "name": "Excel Center - University Heights",
+   "district": 23,
+   "students": 382,
+   "passed": null,
+   "tested": null,
+   "absent": 597.0,
+   "counted": 670.0
+  },
+  {
+   "name": "Excel Center - West",
+   "district": 5,
+   "students": 401,
+   "passed": null,
+   "tested": null,
+   "absent": 638.0,
+   "counted": 652.0
+  },
+  {
+   "name": "Global Preparatory Academy",
+   "district": 12,
+   "students": 564,
+   "passed": 69.0,
+   "tested": 482.0,
+   "absent": 207.0,
+   "counted": 886.0
+  },
+  {
+   "name": "Global Preparatory Middle Academy @ The Monon",
+   "district": 8,
+   "students": 264,
+   "passed": null,
+   "tested": null,
+   "absent": null,
+   "counted": null
+  },
+  {
+   "name": "Herron High School",
+   "district": 12,
+   "students": 943,
+   "passed": null,
+   "tested": null,
+   "absent": 128.0,
+   "counted": 1009.0
+  },
+  {
+   "name": "Herron-Riverside High School",
+   "district": 12,
+   "students": 290,
+   "passed": null,
+   "tested": null,
+   "absent": 83.0,
+   "counted": 377.0
+  },
+  {
+   "name": "IN Math & Science Academy",
+   "district": 5,
+   "students": 553,
+   "passed": 170.0,
+   "tested": 348.0,
+   "absent": 49.0,
+   "counted": 613.0
+  },
+  {
+   "name": "IN Math & Science Academy - North",
+   "district": 3,
+   "students": 646,
+   "passed": 30.0,
+   "tested": 289.0,
+   "absent": 214.0,
+   "counted": 716.0
+  },
+  {
+   "name": "Indiana Math and Science Academy- Central Inc. ",
+   "district": 12,
+   "students": 86,
+   "passed": null,
+   "tested": null,
+   "absent": null,
+   "counted": null
+  },
+  {
+   "name": "Indianapolis Metropolitan High Sch",
+   "district": 18,
+   "students": 140,
+   "passed": null,
+   "tested": null,
+   "absent": 197.0,
+   "counted": 239.0
+  },
+  {
+   "name": "Irvington Community Elementary School",
+   "district": 14,
+   "students": 287,
+   "passed": 25.0,
+   "tested": 160.0,
+   "absent": 113.0,
+   "counted": 366.0
+  },
+  {
+   "name": "Irvington Community Middle School",
+   "district": 14,
+   "students": 208,
+   "passed": 15.0,
+   "tested": 220.0,
+   "absent": 70.0,
+   "counted": 242.0
+  },
+  {
+   "name": "Irvington Preparatory Academy",
+   "district": 14,
+   "students": 263,
+   "passed": null,
+   "tested": null,
+   "absent": 128.0,
+   "counted": 315.0
+  },
+  {
+   "name": "KIPP Indy College Prep Middle",
+   "district": 8,
+   "students": 370,
+   "passed": 36.0,
+   "tested": 367.0,
+   "absent": 163.0,
+   "counted": 437.0
+  },
+  {
+   "name": "KIPP Indy Legacy High",
+   "district": 8,
+   "students": 334,
+   "passed": null,
+   "tested": null,
+   "absent": 187.0,
+   "counted": 410.0
+  },
+  {
+   "name": "KIPP Indy Unite Elementary",
+   "district": 8,
+   "students": 671,
+   "passed": 43.0,
+   "tested": 352.0,
+   "absent": 277.0,
+   "counted": 878.0
+  },
+  {
+   "name": "Legal Prep Charter Academy",
+   "district": 18,
+   "students": 35,
+   "passed": null,
+   "tested": null,
+   "absent": null,
+   "counted": null
+  },
+  {
+   "name": "Liberty Grove Schools",
+   "district": 12,
+   "students": 212,
+   "passed": 6.0,
+   "tested": 135.0,
+   "absent": 126.0,
+   "counted": 256.0
+  },
+  {
+   "name": "Matchbook Learning",
+   "district": 12,
+   "students": 702,
+   "passed": 17.0,
+   "tested": 463.0,
+   "absent": 263.0,
+   "counted": 830.0
+  },
+  {
+   "name": "Monarca Academy",
+   "district": 11,
+   "students": 222,
+   "passed": 9.0,
+   "tested": 213.0,
+   "absent": 31.0,
+   "counted": 226.0
+  },
+  {
+   "name": "Paramount Brookside ",
+   "district": 13,
+   "students": 833,
+   "passed": 285.0,
+   "tested": 530.0,
+   "absent": 243.0,
+   "counted": 919.0
+  },
+  {
+   "name": "Paramount Cottage Home",
+   "district": 13,
+   "students": 317,
+   "passed": 96.0,
+   "tested": 179.0,
+   "absent": 132.0,
+   "counted": 430.0
+  },
+  {
+   "name": "Paramount Englewood",
+   "district": 18,
+   "students": 219,
+   "passed": 68.0,
+   "tested": 203.0,
+   "absent": 77.0,
+   "counted": 274.0
+  },
+  {
+   "name": "Purdue Polytechnic High Sch North",
+   "district": 7,
+   "students": 204,
+   "passed": null,
+   "tested": null,
+   "absent": 97.0,
+   "counted": 252.0
+  },
+  {
+   "name": "Purdue Polytechnic High School Ind",
+   "district": 18,
+   "students": 588,
+   "passed": null,
+   "tested": null,
+   "absent": 217.0,
+   "counted": 664.0
+  },
+  {
+   "name": "Rooted School Indianapolis",
+   "district": 9,
+   "students": 109,
+   "passed": 6.0,
+   "tested": 44.0,
+   "absent": 77.0,
+   "counted": 170.0
+  },
+  {
+   "name": "SE Neighborhood Sch of Excellence",
+   "district": 18,
+   "students": 446,
+   "passed": 37.0,
+   "tested": 336.0,
+   "absent": 173.0,
+   "counted": 607.0
+  },
+  {
+   "name": "The Hope Academy, Inc.",
+   "district": 23,
+   "students": 36,
+   "passed": null,
+   "tested": null,
+   "absent": 24.0,
+   "counted": 62.0
+  },
+  {
+   "name": "Tindley Genesis Academy",
+   "district": 8,
+   "students": 251,
+   "passed": 15.0,
+   "tested": 189.0,
+   "absent": 303.0,
+   "counted": 397.0
+  },
+  {
+   "name": "Tindley Summit Academy",
+   "district": 9,
+   "students": 320,
+   "passed": 7.0,
+   "tested": 103.0,
+   "absent": 157.0,
+   "counted": 345.0
+  },
+  {
+   "name": "Victory College Prep Elementary School",
+   "district": 19,
+   "students": 494,
+   "passed": 44.0,
+   "tested": 191.0,
+   "absent": 158.0,
+   "counted": 572.0
+  },
+  {
+   "name": "Victory College Prep High School",
+   "district": 19,
+   "students": 350,
+   "passed": null,
+   "tested": null,
+   "absent": 145.0,
+   "counted": 377.0
+  },
+  {
+   "name": "Victory College Prep Middle School",
+   "district": 19,
+   "students": 444,
+   "passed": 65.0,
+   "tested": 435.0,
+   "absent": 182.0,
+   "counted": 528.0
+  },
+  {
+   "name": "Vision Academy",
+   "district": 12,
+   "students": 264,
+   "passed": 11.0,
+   "tested": 216.0,
+   "absent": 138.0,
+   "counted": 434.0
+  }
+ ]
+}

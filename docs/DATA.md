@@ -189,6 +189,15 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - Employers may report many sites at one address. Self-employed are not counted.
 - Run `transit-data/build.py` first: it writes the bus stop list to `transit-data/raw/stops.json`.
 
+## Schools (`schools-data/`)
+
+- State files from `https://www.in.gov/doe/it/data-center-and-reports/`: enrollment by school 2006-27, `ILEARN-2026-Grade3-8-Final-School.xlsx`, chronic absenteeism 2013-26. `***` and `D` are suppressed cells.
+- Locations and charter authorizer: `OEI/OEICharterSchool/MapServer/1`. It has principal names (never request them), blank or old school numbers, and closed schools. `ALIASES` in the script holds hand-checked matches; recheck the unmatched list when refreshing.
+- Many city numbers are wrong or old, so a number match can land on another school. Check any pair whose names differ, and any state school claimed by two map entries.
+- `ONLINE_IDS` lists online schools whose names don't say so.
+- The state sheet's absence total includes private schools; the script sums public and charter rows instead.
+- Online schools are excluded. Chronically absent = missed 10% or more of school days (IDOE).
+
 ## Retro desktop, music and camera
 
 - These are not data sets. See `CLAUDE.md` and the comments in `_src/desktop.html`, `assets/ambient.js`.

@@ -43,6 +43,7 @@ NAV_GROUPS = [
     ("Neighborhoods", [("Census", [("/census", "Who lives in each district", "ce"), ("/census/tracts", "Census tract map", "ce-tracts")]),
                        ("Health", [("/health", "Health by district", "health")]),
                        ("Jobs", [("/jobs", "Jobs by district", "jobs")]),
+                       ("Schools", [("/schools", "Schools by district", "schools")]),
                        ("Housing", [("/housing", "Vacant and blighted homes", "housing"), ("/housing/prices", "Home prices and incomes", "housing-prices"), ("/housing/owners", "Out-of-state owners", "housing-owners"), ("/housing/rent", "Rent and evictions", "housing-rent"), ("/housing/homelessness", "Homelessness", "housing-need"), ("/housing/camping", "Camping law", "housing-camping")])]),
     ("Police", [("Flock cameras", [("/flock", "Flock in Indianapolis", "flock"), ("/flock/proposal-395", "Proposal 395", "flock-395"), ("/flock/options", "Options for rules", "flock-options"), ("/flock/experts", "What experts recommend", "flock-experts"), ("/flock/get-involved", "Get involved", "flock-involved"), ("/flock/prices", "Price list", "flock-prices"), ("/flock/record", "Full record", "flock-record"), ("/flock-cancellations", "How cities dropped Flock", "cancel")]),
                 ("IMPD", [("/police", "Police overview", "police"), ("/police/records", "Police accountability", "police-records"), ("/police/funding", "Police funding", "police-funding"), ("/police/response-times", "Police response times", "police-response"), ("/police/crime", "Crime by district", "police-crime"), ("/police/clearance", "Cases cleared", "police-clearance"), ("/police/traffic-tickets", "Traffic tickets", "police-tickets"), ("/police/force-by-district", "Force by district", "police-force"), ("/police/records-request", "Ask for police records", "police-ask"), ("/police/data-inconsistencies", "Data inconsistencies", "police-concerns")]),
@@ -590,6 +591,40 @@ rt_page = (head("How Long Indianapolis Police Take to Arrive", "Police response 
 (ROOT / "police" / "response-times").mkdir(exist_ok=True)
 (ROOT / "police" / "response-times" / "index.html").write_text(theme(rt_page, '<main class="doc"', "Police Response Times"))
 (ROOT / "police" / "response-times.json").write_text((SRC / "police-data" / "response.json").read_text())
+
+# ---------- Schools by district (/schools) ----------
+# Data: _src/schools-data/data.json (build.py there matches state school files to the city's school map).
+sc = json.loads((SRC / "schools-data" / "data.json").read_text())
+SCHOOLS_UPDATED = "December 22, 2026"
+_sp = lambda a, b: f"{100 * a / b:.0f}%" if b else "—"
+_tested = [d for d in sc["districts"] if d["tested"]]
+_lo = min(_tested, key=lambda d: d["passed"] / d["tested"]); _hi = max(_tested, key=lambda d: d["passed"] / d["tested"])
+_c, _t, _h = sc["county"], sc["traditional"], sc["charter"]
+_kind = lambda label, f: (label, f(_c), f(_t), f(_h))
+_scf = {
+    "FETCHED": _day(sc["fetched"]), "SCHOOLS": str(_c["schools"]), "STUDENTS": f'{_c["students"]:,}',
+    "PASSED": _sp(_c["passed"], _c["tested"]), "ABSENT": _sp(_c["absent"], _c["counted"]), "STATE_ABSENT": _sp(sc["stateAbsent"], 1),
+    "LOW": _sp(_lo["passed"], _lo["tested"]), "LOW_N": str(_lo["n"]), "HIGH": _sp(_hi["passed"], _hi["tested"]), "HIGH_N": str(_hi["n"]),
+    "DOE": "https://www.in.gov/doe/it/data-center-and-reports/",
+    "LAYER": "https://gis.indy.gov/server/rest/services/OEI/OEICharterSchool/MapServer/1",
+    "DISTRICTS": _table(("District", "Schools", "Students", "Passed", "Absent"),
+                        [(d["n"], d["schools"], f'{d["students"]:,}', _sp(d["passed"], d["tested"]), _sp(d["absent"], d["counted"])) for d in sc["districts"]]),
+    "KINDS": _table(("", "All", "District", "Charter"), [
+        _kind("Schools", lambda g: str(g["schools"])), _kind("Students", lambda g: f'{g["students"]:,}'),
+        _kind("Free or cheaper meals", lambda g: _sp(g["meals"], g["students"])),
+        _kind("Passed both tests", lambda g: _sp(g["passed"], g["tested"])),
+        _kind("Chronically absent", lambda g: _sp(g["absent"], g["counted"]))]),
+    "NMAYOR": str(len(sc["mayor"])),
+    "MAYOR": _table(("School", "Students", "Passed", "Absent"),
+                    [(f'{html.escape(s["name"].strip())} (District {s["district"]})', f'{s["students"]:,}', _sp(s["passed"] or 0, s["tested"]), _sp(s["absent"] or 0, s["counted"])) for s in sc["mayor"]]),
+    "UNMATCHED": str(sc["unmatched"]), "ONLINE": str(sc["online"]),
+}
+sc_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _scf[m.group(1)], (SRC / "schools.html").read_text())
+sc_page = (head("Indianapolis Schools by Council District", "Enrollment, state test results and chronic absence for public and charter schools in each City-County Council district.")
+           + pd_css + wait_css + "</head>\n<body>\n" + bar("schools") + notice("/schools", SCHOOLS_UPDATED) + '<main class="doc">' + sc_body + "</main>" + foot(SCHOOLS_UPDATED) + "\n</body>\n</html>\n")
+(ROOT / "schools").mkdir(exist_ok=True)
+(ROOT / "schools" / "index.html").write_text(theme(sc_page, '<main class="doc"', "Schools"))
+(ROOT / "schools" / "data.json").write_text((SRC / "schools-data" / "data.json").read_text())
 
 # ---------- Jobs by district (/jobs) ----------
 # Data: _src/jobs-data/data.json (build.py there places Census LODES job counts in districts and near bus stops).
@@ -1977,6 +2012,7 @@ HOME_GROUPS = [
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),
       ("/health", "Health by district", "CDC estimates of diabetes, insurance, food insecurity and more"),
       ("/jobs", "Jobs by district", "Where the jobs are, and how many are near a frequent bus"),
+      ("/schools", "Schools by district", "Enrollment, test results and absence at public and charter schools"),
       ("/housing", "Vacant and blighted homes", "The city's vacant list and building code cases, by tract and district"),
       ("/housing/prices", "Home prices and incomes", "Home values and rents against what households nearby earn"),
       ("/housing/owners", "Out-of-state owners", "Share of homes whose owner gets mail outside Indiana"),
