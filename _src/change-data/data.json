@@ -1,0 +1,1021 @@
+{
+ "fetched": "2026-12-10",
+ "then": "2015-2019",
+ "now": "2020-2024",
+ "inflation": 1.227,
+ "county": {
+  "income": {
+   "then": 59400.0,
+   "now": 66600.0
+  },
+  "rent": {
+   "then": 1090,
+   "now": 1153
+  },
+  "pop": {
+   "then": 951869,
+   "now": 975809,
+   "thenMoe": 0,
+   "nowMoe": 0,
+   "clear": true
+  },
+  "poverty": {
+   "then": 0.178,
+   "now": 0.1535,
+   "thenMoe": 0.0052,
+   "nowMoe": 0.0063,
+   "clear": true
+  },
+  "owners": {
+   "then": 0.5386,
+   "now": 0.5655,
+   "thenMoe": 0.0046,
+   "nowMoe": 0.0069,
+   "clear": true
+  },
+  "burden": {
+   "then": 0.5216,
+   "now": 0.5094,
+   "thenMoe": 0.0108,
+   "nowMoe": 0.015,
+   "clear": false
+  }
+ },
+ "districts": [
+  {
+   "n": 1,
+   "income": {
+    "then": 65700.0,
+    "now": 75100.0
+   },
+   "rent": {
+    "then": 1165,
+    "now": 1195
+   },
+   "pop": {
+    "then": 38024,
+    "now": 39881,
+    "thenMoe": 1264,
+    "nowMoe": 2443,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1278,
+    "now": 0.1153,
+    "thenMoe": 0.0219,
+    "nowMoe": 0.0252,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.4705,
+    "now": 0.4886,
+    "thenMoe": 0.0179,
+    "nowMoe": 0.0189,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5084,
+    "now": 0.4492,
+    "thenMoe": 0.0521,
+    "nowMoe": 0.0622,
+    "clear": false
+   }
+  },
+  {
+   "n": 2,
+   "income": {
+    "then": 76300.0,
+    "now": 75700.0
+   },
+   "rent": {
+    "then": 1137,
+    "now": 1163
+   },
+   "pop": {
+    "then": 40341,
+    "now": 39871,
+    "thenMoe": 1243,
+    "nowMoe": 1728,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1255,
+    "now": 0.0876,
+    "thenMoe": 0.0208,
+    "nowMoe": 0.017,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.5462,
+    "now": 0.6049,
+    "thenMoe": 0.0156,
+    "nowMoe": 0.0198,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.4586,
+    "now": 0.5064,
+    "thenMoe": 0.0438,
+    "nowMoe": 0.0596,
+    "clear": false
+   }
+  },
+  {
+   "n": 3,
+   "income": {
+    "then": 74600.0,
+    "now": 82500.0
+   },
+   "rent": {
+    "then": 1206,
+    "now": 1299
+   },
+   "pop": {
+    "then": 39072,
+    "now": 37974,
+    "thenMoe": 1093,
+    "nowMoe": 1825,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.0816,
+    "now": 0.0727,
+    "thenMoe": 0.0158,
+    "nowMoe": 0.0181,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.5422,
+    "now": 0.5736,
+    "thenMoe": 0.0168,
+    "nowMoe": 0.0207,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.4491,
+    "now": 0.4672,
+    "thenMoe": 0.0522,
+    "nowMoe": 0.071,
+    "clear": false
+   }
+  },
+  {
+   "n": 4,
+   "income": {
+    "then": 92900.0,
+    "now": 98100.0
+   },
+   "rent": {
+    "then": 1218,
+    "now": 1326
+   },
+   "pop": {
+    "then": 40785,
+    "now": 36978,
+    "thenMoe": 1040,
+    "nowMoe": 2000,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.0605,
+    "now": 0.0524,
+    "thenMoe": 0.0116,
+    "nowMoe": 0.0151,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6888,
+    "now": 0.6636,
+    "thenMoe": 0.0141,
+    "nowMoe": 0.0246,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.4106,
+    "now": 0.4187,
+    "thenMoe": 0.0503,
+    "nowMoe": 0.0682,
+    "clear": false
+   }
+  },
+  {
+   "n": 5,
+   "income": {
+    "then": 52400.0,
+    "now": 59200.0
+   },
+   "rent": {
+    "then": 1055,
+    "now": 1106
+   },
+   "pop": {
+    "then": 36701,
+    "now": 39878,
+    "thenMoe": 1505,
+    "nowMoe": 2229,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.2098,
+    "now": 0.1992,
+    "thenMoe": 0.032,
+    "nowMoe": 0.035,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.364,
+    "now": 0.4114,
+    "thenMoe": 0.0202,
+    "nowMoe": 0.0311,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.4802,
+    "now": 0.427,
+    "thenMoe": 0.051,
+    "nowMoe": 0.0595,
+    "clear": false
+   }
+  },
+  {
+   "n": 6,
+   "income": {
+    "then": 70000.0,
+    "now": 69000.0
+   },
+   "rent": {
+    "then": 1118,
+    "now": 1111
+   },
+   "pop": {
+    "then": 42079,
+    "now": 38998,
+    "thenMoe": 1622,
+    "nowMoe": 2327,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.1369,
+    "now": 0.1252,
+    "thenMoe": 0.0288,
+    "nowMoe": 0.0337,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.5992,
+    "now": 0.6502,
+    "thenMoe": 0.0236,
+    "nowMoe": 0.0268,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.5498,
+    "now": 0.5079,
+    "thenMoe": 0.0695,
+    "nowMoe": 0.0932,
+    "clear": false
+   }
+  },
+  {
+   "n": 7,
+   "income": {
+    "then": 95000.0,
+    "now": 104400.0
+   },
+   "rent": {
+    "then": 1348,
+    "now": 1344
+   },
+   "pop": {
+    "then": 38424,
+    "now": 38216,
+    "thenMoe": 1064,
+    "nowMoe": 1721,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1096,
+    "now": 0.088,
+    "thenMoe": 0.0182,
+    "nowMoe": 0.0193,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6662,
+    "now": 0.6886,
+    "thenMoe": 0.0185,
+    "nowMoe": 0.0175,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.3988,
+    "now": 0.4693,
+    "thenMoe": 0.0492,
+    "nowMoe": 0.0609,
+    "clear": false
+   }
+  },
+  {
+   "n": 8,
+   "income": {
+    "then": 35900.0,
+    "now": 44600.0
+   },
+   "rent": {
+    "then": 1016,
+    "now": 1082
+   },
+   "pop": {
+    "then": 39184,
+    "now": 40650,
+    "thenMoe": 1408,
+    "nowMoe": 2061,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.3078,
+    "now": 0.2558,
+    "thenMoe": 0.0263,
+    "nowMoe": 0.0353,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.3926,
+    "now": 0.5041,
+    "thenMoe": 0.0177,
+    "nowMoe": 0.0248,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.6065,
+    "now": 0.6102,
+    "thenMoe": 0.0393,
+    "nowMoe": 0.0572,
+    "clear": false
+   }
+  },
+  {
+   "n": 9,
+   "income": {
+    "then": 40300.0,
+    "now": 46600.0
+   },
+   "rent": {
+    "then": 1049,
+    "now": 1168
+   },
+   "pop": {
+    "then": 39179,
+    "now": 41523,
+    "thenMoe": 1756,
+    "nowMoe": 2698,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.282,
+    "now": 0.2349,
+    "thenMoe": 0.037,
+    "nowMoe": 0.0375,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.4239,
+    "now": 0.4417,
+    "thenMoe": 0.0232,
+    "nowMoe": 0.0247,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.6255,
+    "now": 0.5504,
+    "thenMoe": 0.0508,
+    "nowMoe": 0.0517,
+    "clear": true
+   }
+  },
+  {
+   "n": 10,
+   "income": {
+    "then": 61400.0,
+    "now": 68300.0
+   },
+   "rent": {
+    "then": 1033,
+    "now": 1140
+   },
+   "pop": {
+    "then": 38644,
+    "now": 40089,
+    "thenMoe": 1430,
+    "nowMoe": 2239,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1692,
+    "now": 0.1056,
+    "thenMoe": 0.0274,
+    "nowMoe": 0.0238,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.5991,
+    "now": 0.6242,
+    "thenMoe": 0.0252,
+    "nowMoe": 0.0112,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5218,
+    "now": 0.5572,
+    "thenMoe": 0.0582,
+    "nowMoe": 0.0979,
+    "clear": false
+   }
+  },
+  {
+   "n": 11,
+   "income": {
+    "then": 52500.0,
+    "now": 58200.0
+   },
+   "rent": {
+    "then": 1067,
+    "now": 1149
+   },
+   "pop": {
+    "then": 37000,
+    "now": 38096,
+    "thenMoe": 1358,
+    "nowMoe": 1836,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2569,
+    "now": 0.1548,
+    "thenMoe": 0.0358,
+    "nowMoe": 0.0333,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.4828,
+    "now": 0.4894,
+    "thenMoe": 0.0219,
+    "nowMoe": 0.0297,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.4984,
+    "now": 0.5155,
+    "thenMoe": 0.0513,
+    "nowMoe": 0.0652,
+    "clear": false
+   }
+  },
+  {
+   "n": 12,
+   "income": {
+    "then": 43900.0,
+    "now": 59600.0
+   },
+   "rent": {
+    "then": 1136,
+    "now": 1264
+   },
+   "pop": {
+    "then": 35765,
+    "now": 38242,
+    "thenMoe": 1272,
+    "nowMoe": 1768,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.3029,
+    "now": 0.2334,
+    "thenMoe": 0.0269,
+    "nowMoe": 0.0259,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.3088,
+    "now": 0.3385,
+    "thenMoe": 0.0159,
+    "nowMoe": 0.0305,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5194,
+    "now": 0.4802,
+    "thenMoe": 0.0348,
+    "nowMoe": 0.0429,
+    "clear": false
+   }
+  },
+  {
+   "n": 13,
+   "income": {
+    "then": 44600.0,
+    "now": 60300.0
+   },
+   "rent": {
+    "then": 1062,
+    "now": 1122
+   },
+   "pop": {
+    "then": 37513,
+    "now": 39806,
+    "thenMoe": 1247,
+    "nowMoe": 2066,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2893,
+    "now": 0.2262,
+    "thenMoe": 0.024,
+    "nowMoe": 0.0288,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.4064,
+    "now": 0.4428,
+    "thenMoe": 0.018,
+    "nowMoe": 0.0192,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.5413,
+    "now": 0.4705,
+    "thenMoe": 0.0322,
+    "nowMoe": 0.0551,
+    "clear": true
+   }
+  },
+  {
+   "n": 14,
+   "income": {
+    "then": 51000.0,
+    "now": 60100.0
+   },
+   "rent": {
+    "then": 1048,
+    "now": 1030
+   },
+   "pop": {
+    "then": 41028,
+    "now": 40365,
+    "thenMoe": 1662,
+    "nowMoe": 2099,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2038,
+    "now": 0.16,
+    "thenMoe": 0.0334,
+    "nowMoe": 0.0236,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.5791,
+    "now": 0.6186,
+    "thenMoe": 0.0213,
+    "nowMoe": 0.026,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.6194,
+    "now": 0.6025,
+    "thenMoe": 0.0578,
+    "nowMoe": 0.0661,
+    "clear": false
+   }
+  },
+  {
+   "n": 15,
+   "income": {
+    "then": 47400.0,
+    "now": 51900.0
+   },
+   "rent": {
+    "then": 951,
+    "now": 1002
+   },
+   "pop": {
+    "then": 37176,
+    "now": 38018,
+    "thenMoe": 1609,
+    "nowMoe": 2433,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2469,
+    "now": 0.2147,
+    "thenMoe": 0.0359,
+    "nowMoe": 0.0428,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.4424,
+    "now": 0.4839,
+    "thenMoe": 0.0238,
+    "nowMoe": 0.0318,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.571,
+    "now": 0.5617,
+    "thenMoe": 0.0619,
+    "nowMoe": 0.0769,
+    "clear": false
+   }
+  },
+  {
+   "n": 16,
+   "income": {
+    "then": 51600.0,
+    "now": 58900.0
+   },
+   "rent": {
+    "then": 1000,
+    "now": 1103
+   },
+   "pop": {
+    "then": 38053,
+    "now": 39892,
+    "thenMoe": 1495,
+    "nowMoe": 2153,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1688,
+    "now": 0.1571,
+    "thenMoe": 0.0275,
+    "nowMoe": 0.0315,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.4537,
+    "now": 0.4724,
+    "thenMoe": 0.0172,
+    "nowMoe": 0.0221,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5526,
+    "now": 0.4729,
+    "thenMoe": 0.0547,
+    "nowMoe": 0.0736,
+    "clear": false
+   }
+  },
+  {
+   "n": 17,
+   "income": {
+    "then": 52900.0,
+    "now": 58200.0
+   },
+   "rent": {
+    "then": 1060,
+    "now": 1106
+   },
+   "pop": {
+    "then": 38782,
+    "now": 38125,
+    "thenMoe": 1456,
+    "nowMoe": 2379,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2384,
+    "now": 0.2222,
+    "thenMoe": 0.0337,
+    "nowMoe": 0.0453,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6359,
+    "now": 0.6545,
+    "thenMoe": 0.0287,
+    "nowMoe": 0.0365,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5583,
+    "now": 0.5015,
+    "thenMoe": 0.0686,
+    "nowMoe": 0.0848,
+    "clear": false
+   }
+  },
+  {
+   "n": 18,
+   "income": {
+    "then": 46300.0,
+    "now": 60600.0
+   },
+   "rent": {
+    "then": 1106,
+    "now": 1168
+   },
+   "pop": {
+    "then": 39988,
+    "now": 39022,
+    "thenMoe": 1286,
+    "nowMoe": 1714,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2612,
+    "now": 0.2185,
+    "thenMoe": 0.023,
+    "nowMoe": 0.027,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.4315,
+    "now": 0.5024,
+    "thenMoe": 0.0174,
+    "nowMoe": 0.0282,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.5179,
+    "now": 0.5059,
+    "thenMoe": 0.0356,
+    "nowMoe": 0.0448,
+    "clear": false
+   }
+  },
+  {
+   "n": 19,
+   "income": {
+    "then": 46200.0,
+    "now": 52000.0
+   },
+   "rent": {
+    "then": 979,
+    "now": 1057
+   },
+   "pop": {
+    "then": 36740,
+    "now": 36446,
+    "thenMoe": 1272,
+    "nowMoe": 1824,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.2348,
+    "now": 0.2176,
+    "thenMoe": 0.0242,
+    "nowMoe": 0.0331,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.5337,
+    "now": 0.5895,
+    "thenMoe": 0.0242,
+    "nowMoe": 0.0282,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.5753,
+    "now": 0.5843,
+    "thenMoe": 0.0475,
+    "nowMoe": 0.0666,
+    "clear": false
+   }
+  },
+  {
+   "n": 20,
+   "income": {
+    "then": 74000.0,
+    "now": 75500.0
+   },
+   "rent": {
+    "then": 1100,
+    "now": 1170
+   },
+   "pop": {
+    "then": 38364,
+    "now": 38968,
+    "thenMoe": 1301,
+    "nowMoe": 2391,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1148,
+    "now": 0.1062,
+    "thenMoe": 0.0225,
+    "nowMoe": 0.0253,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.7286,
+    "now": 0.7122,
+    "thenMoe": 0.0178,
+    "nowMoe": 0.0329,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5145,
+    "now": 0.5459,
+    "thenMoe": 0.0744,
+    "nowMoe": 0.11,
+    "clear": false
+   }
+  },
+  {
+   "n": 21,
+   "income": {
+    "then": 71800.0,
+    "now": 70900.0
+   },
+   "rent": {
+    "then": 1146,
+    "now": 1294
+   },
+   "pop": {
+    "then": 36010,
+    "now": 39609,
+    "thenMoe": 995,
+    "nowMoe": 2350,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.1425,
+    "now": 0.1694,
+    "thenMoe": 0.0297,
+    "nowMoe": 0.0344,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6508,
+    "now": 0.6194,
+    "thenMoe": 0.0257,
+    "nowMoe": 0.0114,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.4939,
+    "now": 0.5757,
+    "thenMoe": 0.0736,
+    "nowMoe": 0.1358,
+    "clear": false
+   }
+  },
+  {
+   "n": 22,
+   "income": {
+    "then": 71900.0,
+    "now": 81800.0
+   },
+   "rent": {
+    "then": 1163,
+    "now": 1187
+   },
+   "pop": {
+    "then": 40616,
+    "now": 41690,
+    "thenMoe": 1606,
+    "nowMoe": 2812,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.1168,
+    "now": 0.0955,
+    "thenMoe": 0.0402,
+    "nowMoe": 0.0302,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6593,
+    "now": 0.7342,
+    "thenMoe": 0.035,
+    "nowMoe": 0.0375,
+    "clear": true
+   },
+   "burden": {
+    "then": 0.5034,
+    "now": 0.5277,
+    "thenMoe": 0.0898,
+    "nowMoe": 0.1007,
+    "clear": false
+   }
+  },
+  {
+   "n": 23,
+   "income": {
+    "then": 53800.0,
+    "now": 57500.0
+   },
+   "rent": {
+    "then": 993,
+    "now": 1043
+   },
+   "pop": {
+    "then": 34968,
+    "now": 37338,
+    "thenMoe": 1081,
+    "nowMoe": 1996,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.1498,
+    "now": 0.1647,
+    "thenMoe": 0.0222,
+    "nowMoe": 0.0243,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.4892,
+    "now": 0.4643,
+    "thenMoe": 0.0163,
+    "nowMoe": 0.027,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.5241,
+    "now": 0.5548,
+    "thenMoe": 0.0492,
+    "nowMoe": 0.0578,
+    "clear": false
+   }
+  },
+  {
+   "n": 24,
+   "income": {
+    "then": 75300.0,
+    "now": 73500.0
+   },
+   "rent": {
+    "then": 1099,
+    "now": 1137
+   },
+   "pop": {
+    "then": 34850,
+    "now": 36444,
+    "thenMoe": 878,
+    "nowMoe": 1617,
+    "clear": false
+   },
+   "poverty": {
+    "then": 0.0848,
+    "now": 0.0974,
+    "thenMoe": 0.0151,
+    "nowMoe": 0.025,
+    "clear": false
+   },
+   "owners": {
+    "then": 0.6754,
+    "now": 0.663,
+    "thenMoe": 0.0184,
+    "nowMoe": 0.0255,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.4437,
+    "now": 0.4615,
+    "thenMoe": 0.0547,
+    "nowMoe": 0.0672,
+    "clear": false
+   }
+  },
+  {
+   "n": 25,
+   "income": {
+    "then": 107700.0,
+    "now": 114700.0
+   },
+   "rent": {
+    "then": 1401,
+    "now": 1524
+   },
+   "pop": {
+    "then": 32584,
+    "now": 39690,
+    "thenMoe": 831,
+    "nowMoe": 2030,
+    "clear": true
+   },
+   "poverty": {
+    "then": 0.0283,
+    "now": 0.0612,
+    "thenMoe": 0.0085,
+    "nowMoe": 0.0172,
+    "clear": true
+   },
+   "owners": {
+    "then": 0.8319,
+    "now": 0.8216,
+    "thenMoe": 0.0185,
+    "nowMoe": 0.031,
+    "clear": false
+   },
+   "burden": {
+    "then": 0.3918,
+    "now": 0.3963,
+    "thenMoe": 0.0873,
+    "nowMoe": 0.097,
+    "clear": false
+   }
+  }
+ ]
+}

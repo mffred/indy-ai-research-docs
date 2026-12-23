@@ -9,6 +9,25 @@ _di = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_di)
 
 ICONS = {
+    # How districts changed: a rising bar chart
+    "change": [
+        "................",
+        "...........KKKK.",
+        "..........KKKRK.",
+        ".........KRKKRK.",
+        "........KRK..KK.",
+        "...K...KRK......",
+        "..KRK.KRK..KKKK.",
+        ".KRKRKRK...KGGK.",
+        "KRK.KRK....KGGK.",
+        ".K...K.KKKKKGGK.",
+        ".......KYYKKGGK.",
+        "..KKKK.KYYKKGGK.",
+        "..KBBK.KYYKKGGK.",
+        "..KBBK.KYYKKGGK.",
+        ".KKKKKKKKKKKKKKK",
+        "................",
+    ],
     # Schools by district: a schoolhouse with a flag
     "school": [
         "........KRRR....",
