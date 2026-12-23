@@ -13,7 +13,7 @@ A static research site for Indianapolis, at https://airesearch.myfriendfred.org.
 - Build needs the Python `markdown` package: `pip3 install markdown`.
 - Deploy: push to `main`. Vercel publishes it with no build step. Fallback: `npx vercel@latest --prod --yes` from the repo.
 - Check that the committed output is current with `python3 _src/build.py && git status --short`. It should show no changes (verified on origin/main, 2026-12-08).
-- Tests: `npm test` (60 checks: `/api/crew`, `/api/feedback`, the shared validators, the council vote, budget, contract and roster data, the Flock pages, figures quoted in page text, and page dates). No Google account needed.
+- Tests: `npm test` (61 checks: `/api/crew`, `/api/feedback`, the shared validators, the council vote, budget, contract and roster data, the Flock pages, figures quoted in page text, and page dates). No Google account needed.
 - Local preview: `python3 -m http.server 8000` from the repo root. Pages load with a trailing slash locally, so fetch data by absolute path (`/tif/data.json`), never relative.
 - `vercel.json` sets clean URLs (no trailing slash), the old `*.vercel.app` redirect, and no-index headers for `/indy-pulse` and the locked `/wn-04ba4ae7` page.
 
