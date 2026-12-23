@@ -1103,7 +1103,7 @@ b = b.replace(title_m.group(0), "")
 b = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>', "", b, count=1)
 b = b.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
 # Footer first: it goes before the page's own script, and the site bar added next has scripts of its own
-b = re.sub(r"(<script>)", FOOT + r"\n\1", b, count=1)
+b = re.sub(r"(<script>)", foot(BUDGET_UPDATED) + r"\n\1", b, count=1)
 b = b.replace('<div class="wrap">', bar("budget") + notice("/budget", BUDGET_UPDATED) + '<div class="wrap" style="padding-top:20px">' + budget_subnav("budget"), 1)
 budget = (head("Indianapolis Budget Explorer", "Nine years of Indianapolis and Marion County spending and a clickable breakdown of all 35 departments in the 2027 adopted budget.")
           + b.split("<style>", 1)[0] + "<style>" + b.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
@@ -1132,7 +1132,7 @@ bg = re.sub(r'<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https:
 bg = bg.replace("padding-inline:16px;padding-block:28px 56px", "padding-inline:16px;padding-block:0 56px")
 bg = "<style>" + bg.split("<style>", 1)[1]
 bg = bg.replace("<header>", '<div class="wrap" style="padding-top:28px">\n<header>', 1)
-bg = bg.replace('<div class="tip" id="tip" hidden></div>', FOOT + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
+bg = bg.replace('<div class="tip" id="tip" hidden></div>', foot(BG_UPDATED) + '\n</div>\n<div class="tip" id="tip" hidden></div>', 1)
 bg_page = (head("Beech Grove Budget Explorer", "Beech Grove, Indiana's civil city budget, 2020 to 2027: spending by function, revenue by source, and every department and fund line by line.")
            + bg.split("<style>", 1)[0] + "<style>" + bg.split("<style>", 1)[1].split("</style>", 1)[0] + "</style>\n</head>\n<body>\n"
            + bar("bg") + notice("/beech-grove-budget", BG_UPDATED) + bg.split("</style>", 1)[1] + "\n</body>\n</html>\n")
@@ -1161,7 +1161,7 @@ budget_subpage("budget-contribute.html", "/budget/contribute", "budget-contribut
 # ---------- Marion County TIF page (/tif) ----------
 # Data: _src/tif-data/data.json (from make_data.py, which checks the city's 2024 report against the state's Gateway figures),
 # embedded inline. Styles are lifted from the Indianapolis budget page, as on the Beech Grove page.
-TIF_UPDATED = "November 30, 2026"
+TIF_UPDATED = "December 22, 2026"
 tf = (SRC / "tif.html").read_text()
 tf = tf.replace("/*BUDGET_CSS*/", (SRC / "budget.html").read_text().split("<style>", 1)[1].split("</style>", 1)[0])
 tf = tf.replace("__TIF_DATA__", (SRC / "tif-data" / "data.json").read_text())
@@ -1308,7 +1308,7 @@ for key, sub, navkey, title, desc in CT_PAGES:
 
 # ---------- Census neighborhood profile pages (/census) ----------
 # Data: _src/census-data/data.json (built by _src/census-data/build.py from ACS 5-year tract estimates).
-CE_UPDATED = "December 2, 2026"
+CE_UPDATED = "December 22, 2026"
 (ROOT / "census").mkdir(parents=True, exist_ok=True)
 for f in ("data.json", "tracts.json"):
     shutil.copyfile(SRC / "census-data" / f, ROOT / "census" / f)
@@ -1705,7 +1705,7 @@ cf_page = (head("What the City-County Council Acts On", "Every Indianapolis City
 # ---------- Countywide turnout map (/turnout) ----------
 # Data: _src/turnout-data/city/ (built by _src/turnout-data/build_city.py): data.json has district outlines and every
 # precinct's numbers; d/<n>.json has one district's precinct shapes and roads, loaded when someone clicks into it.
-CITYMAP_UPDATED = "December 10, 2026"
+CITYMAP_UPDATED = "December 22, 2026"
 import shutil
 (ROOT / "turnout" / "d").mkdir(parents=True, exist_ok=True)
 shutil.copyfile(SRC / "turnout-data" / "city" / "data.json", ROOT / "turnout" / "data.json")
@@ -1961,8 +1961,10 @@ home_body = f'''<main class="home">
     <p><a href="https://www.myfriendfred.org/" target="_blank" rel="noopener">Read more at myfriendfred.org →</a></p>
   </section>
 </main>'''
+# The home page is as current as its newest section
+HOME_UPDATED = max((g[2] for g in HOME_GROUPS), key=lambda d: datetime.datetime.strptime(d, "%B %d, %Y"))
 home = (head("My Friend Fred Research Docs", "Research by Fred Miller, candidate for City-County Council in District 19, on how Indianapolis and Marion County government spends money and makes decisions: budgets, Council votes, traffic safety and public records.")
-        + home_css + "</head>\n<body>\n" + bar("home") + notice("/") + home_body + FOOT + "\n</body>\n</html>\n")
+        + home_css + "</head>\n<body>\n" + bar("home") + notice("/", HOME_UPDATED) + home_body + foot(HOME_UPDATED) + "\n</body>\n</html>\n")
 (ROOT / "index.html").write_text(theme(home, '<main class="home"', "My Friend Fred Research Docs"))
 # ---------- My year on Instagram (/year-in-review) ----------
 # A swipeable slide deck about Fred's own account, not research: no AI notice. Source _src/year-in-review.html (self-contained
