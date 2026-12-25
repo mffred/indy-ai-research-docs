@@ -654,58 +654,7 @@ function openItem(k, from){
 // ---------- Tours: a question, a few pages, and a sticky note saying what to look for ----------
 // Each stop: k = page to open (a PAGES key), at = the start of a heading to scroll to (none = top of page), note = the sticky.
 // The last stop has no page: it says what the records can't answer.
-const TOURS = {
-  taxes: {q: "How are my taxes spent?", steps: [
-    {k: "budget", at: "Where the money comes from", note: "Start with what comes in. See how much is local property and income tax, and how much arrives from the state and federal governments."},
-    {k: "budget", at: "Spending by function", note: "Now where it goes. The city groups every agency into five functions. Which are biggest, and which have grown?"},
-    {k: "budget", at: "Every department", note: "Click any department to see where its money comes from, what it pays for and what changed this year."},
-    {k: "bva", at: "Actual spending minus", note: "A budget is a plan. This shows where actual spending ended up above or below it. Above the line isn't necessarily overspending: read the text here."},
-    {k: "ct", at: "The largest vendors", note: "Who gets paid? These are the vendors with the largest contract totals since 2007. A contract's value is not always what was spent."},
-    {k: "tif", at: "Where the districts are", note: "Some property tax stays in special TIF districts. Look at the map for one near you."},
-    {note: "This is the city and county's money. It doesn't show everything on your tax bill, such as schools or libraries, and a budget line can't tell you whether the money was spent well.", more: ["votes", "See how the Council voted"]},
-  ]},
-  roads: {q: "Why do the roads suck?", steps: [
-    {k: "pw", at: "Street miles repaved", note: "Start with repaving. Compare each year with the pace needed to repave every street once in 20 years. The text under the chart explains why older years look smaller."},
-    {k: "pw", at: "Street repair requests", note: "Now the repair requests. Each label is the share still marked open. 2025 stands out: read the note under the chart before deciding what it means."},
-    {k: "pw", at: "Benchmarks", note: "Is this normal? Here are outside yardsticks, including the city's own 2022 study of pavement condition and what it would cost to improve it."},
-    {k: "pwStreet", at: "My street", note: "Make it personal. Type your address to see when nearby streets were last repaved, repair requests close by, and road projects coming up."},
-    {k: "roadFund", at: "Follow your fill-up", note: "Follow the money. Move the slider to see how much of the state gas tax on one fill-up reaches Indianapolis."},
-    {k: "pwRoads", at: "Road projects", note: "What's coming? Pick your council district to see projects under way and starting later."},
-    {note: "These records can't tell you why one particular street hasn't been fixed, and the pavement records only show the last time each stretch was paved. Your councilor is a good person to ask.", more: ["finder", "Find my councilor"]},
-  ]},
-  police: {q: "Do the police keep us safe?", steps: [
-    {k: "police", at: "Indianapolis police", note: "Safety has several measures, and no single one answers this question. Pick your district here, then we'll look at a few."},
-    {k: "policeCrime", at: "By council district", note: "Is reported crime falling? Find your district. These are reports police took, so crime nobody reported isn't counted."},
-    {k: "policeResp", at: "By council district", note: "How long on urgent calls? \"Half within\" is the typical wait. \"Slowest 10% over\" shows the long ones."},
-    {k: "policeClear", at: "By kind of crime", note: "How often is a case cleared? Compare violent crimes with property crimes. \"Cleared\" doesn't always mean an arrest."},
-    {k: "policeFund", at: "The short version", note: "What does it cost? See the police budget, its share of the whole city budget and how it has grown."},
-    {k: "policeCon", at: "Data inconsistencies", note: "Before you decide, look at where the city's own police data disagrees with itself or has gaps."},
-    {note: "These records can't measure how safe people feel, crimes that never get reported, or what would have happened without police. Weigh them with what you see on your block.", more: ["policeRec", "Look at accountability records"]},
-  ]},
-  politicians: {q: "Do politicians do anything?", steps: [
-    {k: "finder", at: "Find your council district", note: "Start with who works for you. Type your address to see your district, your councilor and how to reach them."},
-    {k: "votes", at: "How Your Councilor Voted", note: "Pick your councilor. Every recorded vote of the full Council since 2021 is here. Which ones matter to you?"},
-    {k: "quiz", at: "Which Councilor Votes Like You?", note: "Answer before you look anyone up. Then see who voted the way you would have."},
-    {k: "turnout", at: "Turnout by council district", note: "Who chooses them? Check how many registered voters in your district cast a ballot."},
-    {note: "Votes are only part of the job. These records don't show calls returned, problems solved for neighbors or work done in committee. Ask your councilor about those.", more: ["finder", "Find my councilor"]},
-  ]},
-  community: {q: "Who lives in my community?", steps: [
-    {k: "ce", at: "Who lives in each council district?", note: "Pick your district or type your address. Compare income, poverty and homeownership with Marion County as a whole."},
-    {k: "ce", at: "All 25 districts", note: "See how your district ranks. Click a column to sort."},
-    {k: "ceTract", at: "Census tract map", note: "Zoom in. Tracts are a few thousand people each, so you can see differences inside one district."},
-    {k: "turnout", at: "Turnout by council district", note: "Who shows up? Compare turnout where you live with other districts."},
-    {note: "These are survey estimates pooled over several years, with margins of error. Small differences may not be real, and averages don't describe any one neighbor.", more: ["ceAbout", "About these numbers"]},
-  ]},
-  flock: {q: "What are Flock cameras?", steps: [
-    {k: "flock", at: "Flock cameras in Indianapolis", note: "The short answer: cameras that read license plates, so police can search for vehicles later."},
-    {k: "flock", at: "Cameras near you", note: "Enter an address to see the plate readers volunteers have mapped in your district."},
-    {k: "flock", at: "Two sides of the debate", note: "Read both cases before deciding what you think."},
-    {k: "flockRec", at: "Money", note: "What has been spent? Notice that these figures are ceilings the city authorized, not payments."},
-    {k: "flock395", at: "What it would require", note: "A proposed ordinance, Proposal 395, would set rules. Read what it requires, then what the filed text does not do."},
-    {k: "flockOpt", at: "Options for plate reader rules", note: "Which safeguards matter to you? Each one shows what exists today and whether the proposal addresses it."},
-    {note: "Some records, including actual spending and a full list of cameras, are still not public. Rules may change, so check the dates on each page.", more: ["flockGo", "How to get involved"]},
-  ]},
-};
+const TOURS = __TOURS__;  // _src/tours.json, shared with the home page tours
 let tour = null;   // {id, i, el, k: page window the tour opened, job}
 let tourLeft = null;   // the window the last tour left open; the next tour closes it
 function startTour(id){
@@ -723,7 +672,7 @@ function showStop(i){
   const t = TOURS[tour.id], st = t.steps[i], last = i === t.steps.length - 1;
   tour.i = i; const job = ++tour.job;
   tour.el.innerHTML = `<div class="th"><b>${esc(t.q)}</b><button type="button" class="tx" aria-label="End tour">×</button></div>
-    <p class="tn">Stop ${i + 1} of ${t.steps.length}</p><p aria-live="polite">${esc(st.note)}</p>
+    <p class="tn">Stop ${i + 1} of ${t.steps.length}</p><p aria-live="polite"><b>${esc(st.h)}</b><br>${esc(st.note)}</p>
     ${st.more ? `<button type="button" class="tm">${esc(st.more[1])}</button>` : ""}
     <div class="tb2"><button type="button" class="tbk"${i ? "" : " disabled"}>Back</button><button type="button" class="tnx">${last ? "Done" : "Next"}</button></div>`;
   $(".tx", tour.el).onclick = endTour;

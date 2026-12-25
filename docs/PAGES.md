@@ -10,6 +10,8 @@ Pages marked **not on main** are in a local or unpushed branch. Check `git log o
 | --- | --- | --- |
 | `/` | `build.py` (`HOME_GROUPS`) | Campaign-aligned home page. Topic cards mirror the site menu. |
 
+The home page leads with guided tour questions (`_src/tours.json`). A tour runs on the normal pages with `?tour=ID&stop=N` (`_src/tour-guide.js`, built into `assets/tours.js`).
+
 ## City Council
 
 | Route | Source | Data / built by | Notes |
@@ -122,7 +124,7 @@ Source pages are `police-*.html`. Data scripts are in `police-data/`. `police-da
 
 | Route | Source | Data / built by | Notes |
 | --- | --- | --- | --- |
-| `/desktop` | `desktop.html` | `desktop-icons.py`, `make-cursors.py` | Retro desktop. Each public page opens in a window. Tours at `/desktop?tour=ID`. Dark mode and retro cursors. Camera and music windows. |
+| `/desktop` | `desktop.html` | `desktop-icons.py`, `make-cursors.py` | Retro desktop. Each public page opens in a window. Tours at `/desktop?tour=ID` (same list as the home page: `tours.json`). Dark mode and retro cursors. Camera and music windows. |
 | `/year-in-review` | `year-in-review.html` | `year-in-review-data/thumbs/` | Instagram deck, self-contained. `build.py` adds the site bar and "Paid for by". No AI notice. |
 | `/crew` | `build.py` (`crew_body`) | `lib/crew-options.json`, `api/crew.js` | Crew interest form. Setup: `_src/SETUP.md`. |
 | `/indy-pulse` | hand-written `indy-pulse/index.html` | gated by `middleware.js` (Google sign-in, one account) | Private. Not in the menu. |

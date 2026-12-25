@@ -1,0 +1,83 @@
+{
+ "roads": {"g": "Getting around", "q": "Why do the roads suck?", "d": "Repaving, potholes and the road work planned near you.", "steps": [
+  {"k": "pw", "at": "Street miles repaved", "h": "Are enough streets getting repaved?", "note": "Each bar is a year of repaving. The dashed line is the pace it takes to redo every street once in 20 years. Older bars shrink when a street is paved again."},
+  {"k": "pw", "at": "Street repair requests", "h": "What happens when people report a problem?", "note": "These are repair requests from residents. The labels show how many are still marked open. Read the note under the chart about 2025."},
+  {"k": "pw", "at": "Benchmarks", "h": "Is this normal?", "note": "Here's what outside standards say, and the city's own 2022 study of how worn the streets are and what fixing them would cost."},
+  {"k": "pwPave", "at": "Paving by council district", "h": "When was your area last paved?", "note": "Pick your district. The map colors each street by the year it was last paved."},
+  {"k": "pwStreet", "at": "My street", "h": "Look up your own block", "note": "Type your address to see nearby paving, repair requests and road work that's coming."},
+  {"k": "roadFund", "at": "Follow your fill-up", "h": "Where does gas tax go?", "note": "Move the slider to see how much state gas tax from one tank of gas reaches Indianapolis."},
+  {"k": "pwRoads", "at": "Road projects", "h": "What's coming next?", "note": "Pick your council district to see road work happening now and starting later."},
+  {"h": "What this can't tell you", "note": "These records can't say why one certain street hasn't been fixed. Your city councilor is a good person to ask.", "more": ["finder", "Find my councilor"]}
+ ]},
+ "streets": {"g": "Getting around", "q": "Are our streets safe?", "d": "Traffic deaths, the most dangerous roads and what the city has promised.", "steps": [
+  {"k": "ts", "at": "Traffic deaths each year", "h": "Are fewer people dying?", "note": "The city set a goal of no traffic deaths by 2035. Compare each year with the straight line down to zero. The newest year isn't finished."},
+  {"k": "tsMap", "at": "Crash map", "h": "What happened near you?", "note": "Type your address to see crashes within a quarter mile, about a five-minute walk."},
+  {"k": "tsStreets", "at": "The most dangerous streets", "h": "Which roads are worst?", "note": "A regional planning agency ranks streets by crashes that killed or badly hurt someone. Is one you use on the list?"},
+  {"k": "tsWalk", "at": "Is it rush hour, or is it dark?", "h": "When are walkers most at risk?", "note": "Look at how deaths follow sunset through the year, more than rush hour."},
+  {"k": "tsDec", "at": "Council votes on street safety policy", "h": "What has the Council done?", "note": "These are the Council's main street safety votes. Lower down: speed limits, projects and money."},
+  {"k": "tsPlan", "at": "Where each part of the plan stands", "h": "Is the plan being carried out?", "note": "The city's safety plan lists actions to take. See how many are done, underway or not started. These are the city's own status reports."},
+  {"h": "What this can't tell you", "note": "A crash record can't say what would have prevented it, and near misses aren't counted at all. If a corner scares you, report it even with no crash on the map.", "more": ["finder", "Find my councilor"]}
+ ]},
+ "nocar": {"g": "Getting around", "q": "Can I get to work without a car?", "d": "Bus stops, how often the bus comes and where the jobs are.", "steps": [
+  {"k": "transit", "at": "The short version", "h": "Who lives near a bus?", "note": "Compare living near any bus stop with living near one where the bus comes often. That gap matters if you can't wait long."},
+  {"k": "transit", "at": "By council district", "h": "How is your district served?", "note": "Find your district. \"Frequent\" means a bus about every 15 minutes or better during the day."},
+  {"k": "transit", "at": "How often each route runs", "h": "How long is the wait?", "note": "Find the routes you'd use and see the average time between buses."},
+  {"k": "jobs", "at": "The short version", "h": "Where are the jobs?", "note": "Jobs are bunched in a few districts. See how many are near a frequent bus."},
+  {"k": "jobs", "at": "What kind of work", "h": "Can you reach your kind of job?", "note": "Some kinds of work sit near frequent buses far less often than others."},
+  {"h": "What this can't tell you", "note": "Living near a stop doesn't mean the bus goes where you need, on time, at night or with a safe sidewalk to it. Try your own trip on IndyGo's trip planner.", "more": ["finder", "Find my councilor"]}
+ ]},
+ "community": {"g": "Home and neighborhood", "q": "Who lives in my community?", "d": "Your district's people, how it's changed, health and schools.", "steps": [
+  {"k": "ce", "at": "Who lives in each council district?", "h": "Start with your district", "note": "Pick your district or type your address. Compare income, poverty and home owning with the whole county."},
+  {"k": "ceChange", "at": "Compare districts", "h": "What has changed?", "note": "See which districts gained or lost ground over five years. Money figures are adjusted for rising prices."},
+  {"k": "ceTract", "at": "Census tract map", "h": "Zoom in closer", "note": "Each small area holds a few thousand people, so you can see differences inside one district."},
+  {"k": "health", "at": "Compare districts", "h": "How healthy are neighbors?", "note": "Choose a measure, like diabetes or going without food. These are estimates from health surveys, not counts of patients."},
+  {"k": "schools", "at": "By council district", "h": "How are the schools doing?", "note": "See state test results and how often students miss school. Schools serve different students, so a number alone doesn't rate a school."},
+  {"k": "turnout", "at": "Turnout by council district", "h": "Who shows up to vote?", "note": "Compare how many registered voters cast a ballot where you live."},
+  {"h": "What this can't tell you", "note": "Most of these are estimates with room for error. Small gaps may not be real, and an average doesn't describe any one neighbor.", "more": ["ceAbout", "About these numbers"]}
+ ]},
+ "housing": {"g": "Home and neighborhood", "q": "Can I afford to live here?", "d": "Home prices, rent, evictions, empty houses and homelessness.", "steps": [
+  {"k": "hsPrice", "at": "The map", "h": "Are homes priced for local paychecks?", "note": "A higher number means a home costs more years of a typical household's income. Type your address to find your area."},
+  {"k": "hsRent", "at": "Affordable rentals", "h": "Are there enough low-rent homes?", "note": "See how many rentals the lowest-income households can afford. These figures are the oldest here, from before rents jumped."},
+  {"k": "hsRent", "at": "Eviction filings", "h": "How often are renters taken to court?", "note": "A filing is the start of a case. It doesn't mean the family was forced out."},
+  {"k": "hsOwner", "at": "The map", "h": "Who owns the houses?", "note": "This shows homes whose owner gets mail outside Indiana. It's a rough clue, not proof of who owns them."},
+  {"k": "hsVacant", "at": "The map", "h": "What about empty houses?", "note": "Type your address to see vacant and unsafe buildings nearby, from city records. Some may have been fixed since."},
+  {"k": "hsNeed", "at": "Homelessness", "h": "How many people have no home?", "note": "Volunteers count once a year, on one night in January, so it misses people. If you need a bed tonight, call 211."},
+  {"h": "What this can't tell you", "note": "These records can't say what you can personally afford, or why a house sits empty. For help with rent or an eviction, call 211.", "more": ["finder", "Find my councilor"]}
+ ]},
+ "taxes": {"g": "City government and your money", "q": "How are my taxes spent?", "d": "Where the money comes from, where it goes and who gets paid.", "steps": [
+  {"k": "budget", "at": "Where the money comes from", "h": "Where does it come from?", "note": "See how much is local property and income tax, and how much comes from the state and federal governments."},
+  {"k": "budget", "at": "Spending by function", "h": "What is it spent on?", "note": "The city sorts its spending into five big groups. Which is biggest? Which has grown?"},
+  {"k": "budget", "at": "Every department", "h": "Look inside a department", "note": "Tap any department to see what it pays for and what changed this year."},
+  {"k": "bva", "at": "Actual spending minus", "h": "Did they stick to the plan?", "note": "A budget is a plan. This shows where real spending came in higher or lower. Higher isn't always overspending, so read the text."},
+  {"k": "cityfin", "at": "What the city owes: debt", "h": "What does the city owe?", "note": "This is borrowed money still to be paid back, from the city's audited yearly report."},
+  {"k": "ct", "at": "The largest vendors", "h": "Who gets paid?", "note": "These companies have the biggest contract totals since 2007. A total is the most a contract allows, not always what was paid."},
+  {"k": "tif", "at": "Where the districts are", "h": "What is a TIF district?", "note": "In some areas, part of the property tax is set aside to pay for building projects there. Look for one near you."},
+  {"h": "What this can't tell you", "note": "This is city and county money. It isn't your whole tax bill, such as schools or libraries, and a budget can't say if money was spent well.", "more": ["votes", "See how the Council voted"]}
+ ]},
+ "police": {"g": "City government and your money", "q": "Do the police keep us safe?", "d": "Reported crime, response times, solved cases and cost.", "steps": [
+  {"k": "police", "at": "Indianapolis police", "h": "Start here", "note": "No single number answers this. Pick your district, then we'll look at a few."},
+  {"k": "policeCrime", "at": "By council district", "h": "Is reported crime falling?", "note": "Find your district. Crime that nobody reported isn't counted."},
+  {"k": "policeResp", "at": "By council district", "h": "How long until police arrive?", "note": "For urgent calls, \"half within\" is the typical wait. \"Slowest 10% over\" shows the long waits."},
+  {"k": "policeClear", "at": "By kind of crime", "h": "How often are crimes solved?", "note": "Compare violent crimes with property crimes. A case marked \"cleared\" doesn't always mean an arrest."},
+  {"k": "policeFund", "at": "The short version", "h": "What does it cost?", "note": "See the police budget, its share of the city budget and how it has grown."},
+  {"k": "policeCon", "at": "Data inconsistencies", "h": "Where the numbers disagree", "note": "Before you decide, see where the city's own police data has gaps or doesn't match."},
+  {"h": "What this can't tell you", "note": "These records can't measure how safe you feel, or what would have happened without police. Weigh them with what you see on your block.", "more": ["policeRec", "Look at accountability records"]}
+ ]},
+ "politicians": {"g": "City government and your money", "q": "Do politicians do anything?", "d": "Who represents you, what they vote on and how they voted.", "steps": [
+  {"k": "finder", "at": "Find your council district", "h": "Who works for you?", "note": "Type your address to see your district, your councilor and how to reach them."},
+  {"k": "focus", "at": "What does the City-County Council act on?", "h": "What do they vote on?", "note": "Much of it is zoning: what can be built where. This shows what comes before the Council, not what residents care about most."},
+  {"k": "votes", "at": "How Your Councilor Voted", "h": "How did yours vote?", "note": "Pick your councilor to see recorded votes of the full Council since 2021."},
+  {"k": "quiz", "at": "Which Councilor Votes Like You?", "h": "Who votes like you?", "note": "Answer first, before you look anyone up. Then see who voted your way."},
+  {"k": "turnout", "at": "Turnout by council district", "h": "Who picks them?", "note": "See how many registered voters in your district cast a ballot."},
+  {"h": "What this can't tell you", "note": "Votes are only part of the job. These records don't show calls returned or problems solved. Ask your councilor about those.", "more": ["finder", "Find my councilor"]}
+ ]},
+ "flock": {"g": "City government and your money", "q": "What are Flock cameras?", "d": "Cameras that read license plates, what they cost and the proposed rules.", "steps": [
+  {"k": "flock", "at": "Flock cameras in Indianapolis", "h": "What are they?", "note": "Cameras that read license plates, so police can search for a vehicle later."},
+  {"k": "flock", "at": "Cameras near you", "h": "Are there some near you?", "note": "Type an address to see the cameras volunteers have mapped in your district. The list may not be complete."},
+  {"k": "flock", "at": "Two sides of the debate", "h": "What do people argue?", "note": "Read both sides before you decide."},
+  {"k": "flockRec", "at": "Money", "h": "What does it cost?", "note": "These are the most the city has approved to spend, not what it has paid."},
+  {"k": "flock395", "at": "What it would require", "h": "What would the new rule do?", "note": "Proposal 395 is a suggested city law. See what it requires and what it leaves out."},
+  {"k": "flockOpt", "at": "Options for plate reader rules", "h": "What rules would you want?", "note": "Each safeguard shows what exists now and whether the proposal covers it."},
+  {"h": "What this can't tell you", "note": "Some records are still not public, including what was actually spent and a full camera list. Rules can change, so check the dates.", "more": ["flockGo", "How to get involved"]}
+ ]}
+}
