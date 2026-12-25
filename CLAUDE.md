@@ -26,6 +26,7 @@ A static research site for Indianapolis, at https://airesearch.myfriendfred.org.
 | `_src/<topic>-data/` | Data pipeline for one topic: fetch scripts, parsers, a `build.py` or `make_data.py` that writes `data.json` or `*.csv`. Raw downloads go in a gitignored `raw/` folder. |
 | `_src/desktop.html` | The retro desktop (`/desktop`): windows, folders (`FOLDERS`), tours (`TOURS`), dark mode, the Camera and music windows. |
 | `_src/*-icons.py` | Original pixel icons for the desktop, each with its own name prefix. |
+| `_src/tours.json`, `_src/tour-guide.js` | Guided tours: one list for the home page cards, the on-page tour card (`?tour=roads&stop=2`, built into `assets/tours.js`) and the desktop. Each stop's `at` is the start of a heading, so check it if you rename one. |
 | `_src/frame-hosts.json` | Sites the desktop's Browser window may frame. Regenerate with `python3 _src/check-frames.py`. |
 | `_src/locate.js` | Shared address lookup. Inlined by `build.py`. Use it for any new address search. |
 | `_src/SETUP.md` | One-time Google Sheet and Vercel setup for the crew form. Nothing secret is in it. |
