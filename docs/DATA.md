@@ -171,6 +171,11 @@ What each dataset is, where it comes from, and the traps that have already cost 
 - Routes sharing a stop may use different `direction_id` values: add routes together per stop, and take only the busier direction of any one route.
 
 - IndyGo GTFS: `https://realtime.indygo.net/InfoPoint/gtfs-zip.ashx` (4.8 MB zip). IndyGo's developer and terms pages returned 404 on 2026-12-10, so terms were not read. The old `indygo.net/.../wp-gtfs` copies are stale.
+- Ridership: `history.py` reads the National Transit Database (data.transportation.gov `8bui-9xvu`, NTD ID 50050). Rows are split by type of service (`tos`: run by IndyGo or contracted), so add them by mode. Delete `raw/ntd.json` to refresh.
+- Route ridership: `route_ridership.json` was typed from IndyGo's March 2026 board book, page 55 (Jan–Feb 2025 and 2026). Its year-to-date headings are mislabeled 2024/2025. The PDF is 19 MB; `pdftotext` is not installed, PDFKit from Swift reads it.
+- Other cities: `peers.py` reads NTD annual metrics (`ekg5-frzt`) and 2024 reporter information (`ccvf-fykn`, service area population). The service often answers "Service unavailable"; the script retries. The agency list is hand-picked.
+- Studies tab: figures are typed into `build.py` from the MARC 2024 peer report summary (pages 5, 10, 12, 14, 15; its totals include demand response, ours don't). Link to studies, don't repost their files. AllTransit's terms bar redistributing its data.
+- Map: run `routes.py` after `build.py`; it draws the sample day's shapes.
 - No `calendar.txt`: service days are all in `calendar_dates.txt`. The feed only covers about three months, so move `DAY` in `build.py` when refreshing.
 - The city's `sde_AlternativeTransit` bus stop layer has no dates; not used.
 - Frequent = 48 or more boardable departures from a stop, all routes added, 7 a.m. to 7 p.m.

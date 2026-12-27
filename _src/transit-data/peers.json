@@ -1,0 +1,117 @@
+{
+ "year": 2025,
+ "serviceYear": 2024,
+ "fetched": "2026-12-26",
+ "agencies": [
+  {
+   "id": "50050",
+   "city": "Indianapolis",
+   "agency": "IndyGo",
+   "service": 969466,
+   "urban": 1699881,
+   "trips": 6656558,
+   "hours": 629304,
+   "cost": 112667165
+  },
+  {
+   "id": "50008",
+   "city": "Milwaukee",
+   "agency": "Milwaukee County Transit System",
+   "service": 914332,
+   "urban": 1306795,
+   "trips": 25029801,
+   "hours": 1267335,
+   "cost": 156088028
+  },
+  {
+   "id": "40008",
+   "city": "Charlotte",
+   "agency": "CATS",
+   "service": 1329749,
+   "urban": 1379873,
+   "trips": 16326036,
+   "hours": 804620,
+   "cost": 208106411
+  },
+  {
+   "id": "50012",
+   "city": "Cincinnati",
+   "agency": "Metro (SORTA)",
+   "service": 744901,
+   "urban": 1686744,
+   "trips": 13171751,
+   "hours": 889681,
+   "cost": 158824273
+  },
+  {
+   "id": "50016",
+   "city": "Columbus",
+   "agency": "COTA",
+   "service": 1413698,
+   "urban": 1567254,
+   "trips": 12407746,
+   "hours": 991439,
+   "cost": 219749531
+  },
+  {
+   "id": "70005",
+   "city": "Kansas City",
+   "agency": "KCATA",
+   "service": 621956,
+   "urban": 1674218,
+   "trips": 11293547,
+   "hours": 470663,
+   "cost": 94967173
+  },
+  {
+   "id": "40004",
+   "city": "Nashville",
+   "agency": "WeGo",
+   "service": 703953,
+   "urban": 1158642,
+   "trips": 8780582,
+   "hours": 586026,
+   "cost": 108639483
+  },
+  {
+   "id": "40040",
+   "city": "Jacksonville",
+   "agency": "JTA",
+   "service": 1285641,
+   "urban": 1247374,
+   "trips": 7050491,
+   "hours": 675947,
+   "cost": 143173429
+  },
+  {
+   "id": "40018",
+   "city": "Louisville",
+   "agency": "TARC",
+   "service": 715885,
+   "urban": 974397,
+   "trips": 6294154,
+   "hours": 410829,
+   "cost": 76959448
+  },
+  {
+   "id": "60017",
+   "city": "Oklahoma City",
+   "agency": "EMBARK",
+   "service": 783134,
+   "urban": 982276,
+   "trips": 3387689,
+   "hours": 269464,
+   "cost": 46908282
+  },
+  {
+   "id": "40003",
+   "city": "Memphis",
+   "agency": "MATA",
+   "service": 627200,
+   "urban": 1056190,
+   "trips": 2308738,
+   "hours": 217801,
+   "cost": 45998586
+  }
+ ]
+}
