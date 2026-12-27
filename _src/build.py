@@ -729,10 +729,15 @@ hl_page = (head("Health in Indianapolis by Council District", "CDC estimates of 
 (ROOT / "health" / "index.html").write_text(theme(hl_page, '<main class="doc"', "Health"))
 (ROOT / "health" / "data.json").write_text((SRC / "health-data" / "data.json").read_text())
 
+# the tab strip used by the multi-page topics
+SUBNAV_CSS = ("<style>.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}"
+              ".subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}"
+              ".subnav a[aria-current=\"page\"]{background:var(--accent);border-color:var(--accent);color:#fff}"
+              ".subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.px{flex:none;image-rendering:pixelated}</style>")
 # ---------- Bus service by district (/transit) ----------
 # Data: _src/transit-data/data.json (build.py there reads IndyGo's schedule file and 2020 Census blocks).
 tr = json.loads((SRC / "transit-data" / "data.json").read_text())
-TRANSIT_UPDATED = "December 22, 2026"
+TRANSIT_UPDATED = "December 26, 2026"
 _share = lambda a, b: "under 1%" if 0 < a / b < .005 else f"{100 * a / b:.0f}%"
 _ymd = lambda d: _day(f"{d[:4]}-{d[4:6]}-{d[6:]}")
 _trd = sorted(tr["districts"], key=lambda x: (-x["frequent"] / x["pop"], -x["any"] / x["pop"]))
@@ -749,12 +754,332 @@ _trf = {
                         [(x["n"], _share(x["frequent"], x["pop"]), _share(x["any"], x["pop"]), f'{100 * x["commute"]:.1f}%') for x in _trd]),
     "ROUTES": _table(("Route", "A bus about every"), [(f'{r["route"]} {r["name"]}', f'{r["minutes"]} minutes') for r in tr["routes"]]),
 }
+# Ridership since 2002 (history.py, National Transit Database) and route lines (routes.py, the schedule file).
+th = json.loads((SRC / "transit-data" / "history.json").read_text())
+trl = json.loads((SRC / "transit-data" / "routes.json").read_text())
+_thy = [y for y in th["years"] if y["months"] == 12]
+_ty = {y["year"]: y for y in _thy}
+_tall = lambda y: sum(y["upt"].values())
+_tbus = lambda y, f: y[f]["MB"] + y[f]["RB"]  # bus and rapid transit, without paratransit
+_tpk, _tlo, _tl = max(_thy, key=_tall), min(_thy, key=_tall), _thy[-1]
+_mil = lambda v: f"{v / 1e6:.1f} million"
+_tnow, _tprev = th["years"][-1], th["years"][-2]
+_tchg = _tnow["sameMonths"] / _tprev["sameMonths"] - 1
+_tmon = "January February March April May June July August September October November December".split()[int(th["through"][5:]) - 1]
+def _cols(title, years, series, top, step, fmt, tip):
+    """Stacked columns, one per year. Widths are percentages so the text stays readable on a phone."""
+    n, H = len(years), 200
+    w = 100 / n
+    grid = "".join(f'<line x1="0" x2="100%" y1="{H - v / top * H + 16:.1f}" y2="{H - v / top * H + 16:.1f}" class="g"/><text x="0" y="{H - v / top * H + 12:.1f}">{fmt(v)}</text>' for v in range(step, top + 1, step))
+    marks = ""
+    for i, y in enumerate(years):
+        base, rects = H + 16, ""
+        for name, color, f in series:
+            h = f(y) / top * H
+            if h:
+                rects += f'<rect x="{i * w + w * .12:.2f}%" y="{base - h:.1f}" width="{w * .76:.2f}%" height="{max(h - 1, .8):.1f}" fill="{color}"/>'
+                base -= h
+        marks += f'<g class="h" data-tip="{tip(y)}"><rect x="{i * w:.2f}%" y="16" width="{w:.2f}%" height="{H}" fill="transparent"/>{rects}</g>'
+    labels = "".join(f'<text x="{(i + .5) * w:.2f}%" y="{H + 33}" text-anchor="middle">{y["year"]}</text>' for i, y in enumerate(years) if (years[-1]["year"] - y["year"]) % 6 == 5 or i == n - 1)
+    key = "".join(f'<span><i style="background:{c}"></i>{nm}</span>' for nm, c, _ in series) if len(series) > 1 else ""
+    return (f'<figure class="tchart"><figcaption>{title}</figcaption>' + (f'<p class="tkey">{key}</p>' if key else "")
+            + f'<svg width="100%" height="{H + 40}" role="img" aria-label="{title}. The table below has the figures."><line x1="0" x2="100%" y1="{H + 16}" y2="{H + 16}" class="b"/>'
+            + f'<svg x="11%" width="89%" overflow="visible">{marks}{labels}</svg>{grid}</svg></figure>')
+_month = lambda k: f'{"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(k[5:]) - 1]} {k[:4]}'
+def _monthly():
+    m, H, top = th["months"], 180, 1_200_000
+    assert max(v for _, v in m) <= top
+    path = "M" + " L".join(f"{i * 1000 / (len(m) - 1):.1f},{H - v / top * H:.1f}" for i, (_, v) in enumerate(m))
+    grid = "".join(f'<line x1="0" x2="100%" y1="{H - v / top * H + 16:.1f}" y2="{H - v / top * H + 16:.1f}" class="g"/><text x="0" y="{H - v / top * H + 12:.1f}">{v / 1e6:.1f}M</text>' for v in (400_000, 800_000, 1_200_000))
+    labels = "".join(f'<text x="{i * 100 / (len(m) - 1):.2f}%" y="{H + 33}" text-anchor="middle">{k[:4]}</text>' for i, (k, _) in enumerate(m) if k.endswith("-01") and int(k[:4]) % 6 == 2)
+    step = 1000 / (len(m) - 1)
+    hits = "".join(f'<g class="h" data-tip="{_month(k)}: {v:,} boardings"><rect x="{(i - .5) * step:.2f}" y="0" width="{step:.2f}" height="{H}" fill="transparent"/></g>' for i, (k, v) in enumerate(m))
+    return ('<figure class="tchart"><figcaption>Boardings each month</figcaption>'
+            f'<svg width="100%" height="{H + 40}" role="img" aria-label="Monthly IndyGo boardings since January 2002, with a sharp drop in spring 2020."><line x1="0" x2="100%" y1="{H + 16}" y2="{H + 16}" class="b"/>'
+            f'<svg x="11%" width="89%" overflow="visible"><svg y="16" width="100%" height="{H}" viewBox="0 0 1000 {H}" preserveAspectRatio="none" overflow="visible">'
+            f'<path d="{path}" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>{hits}</svg>{labels}</svg>{grid}</svg></figure>')
+_tser = [("Bus", "#2a78d6", lambda y: y["upt"]["MB"]), ("Rapid transit", "#eb6834", lambda y: y["upt"]["RB"]), ("Paratransit", "#1baf7a", lambda y: y["upt"]["DR"])]
+_trb = lambda y: f'{y["upt"]["RB"]:,} rapid transit, ' if y["upt"]["RB"] else ""
+_tride = _cols("Boardings each year, millions", _thy, _tser, 12_000_000, 4_000_000, lambda v: f"{v // 1_000_000}M",
+               lambda y: f'{y["year"]}: {_tall(y):,} boardings ({y["upt"]["MB"]:,} bus, {_trb(y)}{y["upt"]["DR"]:,} paratransit)')
+_tmiles = _cols("Miles buses ran in service each year, millions", _thy, [("Miles", "#2a78d6", lambda y: _tbus(y, "vrm"))], 10_000_000, 2_500_000,
+                lambda v: f"{v / 1e6:g}M", lambda y: f'{y["year"]}: {_tbus(y, "vrm"):,} miles')
+_tperh = lambda y: _tbus(y, "upt") / _tbus(y, "vrh")
+_tper = _cols("Boardings for each hour a bus was in service", _thy, [("Per hour", "#2a78d6", _tperh)], 30, 10, str,
+              lambda y: f'{y["year"]}: {_tperh(y):.1f} boardings per hour')
+_tmins = {r["route"]: (r["minutes"], r["name"]) for r in tr["routes"]}
+_rb = _tl["upt"]["RB"]
+_tm, _tm1 = th["months"][-1], th["months"][-13]
+assert _tm1[0][5:] == _tm[0][5:]
+_perday = lambda y: _tall(y) / (366 if y["year"] % 4 == 0 else 365)
+_stats = [(_mil(_tall(_tl)), f'boardings in {_tl["year"]}'), (f"{round(_perday(_tl), -2):,.0f}", f'a day on average in {_tl["year"]}, weekends included'),
+          (f"{_tm[1]:,}", f'boardings in {_tmon} {_tm[0][:4]} ({_tm1[1]:,} a year earlier)'), (f"{100 * _rb / _tall(_tl):.0f}%", f'of {_tl["year"]} boardings were on the Red and Purple lines')]
+_tilerow = lambda pairs: '<div class="tiles">' + "".join(f'<div class="tile"><div class="v">{v}</div><div class="l">{k}</div></div>' for v, k in pairs) + "</div>"
+_tiles = _tilerow(_stats)
+# Boardings by route, typed out of IndyGo's board book (route_ridership.json). The totals must match the federal figures.
+trr = json.loads((SRC / "transit-data" / "route_ridership.json").read_text())
+_rr, _rt = trr["routes"], trr["total"]
+for k in ("feb25", "feb26", "ytd25", "ytd26"):
+    assert sum(r[k] for r in _rr.values()) == _rt[k], f"route ridership: {k} does not add up"
+_mo = dict(th["months"])
+assert _rt["ytd26"] - _rt["feb26"] < _mo["2026-01"] and _rt["feb26"] <= _mo["2026-02"], "route ridership: more than the federal total"
+_chg = lambda a, b: f"{'+' if b >= a else '−'}{abs(b / a - 1):.0%}"
+_rname = lambda k: "Other" if k == "other" else f'{k} {_tmins[k][1] if k in _tmins else _rr[k]["name"]}'
+_rtable = _table(("Route", "Jan–Feb 2026", "Jan–Feb 2025", "Change"),
+                 [(_rname(k), _n(r["ytd26"]), _n(r["ytd25"]), _chg(r["ytd25"], r["ytd26"])) for k, r in sorted(_rr.items(), key=lambda x: (x[0] == "other", -x[1]["ytd26"]))]
+                 + [("All routes", _n(_rt["ytd26"]), _n(_rt["ytd25"]), _chg(_rt["ytd25"], _rt["ytd26"]))])
+_order = sorted(trl, key=lambda r: (not r.isdigit(), int(r)))
+_tmap = json.dumps({"routes": [dict(trl[r], id=r, name=_tmins[r][1], every=_tmins[r][0], riders=f'{_rr[r]["ytd26"]:,} ({_chg(_rr[r]["ytd25"], _rr[r]["ytd26"])} on a year earlier)' if r in _rr else None) for r in _order]},
+                   separators=(",", ":")).replace("<", "\\u003c")
+_trf.update({
+    "PEAK_Y": str(_tpk["year"]), "PEAK": _mil(_tall(_tpk)), "LOW_Y": str(_tlo["year"]), "LOW": _mil(_tall(_tlo)),
+    "LAST_Y": str(_tl["year"]), "LAST": _mil(_tall(_tl)), "VS_2019": f"{100 * (1 - _tall(_tl) / _tall(_ty[2019])):.0f}%",
+    "VS_PEAK": f"{100 * (1 - _tall(_tl) / _tall(_tpk)):.0f}%", "MILES_UP": f'{100 * (_tbus(_tl, "vrm") / _tbus(_ty[2019], "vrm") - 1):.0f}%',
+    "NOW_SPAN": f'January–{_tmon} {_tnow["year"]}', "NOW": _mil(_tnow["sameMonths"]), "PREV": _mil(_tprev["sameMonths"]), "PREV_Y": str(_tprev["year"]),
+    "NOW_CHG": "about the same as" if abs(_tchg) < .02 else f'{abs(_tchg):.0%} {"more" if _tchg > 0 else "fewer"} than',
+    "NTD": "https://data.transportation.gov/d/8bui-9xvu", "NTD_FETCHED": _day(th["fetched"]), "THROUGH": f'{_tmon} {th["through"][:4]}',
+    **{k: f'<div class="panel">{v}</div>' for k, v in (("CHART_RIDES", _tride), ("CHART_MONTHS", _monthly()), ("CHART_MILES", _tmiles), ("CHART_PERHOUR", _tper))},
+    "YEARTABLE": _table(("Year", "Bus", "Rapid transit", "Paratransit", "All boardings", "Miles run", "Per hour"),
+                        [(y["year"], _n(y["upt"]["MB"]), _n(y["upt"]["RB"]) if y["upt"]["RB"] else "—", _n(y["upt"]["DR"]), _n(_tall(y)), _n(_tbus(y, "vrm")), f"{_tperh(y):.1f}") for y in _thy]),
+    "MAPDATA": _tmap, "STATS": _tiles, "ROUTERIDERS": _rtable, "BOOK": f'{trr["url"]}#page={trr["page"]}',
+})
+assert _tbus(_tl, "vrm") > _tbus(_ty[2019], "vrm") and _tall(_tl) < _tall(_ty[2019]), "transit: the page says ridership is down and miles are up"
+tr_css = """<style>
+.tchart{margin:20px 0}.tchart figcaption{font-weight:700}.tchart svg{display:block;font-size:12px;fill:var(--ink);overflow:visible}
+.tchart .g{stroke:var(--ink);stroke-opacity:.14}.tchart .b{stroke:var(--ink);stroke-opacity:.5}
+.tchart g.h:hover rect{fill-opacity:.75}.tchart g.h:hover rect[fill=transparent]{fill:var(--ink);fill-opacity:.15}
+#trtip{position:fixed;z-index:1000;pointer-events:none;max-width:260px;background:#fff;color:#111;border:1px solid #111;box-shadow:2px 2px 0 rgba(0,0,0,.25);padding:6px 9px;font-size:13px;line-height:1.35}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0;font-size:14px}.tkey i{display:inline-block;width:14px;height:10px;margin-right:6px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ps-green-ink,#2f6446);margin:28px 0 0}.eyebrow+h1{margin-top:6px}
+.doc p.lede{font-size:19px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.tile{background:#fff;border:1px solid var(--ink);padding:16px}
+.tile .v{font-size:34px;line-height:1.1}.tile .l{font-size:14px;line-height:1.35;margin-top:4px}
+.answers,.nextpages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.hbars li.me .l,.hbars li.me b{font-weight:700}.hbars li.me .t i{background:#c2410c}.panel .hbars li{grid-template-columns:9.5em 1fr 3.5em}@media (max-width:560px){.panel .hbars li{grid-template-columns:1fr 3.5em}}
+.answers .card,.nextpages .card{padding:14px 16px;border:1px solid var(--ink)}.answers h3,.nextpages h3{margin:0 0 6px;font-size:18px}
+.doc .answers p,.nextpages p{margin:0 0 8px;font-size:15px;line-height:1.5}.nextpages a.card{text-decoration:none;color:inherit}.nextpages .px{display:block;margin-bottom:8px}
+.panel{background:var(--ps-cream,#fdf7e2);border:1px solid var(--ink);padding:16px;margin:14px 0}.panel .tchart{margin:0}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.answers,.nextpages{grid-template-columns:1fr}.panel{padding:10px}}
+.trwrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:8px;margin:12px 0}
+#trmap{height:600px;border:1px solid var(--ink);background:#fff}#trmap .leaflet-tile-pane{filter:grayscale(1);opacity:.45}
+#trhud{border:1px solid var(--ink);background:#fff;color:#111;padding:10px;font-size:14px;line-height:1.4;max-height:600px;overflow:auto}
+#trhud select{width:100%;font:inherit;margin:2px 0 8px}#trhud label.k{display:flex;align-items:center;gap:6px;margin:3px 0}
+#trhud .sw{display:inline-block;width:26px;height:0;border-top:5px solid}#trhud h3{font-size:16px;margin:10px 0 4px}
+#trhud dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:6px 0}#trhud dt{font-weight:700}#trhud dd{margin:0}#trhud a{color:#0b4fa8}#trdist th button,#trpeers th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;text-decoration:underline}
+#trhud ul{margin:4px 0;padding-left:18px}#trhud li{margin:0 0 4px}
+.trno{display:flex;align-items:center;justify-content:center;border:2px solid;border-radius:9px;background:#fff;font:700 11px/1 sans-serif;color:#111}
+@media (max-width:760px){.trwrap{grid-template-columns:1fr}#trhud{max-height:none}#trmap{height:440px}}
+</style>"""
+_nfast = sum(r["minutes"] <= 15 for r in tr["routes"])
+_trf["MAPTILES"] = _tilerow([(str(len(tr["routes"])), "routes"), (str(_nfast), "come every 15 minutes or better on weekdays"),
+                             (_trf["NHOUR"], "come about once an hour"), (_n(tr["stops"]), "bus stops")])
+_trf["DISTTILES"] = _tilerow([(_trf["ANY"], "of residents live within a quarter mile of a stop"), (_trf["FREQ"], "live within a quarter mile of a stop with a frequent bus"),
+                              (_trf["TOP_SHARE"], f'in District {_trf["TOP"]}, the highest for frequent service'), (_trf["NONE"], "of 25 districts have under 1 in 100 near frequent service")])
+# Other cities (peers.py): per resident of each agency's own service area, with the urban area figure beside it.
+trp = json.loads((SRC / "transit-data" / "peers.json").read_text())
+_pr = trp["agencies"]
+_indy = next(r for r in _pr if r["city"] == "Indianapolis")
+_per = lambda r: r["trips"] / r["service"]
+_rank = lambda f: 1 + sum(f(r) > f(_indy) for r in _pr)
+_ord = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+def _peerbars(title, f, fmt):
+    top = max(f(r) for r in _pr)
+    return (f'<div class="panel"><b>{title}</b><ul class="hbars">' + "".join(
+        f'<li class="{"me" if r is _indy else ""}"><span class="l">{r["city"]}</span><span class="t"><i style="width:{100 * f(r) / top:.1f}%"></i></span><b>{fmt(f(r))}</b></li>'
+        for r in sorted(_pr, key=lambda r: -f(r))) + "</ul></div>")
+_trf.update({
+    "PYEAR": str(trp["year"]), "PSERVICEYEAR": str(trp["serviceYear"]), "PFETCHED": _day(trp["fetched"]), "NPEERS": str(len(_pr)),
+    "PEERTILES": _tilerow([(f"{_per(_indy):.1f}", f'boardings per resident of IndyGo\'s service area in {trp["year"]}'),
+                           (_ord(_rank(_per)), f"of {len(_pr)} on that measure, from the top"),
+                           (f'{_indy["trips"] / _indy["hours"]:.1f}', "boardings for each hour a bus or train was in service"),
+                           (f'${_indy["cost"] / _indy["trips"]:.2f}', "operating cost for each boarding")]),
+    "PEERCHART1": _peerbars("Boardings per resident of the service area", _per, lambda v: f"{v:.1f}"),
+    "PEERCHART2": _peerbars("Hours of service per resident of the service area", lambda r: r["hours"] / r["service"], lambda v: f"{v:.2f}"),
+    "PEERTABLE": _table(("City", "Agency", "Boardings", "Service area residents", "Per resident", "Per urban area resident", "Hours per resident", "Per service hour", "Cost per boarding"),
+                        [(r["city"], r["agency"], _n(r["trips"]), _n(r["service"]), f"{_per(r):.1f}", f'{r["trips"] / r["urban"]:.1f}', f'{r["hours"] / r["service"]:.2f}',
+                          f'{r["trips"] / r["hours"]:.1f}', f'${r["cost"] / r["trips"]:.2f}') for r in sorted(_pr, key=lambda r: -_per(r))]),
+    "PURBAN_RANK": _ord(_rank(lambda r: r["trips"] / r["urban"])), "PURBAN": f'{_indy["trips"] / _indy["urban"]:.1f}',
+})
+# Indianapolis figures from the Mid-America Regional Council's peer report (2024 summary), read from its charts and table by hand.
+assert (_tall(_ty[2016]), _tall(_ty[2022])) == (9_494_784, 5_751_302), "the peer report's IndyGo boardings no longer match the federal figures"
+def _strip(rank):
+    return '<span class="strip" aria-hidden="true">' + "".join('<i class="on"></i>' if i == rank else "<i></i>" for i in range(1, 16)) + "</span>"
+_trf["STUDYRANKS"] = '<ul class="ranks">' + "".join(
+    f'<li><span class="v">{v}</span><span class="m">{m}</span>{_strip(r)}<span class="r">{_ord(r)} highest of 15</span><span class="nt">{note}</span></li>' for v, m, r, note in (
+    ("3.38", "boardings per urban area resident", 13, "Ahead of Memphis and Oklahoma City."),
+    ("8.7", "bus boardings per service hour", 15, "Down from 17.7 in 2016. Every other agency but Kansas City's also fell."),
+    ("$18.72", "operating cost per boarding", 2, "Behind only Memphis. It was $7.11 in 2016."),
+    ("$7.66", "funding per ride", 9, "State and local operating money, divided by rides."),
+    ("Low", "state and local operating funding per resident", 13, "The chart does not print the figure. Ahead of Memphis and Oklahoma City."),
+    ("$5.8M", "fare revenue used for operations", 12, "Down from $11.1M in 2016."),
+    ("2,448", "people per square mile in the service area", 9, "Density alone does not explain ridership: Denver's area was the thinnest and had the most riders."),
+)) + "</ul>"
+_me = next(x for x in trp["agencies"] if x["city"] == "Indianapolis")
+_trf.update(OURRANK=_ord(_rank(_per)), PEERN=str(len(trp["agencies"])), OURCOST=f'${_me["cost"] / _me["trips"]:.2f}', OURURBAN=f'{_me["trips"] / _me["urban"]:.1f}', OURHOUR=f'{_me["trips"] / _me["hours"]:.1f}', PEERYEAR=str(trp["year"]))
+_trf["TABS"] = "__TABS__"  # filled per page below
 tr_body = re.sub(r"__([A-Z0-9_]+?)__", lambda m: _trf[m.group(1)], (SRC / "transit.html").read_text())
-tr_page = (head("Indianapolis Bus Service by Council District", "How many residents of each City-County Council district live near an IndyGo bus stop, and how often the bus comes.")
-           + pd_css + wait_css + "</head>\n<body>\n" + bar("transit") + notice("/transit", TRANSIT_UPDATED) + '<main class="doc">' + tr_body + "</main>" + foot(TRANSIT_UPDATED) + "\n</body>\n</html>\n")
-(ROOT / "transit").mkdir(exist_ok=True)
-(ROOT / "transit" / "index.html").write_text(theme(tr_page, '<main class="doc"', "Bus Service"))
-(ROOT / "transit" / "data.json").write_text((SRC / "transit-data" / "data.json").read_text())
+tr_js = """<script>
+(function(){
+  if (!document.querySelector(".tchart, #trdist, #trpeers")) return;
+  var tip = document.createElement("div");
+  tip.id = "trtip"; tip.hidden = true; document.body.appendChild(tip);
+  function show(e){
+    var g = e.target.closest ? e.target.closest("[data-tip]") : null;
+    if (!g) { tip.hidden = true; return; }
+    tip.textContent = g.getAttribute("data-tip"); tip.hidden = false;
+    var x = e.clientX + 14, y = e.clientY - tip.offsetHeight - 10;
+    if (x + tip.offsetWidth > innerWidth - 6) x = e.clientX - tip.offsetWidth - 14;
+    tip.style.left = Math.max(6, x) + "px"; tip.style.top = (y < 6 ? e.clientY + 18 : y) + "px";
+  }
+  document.addEventListener("pointermove", show);
+  document.addEventListener("focusin", function(e){  // keyboard users
+    var g = e.target.closest("[data-tip]");
+    if (!g || !e.target.matches(":focus-visible")) return;
+    var r = g.getBoundingClientRect();
+    show({target: g, clientX: r.left, clientY: r.top});
+  });
+  document.addEventListener("focusout", function(){ tip.hidden = true; });
+  document.addEventListener("pointerdown", show);  // a tap on a phone
+  addEventListener("scroll", function(){ tip.hidden = true; }, {passive: true});
+})();
+(function(){
+  if (!document.getElementById("trmap")) return;
+  var data = JSON.parse(document.getElementById("trdata").textContent);
+  var map = L.map("trmap", {scrollWheelZoom: false, zoomSnap: 0.25});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  var kinds = [{max: 15, color: "#d7191c", weight: 5, dash: null}, {max: 30, color: "#1565c0", weight: 3.5, dash: null}, {max: 1e9, color: "#111111", weight: 2.5, dash: "7 6"}];
+  var shown = [true, true, true], picked = "";
+  var sel = document.getElementById("trsel"), info = document.getElementById("trinfo");
+  var group = L.featureGroup().addTo(map);
+  var routes = data.routes.map(function(r){
+    r.kind = r.every <= 15 ? 0 : r.every <= 30 ? 1 : 2;
+    var ll = r.lines.map(function(s){ return s.map(function(p){ return [p[1], p[0]]; }); });
+    var k = kinds[r.kind];
+    r.casing = L.polyline(ll, {color: "#fff", interactive: false});
+    r.line = L.polyline(ll, {color: k.color, dashArray: k.dash});
+    var far = null, best = -1;  // label the end farthest from downtown
+    ll.forEach(function(s){ s.forEach(function(p){
+      var d = Math.pow(p[0] - 39.768, 2) + Math.pow((p[1] + 86.158) * 0.77, 2);
+      if (d > best) { best = d; far = p; } }); });
+    r.label = L.marker(far, {keyboard: false, icon: L.divIcon({className: "", iconSize: [24, 18], html: '<div class="trno" style="width:24px;height:18px;border-color:' + k.color + '">' + r.id + "</div>"})});
+    r.line.bindTooltip("Route " + r.id + " " + r.name, {sticky: true});
+    [r.line, r.label].forEach(function(x){ x.on("click", function(){ pick(r.id); }); });
+    var o = document.createElement("option");
+    o.value = r.id; o.textContent = r.id + " " + r.name; sel.appendChild(o);
+    return r;
+  });
+  function every(m){ return m ? "about every " + m + " min" : "no service"; }
+  function draw(){
+    group.clearLayers();
+    // less frequent first, so frequent routes sit on top; the picked route goes last
+    var list = routes.filter(function(r){ return picked ? true : shown[r.kind]; })
+      .sort(function(a, b){ return (a.id === picked) - (b.id === picked) || b.every - a.every; });
+    list.forEach(function(r){
+      var k = kinds[r.kind], on = r.id === picked, dim = picked && !on;
+      r.casing.setStyle({weight: k.weight + (on ? 7 : 3), opacity: dim ? 0 : 0.95});
+      r.line.setStyle({weight: k.weight + (on ? 2 : 0), opacity: dim ? 0.18 : 1});
+      group.addLayer(r.casing); group.addLayer(r.line);
+      if (!dim) group.addLayer(r.label);
+    });
+  }
+  function pick(id){
+    picked = id; sel.value = id; draw();
+    var r = routes.filter(function(x){ return x.id === id; })[0];
+    if (!r) { info.innerHTML = "<p>Pick a route, or tap a line or number on the map.</p>"; map.fitBounds(routes.reduce(function(b, x){ return b.extend(x.line.getBounds()); }, L.latLngBounds([]))); return; }
+    info.innerHTML = "<h3></h3><dl><dt>Weekday</dt><dd>" + every(r.every) + "</dd><dt>Saturday</dt><dd>" + every(r.sat) + "</dd><dt>Sunday</dt><dd>" + every(r.sun)
+      + "</dd><dt>First trip</dt><dd>" + r.first + "</dd><dt>Last trip</dt><dd>" + r.last + "</dd><dt>Trips</dt><dd>" + r.trips + " a weekday, both directions</dd><dt>Stops</dt><dd>" + r.stops + "</dd>" + (r.riders ? "<dt>Boardings</dt><dd>Jan–Feb 2026: " + r.riders + "</dd>" : "") + "</dl>"
+      
+      + '<p><b>Signs on the bus, and where those trips end:</b></p><ul></ul><p><a target="_blank" rel="noopener">IndyGo route page</a></p><button type="button">Show all routes</button>';
+    r.signs.forEach(function(s){
+      var li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = s[0];
+      li.appendChild(b); li.appendChild(document.createTextNode(": ends at " + s[1] + " (" + s[2] + " weekday trips)"));
+      info.querySelector("ul").appendChild(li);
+    });
+    info.querySelector("h3").textContent = "Route " + r.id + ": " + r.name;
+    info.querySelector("a").href = r.url;
+    info.querySelector("button").onclick = function(){ pick(""); };
+    map.fitBounds(r.line.getBounds(), {padding: [30, 30]});
+  }
+  sel.onchange = function(){ pick(sel.value); };
+  Array.prototype.forEach.call(document.querySelectorAll("#trhud input"), function(box, i){
+    box.onchange = function(){ shown[i] = box.checked; pick(""); };
+  });
+  pick("");
+})();
+(function(){
+  function sortable(id, means, textCols){
+    var table = document.querySelector("#" + id + " table");
+    if (!table) return;
+    var body = table.tBodies[0], heads = Array.prototype.slice.call(table.tHead.rows[0].cells);
+    function value(row, i){ var t = row.cells[i].textContent; return t.charAt(0) === "u" ? 0.5 : parseFloat(t.replace(/[$,]/g, "")); }  // "under 1%"
+    heads.forEach(function(th, i){
+      var b = document.createElement("button"), arrow = document.createElement("span");
+      th.setAttribute("data-tip", means[i]); b.setAttribute("aria-description", means[i]);
+      b.type = "button"; b.textContent = th.textContent; arrow.setAttribute("aria-hidden", "true");
+      b.appendChild(arrow); th.textContent = ""; th.appendChild(b);
+      b.onclick = function(){
+        // names and district numbers start low to high, figures start high to low
+        var now = th.getAttribute("aria-sort"), up = now ? now === "descending" : i < textCols;
+        var text = id === "trpeers" && i < textCols;
+        var rows = Array.prototype.slice.call(body.rows);
+        rows.sort(function(x, y){
+          var d = text ? x.cells[i].textContent.localeCompare(y.cells[i].textContent) : value(x, i) - value(y, i);
+          return (up ? 1 : -1) * d || x.cells[0].textContent.localeCompare(y.cells[0].textContent, undefined, {numeric: true});
+        });
+        rows.forEach(function(r){ body.appendChild(r); });
+        heads.forEach(function(h){ h.removeAttribute("aria-sort"); h.querySelector("span").textContent = ""; });
+        th.setAttribute("aria-sort", up ? "ascending" : "descending");
+        arrow.textContent = up ? " \\u25b2" : " \\u25bc";
+      };
+    });
+  }
+  sortable("trdist", [
+    "The City-County Council district number.",
+    "Share of the district\\'s residents who live within a quarter mile, in a straight line, of a stop where a bus comes every 15 minutes or better, weekdays 7 a.m. to 7 p.m.",
+    "Share of the district\\'s residents who live within a quarter mile, in a straight line, of any bus stop, however seldom the bus comes.",
+    "Share of the district\\'s workers who told the Census they usually take public transit to work. A survey estimate with a wide margin of error."], 1);
+  sortable("trpeers", [
+    "The city the agency is based in.",
+    "The main bus agency there.",
+    "Boardings on buses and trains in the year. A trip with a transfer counts twice. Paratransit and vanpools are left out.",
+    "People living in the area the agency says it serves.",
+    "Boardings divided by service area residents.",
+    "Boardings divided by everyone in the urban area, including places the agency may not serve.",
+    "Hours buses and trains were in service, divided by service area residents.",
+    "Boardings for each hour a bus or train was in service.",
+    "Operating expenses divided by boardings. Building and buying vehicles are not included."], 2);
+})();
+</script>"""
+# One source, three pages, as on /tif: each <section> carries data-page, and a page keeps only its own.
+TR_PAGES = [("ridership", "", "Ridership", "Indianapolis Bus Ridership", "IndyGo boardings since 2002, miles of service, and boardings by route."),
+            ("map", "map", "Route map", "Indianapolis Bus Route Map", "IndyGo's current routes: where they go, how often they come, their hours and the signs on the bus."),
+            ("districts", "districts", "Council districts", "Indianapolis Bus Service by Council District", "How many residents of each City-County Council district live near an IndyGo bus stop, and how often the bus comes."),
+            ("cities", "other-cities", "Other cities", "Indianapolis Bus Service Compared With Other Cities", "IndyGo's ridership, service and cost next to agencies in urban areas of a similar size."),
+            ("studies", "studies", "Studies", "Studies of Indianapolis Transit", "What published studies comparing transit between places say about Indianapolis.")]
+_tric = {}
+for _file, _name, _key in (("public-works-icons.py", "bus", "ridership"), ("traffic-icons.py", "highway", "map"), ("census-icons.py", "people", "districts"), ("desktop-icons.py", "binoculars", "cities"), ("desktop-icons.py", "readme", "studies")):
+    _s = _ilu.spec_from_file_location("tr_" + _key, SRC / _file); _mm = _ilu.module_from_spec(_s); _s.loader.exec_module(_mm)
+    _tric[_key] = (_mm.all_icons(18)[_name], _mm.all_icons(32)[_name])
+_trnext = {"ridership": ("Ridership", "Boardings since 2002, miles of service and boardings by route."),
+           "map": ("Route map", "Where each route goes, how often it comes and what the sign on the bus says."),
+           "districts": ("Council districts", "Who lives near a stop in each district, in a table you can sort."),
+           "cities": ("Other cities", "IndyGo next to bus agencies in places of a similar size."),
+           "studies": ("Studies", "What published studies say about Indianapolis transit, with links.")}
+for key, sub, tab, title, desc in TR_PAGES:
+    tabs = SUBNAV_CSS + '<nav class="subnav" aria-label="Bus service pages">' + "".join(
+        f'<a href="/transit{"/" + u if u else ""}"{" aria-current=" + chr(34) + "page" + chr(34) if k == key else ""}>{_tric[k][0]}{t}</a>' for k, u, t, *_ in TR_PAGES) + "</nav>"
+    more = '<h2>More on bus service</h2><div class="nextpages">' + "".join(
+        f'<a class="card" href="/transit{"/" + u if u else ""}">{_tric[k][1]}<h3>{_trnext[k][0]}</h3><p>{_trnext[k][1]}</p></a>' for k, u, *_ in TR_PAGES if k != key) + "</div>"
+    pg = re.sub(r'<section data-page="(?!' + key + r'")[^"]*">.*?</section>\n*', "", tr_body, flags=re.S).replace("__TABS__", tabs) + more
+    path = "/transit" + ("/" + sub if sub else "")
+    tr_page = (head(title, desc) + pd_css + wait_css + (leaflet_css if key == "map" else "") + tr_css + "</head>\n<body>\n"
+               + bar("transit") + notice(path, TRANSIT_UPDATED) + '<main class="doc">' + pg + "</main>" + foot(TRANSIT_UPDATED) + "\n"
+               + (leaflet_js if key == "map" else "") + tr_js + "\n</body>\n</html>\n")
+    out_dir = ROOT / "transit" / sub if sub else ROOT / "transit"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(theme(tr_page, '<main class="doc"', "Bus Service"))
+(ROOT / "transit" / "data.json").write_text(json.dumps(dict(tr, ridership=th, routeRidership=trr, otherCities=trp), indent=1))
 
 # ---------- Traffic tickets and warnings (/police/traffic-tickets) ----------
 # Data: _src/police-data/citations.json (fetch_citations.py downloads the rows, citations.py counts them).
@@ -1137,10 +1462,6 @@ con_page = (head("Inconsistencies in Indianapolis Police Data", "Anomalies, gaps
 BUDGET_PAGES = [("budget", "/budget", "Budget explorer", "money"), ("budget-vs", "/budget/vs-actual", "Budget vs. actual", "ledger"),
                 ("budget-audit", "/budget/annual-report", "Audited finances", "badge"), ("budget-contribute", "/budget/contribute", "Help improve this", "contribute")]
 _bicons = _di.all_icons(18)
-SUBNAV_CSS = ("<style>.subnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}"
-              ".subnav a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);text-decoration:none}"
-              ".subnav a[aria-current=\"page\"]{background:var(--accent);border-color:var(--accent);color:#fff}"
-              ".subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.px{flex:none;image-rendering:pixelated}</style>")
 def budget_subnav(current):
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if k == current else ""}>{_bicons[i]}{t}</a>' for k, h, t, i in BUDGET_PAGES)
@@ -2064,7 +2385,7 @@ HOME_GROUPS = [
       ("/public-works/paving", "Paving by district", "Every street on a map, colored by the year it was last paved"),
       ("/public-works/road-projects", "Road projects", "Every project in the city's road closure system, updated hourly"),
       ("/road-funding", "How roads are funded", "Gas tax to pothole: the state formulas, and what Indianapolis and Beech Grove get"),
-      ("/transit", "Bus service by district", "Who lives near a bus stop, and how often the bus comes")]),
+      ("/transit", "Bus service by district", "Ridership since 2002, the route map, and who lives near a stop")]),
     ("Neighborhoods", "ce_people", CE_UPDATED, "Who lives in each council district, from Census survey estimates, next to Marion County as a whole.",
      [("/census", "Who lives in each district", "Income, poverty, renters, ages, commuting and internet access, with margins of error"),
       ("/census/tracts", "Census tract map", "Every measure for all 253 tracts, flagged where margins are wide"),

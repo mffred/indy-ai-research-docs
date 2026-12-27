@@ -1,25 +1,97 @@
-<h1>Bus service by council district</h1>
-<p>How many people live within a short walk of an IndyGo bus stop, and how often the bus comes. From IndyGo's schedule for __FEED_START__ to __FEED_END__ and the 2020 Census. Downloaded __FETCHED__.</p>
+__TABS__
+<section data-page="ridership">
+<div class="eyebrow">Indianapolis and Marion County · Bus service</div>
+<h1>Who rides the bus in Indianapolis?</h1>
+<p class="lede">How many people ride IndyGo, where the buses go, and who lives near a stop. Ridership is from federal transit reports through __THROUGH__. Routes and schedules are from IndyGo's schedule for __FEED_START__ to __FEED_END__, with the 2020 Census.</p>
 
-<h2 id="short">The short version</h2>
-<ul>
-<li><b>__ANY__ of Marion County residents</b> live within a quarter mile of a bus stop.</li>
-<li><b>__FREQ__</b> live that close to a stop where a bus comes <b>every 15 minutes or better</b> during the day.</li>
-<li><b>__NFAST__ of IndyGo's __NROUTES__ routes</b> run that often. <b>__NHOUR__</b> run about once an hour.</li>
-<li>The gap between districts is large. In <b>District __TOP__</b>, __TOP_SHARE__ of residents are near frequent service. In <b>__NONE__ of the 25 districts</b>, fewer than 1 in 100 are.</li>
-</ul>
+__STATS__
+
+<h2 id="short">The short answers</h2>
+<div class="answers">
+<div class="card"><h3>How many ride?</h3><p>IndyGo recorded <b>__LAST__ boardings in __LAST_Y__</b>, __VS_2019__ fewer than in 2019.</p><p>Its buses ran <b>__MILES_UP__ more miles</b> than in 2019.</p></div>
+<div class="card"><h3>How often do they come?</h3><p><b>__NFAST__ of IndyGo's __NROUTES__ routes</b> run every 15 minutes or better during the day.</p><p><b>__NHOUR__</b> run about once an hour. <a href="/transit/map">See the map</a>.</p></div>
+<div class="card"><h3>Who lives near one?</h3><p><b>__ANY__ of Marion County residents</b> live within a quarter mile of a bus stop.</p><p><b>__FREQ__</b> live that close to a frequent one. In <b>__NONE__ of the 25 districts</b>, fewer than 1 in 100 do. <a href="/transit/districts">See your district</a>.</p></div>
+</div>
 <p class="note"><b>Read this first.</b> Distances are straight lines, so the real walk is often longer and may have no sidewalk. Times are what the schedule says, not whether buses arrive on time.</p>
 
-<h2 id="districts">By council district</h2>
-<p>Share of each district's residents who live within a quarter mile of a stop with a frequent bus (every 15 minutes or better), and of any bus stop.</p>
-<div class="wait">__DISTRICTS__</div>
-<p>"Ride to work" is the share of workers who told the Census they usually take public transit to work. It is a survey estimate with a wide margin of error in a single district. <a href="/find-my-district">Find your district</a>.</p>
-<p class="src">Stops and schedule: <a href="__GTFS__">IndyGo's schedule file</a>. Residents: <a href="__TIGER__">2020 Census blocks</a>. Commuting: Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Shares are computed.</p>
+<h2 id="ridership">Ridership since 2002</h2>
+<p>Boardings peaked at __PEAK__ in __PEAK_Y__ and fell to __LOW__ in __LOW_Y__. In __LAST_Y__ there were __LAST__, __VS_PEAK__ below the peak. __NOW_SPAN__ had __NOW__, __NOW_CHG__ the same months of __PREV_Y__ (__PREV__).</p>
+<p class="note">Point at a chart, or tap it, to see the numbers.</p>
+__CHART_RIDES__
+__CHART_MONTHS__
+__CHART_MILES__
+__CHART_PERHOUR__
+<p class="note">A boarding counts each time someone gets on a vehicle, so one trip with a transfer counts twice. "Rapid transit" is the Red and Purple lines; paratransit is door-to-door service for riders with disabilities. Miles and hours leave out paratransit. These figures do not show why ridership changed, and they are not broken out by route. For routes, see the table below.</p>
+<details><summary>Yearly figures</summary>
+__YEARTABLE__
+</details>
+<p class="src">IndyGo's monthly reports to the <a href="__NTD__">National Transit Database</a> (search NTD ID 50050). Downloaded __NTD_FETCHED__. Totals and boardings per hour are computed.</p>
+
+<h3 id="byroute">Boardings by route, January and February 2026</h3>
+<p>Two months only, so weather and calendar differences can move these a lot.</p>
+<details><summary>Table by route</summary>
+__ROUTERIDERS__
+</details>
+<p class="src"><a href="__BOOK__">IndyGo board book, March 2026</a>, page 55. The page's year-to-date headings read 2024 and 2025; the totals match January and February of 2025 and 2026 in the federal data, so they are labeled that way here. IndyGo notes the figures may be revised.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Ridership: open the <a href="__NTD__">federal dataset</a>, filter NTD ID to 50050, and add up "UPT" (unlinked passenger trips) for a year.</li>
+<li><a href="/transit/data.json">Download the figures on these pages</a>.</li>
+</ul>
+</section>
+
+<section data-page="map">
+<div class="eyebrow">Indianapolis and Marion County · Bus service</div>
+<h1>Where the buses go</h1>
+<p class="lede">Where IndyGo's buses go and how often they come, from its schedule for __FEED_START__ to __FEED_END__.</p>
+
+__MAPTILES__
+
+<h2 id="map">Current route map</h2>
+<p>Pick a route to see its hours and weekend service. Numbers mark the outer end of each route.</p>
+<div class="panel">
+<div class="trwrap">
+<div id="trmap" role="region" aria-label="Map of IndyGo bus routes. The route picker and the route table list every route."></div>
+<div id="trhud">
+<label for="trsel"><b>Route</b></label>
+<select id="trsel"><option value="">All routes</option></select>
+<div><b>Weekday daytime, a bus:</b></div>
+<label class="k"><input type="checkbox" checked><span class="sw" style="border-color:#d7191c"></span>every 15 min or better</label>
+<label class="k"><input type="checkbox" checked><span class="sw" style="border-color:#1565c0;border-top-width:4px"></span>every 16–30 min</label>
+<label class="k"><input type="checkbox" checked><span class="sw" style="border-color:#111;border-top-style:dashed;border-top-width:3px"></span>less often</label>
+<div id="trinfo" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<script type="application/json" id="trdata">__MAPDATA__</script>
+<p class="src">Lines drawn from <a href="__GTFS__">IndyGo's schedule file</a> for trips on __DAY__, simplified. Frequency as in <a href="#routes">the route table</a> (<a href="/transit/districts#method">how it was counted</a>); Saturday and Sunday are counted the same way for the weekend after that day. First and last trip are the weekday start times. Bus signs are the destination names in the schedule file (stop names are tidied); signs used on fewer than 3 trips are left out. For trip planning, use IndyGo's own maps.</p>
 
 <h2 id="routes">How often each route runs</h2>
 <p>Average time between buses in each direction from 7 a.m. to 7 p.m. on a weekday, counted at the route's busiest stop. Parts of a route with branches or short trips get fewer buses than this.</p>
 __ROUTES__
 <p class="src">Computed from <a href="__GTFS__">IndyGo's schedule file</a> for __DAY__.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Look up any route's timetable at <a href="https://www.indygo.net/">indygo.net</a> and count the buses between 7 a.m. and 7 p.m.</li>
+<li><a href="/transit/data.json">Download the figures on these pages</a>.</li>
+</ul>
+</section>
+
+<section data-page="districts">
+<div class="eyebrow">Indianapolis and Marion County · Bus service</div>
+<h1>Who lives near a bus?</h1>
+<p class="lede">How many residents live within a short walk of an IndyGo bus stop, from its schedule for __FEED_START__ to __FEED_END__ and the 2020 Census.</p>
+
+__DISTTILES__
+
+<h2 id="districts">By council district</h2>
+<p>Share of each district's residents who live within a quarter mile of a stop with a frequent bus (every 15 minutes or better), and of any bus stop.</p>
+<p class="note">Point at a column heading to see what it means. Select it to sort, and again to reverse the order.</p>
+<div class="wait" id="trdist">__DISTRICTS__</div>
+<p>"Ride to work" is the share of workers who told the Census they usually take public transit to work. It is a survey estimate with a wide margin of error in a single district. <a href="/find-my-district">Find your district</a>.</p>
+<p class="src">Stops and schedule: <a href="__GTFS__">IndyGo's schedule file</a>. Residents: <a href="__TIGER__">2020 Census blocks</a>. Commuting: Census survey estimates for __ACS__ on <a href="/census">the Census pages</a>. Shares are computed.</p>
 
 <h2 id="method">How this was counted</h2>
 <ul>
@@ -33,5 +105,132 @@ __ROUTES__
 <h2 id="documents">How to check these numbers</h2>
 <ul>
 <li>Look up any route's timetable at <a href="https://www.indygo.net/">indygo.net</a> and count the buses between 7 a.m. and 7 p.m.</li>
-<li><a href="/transit/data.json">Download the figures on this page</a>.</li>
+<li><a href="/transit/data.json">Download the figures on these pages</a>.</li>
 </ul>
+</section>
+
+<section data-page="cities">
+<div class="eyebrow">Indianapolis and Marion County · Bus service</div>
+<h1>How does IndyGo compare?</h1>
+<p class="lede">IndyGo next to the main bus agency in __NPEERS__ urban areas of about 1 to 1.7 million people, using each agency's __PYEAR__ report to the federal government.</p>
+__PEERTILES__
+
+<h2 id="peers">Ridership and service</h2>
+__PEERCHART1__
+__PEERCHART2__
+
+<h2 id="peertable">All the figures</h2>
+<p class="note">Point at a column heading to see what it means. Select it to sort, and again to reverse the order. Scroll sideways to see every column.</p>
+<div class="wait" id="trpeers">__PEERTABLE__</div>
+<p class="src">Boardings, hours and cost: <a href="https://data.transportation.gov/d/ekg5-frzt">National Transit Database annual metrics, __PYEAR__</a>. Service area residents: <a href="https://data.transportation.gov/d/ccvf-fykn">__PSERVICEYEAR__ reporter information</a>. Downloaded __PFETCHED__. Per-resident, per-hour and per-boarding figures are computed.</p>
+
+<h2 id="limits">What this comparison cannot show</h2>
+<ul>
+<li><b>The list is hand-picked.</b> Other agencies or a different size range would change the ranks.</li>
+<li><b>Each agency defines its own service area.</b> Using the whole urban area instead, IndyGo has __PURBAN__ boardings per resident and ranks __PURBAN_RANK__ of __NPEERS__.</li>
+<li><b>The population is a year older</b> than the ridership: __PSERVICEYEAR__ against __PYEAR__.</li>
+<li><b>One agency per city.</b> Service run by others, such as a city streetcar or a suburban system, is left out.</li>
+<li>Paratransit, vanpools and taxi service are left out.</li>
+<li>The figures do not say why ridership differs. Density, jobs, parking, fares and funding all differ between these places.</li>
+</ul>
+
+<p>For what others have found, see <a href="/transit/studies">other studies</a>.</p>
+
+<h2 id="documents">How to check these numbers</h2>
+<ul>
+<li>Open the <a href="https://data.transportation.gov/d/ekg5-frzt">annual metrics</a>, filter to year __PYEAR__ and an agency, and add up its bus and rail rows.</li>
+<li><a href="/transit/data.json">Download the figures on these pages</a>.</li>
+</ul>
+</section>
+
+<section data-page="studies">
+<div class="eyebrow">Indianapolis and Marion County · Bus service</div>
+<h1>What have others found?</h1>
+<p class="lede">What published studies say about Indianapolis transit, how far each one can be taken, and how it lines up with the figures on these pages.</p>
+<p class="note">The summaries and comparisons are ours, not the authors'. Their years and methods differ, so two figures with similar names may not measure the same thing.</p>
+<nav class="xtabs" aria-label="Studies"><a href="#peerreport"><b>Peer regions report</b><span>2024 · mostly 2022 data</span></a><a href="#funding2017"><b>Streetsblog article</b><span>2017 · mostly 2015 data</span></a><a href="#together"><b>Taken together</b><span>Then and now</span></a><a href="#unread"><b>Not yet analyzed</b><span>Two more studies</span></a></nav>
+
+<section class="xp" id="peerreport"><h2>Peer Regions Transit Report, 2024</h2>
+<div class="who"><span>Mid-America Regional Council, Kansas City's planning agency</span><span>15 urban areas</span><span>Federal transit data, mostly <b>2022</b></span></div>
+<h3>Where Indianapolis ranks among 15</h3>
+<p class="rankkey">Each strip runs from the highest figure (left) to the lowest (right). The filled square is Indianapolis.</p>
+__STUDYRANKS__
+<h3>Change in boardings, 2016 to 2022</h3>
+<div class="panel"><ul class="hbars"><li class="me"><span class="l">IndyGo</span><span class="t"><i style="width:63.4%"></i></span><b>−39.4%</b></li><li><span class="l">Middle of the 15</span><span class="t"><i style="width:73.1%"></i></span><b>−45.4%</b></li></ul></div>
+<div class="caveat"><h3>How far to take it</h3>
+<ul>
+<li>2022 ridership was still recovering from the pandemic.</li>
+<li>Its 2016 and 2022 columns skip the years between, so it cannot show when a change happened.</li>
+<li>The cities were picked as comparisons for Kansas City, not for Indianapolis.</li>
+<li>Its per-resident figures use the whole urban area, which is larger than the area IndyGo serves.</li>
+</ul></div>
+<p class="src"><a href="https://www.marc.org/document/2024-peer-regions-transit-report-summary">Peer Regions Transit Report, summary</a>, Mid-America Regional Council: pages 5, 10, 12, 14 and 15 as printed. Ranks are read from the order of the report's charts.</p></section>
+
+<section class="xp" id="funding2017"><h2>Streetsblog USA: "Getting Transit Right," 2017</h2>
+<div class="who"><span>Article by Yonah Freemark in an outlet that favors walking, biking and transit</span><span>Journalism, not a reviewed study</span><span>Federal and Census data, mostly <b>2015</b></span></div>
+<div class="tiles three"><div class="tile"><div class="v">$43</div><div class="l">transit operating funding per person in 2015, last of 42 U.S. regions with over a million people</div></div><div class="tile"><div class="v">10.6%</div><div class="l">of county residents within a quarter mile of service every 15 minutes or better at rush hour</div></div><div class="tile"><div class="v">4%</div><div class="l">within a quarter mile of service that frequent at midday</div></div></div>
+<div class="pair"><div class="card"><h3>Weaknesses it listed</h3><ul><li>Little frequent, all-day service</li><li>Stops too close together</li><li>Poor access to jobs by transit outside the center</li><li>A large freeway network</li><li>Persistently low operating funding</li></ul></div><div class="card"><h3>Strength it listed</h3><ul><li>Little traffic to slow buses down</li></ul></div></div>
+<div class="caveat"><h3>How far to take it</h3>
+<ul>
+<li>It was written before the Red Line opened and before money from the 2016 referendum had changed service.</li>
+<li>Its figures describe 2015 to 2017. They do not describe service today.</li>
+</ul></div>
+<p class="src"><a href="https://usa.streetsblog.org/2017/06/09/indianapolis-has-a-long-way-to-go-to-get-transit-right">Indianapolis Has a Long Way to Go to Get Transit Right</a>, June 9, 2017.</p></section>
+
+<section class="xp" id="together"><h2>Taken together, with our figures</h2>
+<p>Both studies place Indianapolis at or near the bottom of their group for operating money per resident. The peer report also places it low for boardings. Our <a href="/transit/other-cities">other cities</a> page, with a different set of agencies and __PEERYEAR__ figures, puts IndyGo __OURRANK__ of __PEERN__ for boardings per service area resident.</p>
+<h3>Then and later</h3>
+<p>These are not like-for-like. The report's totals include door-to-door service for riders with disabilities; ours leave it out, which lowers cost per boarding and raises riders per hour.</p>
+<div class="thens">
+<div class="then"><b>Near frequent service</b><div><span><i>10.6%</i>2017 article, rush hour</span><span class="arrow" aria-hidden="true">→</span><span><i>__FREQ__</i>our count, 7 a.m. to 7 p.m.</span></div></div>
+<div class="then"><b>Cost per boarding</b><div><span><i>$18.72</i>report, 2022</span><span class="arrow" aria-hidden="true">→</span><span><i>__OURCOST__</i>ours, __PEERYEAR__</span></div></div>
+<div class="then"><b>Boardings per urban area resident</b><div><span><i>3.38</i>report, 2022</span><span class="arrow" aria-hidden="true">→</span><span><i>__OURURBAN__</i>ours, __PEERYEAR__</span></div></div>
+<div class="then"><b>Boardings per service hour</b><div><span><i>8.7</i>report, buses, 2022</span><span class="arrow" aria-hidden="true">→</span><span><i>__OURHOUR__</i>ours, __PEERYEAR__</span></div></div>
+</div>
+<div class="caveat"><h3>What neither answers</h3>
+<ul>
+<li>Whether more money, different routes or denser neighborhoods would raise ridership. Both describe levels; neither tests a cause.</li>
+<li>How riders rate the service, or which trips people want to make and cannot.</li>
+<li>Where funding stands today. Neither has figures after 2022.</li>
+</ul></div></section>
+
+<section class="xp" id="unread"><h2>Not yet analyzed</h2>
+<p>These may say more about Indianapolis. No findings are given here because we have not read their Indianapolis transit results.</p>
+<div class="pair"><div class="card"><h3><a href="https://www.cts.umn.edu/news-pubs/news/2026/january/access">Access Across America</a></h3><p>University of Minnesota. How many jobs people in large metro areas can reach by transit and other ways of traveling.</p><p class="src">We read a January 2026 news summary. The transit report page did not allow our automated request.</p></div>
+<div class="card"><h3><a href="https://alltransit.cnt.org/rankings">AllTransit rankings</a></h3><p>Center for Neighborhood Technology. A score for places based on connections, access to jobs and how often service comes.</p><p class="src">We read its home page, not the ranking for Indianapolis.</p></div></div></section>
+<style>
+.xtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px}
+.xtabs a{display:block;padding:12px 14px;border:1px solid var(--ink);border-top-width:6px;background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.3}
+.xtabs a b{display:block;font-size:15px}.xtabs a span{display:block;font-size:13px;margin-top:2px}
+.xtabs a[aria-current]{background:var(--ink);color:#fdf7e2;border-top-color:#c2410c}
+.xp{scroll-margin-top:70px}.doc .xp h2{margin-top:24px}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.who span{font-size:13px;border:1px solid var(--ink);background:var(--surface);padding:4px 10px}
+.rankkey{font-size:14px}
+.doc ul.ranks{list-style:none;padding:0;margin:10px 0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.doc ul.ranks li{max-width:none;margin:0;background:#fff;border:1px solid var(--ink);padding:14px 16px}
+.doc ul.ranks li:last-child:nth-child(odd){grid-column:1/-1}
+.ranks .v{display:block;font-size:32px;line-height:1.1}.ranks .m{display:block;font-weight:700;line-height:1.35;margin-top:2px}
+.ranks .strip{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin:10px 0 4px}.ranks .strip i{height:14px;background:rgba(31,42,77,.16)}.ranks .strip i.on{background:#c2410c;height:20px;margin-top:-3px}
+.ranks .r{display:block;font-size:13px;font-weight:700}.ranks .nt{display:block;font-size:14px;line-height:1.45;margin-top:4px}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pair .card{background:#fff;border:1px solid var(--ink);padding:14px 16px}.doc .pair h3{margin:0 0 6px;font-size:18px}
+.caveat{border:1px dashed var(--ink);background:var(--surface);padding:12px 16px;margin:18px 0}.doc .caveat h3{margin:0 0 4px;font-size:17px}.caveat ul{margin:6px 0 0}
+.thens{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.then{background:#fff;border:1px solid var(--ink);padding:14px 16px}.then>div{display:flex;align-items:flex-start;gap:10px;margin-top:8px}
+.then span{flex:1;font-size:13px;line-height:1.35}.then i{display:block;font-style:normal;font-size:28px;line-height:1.2}.then .arrow{flex:none;font-size:22px;padding-top:4px}
+@media (max-width:760px){.xtabs{grid-template-columns:1fr 1fr}.doc ul.ranks{grid-template-columns:minmax(0,1fr)}.thens,.pair{grid-template-columns:1fr}.tiles.three{grid-template-columns:1fr}}
+@media screen{.xp.off{display:none}}
+</style>
+<script>
+(function () {
+  const links = [...document.querySelectorAll(".xtabs a")], panels = [...document.querySelectorAll(".xp")];
+  function show() {
+    const id = panels.some((p) => "#" + p.id === location.hash) ? location.hash.slice(1) : panels[0].id;
+    panels.forEach((p) => p.classList.toggle("off", p.id !== id));
+    links.forEach((a) => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  }
+  links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); show(); }));
+  addEventListener("hashchange", show); show();
+})();
+</script>
+</section>

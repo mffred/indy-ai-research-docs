@@ -79,7 +79,7 @@ The home page leads with guided tour questions (`_src/tours.json`). A tour runs 
 | `/public-works/about` | `public-works.html` | | Method and sources. |
 | `/public-works/contribute` | `public-works.html` | | Open tasks. |
 | `/road-funding` | `road-funding.html` | `road-funding-data/build.py` writes `data.json` | How roads are funded. Six in-page tabs. Gas-tax note has a date to recheck. |
-| `/transit` | `transit.html` | `transit-data/build.py` writes `data.json` | Bus service by council district. In the Streets menu under Transit. |
+| `/transit`, `/transit/map`, `/transit/districts`, `/transit/other-cities`, `/transit/studies` | `transit.html` (`data-page`) | `transit-data/build.py`, `history.py`, `routes.py`, `route_ridership.json`, `peers.py`. Tabs: ridership, route map, council districts (sortable). In the Streets menu under Transit. |
 
 ## Neighborhoods
 
